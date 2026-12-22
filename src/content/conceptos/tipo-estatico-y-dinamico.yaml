@@ -1,0 +1,15 @@
+nombre: { es: "Tipo estático y tipo dinámico", en: "Static and dynamic type" }
+tipo: definicion
+definicion:
+  es: "El tipo estático es el de la variable, y el compilador solo deja enviar los mensajes de ese tipo. El tipo dinámico es el del objeto al que apunta, que puede ser de una subclase."
+  en: "The static type is the variable's, and the compiler only lets you send that type's messages. The dynamic type is that of the object it points to, which can be a subclass."
+ejemplo:
+  es: "En Herramienta h = new HerramientaElectrica(\"Taladro\", 750);, h.revisar() no compila aunque el objeto sepa revisarse."
+  en: "In Tool t = new PowerTool(\"Drill\", 750);, t.service() does not compile even though the object can be serviced."
+alias: { es: ["conversión hacia arriba", "upcasting"], en: ["upcasting"] }
+relacionados: [enlace-dinamico, polimorfismo, instanceof]
+errores:
+  - es: "Pedir a una variable de la superclase un método que solo tiene la subclase: no compila."
+    en: "Asking a superclass variable for a method only the subclass has: it does not compile."
+  - es: "Hacer que una variable de una subclase apunte a un objeto de la superclase: no compila."
+    en: "Making a subclass variable point to a superclass object: it does not compile."

@@ -1,0 +1,10 @@
+# Una lista de Herramienta con objetos de dos subclases.
+pila:
+  - metodo: main
+    variables:
+      herramientas|tools: { ref: l1 }
+objetos:
+  l1: { clase: 'ArrayList<Herramienta>|ArrayList<Tool>', elementos: [{ ref: e1 }, { ref: m1 }, { ref: e2 }] }
+  e1: { clase: HerramientaElectrica|PowerTool, campos: { nombre|name: '"Taladro"|"Drill"', disponible|available: true, prestamos|loans: 0, vatios|watts: 750, desdeRevision|sinceService: 0 } }
+  m1: { clase: HerramientaManual|HandTool, campos: { nombre|name: '"Martillo"|"Hammer"', disponible|available: true, prestamos|loans: 0 } }
+  e2: { clase: HerramientaElectrica|PowerTool, campos: { nombre|name: '"Lijadora"|"Sander"', disponible|available: true, prestamos|loans: 0, vatios|watts: 300, desdeRevision|sinceService: 0 } }

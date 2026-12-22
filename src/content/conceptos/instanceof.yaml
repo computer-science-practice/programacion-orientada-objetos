@@ -1,0 +1,13 @@
+nombre: { es: "instanceof y conversiones", en: "instanceof and casts" }
+tipo: definicion
+definicion:
+  es: "x instanceof C dice si el objeto es de la clase C o de una subclase (false con null). (C) x lo trata como C: compila si podría serlo, y si no lo es, el programa se detiene con ClassCastException."
+  en: "x instanceof C says whether the object is of class C or a subclass (false with null). (C) x treats it as C: it compiles if it could be one, and if it is not, the program stops with ClassCastException."
+ejemplo:
+  es: "if (h instanceof HerramientaElectrica e) { e.revisar(); } pregunta y convierte a la vez."
+  en: "if (t instanceof PowerTool p) { p.service(); } asks and casts at the same time."
+alias: { es: ["conversión hacia abajo", "downcasting", "ClassCastException"], en: ["downcasting", "ClassCastException"] }
+relacionados: [tipo-estatico-y-dinamico, evitar-instanceof]
+errores:
+  - es: "Convertir sin comprobar antes con instanceof: si el objeto es de otra clase, el programa se detiene."
+    en: "Casting without checking with instanceof first: if the object is of another class, the program stops."

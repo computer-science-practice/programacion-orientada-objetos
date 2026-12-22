@@ -1,0 +1,12 @@
+nombre: { es: "La sobrecarga se decide al compilar", en: "Overloading is decided at compile time" }
+tipo: regla
+definicion:
+  es: "Entre métodos sobrecargados, el compilador elige con el tipo estático de los argumentos. El enlace dinámico solo se aplica al objeto que recibe el mensaje. Atributos y métodos static tampoco son polimórficos."
+  en: "Among overloaded methods, the compiler chooses using the static type of the arguments. Dynamic binding only applies to the object receiving the message. Attributes and static methods are not polymorphic either."
+ejemplo:
+  es: "Con revisar(Herramienta) y revisar(HerramientaElectrica), y Herramienta h apuntando a una eléctrica, revisar(h) usa el primero."
+  en: "With check(Tool) and check(PowerTool), and Tool t pointing to a power tool, check(t) uses the first."
+relacionados: [sobrecarga, enlace-dinamico, tipo-estatico-y-dinamico]
+errores:
+  - es: "Esperar que se elija el método sobrecargado según la clase del objeto."
+    en: "Expecting the overloaded method to be chosen by the object's class."

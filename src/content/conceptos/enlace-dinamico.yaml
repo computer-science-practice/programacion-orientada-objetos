@@ -1,0 +1,10 @@
+nombre: { es: "Enlace dinámico", en: "Dynamic binding" }
+tipo: regla
+definicion:
+  es: "El compilador comprueba que el mensaje existe con el tipo estático, y al ejecutar se elige el método con el tipo dinámico: si la clase del objeto lo sobrescribe, su versión."
+  en: "The compiler checks that the message exists using the static type, and at run time the method is chosen using the dynamic type: if the object's class overrides it, its version."
+ejemplo:
+  es: "Con Herramienta h apuntando a una HerramientaElectrica, h.prestar() ejecuta el prestar de HerramientaElectrica."
+  en: "With Tool t pointing to a PowerTool, t.lend() runs PowerTool's lend."
+alias: { es: ["ligadura dinámica"], en: ["late binding", "dynamic dispatch"] }
+relacionados: [tipo-estatico-y-dinamico, sobrescritura, polimorfismo, sobrecarga-al-compilar]

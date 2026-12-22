@@ -1,0 +1,319 @@
+---
+title: 'Tema 10. Polimorfismo'
+description: 'Una variable de la superclase que apunta a un objeto de una subclase: tipo estático y dinámico, enlace dinámico, polimorfismo, instanceof y conversiones, la sobrecarga que se decide al compilar, y el principio de sustitución.'
+sidebar:
+  label: '10. Polimorfismo'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+El tema 9 escribió una superclase, `Herramienta`, y dos subclases, `HerramientaElectrica` y
+`HerramientaManual`. Pero cada objeto se guardaba en una variable de su propia clase, y así no se
+puede tener un inventario con todas las herramientas del barrio. Este tema explica la idea que hace que
+la herencia valga la pena: tratar objetos de clases distintas como si fueran de la superclase, y que
+cada uno siga comportándose como lo que es.
+
+Se usan las clases del tema 9, con un método más en `Herramienta`, que la herramienta eléctrica
+sobrescribe:
+
+```java
+public String ficha() {
+    return getNombre();
+}
+```
+
+```java
+@Override
+public String ficha() {
+    return super.ficha() + ", " + getVatios() + " W";
+}
+```
+
+## Una variable de la superclase
+
+<Explica concepto="tipo-estatico-y-dinamico">
+
+Como una herramienta eléctrica **es una** herramienta, una variable de tipo `Herramienta` puede apuntar
+a un objeto `HerramientaElectrica`:
+
+```java
+Herramienta h = new HerramientaElectrica("Taladro", 750);
+```
+
+Desde ese momento hay dos tipos en juego:
+
+- El **tipo estático** es el de la variable, `Herramienta`. Se ve en el código y no cambia.
+- El **tipo dinámico** es el del objeto al que apunta, `HerramientaElectrica`. Se decide al ejecutar, y
+  si la variable pasa a apuntar a otro objeto, puede cambiar.
+
+El compilador solo conoce el tipo estático, y por eso solo deja enviar los mensajes que tiene
+`Herramienta`:
+
+```java
+Herramienta h = new HerramientaElectrica("Taladro", 750);
+h.revisar();   // no compila
+```
+
+El objeto sí sabe revisarse, pero el compilador no puede saber qué habrá en `h` cuando el programa
+llegue a esa línea: podría ser una herramienta manual. Al revés no se puede: una variable
+`HerramientaElectrica` no puede apuntar a un objeto `Herramienta` o `HerramientaManual`, porque no
+todas las herramientas son eléctricas.
+
+</Explica>
+
+## Qué método se ejecuta
+
+<Explica concepto="enlace-dinamico">
+
+Si el compilador solo ve una `Herramienta`, ¿qué `prestar` se ejecuta, el de `Herramienta` o el de
+`HerramientaElectrica`? El del objeto:
+
+```java
+public class Revision {
+    public static void main(String[] args) {
+        Herramienta h = new HerramientaElectrica("Taladro", 750);
+        for (int i = 0; i < 10; i++) {
+            h.prestar();
+            h.devolver();
+        }
+        System.out.println(h.prestar());
+        System.out.println(h.ficha());
+    }
+}
+```
+
+```text
+false
+Taladro, 750 W
+```
+
+El undécimo préstamo se rechaza porque se ejecuta el `prestar` de la herramienta eléctrica, que pide
+revisión. Es el **enlace dinámico**: el compilador comprueba que el mensaje existe mirando el tipo
+estático, y al ejecutar se elige el método mirando el tipo dinámico. Si la subclase lo sobrescribe, se
+ejecuta su versión; si no, la heredada.
+
+Dicho de otra forma: el tipo estático decide **qué se puede pedir**, y el tipo dinámico, **qué se hace**.
+
+</Explica>
+
+## Polimorfismo
+
+<Explica concepto="polimorfismo">
+
+Juntando las dos cosas, una colección de `Herramienta` puede guardar herramientas de cualquier
+subclase, y cada una responde a su manera:
+
+```java
+import java.util.ArrayList;
+
+public class Inventario {
+    public static void main(String[] args) {
+        ArrayList<Herramienta> herramientas = new ArrayList<>();
+        herramientas.add(new HerramientaElectrica("Taladro", 750));
+        herramientas.add(new HerramientaManual("Martillo"));
+        herramientas.add(new HerramientaElectrica("Lijadora", 300));
+        for (Herramienta h : herramientas) {
+            System.out.println(h.ficha());
+        }
+    }
+}
+```
+
+```text
+Taladro, 750 W
+Martillo
+Lijadora, 300 W
+```
+
+<Objetos nombre="tema-10/inventario" pie="Una lista de Herramienta con objetos de dos subclases; cada objeto sabe de qué clase es. Los textos van dentro de cada objeto." />
+
+Es el **polimorfismo**: el mismo mensaje, `ficha()`, da resultados distintos según el objeto que lo
+recibe. El bucle no sabe, ni necesita saber, qué clases de herramientas hay. Si mañana se añade
+`Escalera` con su propia `ficha`, el bucle funciona sin cambiar una línea: basta con escribir la clase
+nueva.
+
+Lo mismo vale para los parámetros. Un método que recibe una `Herramienta` acepta cualquier subclase, y
+cuando le envía mensajes, cada objeto responde como el de su clase:
+
+```java
+static int prestarTodas(ArrayList<Herramienta> lista) {
+    int prestadas = 0;
+    for (Herramienta h : lista) {
+        if (h.prestar()) {
+            prestadas++;
+        }
+    }
+    return prestadas;
+}
+```
+
+Como `Object` es la superclase de todas, una variable `Object` puede apuntar a cualquier objeto. Por
+eso `equals` recibe un `Object`, y por eso `println` sabe escribir cualquier cosa: llama a su
+`toString`, y el enlace dinámico elige el de su clase.
+
+</Explica>
+
+## Volver al tipo de la subclase
+
+<Explica concepto="instanceof">
+
+A veces hace falta lo que solo tiene la subclase: revisar las herramientas eléctricas del inventario.
+**`instanceof`** pregunta por el tipo dinámico, y una **conversión** `(HerramientaElectrica) h` pide
+tratar el objeto como de la subclase:
+
+```java
+for (Herramienta h : herramientas) {
+    if (h instanceof HerramientaElectrica) {
+        HerramientaElectrica e = (HerramientaElectrica) h;
+        if (e.necesitaRevision()) {
+            e.revisar();
+        }
+    }
+}
+```
+
+Desde Java 16 se puede preguntar y convertir a la vez, dando nombre a la variable en el mismo
+`instanceof`:
+
+```java
+for (Herramienta h : herramientas) {
+    if (h instanceof HerramientaElectrica e && e.necesitaRevision()) {
+        e.revisar();
+    }
+}
+```
+
+`h instanceof HerramientaElectrica` es `true` si el objeto es de esa clase o de una subclase suya, y
+`false` si es de otra o si `h` es `null`.
+
+Una conversión que no es verdad compila, porque el compilador no sabe qué habrá en la variable, pero
+al ejecutarse detiene el programa con un error, `ClassCastException`:
+
+```java
+Herramienta h = new HerramientaManual("Martillo");
+HerramientaElectrica e = (HerramientaElectrica) h;   // el programa se detiene con un error
+```
+
+Entre clases que no tienen nada que ver ni siquiera compila: `(HerramientaElectrica) "Taladro"`, porque
+un `String` nunca puede ser una herramienta.
+
+</Explica>
+
+<Explica concepto="evitar-instanceof">
+
+`instanceof` es una salida de emergencia. Cuando aparece una cadena de preguntas por la clase para
+decidir qué hacer, el polimorfismo está sin aprovechar:
+
+```java
+static int fianza(Herramienta h) {
+    if (h instanceof HerramientaElectrica) {
+        return 20;
+    } else {
+        return 5;
+    }
+}
+```
+
+Cada vez que se añada una subclase habrá que buscar todos los sitios con preguntas así y añadir un
+caso, y es fácil olvidar alguno. Es mejor que cada clase sepa su fianza:
+
+```java
+// En Herramienta
+public int fianza() {
+    return 5;
+}
+```
+
+```java
+// En HerramientaElectrica
+@Override
+public int fianza() {
+    return 20;
+}
+```
+
+Y quien lo necesite escribe `h.fianza()`. Una clase nueva solo tiene que sobrescribir el método, y nada
+más del programa cambia. Es la misma idea de [[delegacion|delegar]] del tema 6: la decisión va a la
+clase que tiene la información.
+
+</Explica>
+
+## La sobrecarga se decide al compilar
+
+<Explica concepto="sobrecarga-al-compilar">
+
+El enlace dinámico solo se aplica al objeto que recibe el mensaje. Cuando hay métodos
+[[sobrecarga|sobrecargados]], cuál se usa se decide al compilar, con el tipo estático de los
+argumentos:
+
+```java
+public class Taller {
+    static String revisar(Herramienta h) {
+        return "revisión general";
+    }
+
+    static String revisar(HerramientaElectrica e) {
+        return "revisión eléctrica";
+    }
+
+    public static void main(String[] args) {
+        Herramienta h = new HerramientaElectrica("Taladro", 750);
+        System.out.println(revisar(h));
+        System.out.println(revisar(new HerramientaElectrica("Sierra", 500)));
+    }
+}
+```
+
+```text
+revisión general
+revisión eléctrica
+```
+
+`h` apunta a una herramienta eléctrica, pero su tipo estático es `Herramienta`, y el compilador ya ha
+elegido el primer método. Es una de las preguntas con trampa más habituales: **sobrescribir se decide
+al ejecutar, con el objeto; sobrecargar, al compilar, con los tipos de las variables.**
+
+Tampoco son polimórficos los atributos ni los métodos `static`: se eligen siempre por el tipo
+estático. Por eso los atributos se dejan `private` y se usan a través de métodos.
+
+</Explica>
+
+## El principio de sustitución
+
+<Explica concepto="principio-de-sustitucion">
+
+El polimorfismo descansa en una promesa: allí donde el programa espera una `Herramienta`, cualquier
+subclase sirve. Es el **principio de sustitución**: una subclase tiene que poder usarse en lugar de su
+superclase sin que el programa que la usa note nada raro.
+
+Para cumplirlo, al sobrescribir un método la subclase:
+
+- **No puede exigir más.** Si `devolver()` de `Herramienta` funciona siempre, una subclase cuyo
+  `devolver()` solo funcionara con la herramienta limpia rompería los programas que cuentan con poder
+  devolver. Es decir, la [[fundamentos-programacion-2/precondicion|precondición]] no puede ser más
+  fuerte.
+- **No puede dar menos.** Si `prestar()` promete dejar la herramienta no disponible cuando devuelve
+  `true`, la subclase también. La [[fundamentos-programacion-2/postcondicion|postcondición]] no puede
+  ser más débil.
+
+Por eso importa cómo se escribe el contrato de la superclase. Si el de `prestar()` dice "devuelve
+`false` si la herramienta no se puede prestar", sin dar las razones, `HerramientaElectrica` lo cumple:
+añade una razón más, la revisión, y quien use una `Herramienta` ya tenía que contar con un `false`. En
+cambio, el cuadrado del ejercicio 5 del tema 9 no lo cumple como subclase de un rectángulo con `setAncho`:
+un programa que cambia solo el ancho no espera que cambie también el alto.
+
+</Explica>
+
+## Para practicar
+
+1. Con `Herramienta h = new HerramientaManual("Pala");`, ¿compila `h.getVatios()`? ¿Y
+   `((HerramientaElectrica) h).getVatios()`? ¿Qué pasa al ejecutarlo?
+2. ¿Qué escribe este fragmento? `Object o = new HerramientaElectrica("Taladro", 750); System.out.println(o instanceof Herramienta);`
+3. Añade la subclase `Escalera` con su `ficha()`, que diga los metros. ¿Qué hay que cambiar en
+   `Inventario` para que la escriba?
+4. Una clase tiene `void imprimir(Object o)` y `void imprimir(String s)`. Con `Object x = "hola";`, ¿cuál
+   se ejecuta en `imprimir(x)`?
+5. Reescribe sin `instanceof` un método que calcula cuántos días se puede tener cada herramienta: 3 las
+   eléctricas, 7 las manuales y 14 las escaleras.

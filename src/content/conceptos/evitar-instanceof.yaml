@@ -1,0 +1,9 @@
+nombre: { es: "Evitar preguntar por la clase", en: "Avoiding asking for the class" }
+tipo: metodo
+definicion:
+  es: "Una cadena de instanceof para decidir qué hacer se cambia por un método que cada subclase sobrescribe. Así, una subclase nueva no obliga a cambiar el resto del programa."
+  en: "A chain of instanceof to decide what to do is replaced by a method each subclass overrides. That way, a new subclass does not force changes in the rest of the program."
+ejemplo:
+  es: "En lugar de if (h instanceof HerramientaElectrica) return 20; else return 5;, un método fianza() en cada clase."
+  en: "Instead of if (t instanceof PowerTool) return 20; else return 5;, a deposit() method in each class."
+relacionados: [polimorfismo, instanceof, delegacion]

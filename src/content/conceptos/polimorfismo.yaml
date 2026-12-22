@@ -1,0 +1,12 @@
+nombre: { es: "Polimorfismo", en: "Polymorphism" }
+tipo: definicion
+definicion:
+  es: "El mismo mensaje da resultados distintos según la clase del objeto que lo recibe. Permite tratar juntos objetos de varias subclases como si fueran de la superclase."
+  en: "The same message gives different results depending on the class of the object that receives it. It allows objects of several subclasses to be handled together as if they were of the superclass."
+ejemplo:
+  es: "En un ArrayList<Herramienta>, h.ficha() da \"Taladro, 750 W\" para una eléctrica y \"Martillo\" para una manual."
+  en: "In an ArrayList<Tool>, t.card() gives \"Drill, 750 W\" for a power tool and \"Hammer\" for a hand tool."
+relacionados: [enlace-dinamico, herencia, evitar-instanceof, principio-de-sustitucion]
+errores:
+  - es: "Preguntar por la clase de cada objeto para decidir qué hacer, en lugar de enviarle el mensaje."
+    en: "Asking each object's class to decide what to do, instead of sending it the message."

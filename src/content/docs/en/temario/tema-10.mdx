@@ -1,0 +1,310 @@
+---
+title: 'Topic 10. Polymorphism'
+description: 'A superclass variable pointing to a subclass object: static and dynamic type, dynamic binding, polymorphism, instanceof and casts, overloading decided at compile time, and the substitution principle.'
+sidebar:
+  label: '10. Polymorphism'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+Topic 9 wrote a superclass, `Tool`, and two subclasses, `PowerTool` and `HandTool`. But each object was
+kept in a variable of its own class, and that way you cannot have an inventory with all the tools of the
+neighbourhood. This topic explains the idea that makes inheritance worth it: handling objects of
+different classes as if they were of the superclass, while each one keeps behaving as what it is.
+
+It uses the classes of topic 9, with one more method in `Tool`, which the power tool overrides:
+
+```java
+public String card() {
+    return getName();
+}
+```
+
+```java
+@Override
+public String card() {
+    return super.card() + ", " + getWatts() + " W";
+}
+```
+
+## A superclass variable
+
+<Explica concepto="tipo-estatico-y-dinamico">
+
+Since a power tool **is a** tool, a variable of type `Tool` can point to a `PowerTool` object:
+
+```java
+Tool t = new PowerTool("Drill", 750);
+```
+
+From then on there are two types in play:
+
+- The **static type** is the variable's, `Tool`. It can be seen in the code and does not change.
+- The **dynamic type** is that of the object it points to, `PowerTool`. It is decided at run time, and
+  if the variable starts pointing to another object, it can change.
+
+The compiler only knows the static type, and so it only lets you send the messages `Tool` has:
+
+```java
+Tool t = new PowerTool("Drill", 750);
+t.service();   // does not compile
+```
+
+The object can be serviced, but the compiler cannot know what `t` will hold when the program reaches
+that line: it could be a hand tool. The other way round is not allowed: a `PowerTool` variable cannot
+point to a `Tool` or `HandTool` object, because not every tool is a power tool.
+
+</Explica>
+
+## Which method runs
+
+<Explica concepto="enlace-dinamico">
+
+If the compiler only sees a `Tool`, which `lend` runs, `Tool`'s or `PowerTool`'s? The object's:
+
+```java
+public class Service {
+    public static void main(String[] args) {
+        Tool t = new PowerTool("Drill", 750);
+        for (int i = 0; i < 10; i++) {
+            t.lend();
+            t.giveBack();
+        }
+        System.out.println(t.lend());
+        System.out.println(t.card());
+    }
+}
+```
+
+```text
+false
+Drill, 750 W
+```
+
+The eleventh loan is refused because the power tool's `lend` runs, and it asks for a service. This is
+**dynamic binding**: the compiler checks that the message exists by looking at the static type, and at
+run time the method is chosen by looking at the dynamic type. If the subclass overrides it, its version
+runs; if not, the inherited one.
+
+In other words: the static type decides **what can be asked**, and the dynamic type, **what is done**.
+
+</Explica>
+
+## Polymorphism
+
+<Explica concepto="polimorfismo">
+
+Putting both together, a collection of `Tool` can hold tools of any subclass, and each one answers in
+its own way:
+
+```java
+import java.util.ArrayList;
+
+public class Inventory {
+    public static void main(String[] args) {
+        ArrayList<Tool> tools = new ArrayList<>();
+        tools.add(new PowerTool("Drill", 750));
+        tools.add(new HandTool("Hammer"));
+        tools.add(new PowerTool("Sander", 300));
+        for (Tool t : tools) {
+            System.out.println(t.card());
+        }
+    }
+}
+```
+
+```text
+Drill, 750 W
+Hammer
+Sander, 300 W
+```
+
+<Objetos nombre="tema-10/inventario" pie="A list of Tool with objects of two subclasses; each object knows which class it is. The strings go inside each object." />
+
+This is **polymorphism**: the same message, `card()`, gives different results depending on the object
+that receives it. The loop does not know, nor need to know, what kinds of tools there are. If tomorrow
+`Ladder` is added with its own `card`, the loop works without changing a line: it is enough to write the
+new class.
+
+The same goes for parameters. A method that receives a `Tool` accepts any subclass, and when it sends
+messages to it, each object answers as its class does:
+
+```java
+static int lendAll(ArrayList<Tool> list) {
+    int lent = 0;
+    for (Tool t : list) {
+        if (t.lend()) {
+            lent++;
+        }
+    }
+    return lent;
+}
+```
+
+Since `Object` is the superclass of all classes, an `Object` variable can point to any object. That is
+why `equals` receives an `Object`, and why `println` can write anything: it calls its `toString`, and
+dynamic binding chooses the one of its class.
+
+</Explica>
+
+## Back to the subclass type
+
+<Explica concepto="instanceof">
+
+Sometimes you need what only the subclass has: servicing the power tools of the inventory.
+**`instanceof`** asks about the dynamic type, and a **cast** `(PowerTool) t` asks to treat the object as
+one of the subclass:
+
+```java
+for (Tool t : tools) {
+    if (t instanceof PowerTool) {
+        PowerTool p = (PowerTool) t;
+        if (p.needsService()) {
+            p.service();
+        }
+    }
+}
+```
+
+Since Java 16 you can ask and cast at the same time, naming the variable in the `instanceof` itself:
+
+```java
+for (Tool t : tools) {
+    if (t instanceof PowerTool p && p.needsService()) {
+        p.service();
+    }
+}
+```
+
+`t instanceof PowerTool` is `true` if the object is of that class or one of its subclasses, and `false`
+if it is of another or if `t` is `null`.
+
+A cast that is not true compiles, because the compiler does not know what the variable will hold, but
+when it runs it stops the program with an error, `ClassCastException`:
+
+```java
+Tool t = new HandTool("Hammer");
+PowerTool p = (PowerTool) t;   // the program stops with an error
+```
+
+Between unrelated classes it does not even compile: `(PowerTool) "Drill"`, because a `String` can never
+be a tool.
+
+</Explica>
+
+<Explica concepto="evitar-instanceof">
+
+`instanceof` is an emergency exit. When a chain of questions about the class appears to decide what to
+do, polymorphism is being wasted:
+
+```java
+static int deposit(Tool t) {
+    if (t instanceof PowerTool) {
+        return 20;
+    } else {
+        return 5;
+    }
+}
+```
+
+Every time a subclass is added, you will have to find all the places with questions like this and add a
+case, and it is easy to forget one. It is better for each class to know its deposit:
+
+```java
+// In Tool
+public int deposit() {
+    return 5;
+}
+```
+
+```java
+// In PowerTool
+@Override
+public int deposit() {
+    return 20;
+}
+```
+
+And whoever needs it writes `t.deposit()`. A new class only has to override the method, and nothing else
+in the program changes. It is the same idea of [[delegacion|delegating]] from topic 6: the decision goes
+to the class that has the information.
+
+</Explica>
+
+## Overloading is decided at compile time
+
+<Explica concepto="sobrecarga-al-compilar">
+
+Dynamic binding only applies to the object that receives the message. When there are
+[[sobrecarga|overloaded]] methods, which one is used is decided at compile time, with the static type of
+the arguments:
+
+```java
+public class Workshop {
+    static String check(Tool t) {
+        return "general check";
+    }
+
+    static String check(PowerTool p) {
+        return "electrical check";
+    }
+
+    public static void main(String[] args) {
+        Tool t = new PowerTool("Drill", 750);
+        System.out.println(check(t));
+        System.out.println(check(new PowerTool("Saw", 500)));
+    }
+}
+```
+
+```text
+general check
+electrical check
+```
+
+`t` points to a power tool, but its static type is `Tool`, and the compiler has already chosen the first
+method. It is one of the most common trick questions: **overriding is decided at run time, with the
+object; overloading, at compile time, with the types of the variables.**
+
+Attributes and `static` methods are not polymorphic either: they are always chosen by the static type.
+That is why attributes are kept `private` and used through methods.
+
+</Explica>
+
+## The substitution principle
+
+<Explica concepto="principio-de-sustitucion">
+
+Polymorphism rests on a promise: wherever the program expects a `Tool`, any subclass will do. This is the
+**substitution principle**: a subclass must be usable instead of its superclass without the program
+that uses it noticing anything odd.
+
+To keep it, when overriding a method the subclass:
+
+- **Cannot demand more.** If `giveBack()` of `Tool` always works, a subclass whose `giveBack()` only
+  worked with a clean tool would break the programs that count on being able to give it back. That is,
+  the [[fundamentos-programacion-2/precondicion|precondition]] cannot be stronger.
+- **Cannot give less.** If `lend()` promises to leave the tool unavailable when it returns `true`, so
+  must the subclass. The [[fundamentos-programacion-2/postcondicion|postcondition]] cannot be weaker.
+
+That is why the way the superclass contract is written matters. If `lend()`'s says "returns `false` if
+the tool cannot be lent", without giving the reasons, `PowerTool` keeps it: it adds one more reason, the
+service, and whoever uses a `Tool` already had to count on a `false`. On the other hand, the square of
+exercise 5 of topic 9 does not keep it as a subclass of a rectangle with `setWidth`: a program that only
+changes the width does not expect the height to change too.
+
+</Explica>
+
+## Practice
+
+1. With `Tool t = new HandTool("Shovel");`, does `t.getWatts()` compile? And
+   `((PowerTool) t).getWatts()`? What happens when it runs?
+2. What does this fragment print? `Object o = new PowerTool("Drill", 750); System.out.println(o instanceof Tool);`
+3. Add the subclass `Ladder` with its `card()`, which gives the metres. What has to change in `Inventory`
+   for it to be printed?
+4. A class has `void print(Object o)` and `void print(String s)`. With `Object x = "hello";`, which one
+   runs in `print(x)`?
+5. Rewrite without `instanceof` a method that works out how many days each tool can be kept: 3 for power
+   tools, 7 for hand tools and 14 for ladders.

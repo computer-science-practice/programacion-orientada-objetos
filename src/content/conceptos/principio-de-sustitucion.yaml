@@ -1,0 +1,10 @@
+nombre: { es: "Principio de sustitución", en: "Substitution principle" }
+tipo: regla
+definicion:
+  es: "Una subclase tiene que poder usarse donde se espera su superclase sin que se note: al sobrescribir, no exige más (precondición) ni da menos (postcondición)."
+  en: "A subclass must be usable wherever its superclass is expected without it being noticed: when overriding, it demands no more (precondition) and gives no less (postcondition)."
+ejemplo:
+  es: "Un Cuadrado que hereda setAncho de Rectangulo y cambia también el alto lo rompe: sorprende a quien solo quería cambiar el ancho."
+  en: "A Square that inherits setWidth from Rectangle and also changes the height breaks it: it surprises whoever only wanted to change the width."
+alias: { es: ["Liskov"], en: ["Liskov"] }
+relacionados: [polimorfismo, cuando-heredar, { id: fundamentos-programacion-2/contrato, nombre: { es: "Contrato", en: "Contract" } }]
