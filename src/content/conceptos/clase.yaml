@@ -1,0 +1,12 @@
+nombre: { es: "Clase", en: "Class" }
+tipo: definicion
+definicion:
+  es: "La descripción común de un tipo de objetos: qué datos (atributos) tiene y qué sabe hacer (operaciones) cada uno, sin valores concretos."
+  en: "The shared description of a kind of object: which data (attributes) and which behaviour (operations) each one has, without particular values."
+ejemplo:
+  es: "Herramienta, con los atributos nombre y disponible y las operaciones prestarse y volver."
+  en: "Tool, with the attributes name and available and the operations lend and comeBack."
+relacionados: [instancia, objeto, identificar-las-clases, { id: diseno-bases-datos/entidad, nombre: { es: "Entidad", en: "Entity" } }]
+errores:
+  - es: "Confundir la clase con uno de sus objetos: Herramienta no está prestada; lo está el taladro de Marta."
+    en: "Confusing the class with one of its objects: Tool is not lent out; Marta's drill is."

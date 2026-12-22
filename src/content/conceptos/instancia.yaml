@@ -1,0 +1,10 @@
+nombre: { es: "Instancia", en: "Instance" }
+tipo: definicion
+definicion:
+  es: "Cada objeto concreto de una clase. Todas las instancias tienen los atributos de su clase, cada una con sus propios valores."
+  en: "Each particular object of a class. All instances have their class's attributes, each with its own values."
+ejemplo:
+  es: "El taladro de Marta y la sierra de Andrés son dos instancias de Herramienta."
+  en: "Marta's drill and Andrés's saw are two instances of Tool."
+alias: { es: ["ejemplar"], en: ["object of a class"] }
+relacionados: [clase, objeto]

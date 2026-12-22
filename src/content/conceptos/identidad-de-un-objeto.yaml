@@ -1,0 +1,12 @@
+nombre: { es: "Identidad de un objeto", en: "Identity of an object" }
+tipo: definicion
+definicion:
+  es: "Lo que hace que un objeto sea él mismo y no otro, aunque otro tenga exactamente el mismo estado."
+  en: "What makes an object itself and not another one, even if another has exactly the same state."
+ejemplo:
+  es: "Dos taladros disponibles con el mismo nombre son dos objetos: prestar uno no presta el otro."
+  en: "Two available drills with the same name are two objects: lending one does not lend the other."
+relacionados: [objeto, estado-de-un-objeto]
+errores:
+  - es: "Pensar que dos objetos con los mismos valores son el mismo objeto."
+    en: "Thinking that two objects with the same values are the same object."

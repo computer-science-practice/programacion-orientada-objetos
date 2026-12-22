@@ -1,0 +1,13 @@
+nombre: { es: "Mensaje", en: "Message" }
+tipo: definicion
+definicion:
+  es: "Una petición que un objeto hace a otro para que haga algo. Quien lo envía no sabe cómo lo hace el otro por dentro; solo qué mensajes entiende."
+  en: "A request one object makes to another to do something. The sender does not know how the other does it inside, only which messages it understands."
+ejemplo:
+  es: "El vecino envía \"préstate\" al taladro, que comprueba si está disponible y responde."
+  en: "The neighbour sends \"lend yourself\" to the drill, which checks whether it is available and answers."
+alias: { es: ["enviar un mensaje", "paso de mensajes"], en: ["send a message", "message passing"] }
+relacionados: [objeto, programacion-orientada-a-objetos]
+errores:
+  - es: "Cambiar desde fuera los datos de otro objeto en lugar de pedírselo con un mensaje."
+    en: "Changing another object's data from outside instead of asking it with a message."

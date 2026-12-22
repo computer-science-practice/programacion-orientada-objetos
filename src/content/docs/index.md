@@ -37,7 +37,7 @@ orden.
 
 ### Objetos y clases
 
-1. Por qué objetos
+1. [Por qué objetos](temario/tema-1/) · [resumen](resumen/tema-1/)
 2. De C a Java
 3. Clases y objetos
 4. Encapsulación

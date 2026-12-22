@@ -1,0 +1,17 @@
+# Tres clases de la aplicación de herramientas, todavía sin relaciones (llegan en el tema 6).
+entidades:
+  vecino:
+    nombre: Vecino|Neighbour
+    en: [0, 0]
+    atributos: [nombre|name, telefono|phone]
+    operaciones: ['pedir(herramienta)|borrow(tool)', 'devolver(herramienta)|giveBack(tool)']
+  herramienta:
+    nombre: Herramienta|Tool
+    en: [1, 0]
+    atributos: [nombre|name, disponible|available]
+    operaciones: ['prestarse()|lend()', 'volver()|comeBack()', 'estaDisponible()|isAvailable()']
+  prestamo:
+    nombre: Prestamo|Loan
+    en: [2, 0]
+    atributos: [salida|start, vuelta|end]
+    operaciones: ['diasPrestada()|daysOut()']

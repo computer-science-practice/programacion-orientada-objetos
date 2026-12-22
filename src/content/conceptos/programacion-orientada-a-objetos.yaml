@@ -1,0 +1,10 @@
+nombre: { es: "Programación orientada a objetos", en: "Object-oriented programming" }
+tipo: definicion
+definicion:
+  es: "Paradigma que reparte el programa en objetos: cada uno junta unos datos con las operaciones que los usan, y los objetos colaboran pidiéndose cosas."
+  en: "A paradigm that splits the program into objects: each one keeps some data together with the operations that use it, and objects work together by asking each other to do things."
+alias: { es: ["POO", "orientación a objetos"], en: ["OOP", "object orientation"] }
+relacionados: [paradigma-de-programacion, objeto, clase, mensaje]
+errores:
+  - es: "Pensar que deja de haber bucles, condicionales y funciones: siguen ahí, dentro de cada clase."
+    en: "Thinking that loops, conditionals and functions disappear: they are still there, inside each class."

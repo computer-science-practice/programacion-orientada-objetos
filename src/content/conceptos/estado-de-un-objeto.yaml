@@ -1,0 +1,12 @@
+nombre: { es: "Estado de un objeto", en: "State of an object" }
+tipo: definicion
+definicion:
+  es: "Los valores que tienen los datos de un objeto en un momento dado. Cambia con el tiempo y, en un buen diseño, solo a través del comportamiento del propio objeto."
+  en: "The values an object's data have at a given moment. It changes over time and, in a good design, only through the object's own behaviour."
+ejemplo:
+  es: "El estado del taladro: nombre \"Taladro\", no disponible. Al volver, pasa a disponible."
+  en: "The drill's state: name \"Drill\", not available. When it comes back, it becomes available."
+relacionados: [objeto, identidad-de-un-objeto]
+errores:
+  - es: "Pensar que el comportamiento no depende del estado: un taladro prestado no se puede volver a prestar."
+    en: "Thinking that behaviour does not depend on state: a drill that is lent out cannot be lent again."

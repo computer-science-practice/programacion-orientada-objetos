@@ -1,0 +1,10 @@
+nombre: { es: "Paradigma de programación", en: "Programming paradigm" }
+tipo: definicion
+definicion:
+  es: "Una manera de organizar un programa: en qué piezas se reparte y qué hace cada una. La programación estructurada o procedimental lo reparte en funciones que reciben y cambian datos."
+  en: "A way of organising a program: which pieces it is split into and what each one does. Structured or procedural programming splits it into functions that receive and change data."
+ejemplo:
+  es: "En C, una estructura guarda una herramienta y una función aparte la presta: es programación estructurada."
+  en: "In C, a structure stores a tool and a separate function lends it: that is structured programming."
+alias: { es: ["programación estructurada", "programación procedimental"], en: ["structured programming", "procedural programming"] }
+relacionados: [programacion-orientada-a-objetos]

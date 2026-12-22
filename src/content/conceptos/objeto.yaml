@@ -1,0 +1,12 @@
+nombre: { es: "Objeto", en: "Object" }
+tipo: definicion
+definicion:
+  es: "Una pieza del programa con unos datos (su estado), un comportamiento (lo que sabe hacer cuando se lo piden) y una identidad propia."
+  en: "A piece of the program with some data (its state), a behaviour (what it can do when asked) and an identity of its own."
+ejemplo:
+  es: "El taladro de Marta: se llama \"Taladro\", está prestado y sabe prestarse y volver."
+  en: "Marta's drill: it is called \"Drill\", it is lent out and it knows how to be lent and come back."
+relacionados: [estado-de-un-objeto, identidad-de-un-objeto, clase, instancia, mensaje]
+errores:
+  - es: "Pensar que todo objeto representa una cosa del mundo real: también hay objetos que solo sirven al programa, como una lista de préstamos."
+    en: "Thinking that every object stands for a real-world thing: some objects only serve the program, such as a list of loans."

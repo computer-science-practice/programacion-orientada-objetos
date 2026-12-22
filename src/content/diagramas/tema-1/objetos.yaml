@@ -1,0 +1,12 @@
+# Dos instancias de Herramienta con estados distintos.
+entidades:
+  taladro:
+    nombre: 'taladroDeMarta: Herramienta|martasDrill: Tool'
+    en: [0, 0]
+    objeto: true
+    atributos: ['nombre = "Taladro"|name = "Drill"', 'disponible = no|available = no']
+  sierra:
+    nombre: 'sierraDeAndres: Herramienta|andresSaw: Tool'
+    en: [1, 0]
+    objeto: true
+    atributos: ['nombre = "Sierra"|name = "Saw"', 'disponible = sí|available = yes']

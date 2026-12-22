@@ -37,7 +37,7 @@ order.
 
 ### Objects and classes
 
-1. Why objects
+1. [Why objects](temario/tema-1/) · [summary](resumen/tema-1/)
 2. From C to Java
 3. Classes and objects
 4. Encapsulation

@@ -1,0 +1,13 @@
+nombre: { es: "Identificar las clases", en: "Finding the classes" }
+tipo: metodo
+definicion:
+  es: "Los sustantivos del enunciado son candidatos a clase; se descartan los que solo son un dato de otra. Los verbos dan las operaciones, y se comprueba con un caso concreto."
+  en: "The nouns in the problem statement are candidate classes; those that are only a piece of data of another are dropped. Verbs give the operations, and the result is checked with a concrete case."
+ejemplo:
+  es: "\"Un vecino pide una herramienta y se apunta un préstamo con su fecha\": Vecino, Herramienta y Prestamo; la fecha es un atributo."
+  en: "\"A neighbour borrows a tool and a loan is recorded with its date\": Neighbour, Tool and Loan; the date is an attribute."
+alias: { es: ["encontrar las clases", "sustantivos y verbos"], en: ["identifying classes", "nouns and verbs"] }
+relacionados: [clase, abstraccion]
+errores:
+  - es: "Hacer una clase de cada sustantivo, aunque solo sea un dato, como la fecha de un préstamo."
+    en: "Making a class of every noun, even if it is only a piece of data, such as the date of a loan."

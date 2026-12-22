@@ -1,0 +1,12 @@
+nombre: { es: "Abstracción", en: "Abstraction" }
+tipo: definicion
+definicion:
+  es: "Quedarse con lo que importa de algo para el problema y dejar fuera el resto. También, usar un objeto por lo que sabe hacer sin saber cómo está hecho."
+  en: "Keeping what matters about something for the problem and leaving the rest out. Also, using an object for what it can do without knowing how it is built."
+ejemplo:
+  es: "Para prestarla, de una herramienta importan el nombre y si está disponible; el color, no."
+  en: "To lend a tool, its name and whether it is available matter; its colour does not."
+relacionados: [clase, identificar-las-clases, { id: fundamentos-programacion/tipo-abstracto, nombre: { es: "Tipo abstracto de datos", en: "Abstract data type" } }]
+errores:
+  - es: "Pensar que hay una abstracción correcta para cada cosa: depende del problema, y la misma película no tiene los mismos atributos en un videoclub que en un préstamo entre vecinos."
+    en: "Thinking there is one right abstraction for each thing: it depends on the problem, and the same film does not have the same attributes in a video shop as in lending between neighbours."

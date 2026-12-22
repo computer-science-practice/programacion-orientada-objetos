@@ -10,7 +10,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 ## Objetos y clases
 
-1. Por qué objetos
+1. [Por qué objetos](tema-1/)
 2. De C a Java
 3. Clases y objetos
 4. Encapsulación

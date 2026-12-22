@@ -1,0 +1,230 @@
+---
+title: 'Topic 1. Why objects'
+description: What goes wrong in large programs written as data on one side and functions on the other, what an object is, what a class is and how to find the classes of a problem.
+sidebar:
+  label: '1. Why objects'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Some neighbours want an app to lend each other tools: whoever owns a drill they use twice a year lets
+someone who needs it borrow it, and the app records who has each thing. The first version, in C, works.
+A few months later they ask for power tools to be serviced every ten loans, and fixing that means
+touching half the app.
+
+This topic explains why that happens and what object-oriented programming proposes to avoid it. There
+is no Java code yet: first you need to learn to see a problem as a group of objects that work together.
+
+## Data on one side, functions on the other
+
+<Explica concepto="paradigma-de-programacion">
+
+In [Programming Fundamentals](https://computer-science-practice.github.io/fundamentos-programacion/en/)
+programs are organised like this: some structures store the data and some functions receive it and
+change it. The first version of the tool app would be something like this:
+
+```c
+struct tool {
+    char name[40];
+    int available;   /* 1 if it is at its owner's home */
+};
+
+void lend(struct tool *t) {
+    t->available = 0;
+}
+```
+
+That way of organising a program is a **programming paradigm**: a way of splitting it into pieces and
+deciding what each one does. C's is usually called **structured** or procedural **programming**: the
+program is divided into functions, each written with sequences, conditionals and loops, and the data
+travels from one function to another.
+
+</Explica>
+
+With a few functions it works well. With many, two problems appear:
+
+- **Anyone can touch the data.** Nothing stops any function from writing `t->available = 1;` even
+  though the tool is still lent out. When a value goes wrong, you have to search all the functions to
+  find which one changed it.
+- **A change spreads through the whole program.** Servicing power tools needs a loan counter and a
+  check before lending. You have to change the structure and then every function that lends, returns
+  or shows a tool, without missing any.
+
+Both problems have the same cause: a tool's data and what can be done with it are kept apart, and
+nothing holds them together.
+
+<Explica concepto="programacion-orientada-a-objetos">
+
+**Object-oriented programming** is another paradigm: it keeps data together with the operations that
+use it. The program stops being a list of functions and becomes a group of **objects**, each with its
+own data and what it can do, which ask each other to do things. A tool stores whether it is available,
+and the tool itself knows how to be lent; nobody else changes that value.
+
+It does not replace what you already know: inside each object there are still variables,
+conditionals, loops and functions. What changes is how the program is split into pieces.
+
+</Explica>
+
+## What an object is
+
+<Explica concepto="objeto">
+
+An **object** is a piece of the program that brings together three things:
+
+- Some **data**, which say what it is like: Marta's drill is called "Drill" and it is lent out right
+  now.
+- A **behaviour**: what it can do when asked. The drill knows how to be lent, come back home and say
+  whether it is available.
+- An **identity**: it is that drill and no other.
+
+Many objects stand for things in the problem (a tool, a neighbour, a loan), but not all: a program
+also has objects that only exist to do their job, such as a list holding a month's loans.
+
+</Explica>
+
+<Explica concepto="estado-de-un-objeto">
+
+The set of values an object has at a given moment is its **state**. The state of Marta's drill is:
+name "Drill", not available, lent eight times. The state changes over time and, in a good design, only
+through the object's own behaviour: when the drill comes back, it makes itself available (topic 4
+explains how to make sure nobody else changes it). Besides, an object's behaviour depends on its
+state: a drill that is lent out cannot be lent again.
+
+</Explica>
+
+<Explica concepto="identidad-de-un-objeto">
+
+Two objects can have the same state and still be different objects. If Marta and Andrés each have a
+drill, both called "Drill" and available, they are still two drills: lending one does not lend the
+other. That difference is **identity**: each object is itself, whether or not it looks like another.
+
+Later on you will see that in Java this has very concrete consequences, for example when comparing two
+objects.
+
+</Explica>
+
+## Objects ask each other to do things
+
+<Explica concepto="mensaje">
+
+An object does not change another one's data: it asks it to do something. That request is a
+**message**. When Andrés borrows Marta's drill, this happens:
+
+1. Andrés's object sends the drill the message "lend yourself".
+2. The drill checks its state. If it is available, it becomes unavailable and answers yes; if not, it
+   answers no.
+3. Andrés gets the answer and carries on.
+
+Andrés does not know how the drill stores whether it is available, and he does not need to: he only
+knows which messages it understands. If tomorrow the drill has to count its loans to be serviced, the
+change stays inside the drill and Andrés never notices.
+
+In Java, sending a message means calling one of the object's functions. You will see it in topic 3.
+
+</Explica>
+
+## Classes: what objects have in common
+
+<Explica concepto="clase">
+
+Marta's and Andrés's drills, the saw and the ladder are different objects, but they all store the same
+things (a name and whether they are available) and can do the same things (be lent and come back).
+That shared description is a **class**: it says which data each object of that kind has and what it
+can do, without giving particular values.
+
+Classes are drawn with UML class diagrams. The box has three parts: the name, the **attributes** (the
+data) and the **operations** (the behaviour).
+
+<Diagrama nombre="tema-1/clases" />
+
+[Database Design](https://computer-science-practice.github.io/diseno-bases-datos/en/) uses these same
+diagrams to decide what to store, and there the boxes only have attributes. Here it also matters what
+each class can do, so they have operations. The lines joining classes come in topic 6.
+
+</Explica>
+
+<Explica concepto="instancia">
+
+Each particular object of a class is an **instance** of that class. Marta's drill and Andrés's saw are
+two instances of Tool. All the instances of a class have the same attributes, but each with its own
+values.
+
+UML also draws objects: the name is underlined and followed by a colon and the class, and each
+attribute has its value.
+
+<Diagrama nombre="tema-1/objetos" />
+
+The class is written once and as many instances as needed come from it. If tomorrow the loan counter
+has to be added, it is added to the class and they all have it.
+
+</Explica>
+
+## How to find the classes
+
+<Explica concepto="identificar-las-clases">
+
+Faced with a new problem, the question is which objects take part. A simple way to start is to read the
+problem statement carefully:
+
+1. **Nouns are candidate classes.** "Each neighbour can offer their tools. When another neighbour
+   borrows one, a loan is recorded with the date it goes out and the date it comes back." Candidates:
+   neighbour, tool, loan, date.
+2. **Drop those that are only a piece of data of another one.** A start date does nothing by itself:
+   it is an attribute of Loan. The same goes for a tool's name or a neighbour's phone number.
+3. **Verbs give the operations.** "Offer", "borrow" and "give back" are things someone does: you decide
+   which class takes care of each one. Being lent and coming back, the tool; borrowing and giving back,
+   the neighbour.
+4. **Check with a case.** Walk through a concrete situation (Andrés borrows Marta's drill and gives it
+   back a week later) and see whether every step has a class in charge of it.
+
+There is no single right solution. What matters is that each class has a clear responsibility and that
+what each one does can be understood by reading its box alone.
+
+</Explica>
+
+## What you gain
+
+<Explica concepto="abstraccion">
+
+Deciding that a tool has a name and an availability, and not a colour, a weight or a purchase date, is
+an **abstraction**: keeping what matters for the problem and leaving the rest out. The same tool, in a
+shop's app, would have a price and a stock level, because other things matter there.
+
+Abstraction also applies to using an object: Andrés only needs to know that the drill understands
+"lend yourself", not how it is built inside. It is the same idea as the
+[[fundamentos-programacion/tipo-abstracto|abstract data types]] of Programming Fundamentals, which in
+an object-oriented language has a form of its own: the class.
+
+</Explica>
+
+With objects, the tool app improves where it failed:
+
+- **Each piece of data has someone in charge.** Only the tool changes its availability, so if it goes
+  wrong, the bug is in a single class.
+- **Changes stay inside.** Servicing every ten loans is added to the Tool class, and the rest of the
+  program keeps sending the same messages.
+- **It can be reused.** The Tool class can be used in other lending apps.
+- **It is easier to understand.** Classes have the names of the problem: whoever reads the program
+  recognises the neighbours and the tools.
+
+The ideas that make all this possible fill the rest of the subject: how a class is written in Java
+(topics 2 and 3), how an object's data is protected (topic 4), how objects relate to each other
+(topics 6 to 8) and how similar classes, such as a power tool and a hand tool, share what they have in
+common (topics 9 to 11).
+
+## Practice
+
+1. A recipe app stores, for each recipe, its name, its ingredients and its preparation time in minutes,
+   and lets you scale it for more or fewer people. Which class or classes do you see? Which attributes
+   and which operations would each one have?
+2. Two neighbours each have a three-metre ladder, available. Do they have the same state? Are they the
+   same object? What happens to the other one if one is lent?
+3. In the C version of the app, which functions would you have to review to add servicing every ten
+   loans? And in the version with objects?
+4. For a video shop and for an app for lending between neighbours, write down which attributes of a
+   film you would include in each case. Why are they not the same?
+5. From the statement "A club organises trips to the mountains; each trip has a date, a route and a
+   maximum number of places, and members sign up for the ones they want", pick out the candidate
+   classes and drop those that are only a piece of data.

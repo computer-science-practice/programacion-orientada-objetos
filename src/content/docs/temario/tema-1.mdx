@@ -1,0 +1,233 @@
+---
+title: 'Tema 1. Por qué objetos'
+description: Qué problema tienen los programas grandes escritos como datos por un lado y funciones por otro, qué es un objeto, qué es una clase y cómo se encuentran las clases de un problema.
+sidebar:
+  label: '1. Por qué objetos'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Unos vecinos quieren una aplicación para prestarse herramientas: quien tiene un taladro que usa dos
+veces al año lo deja a quien lo necesita, y la aplicación apunta quién tiene cada cosa. La primera
+versión, en C, funciona. Al cabo de unos meses piden que las herramientas eléctricas pasen una revisión
+cada diez préstamos, y arreglar eso obliga a tocar media aplicación.
+
+Este tema explica por qué pasa eso y qué propone la programación orientada a objetos para evitarlo.
+Todavía no hay código Java: primero hay que aprender a ver un problema como un grupo de objetos que
+colaboran.
+
+## Datos por un lado, funciones por otro
+
+<Explica concepto="paradigma-de-programacion">
+
+En [Fundamentos de la Programación](https://computer-science-practice.github.io/fundamentos-programacion/)
+los programas se organizan así: unas estructuras guardan los datos y unas funciones los reciben y los
+cambian. La primera versión de la aplicación de herramientas sería algo como esto:
+
+```c
+struct herramienta {
+    char nombre[40];
+    int disponible;   /* 1 si está en casa de su dueño */
+};
+
+void prestar(struct herramienta *h) {
+    h->disponible = 0;
+}
+```
+
+Esa forma de organizar un programa es un **paradigma de programación**: una manera de repartirlo en
+piezas y de decidir qué hace cada una. El de C suele llamarse **programación estructurada** o
+procedimental: el programa se divide en funciones, cada una escrita con secuencias, condicionales y
+bucles, y los datos viajan de una función a otra.
+
+</Explica>
+
+Con pocas funciones va bien. Con muchas aparecen dos problemas:
+
+- **Cualquiera puede tocar los datos.** Nada impide que una función cualquiera escriba
+  `h->disponible = 1;` aunque la herramienta siga prestada. Cuando un dato sale mal, hay que buscar
+  entre todas las funciones cuál lo cambió.
+- **Un cambio se reparte por todo el programa.** La revisión de las herramientas eléctricas necesita
+  un contador de préstamos y una comprobación antes de prestar. Hay que cambiar la estructura y
+  después cada función que presta, devuelve o enseña una herramienta, sin olvidar ninguna.
+
+Los dos problemas tienen la misma causa: los datos de una herramienta y lo que se puede hacer con ella
+están separados, y nada los mantiene juntos.
+
+<Explica concepto="programacion-orientada-a-objetos">
+
+La **programación orientada a objetos** es otro paradigma: junta los datos con las operaciones que los
+usan. El programa deja de ser una lista de funciones y pasa a ser un grupo de **objetos**, cada uno con
+sus datos y con lo que sabe hacer, que se piden cosas unos a otros. Una herramienta guarda si está
+disponible y es ella misma la que sabe prestarse; nadie más cambia ese dato.
+
+No sustituye a lo que ya sabes: dentro de cada objeto sigue habiendo variables, condicionales, bucles
+y funciones. Lo que cambia es cómo se reparte el programa en piezas.
+
+</Explica>
+
+## Qué es un objeto
+
+<Explica concepto="objeto">
+
+Un **objeto** es una pieza del programa que reúne tres cosas:
+
+- Unos **datos**, que dicen cómo está: el taladro de Marta se llama "Taladro" y ahora está prestado.
+- Un **comportamiento**: lo que sabe hacer cuando se lo piden. El taladro sabe prestarse, volver a
+  casa y decir si está disponible.
+- Una **identidad**: es ese taladro y no otro.
+
+Muchos objetos representan cosas del problema (una herramienta, un vecino, un préstamo), pero no
+todos: en un programa también hay objetos que solo existen para hacer su trabajo, como una lista que
+guarda los préstamos de un mes.
+
+</Explica>
+
+<Explica concepto="estado-de-un-objeto">
+
+El conjunto de valores que tiene un objeto en un momento dado es su **estado**. El estado del taladro
+de Marta es: nombre "Taladro", no disponible, prestado ocho veces. El estado cambia con el tiempo y,
+en un buen diseño, solo a través de su propio comportamiento: cuando el taladro vuelve, él mismo pasa
+a estar disponible (el tema 4 explica cómo se consigue que nadie más lo cambie). Además, el
+comportamiento de un objeto depende de su estado: un taladro prestado no se puede volver a prestar.
+
+</Explica>
+
+<Explica concepto="identidad-de-un-objeto">
+
+Dos objetos pueden tener el mismo estado y ser objetos distintos. Si Marta y Andrés tienen cada uno un
+taladro, los dos con nombre "Taladro" y disponibles, siguen siendo dos taladros: prestar uno no presta
+el otro. Esa diferencia es la **identidad**: cada objeto es él mismo, se parezca o no a otro.
+
+Más adelante se verá que en Java esto tiene consecuencias muy concretas, por ejemplo al comparar dos
+objetos.
+
+</Explica>
+
+## Los objetos se piden cosas
+
+<Explica concepto="mensaje">
+
+Un objeto no cambia los datos de otro: le pide que haga algo. Esa petición es un **mensaje**. Cuando
+Andrés pide el taladro de Marta, pasa esto:
+
+1. El objeto de Andrés envía al taladro el mensaje "préstate".
+2. El taladro comprueba su estado. Si está disponible, pasa a no disponible y responde que sí; si no,
+   responde que no.
+3. Andrés recibe la respuesta y sigue con lo suyo.
+
+Andrés no sabe cómo guarda el taladro si está disponible, ni le hace falta: solo conoce los mensajes
+que entiende. Si mañana el taladro tiene que contar sus préstamos para pasar la revisión, el cambio
+queda dentro del taladro y Andrés no se entera.
+
+En Java, enviar un mensaje es llamar a una función del objeto. Se verá en el tema 3.
+
+</Explica>
+
+## Clases: lo que tienen en común
+
+<Explica concepto="clase">
+
+Los taladros de Marta y de Andrés, la sierra y la escalera son objetos distintos, pero todos guardan lo
+mismo (un nombre y si están disponibles) y saben hacer lo mismo (prestarse y volver). Esa descripción
+común es una **clase**: dice qué datos tiene y qué sabe hacer cada objeto de ese tipo, sin dar valores
+concretos.
+
+Las clases se dibujan con los diagramas de clases de UML. La caja tiene tres partes: el nombre, los
+**atributos** (los datos) y las **operaciones** (el comportamiento).
+
+<Diagrama nombre="tema-1/clases" />
+
+En [Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/) se usan
+estos mismos diagramas para decidir qué guardar, y allí las cajas solo llevan atributos. Aquí también
+importa qué sabe hacer cada clase, por eso llevan operaciones. Las líneas que unen unas clases con otras
+llegan en el tema 6.
+
+</Explica>
+
+<Explica concepto="instancia">
+
+Cada objeto concreto de una clase es una **instancia** de esa clase. El taladro de Marta y la sierra
+de Andrés son dos instancias de Herramienta. Todas las instancias de una clase tienen los mismos
+atributos, pero cada una con sus propios valores.
+
+UML también dibuja objetos: el nombre se subraya, va seguido de dos puntos y de la clase, y cada
+atributo lleva su valor.
+
+<Diagrama nombre="tema-1/objetos" />
+
+La clase se escribe una vez y de ella salen todas las instancias que hagan falta. Si mañana hay que
+añadir el contador de préstamos, se añade en la clase y lo tienen todas.
+
+</Explica>
+
+## Cómo se encuentran las clases
+
+<Explica concepto="identificar-las-clases">
+
+Ante un problema nuevo, la pregunta es qué objetos intervienen. Una forma sencilla de empezar es leer
+el enunciado con atención:
+
+1. **Los sustantivos son candidatos a clase.** "Cada vecino puede dejar sus herramientas. Cuando otro
+   vecino pide una, se apunta un préstamo con la fecha de salida y la de vuelta." Candidatos: vecino,
+   herramienta, préstamo, fecha.
+2. **Se descartan los que solo son un dato de otro.** Una fecha de salida no hace nada por sí sola: es
+   un atributo de la clase Prestamo (los nombres de clase se escriben sin tildes, como en el código). Lo mismo el nombre de una herramienta o el teléfono de un vecino.
+3. **Los verbos dan las operaciones.** "Dejar", "pedir" y "devolver" son cosas que alguien hace: se
+   decide qué clase se encarga de cada una. Prestarse y volver, la herramienta; pedir y devolver, el
+   vecino.
+4. **Se comprueba con un caso.** Se recorre una situación concreta (Andrés pide el taladro de Marta y
+   lo devuelve una semana después) y se mira si cada paso tiene una clase que se encargue de él.
+
+No hay una única solución buena. Lo importante es que cada clase tenga una responsabilidad clara y que
+lo que hace cada una se entienda leyendo solo su caja.
+
+</Explica>
+
+## Lo que se gana
+
+<Explica concepto="abstraccion">
+
+Al decidir que una herramienta tiene nombre y disponibilidad, y no color, peso ni fecha de compra, se
+ha hecho una **abstracción**: quedarse con lo que importa para el problema y dejar fuera el resto. La
+misma herramienta, en la aplicación de una tienda, tendría precio y existencias, porque allí importan
+otras cosas.
+
+La abstracción también vale para usar un objeto: Andrés solo necesita saber que el taladro entiende
+"préstate", no cómo está hecho por dentro. Es la misma idea de los
+[[fundamentos-programacion/tipo-abstracto|tipos abstractos de datos]] de Fundamentos de la
+Programación, que en un lenguaje orientado a objetos tiene forma propia: la clase.
+
+</Explica>
+
+Con objetos, la aplicación de herramientas mejora en lo que fallaba:
+
+- **Cada dato tiene un responsable.** Solo la herramienta cambia su disponibilidad, así que si sale
+  mal, el error está en una sola clase.
+- **Los cambios se quedan dentro.** La revisión cada diez préstamos se añade a la clase Herramienta, y
+  el resto del programa sigue enviando los mismos mensajes.
+- **Se reutiliza.** La clase Herramienta puede servir en otras aplicaciones de préstamos.
+- **Se entiende mejor.** Las clases tienen los nombres del problema: quien lee el programa reconoce a
+  los vecinos y las herramientas.
+
+Las ideas que hacen posible todo esto ocupan el resto de la asignatura: cómo se escribe una clase en
+Java (temas 2 y 3), cómo se protegen los datos de un objeto (tema 4), cómo se relacionan los objetos
+entre sí (temas 6 a 8) y cómo se aprovecha lo que tienen en común clases parecidas, como una
+herramienta eléctrica y una manual (temas 9 a 11).
+
+## Para practicar
+
+1. Una aplicación de recetas guarda, para cada receta, su nombre, los ingredientes y los minutos de
+   preparación, y permite escalarla para más o menos personas. ¿Qué clase o clases verías? ¿Qué
+   atributos y qué operaciones tendría cada una?
+2. Dos vecinos tienen cada uno una escalera de tres metros, disponible. ¿Tienen el mismo estado? ¿Son
+   el mismo objeto? ¿Qué pasa con la otra si se presta una?
+3. En la versión en C de la aplicación, ¿qué funciones habría que revisar para añadir la revisión cada
+   diez préstamos? ¿Y en la versión con objetos?
+4. Para un videoclub y para una aplicación de préstamos entre vecinos, escribe qué atributos de una
+   película pondrías en cada caso. ¿Por qué no coinciden?
+5. Del enunciado "Un club organiza salidas a la montaña; cada salida tiene una fecha, una ruta y un
+   máximo de plazas, y los socios se apuntan a las que quieren", saca los candidatos a clase y descarta
+   los que solo son un dato.
