@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Cómo se comprueba si dos textos `a` y `b` tienen los mismos caracteres?
+  en: How do you check whether two texts `a` and `b` have the same characters?
+opciones:
+- texto:
+    es: '`a = b`'
+    en: '`a = b`'
+  porque:
+    es: Eso es una asignación.
+    en: That is an assignment.
+- texto:
+    es: '`a.equals(b)`'
+    en: '`a.equals(b)`'
+  correcta: true
+  porque:
+    es: Compara el contenido de los textos.
+    en: It compares the contents of the texts.
+- texto:
+    es: '`a == b`'
+    en: '`a == b`'
+  porque:
+    es: Compara si son el mismo objeto, no si tienen los mismos caracteres.
+    en: It compares whether they are the same object, not whether they have the same characters.
+- texto:
+    es: '`a.length() == b.length()`'
+    en: '`a.length() == b.length()`'
+  porque:
+    es: Solo compara cuántos caracteres tienen.
+    en: It only compares how many characters they have.
+pistas:
+- es: '`String` es una clase.'
+  en: '`String` is a class.'
+explicacion:
+  es: Como `String` es una clase, `==` compara referencias. Para comparar el contenido se usa `equals`
+    (o `equalsIgnoreCase`, si no importan las mayúsculas).
+  en: Since `String` is a class, `==` compares references. To compare the contents you use `equals` (or
+    `equalsIgnoreCase`, if case does not matter).

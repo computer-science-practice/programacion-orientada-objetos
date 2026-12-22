@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constructor
+enunciado:
+  es: ¿Verdadero o falso? Un constructor lleva delante el tipo de lo que devuelve, como cualquier método.
+  en: True or false? A constructor has the type of what it returns in front, like any method.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué devuelve un constructor?
+  en: What does a constructor return?
+explicacion:
+  es: Un constructor se llama como la clase y no tiene tipo de retorno, ni siquiera `void`. Se ejecuta
+    con `new`, que es quien devuelve la referencia.
+  en: A constructor has the class's name and no return type, not even `void`. It is run by `new`, which
+    is what returns the reference.

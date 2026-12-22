@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- this
+- constructor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String color) {\n        color = color;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Taza t = new Taza(\"verde\");\n        System.out.println(t.color);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String color) {\n        color = color;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Mug t = new Mug(\"green\");\n        System.out.println(t.color);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `verde`
+    en: Prints `green`
+  porque:
+    es: Haría falta `this.color = color`.
+    en: You would need `this.color = color`.
+- texto:
+    es: Escribe un texto vacío
+    en: Prints an empty text
+  porque:
+    es: El atributo sigue a `null`, no a `""`.
+    en: The attribute is still `null`, not `""`.
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  correcta: true
+  porque:
+    es: '`color = color` copia el parámetro en sí mismo; el atributo no cambia.'
+    en: '`color = color` copies the parameter onto itself; the attribute does not change.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Asignar una variable a sí misma compila, aunque no sirva de nada.
+    en: Assigning a variable to itself compiles, even though it is useless.
+pistas:
+- es: 'Dentro del constructor, ¿a qué se refiere `color`: al parámetro o al atributo?'
+  en: 'Inside the constructor, what does `color` refer to: the parameter or the attribute?'
+explicacion:
+  es: El parámetro `color` tapa al atributo del mismo nombre, así que `color = color` copia el parámetro
+    en sí mismo. El atributo se queda a `null`. Para llegar a él hay que escribir `this.color = color`.
+  en: The parameter `color` hides the attribute of the same name, so `color = color` copies the parameter
+    onto itself. The attribute stays `null`. To reach it you have to write `this.color = color`.

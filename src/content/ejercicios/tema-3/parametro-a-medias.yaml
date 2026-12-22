@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- this
+- constructor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Reloj.java\nclass Reloj {\n    int horas;\n    int minutos;\n\n    Reloj(int horas, int minutos)\
+      \ {\n        this.horas = horas;\n        minutos = minutos;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Reloj r = new Reloj(9,\
+      \ 30);\n        System.out.println(r.horas + \":\" + r.minutos);\n    }\n}\n"
+    en: "// Clock.java\nclass Clock {\n    int hours;\n    int minutes;\n\n    Clock(int hours, int minutes)\
+      \ {\n        this.hours = hours;\n        minutes = minutes;\n    }\n}\n\n// Main.java\npublic class\
+      \ Main {\n    public static void main(String[] args) {\n        Clock r = new Clock(9, 30);\n  \
+      \      System.out.println(r.hours + \":\" + r.minutes);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `0:0`
+    en: Prints `0:0`
+  porque:
+    es: Las horas sí se guardan, con `this`.
+    en: The hours are stored, with `this`.
+- texto:
+    es: Escribe `9:0`
+    en: Prints `9:0`
+  correcta: true
+  porque:
+    es: Los minutos se copian en el parámetro, no en el atributo.
+    en: The minutes are copied onto the parameter, not the attribute.
+- texto:
+    es: Escribe `9:30`
+    en: Prints `9:30`
+  porque:
+    es: Al segundo atributo le falta `this`.
+    en: The second attribute is missing `this`.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`minutos = minutos` compila, aunque no haga nada.'
+    en: '`minutes = minutes` compiles, although it does nothing.'
+pistas:
+- es: Compara las dos líneas del constructor.
+  en: Compare the two lines of the constructor.
+explicacion:
+  es: '`this.horas = horas` guarda las horas en el atributo. En `minutos = minutos`, los dos nombres son
+    el parámetro, que tapa al atributo: el atributo se queda a 0.'
+  en: '`this.hours = hours` stores the hours in the attribute. In `minutes = minutes`, both names are
+    the parameter, which hides the attribute: the attribute stays at 0.'

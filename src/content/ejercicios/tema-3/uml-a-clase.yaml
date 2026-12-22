@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- de-uml-a-java
+enunciado:
+  es: ¿Qué clase de Java corresponde a este diagrama?
+  en: Which Java class matches this diagram?
+figura:
+  diagrama:
+    entidades:
+      libro:
+        nombre: Libro|Book
+        en:
+        - 0
+        - 0
+        atributos:
+        - 'titulo: String|title: String'
+        - 'paginas: int|pages: int'
+        operaciones:
+        - 'Libro(titulo: String)|Book(title: String)'
+        - 'leerPaginas(n: int): int|readPages(n: int): int'
+opciones:
+- texto:
+    es: Una clase con `String titulo;`, `int paginas;`, un constructor `Libro(String titulo)` y un método
+      `int leerPaginas(int n)`
+    en: A class with `String title;`, `int pages;`, a constructor `Book(String title)` and a method `int
+      readPages(int n)`
+  correcta: true
+  porque:
+    es: Cada parte de la caja se traduce a su pieza de Java.
+    en: Each part of the box becomes its Java piece.
+- texto:
+    es: Una clase con `String titulo;`, un constructor `Libro(String titulo)` y un atributo `int leerPaginas;`
+    en: A class with `String title;`, a constructor `Book(String title)` and an attribute `int readPages;`
+  porque:
+    es: Le falta `paginas`, y `leerPaginas` es una operación.
+    en: It is missing `pages`, and `readPages` is an operation.
+- texto:
+    es: 'Una clase con `titulo: String;`, `paginas: int;`, un constructor y un método `leerPaginas(n:
+      int): int`'
+    en: 'A class with `title: String;`, `pages: int;`, a constructor and a method `readPages(n: int):
+      int`'
+  porque:
+    es: Es la forma de UML, no la de Java.
+    en: That is the UML form, not Java's.
+- texto:
+    es: Una clase con `String titulo;`, `int paginas;`, un método `void Libro(String titulo)` y un método
+      `int leerPaginas(int n)`
+    en: A class with `String title;`, `int pages;`, a method `void Book(String title)` and a method `int
+      readPages(int n)`
+  porque:
+    es: Con `void` no sería un constructor.
+    en: With `void` it would not be a constructor.
+pistas:
+- es: Recorre la caja de arriba abajo y traduce cada línea.
+  en: Go through the box from top to bottom and translate each line.
+explicacion:
+  es: 'Los atributos `nombre: Tipo` pasan a `Tipo nombre;`. La operación con el nombre de la clase es
+    un constructor, sin tipo. `leerPaginas(n: int): int` es un método que recibe un `int` y devuelve un
+    `int`.'
+  en: 'Attributes `name: Type` become `Type name;`. The operation with the class''s name is a constructor,
+    with no type. `readPages(n: int): int` is a method that receives an `int` and returns an `int`.'

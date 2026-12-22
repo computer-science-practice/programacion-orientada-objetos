@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- crear-un-objeto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int cantidad) {\n        euros\
+      \ += cantidad;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Hucha h = new Hucha();\n        Hucha[] v = {h, h};\n        v[0].meter(3);\n\
+      \        v[1].meter(4);\n        System.out.println(h.euros);\n    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int amount) {\n        euros\
+      \ += amount;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        PiggyBank h = new PiggyBank();\n        PiggyBank[] v = {h, h};\n        v[0].put(3);\n\
+      \        v[1].put(4);\n        System.out.println(h.euros);\n    }\n}\n"
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: ¿Cuántas huchas hay, y a cuál apunta cada posición del vector?
+  en: How many piggy banks are there, and which one does each position of the array point to?
+explicacion:
+  es: 'Solo hay una hucha. Las dos posiciones del vector guardan la misma referencia que `h`, así que
+    las dos llamadas meten dinero en la misma: 3 + 4 = 7.'
+  en: 'There is only one piggy bank. Both positions of the array store the same reference as `h`, so both
+    calls put money into the same one: 3 + 4 = 7.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constructor
+enunciado:
+  es: Un compañero escribe `void Taza(String c) { color = c; }` dentro de la clase `Taza`, pensando que
+    es un constructor. ¿Qué ha escrito en realidad?
+  en: A classmate writes `void Mug(String c) { color = c; }` inside the class `Mug`, thinking it is a
+    constructor. What have they actually written?
+opciones:
+- texto:
+    es: Un método normal que se llama como la clase
+    en: An ordinary method that happens to have the class's name
+  correcta: true
+  porque:
+    es: Un constructor no lleva tipo de retorno, ni siquiera `void`.
+    en: A constructor has no return type, not even `void`.
+- texto:
+    es: Algo que no compila nunca
+    en: Something that never compiles
+  porque:
+    es: Compila, pero como método, no como constructor.
+    en: It compiles, but as a method, not as a constructor.
+- texto:
+    es: Un constructor correcto
+    en: A valid constructor
+  porque:
+    es: Con `void` deja de ser un constructor.
+    en: With `void` it stops being a constructor.
+- texto:
+    es: Un constructor que no devuelve nada
+    en: A constructor that returns nothing
+  porque:
+    es: Ningún constructor devuelve nada; por eso no lleva tipo.
+    en: No constructor returns anything; that is why it has no type.
+pistas:
+- es: ¿Qué distingue un constructor de un método?
+  en: What tells a constructor apart from a method?
+explicacion:
+  es: Un constructor se llama como la clase y no tiene tipo de retorno. Si se le pone `void`, Java lo
+    toma como un método más, y `new Taza("rojo")` no lo ejecuta.
+  en: A constructor has the class's name and no return type. If you add `void`, Java takes it as just
+    another method, and `new Mug("red")` does not run it.

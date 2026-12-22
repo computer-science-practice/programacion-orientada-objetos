@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- crear-un-objeto
+enunciado:
+  es: ¿Qué devuelve `new Taza("rojo")`?
+  en: What does `new Mug("red")` return?
+opciones:
+- texto:
+    es: 'Nada: el objeto se queda sin nombre'
+    en: 'Nothing: the object is left without a name'
+  porque:
+    es: Devuelve la referencia, que puedes guardar.
+    en: It returns the reference, which you can store.
+- texto:
+    es: Una copia de la clase `Taza`
+    en: A copy of the class `Mug`
+  porque:
+    es: Crea un objeto, no copia la clase.
+    en: It creates an object; it does not copy the class.
+- texto:
+    es: Una referencia al objeto que acaba de crear
+    en: A reference to the object it has just created
+  correcta: true
+  porque:
+    es: Se guarda en una variable para usar el objeto.
+    en: It is stored in a variable in order to use the object.
+- texto:
+    es: El texto `"rojo"`
+    en: The text `"red"`
+  porque:
+    es: Eso es el argumento del constructor.
+    en: That is the constructor's argument.
+pistas:
+- es: ¿Qué guarda la variable en `Taza t = new Taza("rojo");`?
+  en: What does the variable store in `Mug t = new Mug("red");`?
+explicacion:
+  es: '`new` crea el objeto, ejecuta el constructor y devuelve una referencia al objeto, que se guarda
+    en la variable.'
+  en: '`new` creates the object, runs the constructor and returns a reference to the object, which is
+    stored in the variable.'

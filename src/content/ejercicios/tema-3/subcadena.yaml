@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- string-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      programa\";\n        System.out.println(s.substring(0, 3));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"program\"\
+      ;\n        System.out.println(s.substring(0, 3));\n    }\n}\n"
+respuestas:
+  es:
+  - pro
+  en:
+  - pro
+pistas:
+- es: El segundo número es la posición donde termina, sin incluirla.
+  en: The second number is the position where it ends, not included.
+explicacion:
+  es: '`substring(0, 3)` devuelve un texto nuevo con las posiciones 0, 1 y 2: `"pro"`. El original no
+    cambia.'
+  en: '`substring(0, 3)` returns a new text with positions 0, 1 and 2: `"pro"`. The original does not
+    change.'

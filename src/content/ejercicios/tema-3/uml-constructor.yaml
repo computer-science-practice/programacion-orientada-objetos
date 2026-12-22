@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-uml-a-java
+- constructor
+enunciado:
+  es: 'En esta clase, ¿qué es en Java la operación `Bombilla(vatios: int)`?'
+  en: 'In this class, what is the operation `Bulb(watts: int)` in Java?'
+figura:
+  diagrama:
+    entidades:
+      bombilla:
+        nombre: Bombilla|Bulb
+        en:
+        - 0
+        - 0
+        atributos:
+        - 'vatios: int|watts: int'
+        - 'encendida: boolean|on: boolean'
+        operaciones:
+        - 'Bombilla(vatios: int)|Bulb(watts: int)'
+        - 'encender(): void|switchOn(): void'
+opciones:
+- texto:
+    es: 'Un atributo: `int Bombilla;`'
+    en: 'An attribute: `int Bulb;`'
+  porque:
+    es: 'Lleva paréntesis y parámetros: es una operación.'
+    en: 'It has brackets and parameters: it is an operation.'
+- texto:
+    es: Una segunda clase llamada `Bombilla`
+    en: A second class called `Bulb`
+  porque:
+    es: Está en la parte de las operaciones de la caja.
+    en: It is in the operations part of the box.
+- texto:
+    es: 'Un constructor: `Bombilla(int vatios) { … }`'
+    en: 'A constructor: `Bulb(int watts) { … }`'
+  correcta: true
+  porque:
+    es: Se llama como la clase y no tiene tipo de retorno.
+    en: It has the class's name and no return type.
+- texto:
+    es: 'Un método: `void Bombilla(int vatios) { … }`'
+    en: 'A method: `void Bulb(int watts) { … }`'
+  porque:
+    es: Con `void` sería un método, no un constructor.
+    en: With `void` it would be a method, not a constructor.
+pistas:
+- es: Fíjate en el nombre de la operación.
+  en: Look at the operation's name.
+explicacion:
+  es: 'En un diagrama de clases, una operación con el nombre de la clase y sin tipo de retorno es un constructor.
+    En Java: `Bombilla(int vatios)`.'
+  en: 'In a class diagram, an operation with the class''s name and no return type is a constructor. In
+    Java: `Bulb(int watts)`.'

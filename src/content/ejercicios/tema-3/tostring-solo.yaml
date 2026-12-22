@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- constructor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String c) {\n        color = c;\n \
+      \   }\n\n    public String toString() {\n        return \"Taza \" + color;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Taza t = new Taza(\"\
+      verde\");\n        System.out.println(t);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String c) {\n        color = c;\n    }\n\
+      \n    public String toString() {\n        return \"Mug \" + color;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        Mug t = new Mug(\"green\"\
+      );\n        System.out.println(t);\n    }\n}\n"
+respuestas:
+  es:
+  - Taza verde
+  en:
+  - Mug green
+pistas:
+- es: '`println` con un objeto usa su `toString()`.'
+  en: '`println` with an object uses its `toString()`.'
+explicacion:
+  es: Al escribir un objeto con `println`, Java llama solo a su `toString()`. Aquí devuelve `"Taza verde"`
+    (`"Mug green"`).
+  en: When an object is printed with `println`, Java calls its `toString()` on its own. Here it returns
+    `"Mug green"`.

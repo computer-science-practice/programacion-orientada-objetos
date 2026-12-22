@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- crear-un-objeto
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String color) {\n        this.color\
+      \ = color;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    static void cambiar(Taza\
+      \ x, Taza y) {\n        Taza t = x;\n        x = y;\n        y = t;\n    }\n\n    public static\
+      \ void main(String[] args) {\n        Taza a = new Taza(\"rojo\");\n        Taza b = new Taza(\"\
+      azul\");\n        cambiar(a, b);\n        System.out.println(a.color);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String color) {\n        this.color =\
+      \ color;\n    }\n}\n\n// Main.java\npublic class Main {\n    static void swap(Mug x, Mug y) {\n\
+      \        Mug t = x;\n        x = y;\n        y = t;\n    }\n\n    public static void main(String[]\
+      \ args) {\n        Mug a = new Mug(\"red\");\n        Mug b = new Mug(\"blue\");\n        swap(a,\
+      \ b);\n        System.out.println(a.color);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `azul`
+    en: Prints `blue`
+  porque:
+    es: '`a` sigue apuntando a la taza roja.'
+    en: '`a` still points to the red mug.'
+- texto:
+    es: Escribe `rojo`
+    en: Prints `red`
+  correcta: true
+  porque:
+    es: El método intercambia sus copias de las referencias, no las de `main`.
+    en: The method swaps its copies of the references, not `main`'s ones.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El método es correcto, aunque no haga lo que parece.
+    en: The method is valid, even if it does not do what it seems.
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  porque:
+    es: Ninguna variable de `main` cambia.
+    en: No variable in `main` changes.
+pistas:
+- es: '`x` e `y`, ¿son las variables de `main` o copias de ellas?'
+  en: Are `x` and `y` the variables in `main` or copies of them?
+explicacion:
+  es: El método recibe copias de las referencias. Intercambiar `x` e `y` no cambia a qué apuntan `a` y
+    `b`, y como no toca ningún objeto, nada cambia. Para intercambiar los colores habría que cambiar los
+    atributos de los objetos.
+  en: The method receives copies of the references. Swapping `x` and `y` does not change what `a` and
+    `b` point to, and since it does not touch any object, nothing changes. To swap the colours you would
+    have to change the objects' attributes.

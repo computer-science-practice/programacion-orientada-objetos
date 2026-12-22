@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- atributo
+- crear-un-objeto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int cantidad) {\n        euros\
+      \ += cantidad;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Hucha h = new Hucha();\n        System.out.println(h.euros);\n\
+      \    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int amount) {\n        euros\
+      \ += amount;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        PiggyBank h = new PiggyBank();\n        System.out.println(h.euros);\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Nadie ha dado valor a `euros`.
+  en: Nobody has given `euros` a value.
+explicacion:
+  es: Los atributos de un objeto nuevo empiezan a `0`, `false` o `null`, según su tipo. `euros` es un
+    `int`, así que vale 0.
+  en: The attributes of a new object start at `0`, `false` or `null`, depending on their type. `euros`
+    is an `int`, so it is 0.

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- constructor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String c) {\n        color = c;\n \
+      \   }\n\n    public String toString() {\n        return color;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Taza t = new Taza(\"\
+      azul\");\n        System.out.println(\"Mi taza: \" + t);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String c) {\n        color = c;\n    }\n\
+      \n    public String toString() {\n        return color;\n    }\n}\n\n// Main.java\npublic class\
+      \ Main {\n    public static void main(String[] args) {\n        Mug t = new Mug(\"blue\");\n   \
+      \     System.out.println(\"My taza: \" + t);\n    }\n}\n"
+respuestas:
+  es:
+  - 'Mi taza: azul'
+  en:
+  - 'My taza: blue'
+pistas:
+- es: '`+` con un objeto también usa su `toString()`.'
+  en: '`+` with an object also uses its `toString()`.'
+explicacion:
+  es: Al concatenar un objeto con un texto, Java usa su `toString()`, que aquí devuelve el color.
+  en: When an object is concatenated with a text, Java uses its `toString()`, which here returns the colour.

@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- metodo-de-instancia
+- atributo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Marcador.java\nclass Marcador {\n    int local;\n    int visitante;\n\n    void golLocal()\
+      \ {\n        local++;\n    }\n\n    void golVisitante() {\n        visitante++;\n    }\n\n    String\
+      \ resultado() {\n        return local + \"-\" + visitante;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Marcador m = new Marcador();\n\
+      \        m.golLocal();\n        m.golVisitante();\n        m.golLocal();\n        System.out.println(m.resultado());\n\
+      \    }\n}\n"
+    en: "// Scoreboard.java\nclass Scoreboard {\n    int home;\n    int away;\n\n    void homeGoal() {\n\
+      \        home++;\n    }\n\n    void awayGoal() {\n        away++;\n    }\n\n    String result()\
+      \ {\n        return home + \"-\" + away;\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Scoreboard m = new Scoreboard();\n        m.homeGoal();\n\
+      \        m.awayGoal();\n        m.homeGoal();\n        System.out.println(m.result());\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - 2-1
+  en:
+  - 2-1
+pistas:
+- es: Cuenta cuántas veces se llama a cada método.
+  en: Count how many times each method is called.
+explicacion:
+  es: 'Cada método cambia un atributo del mismo marcador: dos goles locales y uno visitante. `resultado()`
+    junta los dos atributos en el texto `2-1`.'
+  en: 'Each method changes an attribute of the same scoreboard: two home goals and one away goal. `result()`
+    joins the two attributes into the text `2-1`.'

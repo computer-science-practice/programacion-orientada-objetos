@@ -1,0 +1,51 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-uml-a-java
+enunciado:
+  es: ¿Cómo se escribe en Java el atributo de esta clase?
+  en: How is this class's attribute written in Java?
+figura:
+  diagrama:
+    entidades:
+      bombilla:
+        nombre: Bombilla|Bulb
+        en:
+        - 0
+        - 0
+        atributos:
+        - 'vatios: int|watts: int'
+        operaciones:
+        - 'encender(): void|switchOn(): void'
+opciones:
+- texto:
+    es: '`Bombilla vatios;`'
+    en: '`Bulb watts;`'
+  porque:
+    es: El tipo del atributo es `int`, no la clase.
+    en: The attribute's type is `int`, not the class.
+- texto:
+    es: '`int vatios();`'
+    en: '`int watts();`'
+  porque:
+    es: Con paréntesis sería un método.
+    en: With brackets it would be a method.
+- texto:
+    es: '`vatios: int;`'
+    en: '`watts: int;`'
+  porque:
+    es: Esa es la forma de UML, no de Java.
+    en: That is the UML form, not Java's.
+- texto:
+    es: '`int vatios;`'
+    en: '`int watts;`'
+  correcta: true
+  porque:
+    es: En UML el tipo va detrás; en Java, delante.
+    en: In UML the type goes after; in Java, before.
+pistas:
+- es: 'En UML se escribe `nombre: Tipo`.'
+  en: 'In UML you write `name: Type`.'
+explicacion:
+  es: 'Un atributo `vatios: int` de UML es, en Java, `int vatios;`: el tipo pasa delante del nombre.'
+  en: 'A UML attribute `watts: int` is, in Java, `int watts;`: the type moves in front of the name.'

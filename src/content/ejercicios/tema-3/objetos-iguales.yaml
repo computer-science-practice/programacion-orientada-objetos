@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- crear-un-objeto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String c) {\n        color = c;\n \
+      \   }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Taza a = new Taza(\"rojo\");\n        Taza b = new Taza(\"rojo\");\n        System.out.println(a\
+      \ == b);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String c) {\n        color = c;\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Mug\
+      \ a = new Mug(\"red\");\n        Mug b = new Mug(\"red\");\n        System.out.println(a == b);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: '`==` no compara los atributos, sino si es el mismo objeto.'
+    en: '`==` does not compare the attributes, but whether it is the same object.'
+- texto:
+    es: Escribe `rojo`
+    en: Prints `red`
+  porque:
+    es: Una comparación da un `boolean`.
+    en: A comparison gives a `boolean`.
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: Son dos objetos distintos con los mismos datos.
+    en: They are two different objects with the same data.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Comparar dos referencias con `==` compila.
+    en: Comparing two references with `==` compiles.
+pistas:
+- es: ¿Cuántas veces aparece `new`?
+  en: How many times does `new` appear?
+explicacion:
+  es: Cada `new` crea un objeto. `==` entre referencias dice si apuntan al mismo objeto, y aquí son dos
+    objetos distintos aunque tengan el mismo color.
+  en: Each `new` creates an object. `==` between references says whether they point to the same object,
+    and here they are two different objects even though they have the same colour.

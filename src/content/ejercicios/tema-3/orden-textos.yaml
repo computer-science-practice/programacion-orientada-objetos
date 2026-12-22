@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      pera\".compareTo(\"manzana\") > 0);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      pear\".compareTo(\"apple\") > 0);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  porque:
+    es: '`compareTo` da un número positivo si el primero va después.'
+    en: '`compareTo` gives a positive number if the first comes after.'
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: Lo que se escribe es el resultado de `> 0`, un `boolean`.
+    en: What is printed is the result of `> 0`, a `boolean`.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  correcta: true
+  porque:
+    es: Por orden, el primer texto va después del segundo.
+    en: In order, the first text comes after the second.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`compareTo` devuelve un `int`, y se puede comparar con 0.'
+    en: '`compareTo` returns an `int`, and it can be compared with 0.'
+pistas:
+- es: '`compareTo` da un número negativo, cero o positivo según el orden.'
+  en: '`compareTo` gives a negative number, zero or a positive number depending on the order.'
+explicacion:
+  es: '`a.compareTo(b)` es negativo si `a` va antes, 0 si son iguales y positivo si va después. `"pera"`
+    (`"pear"`) va después de `"manzana"` (`"apple"`), así que es positivo y se escribe `true`.'
+  en: '`a.compareTo(b)` is negative if `a` comes first, 0 if they are equal and positive if it comes after.
+    `"pear"` comes after `"apple"`, so it is positive and `true` is printed.'

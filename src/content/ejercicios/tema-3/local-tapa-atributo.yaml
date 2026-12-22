@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- atributo
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Contador.java\nclass Contador {\n    int n;\n\n    void sumar() {\n        int n = 5;\n  \
+      \      n++;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Contador c = new Contador();\n        c.sumar();\n        System.out.println(c.n);\n\
+      \    }\n}\n"
+    en: "// Counter.java\nclass Counter {\n    int n;\n\n    void add() {\n        int n = 5;\n      \
+      \  n++;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        Counter c = new Counter();\n        c.add();\n        System.out.println(c.n);\n  \
+      \  }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Una variable local puede llamarse igual que un atributo.
+    en: A local variable can have the same name as an attribute.
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: El `++` no llega al atributo.
+    en: The `++` does not reach the attribute.
+- texto:
+    es: Escribe `6`
+    en: Prints `6`
+  porque:
+    es: El 6 se queda en la variable local, que desaparece.
+    en: The 6 stays in the local variable, which disappears.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  correcta: true
+  porque:
+    es: Dentro de `sumar` se usa una variable local nueva, no el atributo.
+    en: Inside `add` a new local variable is used, not the attribute.
+pistas:
+- es: '`int n = 5;` declara una variable. ¿Cuál?'
+  en: '`int n = 5;` declares a variable. Which one?'
+explicacion:
+  es: '`int n = 5;` declara una variable local que tapa al atributo. El `++` la cambia a ella, y desaparece
+    al terminar el método. El atributo `n` sigue a 0.'
+  en: '`int n = 5;` declares a local variable that hides the attribute. The `++` changes it, and it disappears
+    when the method ends. The attribute `n` is still 0.'

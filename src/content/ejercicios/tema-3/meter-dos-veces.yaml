@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int cantidad) {\n        euros\
+      \ += cantidad;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Hucha h = new Hucha();\n        h.meter(5);\n        h.meter(3);\n\
+      \        System.out.println(h.euros);\n    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int amount) {\n        euros\
+      \ += amount;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        PiggyBank h = new PiggyBank();\n        h.put(5);\n        h.put(3);\n      \
+      \  System.out.println(h.euros);\n    }\n}\n"
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: '`meter` cambia el atributo del objeto al que se le pide.'
+  en: '`put` changes the attribute of the object it is asked of.'
+explicacion:
+  es: 'Cada llamada a `meter` suma la cantidad al atributo `euros` de `h`: 0 + 5 + 3 = 8.'
+  en: 'Each call to `put` adds the amount to `h`''s `euros` attribute: 0 + 5 + 3 = 8.'

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      Java\".equalsIgnoreCase(\"JAVA\"));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      Java\".equalsIgnoreCase(\"JAVA\"));\n    }\n}\n"
+respuestas:
+  es:
+  - 'true'
+  en:
+  - 'true'
+pistas:
+- es: Este método no distingue mayúsculas de minúsculas.
+  en: This method does not tell upper case from lower case.
+explicacion:
+  es: '`equalsIgnoreCase` compara los caracteres sin tener en cuenta las mayúsculas: `"Java"` y `"JAVA"`
+    son iguales para él.'
+  en: '`equalsIgnoreCase` compares the characters regardless of case: `"Java"` and `"JAVA"` are equal
+    for it.'

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: alta
+conceptos:
+- this
+enunciado:
+  es: ¿Verdadero o falso? Si el parámetro de un constructor se llama igual que un atributo, `this.nombre`
+    es el atributo y `nombre` a secas es el parámetro.
+  en: True or false? If a constructor's parameter has the same name as an attribute, `this.nombre` is
+    the attribute and plain `nombre` is the parameter.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Quién gana dentro del constructor, el parámetro o el atributo?
+  en: Who wins inside the constructor, the parameter or the attribute?
+explicacion:
+  es: Dentro del constructor, el parámetro tapa al atributo del mismo nombre. `this.nombre` llega al atributo
+    del objeto, porque `this` es el objeto que se está creando.
+  en: Inside the constructor, the parameter hides the attribute of the same name. `this.nombre` reaches
+    the object's attribute, because `this` is the object being created.

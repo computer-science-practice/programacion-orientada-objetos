@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      Zorro\".compareTo(\"abeja\") < 0);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      Zebra\".compareTo(\"bee\") < 0);\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Se pueden comparar textos con mayúsculas y minúsculas.
+    en: Texts with upper and lower case can be compared.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  correcta: true
+  porque:
+    es: Las mayúsculas tienen códigos menores que las minúsculas.
+    en: Upper-case letters have lower codes than lower-case ones.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Comparar el resultado de `compareTo` con 0 es correcto.
+    en: Comparing the result of `compareTo` with 0 is valid.
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  porque:
+    es: 'No es un orden de diccionario: se comparan códigos.'
+    en: 'It is not dictionary order: codes are compared.'
+pistas:
+- es: ¿Va la `Z` mayúscula antes o después que la `a` minúscula en los códigos?
+  en: Does upper-case `Z` come before or after lower-case `a` in the codes?
+explicacion:
+  es: '`compareTo` ordena por los códigos de los caracteres, y todas las mayúsculas van antes que las
+    minúsculas. Por eso `"Zorro"` (`"Zebra"`) va antes que `"abeja"` (`"bee"`): el resultado es negativo.
+    Solo es orden alfabético si todo está en minúsculas y sin tildes.'
+  en: '`compareTo` orders by character codes, and all upper-case letters come before lower-case ones.
+    That is why `"Zebra"` comes before `"bee"`: the result is negative. It is only alphabetical order
+    if everything is lower case and without accents.'

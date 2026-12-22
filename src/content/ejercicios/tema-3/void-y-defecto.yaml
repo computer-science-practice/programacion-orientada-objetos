@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- constructor
+- constructor-por-defecto
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    void Taza(String c) {\n        color = c;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Taza a = new Taza();\n        Taza b = new Taza(\"rojo\");\n        System.out.println(a.color);\n\
+      \    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    void Mug(String c) {\n        color = c;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Mug a = new Mug();\n        Mug b = new Mug(\"red\");\n        System.out.println(a.color);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `void Taza(String c) {`
+    en: The line `void Mug(String c) {`
+  porque:
+    es: Es un método válido que se llama como la clase.
+    en: It is a valid method that happens to have the class's name.
+- texto:
+    es: La línea `Taza b = new Taza("rojo");`
+    en: The line `Mug b = new Mug("red");`
+  correcta: true
+  porque:
+    es: No hay ningún constructor que reciba un texto.
+    en: There is no constructor that takes a text.
+- texto:
+    es: La línea `System.out.println(a.color);`
+    en: The line `System.out.println(a.color);`
+  porque:
+    es: Leer el atributo es correcto.
+    en: Reading the attribute is valid.
+- texto:
+    es: La línea `Taza a = new Taza();`
+    en: The line `Mug a = new Mug();`
+  porque:
+    es: La clase tiene el constructor por defecto, porque no tiene ninguno.
+    en: The class has the default constructor, because it has none.
+pistas:
+- es: Con `void`, ¿es un constructor?
+  en: With `void`, is it a constructor?
+explicacion:
+  es: '`void Taza(String c)` es un método, no un constructor. Como la clase no tiene ningún constructor,
+    tiene el de por defecto: `new Taza()` compila, pero `new Taza("rojo")` no encuentra un constructor
+    con un texto.'
+  en: '`void Mug(String c)` is a method, not a constructor. Since the class has no constructor at all,
+    it has the default one: `new Mug()` compiles, but `new Mug("red")` finds no constructor that takes
+    a text.'

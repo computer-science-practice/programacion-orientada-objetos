@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-uml-a-java
+- crear-un-objeto
+enunciado:
+  es: Este diagrama muestra un objeto. ¿Qué línea de Java lo crea, si `Taza` tiene un constructor que
+    recibe el color?
+  en: This diagram shows an object. Which line of Java creates it, if `Mug` has a constructor that receives
+    the colour?
+figura:
+  diagrama:
+    entidades:
+      t1:
+        nombre: 't1: Taza|t1: Mug'
+        en:
+        - 0
+        - 0
+        objeto: true
+        atributos:
+        - color = "verde"|color = "green"
+opciones:
+- texto:
+    es: '`Taza t1; t1.color = "verde";`'
+    en: '`Mug t1; t1.color = "green";`'
+  porque:
+    es: '`t1` no tiene ningún objeto al que dar color.'
+    en: '`t1` has no object to give a colour to.'
+- texto:
+    es: '`t1: Taza = new Taza("verde");`'
+    en: '`t1: Mug = new Mug("green");`'
+  porque:
+    es: Mezcla la forma de UML con la de Java.
+    en: It mixes the UML form with Java's.
+- texto:
+    es: '`Taza t1 = Taza("verde");`'
+    en: '`Mug t1 = Mug("green");`'
+  porque:
+    es: Sin `new` no se crea el objeto.
+    en: Without `new` the object is not created.
+- texto:
+    es: '`Taza t1 = new Taza("verde");`'
+    en: '`Mug t1 = new Mug("green");`'
+  correcta: true
+  porque:
+    es: Crea una taza verde y guarda su referencia en `t1`.
+    en: It creates a green mug and stores its reference in `t1`.
+pistas:
+- es: Hace falta crear el objeto y dar el color al constructor.
+  en: You need to create the object and give the colour to the constructor.
+explicacion:
+  es: 'El objeto `t1: Taza` es una variable `t1` que apunta a una taza creada con `new`, con su atributo
+    `color` a `"verde"`.'
+  en: 'The object `t1: Mug` is a variable `t1` pointing to a mug created with `new`, with its `color`
+    attribute set to `"green"`.'

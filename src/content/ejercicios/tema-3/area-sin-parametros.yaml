@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- metodo-de-instancia
+- atributo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Rectangulo.java\nclass Rectangulo {\n    int ancho;\n    int alto;\n\n    int area() {\n \
+      \       return ancho * alto;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Rectangulo r = new Rectangulo();\n        r.ancho =\
+      \ 3;\n        r.alto = 4;\n        System.out.println(r.area());\n    }\n}\n"
+    en: "// Rectangle.java\nclass Rectangle {\n    int width;\n    int height;\n\n    int area() {\n \
+      \       return width * height;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Rectangle r = new Rectangle();\n        r.width = 3;\n   \
+      \     r.height = 4;\n        System.out.println(r.area());\n    }\n}\n"
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: '`area()` no recibe nada: ¿de dónde saca los números?'
+  en: '`area()` receives nothing: where does it get the numbers from?'
+explicacion:
+  es: 'Un método de instancia usa los atributos de su objeto sin recibirlos como parámetros. `r.area()`
+    multiplica el ancho y el alto de `r`: 3 × 4 = 12.'
+  en: 'An instance method uses its object''s attributes without receiving them as parameters. `r.area()`
+    multiplies `r`''s width and height: 3 × 4 = 12.'

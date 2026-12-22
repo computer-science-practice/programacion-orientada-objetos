@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- constructor
+- this
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Reloj.java\nclass Reloj {\n    int horas;\n    int minutos;\n\n    Reloj(int horas, int minutos)\
+      \ {\n        this.horas = horas;\n        this.minutos = minutos;\n    }\n\n    Reloj(int horas)\
+      \ {\n        this(horas, 0);\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Reloj r = new Reloj(9);\n        System.out.println(r.horas\
+      \ + \":\" + r.minutos);\n    }\n}\n"
+    en: "// Clock.java\nclass Clock {\n    int hours;\n    int minutes;\n\n    Clock(int hours, int minutes)\
+      \ {\n        this.hours = hours;\n        this.minutes = minutes;\n    }\n\n    Clock(int hours)\
+      \ {\n        this(hours, 0);\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Clock r = new Clock(9);\n        System.out.println(r.hours + \"\
+      :\" + r.minutes);\n    }\n}\n"
+respuestas:
+  es:
+  - '9:0'
+  en:
+  - '9:0'
+pistas:
+- es: El constructor de un parámetro llama al de dos.
+  en: The one-parameter constructor calls the two-parameter one.
+explicacion:
+  es: '`new Reloj(9)` usa el constructor de un parámetro, que con `this(9, 0)` llama al de dos. Quedan
+    9 horas y 0 minutos, y se escribe `9:0`.'
+  en: '`new Clock(9)` uses the one-parameter constructor, which calls the two-parameter one with `this(9,
+    0)`. That leaves 9 hours and 0 minutes, and `9:0` is printed.'

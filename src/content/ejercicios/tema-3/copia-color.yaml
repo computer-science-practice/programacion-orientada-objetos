@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- this
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String color) {\n        this.color\
+      \ = color;\n    }\n\n    void copiarDe(Taza otra) {\n        this.color = otra.color;\n    }\n}\n\
+      \n// Principal.java\npublic class Principal {\n    public static void main(String[] args) {\n  \
+      \      Taza a = new Taza(\"rojo\");\n        Taza b = new Taza(\"azul\");\n        b.copiarDe(a);\n\
+      \        System.out.println(a.color + \" \" + b.color);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String color) {\n        this.color =\
+      \ color;\n    }\n\n    void copyFrom(Mug other) {\n        this.color = other.color;\n    }\n}\n\
+      \n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Mug a\
+      \ = new Mug(\"red\");\n        Mug b = new Mug(\"blue\");\n        b.copyFrom(a);\n        System.out.println(a.color\
+      \ + \" \" + b.color);\n    }\n}\n"
+respuestas:
+  es:
+  - rojo rojo
+  en:
+  - red red
+pistas:
+- es: En `b.copiarDe(a)`, `this` es `b` y `otra` es `a`.
+  en: In `b.copyFrom(a)`, `this` is `b` and `other` is `a`.
+explicacion:
+  es: 'Dentro de `copiarDe`, `this` es el objeto que recibe el mensaje (`b`) y `otra` es `a`. El color
+    de `a` se copia en `b`, y `a` no cambia: los dos son rojos.'
+  en: 'Inside `copyFrom`, `this` is the object receiving the message (`b`) and `other` is `a`. `a`''s
+    colour is copied into `b`, and `a` does not change: both are red.'

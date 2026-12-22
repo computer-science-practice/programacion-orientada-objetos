@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- string-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      ventana\";\n        System.out.println(s.substring(3, 5));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"window\"\
+      ;\n        System.out.println(s.substring(3, 5));\n    }\n}\n"
+respuestas:
+  es:
+  - ta
+  en:
+  - do
+pistas:
+- es: Cuenta las posiciones desde 0; la 5 no entra.
+  en: Count positions from 0; position 5 is not included.
+explicacion:
+  es: '`substring(3, 5)` devuelve las posiciones 3 y 4. En `"ventana"` son la `t` y la `a`: `"ta"`.'
+  en: '`substring(3, 5)` returns positions 3 and 4. In `"window"` they are the `d` and the `o`: `"do"`.'

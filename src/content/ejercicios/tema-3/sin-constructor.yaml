@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constructor-por-defecto
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "// Lampara.java\nclass Lampara {\n    boolean encendida;\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Lampara l = new Lampara();\n\
+      \        System.out.println(l.encendida);\n    }\n}\n"
+    en: "// Lamp.java\nclass Lamp {\n    boolean on;\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Lamp l = new Lamp();\n        System.out.println(l.on);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: No compila, porque la clase no tiene constructor
+    en: It does not compile, because the class has no constructor
+  porque:
+    es: Si no escribes ninguno, Java pone uno sin parámetros.
+    en: If you write none, Java adds one with no parameters.
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  porque:
+    es: Un `boolean` empieza a `false`, no a `null`.
+    en: A `boolean` starts at `false`, not `null`.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: Nadie ha encendido la lámpara.
+    en: Nobody has switched the lamp on.
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: La clase tiene el constructor por defecto, y el atributo empieza a `false`.
+    en: The class has the default constructor, and the attribute starts at `false`.
+pistas:
+- es: ¿Qué constructor tiene una clase que no escribe ninguno?
+  en: Which constructor does a class have if it writes none?
+explicacion:
+  es: Si una clase no tiene ningún constructor, Java le da uno por defecto, sin parámetros, que deja los
+    atributos a `0`, `false` o `null`.
+  en: If a class has no constructor at all, Java gives it a default one, with no parameters, which leaves
+    the attributes at `0`, `false` or `null`.

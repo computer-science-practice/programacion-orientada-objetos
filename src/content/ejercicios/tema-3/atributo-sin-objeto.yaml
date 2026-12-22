@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- atributo
+- crear-un-objeto
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Ficha.java\nclass Ficha {\n    String nombre;\n\n    int largo() {\n        return nombre.length();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Ficha f = new Ficha();\n        System.out.println(f.largo());\n    }\n}\n"
+    en: "// Card.java\nclass Card {\n    String name;\n\n    int size() {\n        return name.length();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Card f = new Card();\n        System.out.println(f.size());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `0`, la longitud de un texto vacío
+    en: Prints `0`, the length of an empty text
+  porque:
+    es: '`nombre` no es un texto vacío: es `null`.'
+    en: '`name` is not an empty text: it is `null`.'
+- texto:
+    es: Escribe `null`, el valor del atributo
+    en: Prints `null`, the attribute's value
+  porque:
+    es: Se escribe lo que devuelve `largo()`, que no llega a devolver nada.
+    en: What `size()` returns is printed, and it never returns anything.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no sabe qué valor tendrá el atributo.
+    en: The compiler does not know what value the attribute will have.
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  correcta: true
+  porque:
+    es: El atributo `nombre` sigue a `null`.
+    en: The attribute `name` is still `null`.
+pistas:
+- es: ¿Con qué valor empieza un atributo `String`?
+  en: What value does a `String` attribute start with?
+explicacion:
+  es: El objeto existe, pero su atributo `nombre` empieza a `null`. `nombre.length()` envía un mensaje
+    a `null` y detiene el programa con `NullPointerException`.
+  en: The object exists, but its attribute `name` starts at `null`. `name.length()` sends a message to
+    `null` and stops the program with `NullPointerException`.

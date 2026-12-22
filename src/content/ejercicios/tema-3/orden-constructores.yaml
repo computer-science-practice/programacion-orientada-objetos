@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- constructor
+- this
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Reloj.java\nclass Reloj {\n    Reloj() {\n        this(12);\n        System.out.print(\"A\"\
+      );\n    }\n\n    Reloj(int h) {\n        this(h, 0);\n        System.out.print(\"B\");\n    }\n\n\
+      \    Reloj(int h, int m) {\n        System.out.print(\"C\");\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Reloj r = new Reloj();\n\
+      \        System.out.println();\n    }\n}\n"
+    en: "// Clock.java\nclass Clock {\n    Clock() {\n        this(12);\n        System.out.print(\"A\"\
+      );\n    }\n\n    Clock(int h) {\n        this(h, 0);\n        System.out.print(\"B\");\n    }\n\n\
+      \    Clock(int h, int m) {\n        System.out.print(\"C\");\n    }\n}\n\n// Main.java\npublic class\
+      \ Main {\n    public static void main(String[] args) {\n        Clock r = new Clock();\n       \
+      \ System.out.println();\n    }\n}\n"
+respuestas:
+  es:
+  - CBA
+  en:
+  - CBA
+pistas:
+- es: Cada constructor llama a otro antes de escribir.
+  en: Each constructor calls another before printing.
+explicacion:
+  es: '`new Reloj()` empieza por el constructor sin parámetros, que llama a `this(12)`; ese llama a `this(12,
+    0)`, que escribe `C`. Al volver, el de un parámetro escribe `B` y el primero, `A`: `CBA`.'
+  en: '`new Clock()` starts with the no-parameter constructor, which calls `this(12)`; that calls `this(12,
+    0)`, which prints `C`. On the way back, the one-parameter constructor prints `B` and the first one,
+    `A`: `CBA`.'

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- atributo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Ficha.java\nclass Ficha {\n    String nombre;\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Ficha f = new Ficha();\n        System.out.println(f.nombre);\n\
+      \    }\n}\n"
+    en: "// Card.java\nclass Card {\n    String name;\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Card f = new Card();\n        System.out.println(f.name);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 'null'
+  en:
+  - 'null'
+pistas:
+- es: '`String` es una referencia.'
+  en: '`String` is a reference.'
+explicacion:
+  es: '`nombre` es un atributo de tipo `String`, una referencia. En un objeto nuevo empieza a `null`,
+    que es lo que escribe `println`.'
+  en: '`name` is a `String` attribute, a reference. In a new object it starts at `null`, which is what
+    `println` prints.'

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-uml-a-java
+- metodo-de-instancia
+enunciado:
+  es: '¿Cómo empieza en Java el método que corresponde a `encender(): void`?'
+  en: 'How does the Java method for `switchOn(): void` start?'
+figura:
+  diagrama:
+    entidades:
+      bombilla:
+        nombre: Bombilla|Bulb
+        en:
+        - 0
+        - 0
+        atributos:
+        - 'vatios: int|watts: int'
+        operaciones:
+        - 'encender(): void|switchOn(): void'
+opciones:
+- texto:
+    es: '`static void encender() {`'
+    en: '`static void switchOn() {`'
+  porque:
+    es: Un método del objeto no lleva `static`.
+    en: An object's method does not have `static`.
+- texto:
+    es: '`encender(): void {`'
+    en: '`switchOn(): void {`'
+  porque:
+    es: Es la forma de UML.
+    en: That is the UML form.
+- texto:
+    es: '`void encender() {`'
+    en: '`void switchOn() {`'
+  correcta: true
+  porque:
+    es: El tipo que devuelve va delante del nombre.
+    en: The return type goes in front of the name.
+- texto:
+    es: '`void encender;`'
+    en: '`void switchOn;`'
+  porque:
+    es: Sin paréntesis ni cuerpo no es un método.
+    en: Without brackets or a body it is not a method.
+pistas:
+- es: En UML, lo que devuelve va detrás de los dos puntos.
+  en: In UML, what it returns goes after the colon.
+explicacion:
+  es: 'La operación `encender(): void` es un método de instancia `void encender()`: sin `static`, porque
+    trabaja sobre cada bombilla.'
+  en: 'The operation `switchOn(): void` is an instance method `void switchOn()`: without `static`, because
+    it works on each bulb.'

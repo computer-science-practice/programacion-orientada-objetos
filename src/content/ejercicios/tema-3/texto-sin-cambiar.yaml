@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- string-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      abc\";\n        s.replace(\"a\", \"x\");\n        s = s.toUpperCase();\n        s.substring(1);\n\
+      \        System.out.println(s);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"abc\"\
+      ;\n        s.replace(\"a\", \"x\");\n        s = s.toUpperCase();\n        s.substring(1);\n   \
+      \     System.out.println(s);\n    }\n}\n"
+respuestas:
+  es:
+  - ABC
+  en:
+  - ABC
+pistas:
+- es: Solo cuenta lo que se guarda en `s`.
+  en: Only what is stored in `s` counts.
+explicacion:
+  es: 'Los textos no cambian: cada método devuelve uno nuevo. Solo `toUpperCase` se guarda en `s`; lo
+    que devuelven `replace` y `substring` se pierde. Queda `"ABC"`.'
+  en: 'Texts do not change: each method returns a new one. Only `toUpperCase` is stored in `s`; what `replace`
+    and `substring` return is lost. That leaves `"ABC"`.'

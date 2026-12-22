@@ -1,0 +1,32 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-de-instancia
+- crear-un-objeto
+enunciado:
+  es: ¿Verdadero o falso? Si un método recibe un objeto y cambia uno de sus atributos, el cambio se ve
+    desde quien llamó al método.
+  en: True or false? If a method receives an object and changes one of its attributes, the change is visible
+    to the caller.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Recibe el método una copia del objeto o de la referencia?
+  en: Does the method receive a copy of the object or of the reference?
+explicacion:
+  es: El método recibe una copia de la referencia, que apunta al mismo objeto. Cambiar un atributo del
+    objeto se ve desde fuera. Lo que no se ve es dar otro valor al parámetro.
+  en: The method receives a copy of the reference, which points to the same object. Changing an attribute
+    of the object is visible from outside. What is not visible is giving the parameter another value.

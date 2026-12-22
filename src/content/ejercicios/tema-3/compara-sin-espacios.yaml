@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- comparar-textos
+- string-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String escrito\
+      \ = \" Java \";\n        System.out.println(escrito.trim().equalsIgnoreCase(\"JAVA\"));\n    }\n\
+      }\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String typed = \"\
+      \ Java \";\n        System.out.println(typed.trim().equalsIgnoreCase(\"JAVA\"));\n    }\n}\n"
+respuestas:
+  es:
+  - 'true'
+  en:
+  - 'true'
+pistas:
+- es: Primero se quitan los espacios y después se compara.
+  en: First the spaces are removed and then it compares.
+explicacion:
+  es: '`trim()` devuelve `"Java"`, sin los espacios. `equalsIgnoreCase` lo compara con `"JAVA"` sin mirar
+    las mayúsculas, y son iguales.'
+  en: '`trim()` returns `"Java"`, without the spaces. `equalsIgnoreCase` compares it with `"JAVA"` regardless
+    of case, and they are equal.'

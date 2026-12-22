@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- string-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      \  casa \";\n        System.out.println(s.trim().length());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"  home\
+      \ \";\n        System.out.println(s.trim().length());\n    }\n}\n"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: '`trim` quita los espacios de los extremos.'
+  en: '`trim` removes the spaces at both ends.'
+explicacion:
+  es: '`trim()` devuelve un texto nuevo sin los espacios del principio y del final: `"casa"` (`"home"`),
+    de 4 caracteres.'
+  en: '`trim()` returns a new text without the spaces at the start and end: `"home"`, with 4 characters.'

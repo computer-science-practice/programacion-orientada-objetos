@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- crear-un-objeto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int cantidad) {\n        euros\
+      \ += cantidad;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Hucha a = new Hucha();\n        a.meter(5);\n        Hucha b =\
+      \ a;\n        b.meter(5);\n        a = new Hucha();\n        a.meter(1);\n        System.out.println(a.euros\
+      \ + \" \" + b.euros);\n    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int amount) {\n        euros\
+      \ += amount;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        PiggyBank a = new PiggyBank();\n        a.put(5);\n        PiggyBank b = a;\n\
+      \        b.put(5);\n        a = new PiggyBank();\n        a.put(1);\n        System.out.println(a.euros\
+      \ + \" \" + b.euros);\n    }\n}\n"
+respuestas:
+  es:
+  - 1 10
+  en:
+  - 1 10
+pistas:
+- es: Dibuja las variables y las huchas, con una flecha de cada variable a su hucha.
+  en: Draw the variables and the piggy banks, with an arrow from each variable to its piggy bank.
+explicacion:
+  es: Al principio `a` y `b` apuntan a la misma hucha, que llega a 10. Después `a` pasa a apuntar a una
+    hucha nueva, que recibe 1. `b` sigue apuntando a la primera.
+  en: At first `a` and `b` point to the same piggy bank, which reaches 10. Then `a` points to a new piggy
+    bank, which receives 1. `b` still points to the first one.

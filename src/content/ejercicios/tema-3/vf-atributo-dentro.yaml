@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo
+enunciado:
+  es: ¿Verdadero o falso? Los atributos de una clase se declaran dentro de sus métodos.
+  en: True or false? A class's attributes are declared inside its methods.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Una variable declarada dentro de un método, ¿cuánto dura?
+  en: How long does a variable declared inside a method last?
+explicacion:
+  es: Los atributos se declaran dentro de la clase pero fuera de los métodos, y duran lo que dura el objeto.
+    Una variable declarada dentro de un método es local y desaparece al terminar el método.
+  en: Attributes are declared inside the class but outside the methods, and they last as long as the object
+    does. A variable declared inside a method is local and disappears when the method ends.

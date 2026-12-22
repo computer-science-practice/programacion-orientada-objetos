@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- string-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      casa\";\n        s.toUpperCase();\n        System.out.println(s);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"home\"\
+      ;\n        s.toUpperCase();\n        System.out.println(s);\n    }\n}\n"
+respuestas:
+  es:
+  - casa
+  en:
+  - home
+pistas:
+- es: ¿Cambia `toUpperCase` el texto, o devuelve otro?
+  en: Does `toUpperCase` change the text, or return another one?
+explicacion:
+  es: 'Los textos no cambian: `toUpperCase` devuelve un texto nuevo en mayúsculas, pero aquí no se guarda.
+    `s` sigue siendo `"casa"` (`"home"`). Habría que escribir `s = s.toUpperCase();`.'
+  en: 'Texts do not change: `toUpperCase` returns a new text in capitals, but here it is not stored. `s`
+    is still `"home"`. You would have to write `s = s.toUpperCase();`.'

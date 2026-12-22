@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String a = \"\
+      ca\";\n        String b = a + \"sa\";\n        String c = \"casa\";\n        System.out.println((b\
+      \ == c) + \" \" + b.equals(c));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String a = \"ho\"\
+      ;\n        String b = a + \"me\";\n        String c = \"home\";\n        System.out.println((b ==\
+      \ c) + \" \" + b.equals(c));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `true false`
+    en: Prints `true false`
+  porque:
+    es: Si fueran el mismo objeto, `equals` también daría `true`.
+    en: If they were the same object, `equals` would also give `true`.
+- texto:
+    es: Escribe `false false`
+    en: Prints `false false`
+  porque:
+    es: '`equals` sí ve que los caracteres coinciden.'
+    en: '`equals` does see that the characters match.'
+- texto:
+    es: Escribe `true true`
+    en: Prints `true true`
+  porque:
+    es: '`==` no compara los caracteres.'
+    en: '`==` does not compare the characters.'
+- texto:
+    es: Escribe `false true`
+    en: Prints `false true`
+  correcta: true
+  porque:
+    es: '`b` es un texto nuevo, creado al concatenar; tiene los mismos caracteres que `c`.'
+    en: '`b` is a new text, created by concatenating; it has the same characters as `c`.'
+pistas:
+- es: ¿Son `b` y `c` el mismo objeto? ¿Tienen los mismos caracteres?
+  en: Are `b` and `c` the same object? Do they have the same characters?
+explicacion:
+  es: 'Al concatenar se crea un texto nuevo, así que `b` y `c` son objetos distintos: `==` da `false`.
+    `equals` compara los caracteres y da `true`. Por eso los textos se comparan con `equals`.'
+  en: 'Concatenating creates a new text, so `b` and `c` are different objects: `==` gives `false`. `equals`
+    compares the characters and gives `true`. That is why texts are compared with `equals`.'

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- constructor
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String color) {\n        this.color\
+      \ = color;\n    }\n\n    String toString() {\n        return \"Taza \" + color;\n    }\n}\n\n//\
+      \ Principal.java\npublic class Principal {\n    public static void main(String[] args) {\n     \
+      \   Taza t = new Taza(\"verde\");\n        System.out.println(t);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String color) {\n        this.color =\
+      \ color;\n    }\n\n    String toString() {\n        return \"Mug \" + color;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Mug t = new Mug(\"green\"\
+      );\n        System.out.println(t);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `Taza(String color) {`
+    en: The line `Mug(String color) {`
+  porque:
+    es: Es un constructor correcto.
+    en: It is a valid constructor.
+- texto:
+    es: La línea `return "Taza " + color;`
+    en: The line `return "Mug " + color;`
+  porque:
+    es: Concatenar un texto con un atributo es correcto.
+    en: Concatenating a text with an attribute is valid.
+- texto:
+    es: La línea `String toString() {`
+    en: The line `String toString() {`
+  correcta: true
+  porque:
+    es: '`toString` tiene que llevar `public`.'
+    en: '`toString` has to have `public`.'
+- texto:
+    es: La línea `System.out.println(t);`
+    en: The line `System.out.println(t);`
+  porque:
+    es: Se puede escribir cualquier objeto con `println`.
+    en: Any object can be printed with `println`.
+pistas:
+- es: ¿Cómo se escribe la cabecera de `toString` en el temario?
+  en: How is the header of `toString` written in the topic?
+explicacion:
+  es: '`toString()` se escribe siempre con `public` delante. Sin él no compila; el motivo se explica en
+    el tema 9, al ver de dónde viene este método.'
+  en: '`toString()` is always written with `public` in front. Without it, it does not compile; the reason
+    is explained in topic 9, when we see where this method comes from.'

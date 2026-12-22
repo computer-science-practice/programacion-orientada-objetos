@@ -1,0 +1,52 @@
+tipo: test
+dificultad: baja
+conceptos:
+- crear-un-objeto
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int cantidad) {\n        euros\
+      \ += cantidad;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Hucha h = null;\n        h.meter(1);\n        System.out.println(h.euros);\n\
+      \    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int amount) {\n        euros\
+      \ += amount;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        PiggyBank h = null;\n        h.put(1);\n        System.out.println(h.euros);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  correcta: true
+  porque:
+    es: No hay ningún objeto al que enviar el mensaje.
+    en: There is no object to send the message to.
+- texto:
+    es: Escribe `1`, lo que se ha metido
+    en: Prints `1`, the amount put in
+  porque:
+    es: '`h` no apunta a ninguna hucha.'
+    en: '`h` does not point to any piggy bank.'
+- texto:
+    es: Escribe `0`, el valor inicial de `euros`
+    en: Prints `0`, the initial value of `euros`
+  porque:
+    es: Nunca llega a escribir.
+    en: It never gets to print.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no sabe que `h` valdrá `null` al ejecutarse.
+    en: The compiler does not know that `h` will be `null` at run time.
+pistas:
+- es: ¿A qué objeto apunta `h`?
+  en: Which object does `h` point to?
+explicacion:
+  es: '`h` vale `null`, así que no apunta a ninguna hucha. Enviar un mensaje a `null` detiene el programa
+    con `NullPointerException`.'
+  en: '`h` is `null`, so it does not point to any piggy bank. Sending a message to `null` stops the program
+    with `NullPointerException`.'

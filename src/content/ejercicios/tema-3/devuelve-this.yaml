@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- this
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Contador.java\nclass Contador {\n    int n;\n\n    Contador sumar() {\n        n++;\n    \
+      \    return this;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Contador c = new Contador();\n        c.sumar().sumar().sumar();\n\
+      \        System.out.println(c.n);\n    }\n}\n"
+    en: "// Counter.java\nclass Counter {\n    int n;\n\n    Counter add() {\n        n++;\n        return\
+      \ this;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        Counter c = new Counter();\n        c.add().add().add();\n        System.out.println(c.n);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: ¿Qué objeto devuelve `sumar()`?
+  en: Which object does `add()` return?
+explicacion:
+  es: '`sumar()` devuelve `this`, el mismo contador. Así se puede volver a enviarle el mensaje en la misma
+    línea: las tres llamadas trabajan sobre `c`, que llega a 3.'
+  en: '`add()` returns `this`, the same counter. That way the message can be sent to it again on the same
+    line: all three calls work on `c`, which reaches 3.'

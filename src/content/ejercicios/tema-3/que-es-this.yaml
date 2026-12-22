@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- this
+enunciado:
+  es: Dentro de un método de instancia, ¿qué es `this`?
+  en: Inside an instance method, what is `this`?
+opciones:
+- texto:
+    es: El método que se está ejecutando
+    en: The method being executed
+  porque:
+    es: Es una referencia a un objeto.
+    en: It is a reference to an object.
+- texto:
+    es: El objeto al que se le ha pedido el método
+    en: The object the method was called on
+  correcta: true
+  porque:
+    es: Es el objeto que está trabajando.
+    en: It is the object that is doing the work.
+- texto:
+    es: La clase en la que está escrito el método
+    en: The class the method is written in
+  porque:
+    es: '`this` es un objeto, no la clase.'
+    en: '`this` is an object, not the class.'
+- texto:
+    es: El último objeto creado con `new`
+    en: The last object created with `new`
+  porque:
+    es: Depende de a quién se le pide el método, no de cuándo se creó.
+    en: It depends on who the method is called on, not on when it was created.
+pistas:
+- es: En `a.meter(5)`, ¿quién trabaja?
+  en: In `a.meter(5)`, who does the work?
+explicacion:
+  es: '`this` es una referencia al objeto que está ejecutando el método: en `a.meter(5)`, dentro de `meter`,
+    `this` es `a`.'
+  en: '`this` is a reference to the object running the method: in `a.meter(5)`, inside `meter`, `this`
+    is `a`.'

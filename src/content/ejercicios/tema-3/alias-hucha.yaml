@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- crear-un-objeto
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int cantidad) {\n        euros\
+      \ += cantidad;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Hucha a = new Hucha();\n        Hucha b = a;\n        b.meter(4);\n\
+      \        System.out.println(a.euros);\n    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int amount) {\n        euros\
+      \ += amount;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        PiggyBank a = new PiggyBank();\n        PiggyBank b = a;\n        b.put(4);\n\
+      \        System.out.println(a.euros);\n    }\n}\n"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: ¿Cuántas huchas se han creado con `new`?
+  en: How many piggy banks have been created with `new`?
+explicacion:
+  es: 'Solo hay una hucha: `b = a` copia la referencia, así que `a` y `b` son alias del mismo objeto.
+    Lo que se mete por `b` se ve por `a`.'
+  en: 'There is only one piggy bank: `b = a` copies the reference, so `a` and `b` are aliases of the same
+    object. What is put in through `b` is seen through `a`.'

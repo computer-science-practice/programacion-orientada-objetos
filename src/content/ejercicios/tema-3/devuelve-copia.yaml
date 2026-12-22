@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- crear-un-objeto
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String color) {\n        this.color\
+      \ = color;\n    }\n\n    Taza copia() {\n        return new Taza(color);\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Taza a = new Taza(\"\
+      rojo\");\n        Taza b = a.copia();\n        b.color = \"azul\";\n        System.out.println(a.color);\n\
+      \    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String color) {\n        this.color =\
+      \ color;\n    }\n\n    Mug copy() {\n        return new Mug(color);\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Mug a = new Mug(\"red\"\
+      );\n        Mug b = a.copy();\n        b.color = \"blue\";\n        System.out.println(a.color);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - rojo
+  en:
+  - red
+pistas:
+- es: ¿`copia()` devuelve el mismo objeto o crea otro?
+  en: Does `copy()` return the same object or create another one?
+explicacion:
+  es: '`copia()` crea con `new` otra taza con el mismo color y devuelve su referencia. `b` apunta a esa
+    taza nueva, así que cambiar su color no cambia `a`.'
+  en: '`copy()` creates another mug with `new`, with the same colour, and returns its reference. `b` points
+    to that new mug, so changing its colour does not change `a`.'

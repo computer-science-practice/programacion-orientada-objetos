@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- constructor
+- this
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Reloj.java\nclass Reloj {\n    int horas;\n    int minutos;\n\n    Reloj(int horas, int minutos)\
+      \ {\n        this.horas = horas;\n        this.minutos = minutos;\n    }\n\n    Reloj(int horas)\
+      \ {\n        System.out.println(\"Nuevo reloj\");\n        this(horas, 0);\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Reloj r = new Reloj(8);\n\
+      \        System.out.println(r.horas);\n    }\n}\n"
+    en: "// Clock.java\nclass Clock {\n    int hours;\n    int minutes;\n\n    Clock(int hours, int minutes)\
+      \ {\n        this.hours = hours;\n        this.minutes = minutes;\n    }\n\n    Clock(int hours)\
+      \ {\n        System.out.println(\"New reloj\");\n        this(hours, 0);\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Clock r = new Clock(8);\n\
+      \        System.out.println(r.hours);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `this.horas = horas;`
+    en: The line `this.hours = hours;`
+  porque:
+    es: Es la forma correcta de llegar al atributo.
+    en: It is the right way to reach the attribute.
+- texto:
+    es: La línea `Reloj r = new Reloj(8);`
+    en: The line `Clock r = new Clock(8);`
+  porque:
+    es: Hay un constructor de un parámetro.
+    en: There is a one-parameter constructor.
+- texto:
+    es: La línea `System.out.println("Nuevo reloj");`
+    en: The line `System.out.println("New reloj");`
+  porque:
+    es: Escribir es correcto; el problema es lo que viene después.
+    en: Printing is valid; the problem is what comes after.
+- texto:
+    es: La línea `this(horas, 0);`
+    en: The line `this(hours, 0);`
+  correcta: true
+  porque:
+    es: La llamada a otro constructor tiene que ser la primera línea.
+    en: The call to another constructor has to be the first line.
+pistas:
+- es: ¿Dónde tiene que ir `this(…)` dentro de un constructor?
+  en: Where does `this(…)` have to go inside a constructor?
+explicacion:
+  es: Un constructor puede llamar a otro con `this(…)`, pero solo en su primera línea. Para escribir algo,
+    habría que ponerlo después de `this(horas, 0)`.
+  en: A constructor can call another with `this(…)`, but only on its first line. To print something, you
+    would have to put it after `this(hours, 0)`.

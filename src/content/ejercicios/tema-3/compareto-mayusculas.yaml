@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comparar-textos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String a = \"\
+      Casa\";\n        String b = \"casa\";\n        System.out.println((a.compareTo(b) == 0) + \" \"\
+      \ + a.equalsIgnoreCase(b));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String a = \"Home\"\
+      ;\n        String b = \"home\";\n        System.out.println((a.compareTo(b) == 0) + \" \" + a.equalsIgnoreCase(b));\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `true false`
+    en: Prints `true false`
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Escribe `false true`
+    en: Prints `false true`
+  correcta: true
+  porque:
+    es: '`compareTo` distingue mayúsculas; `equalsIgnoreCase`, no.'
+    en: '`compareTo` tells upper from lower case; `equalsIgnoreCase` does not.'
+- texto:
+    es: Escribe `false false`
+    en: Prints `false false`
+  porque:
+    es: '`equalsIgnoreCase` no mira las mayúsculas.'
+    en: '`equalsIgnoreCase` ignores case.'
+- texto:
+    es: Escribe `true true`
+    en: Prints `true true`
+  porque:
+    es: Para `compareTo`, la `C` y la `c` son caracteres distintos.
+    en: For `compareTo`, `C` and `c` are different characters.
+pistas:
+- es: ¿Cuál de los dos métodos tiene en cuenta las mayúsculas?
+  en: Which of the two methods takes case into account?
+explicacion:
+  es: '`compareTo` compara los códigos de los caracteres, y la `C` mayúscula tiene un código distinto
+    de la `c`: no da 0. `equalsIgnoreCase` compara sin mirar las mayúsculas y da `true`.'
+  en: '`compareTo` compares character codes, and upper-case `C` has a different code from `c`: it does
+    not give 0. `equalsIgnoreCase` compares regardless of case and gives `true`.'

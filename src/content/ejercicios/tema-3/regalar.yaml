@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- this
+- metodo-de-instancia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String color) {\n        this.color\
+      \ = color;\n    }\n\n    void regalarColor(Taza otra) {\n        otra.color = this.color;\n    \
+      \    this.color = null;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Taza a = new Taza(\"rojo\");\n        Taza b = new Taza(\"\
+      azul\");\n        a.regalarColor(b);\n        System.out.println(a.color + \" \" + b.color);\n \
+      \   }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String color) {\n        this.color =\
+      \ color;\n    }\n\n    void giveColour(Mug other) {\n        other.color = this.color;\n       \
+      \ this.color = null;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Mug a = new Mug(\"red\");\n        Mug b = new Mug(\"blue\");\n        a.giveColour(b);\n\
+      \        System.out.println(a.color + \" \" + b.color);\n    }\n}\n"
+respuestas:
+  es:
+  - null rojo
+  en:
+  - null red
+pistas:
+- es: En `a.regalarColor(b)`, ¿quién es `this` y quién es `otra`?
+  en: In `a.giveColour(b)`, who is `this` and who is `other`?
+explicacion:
+  es: 'Dentro del método, `this` es `a` y `otra` es `b`. Primero `b` recibe el color de `a` (rojo) y después
+    `a` se queda sin color: `null`.'
+  en: 'Inside the method, `this` is `a` and `other` is `b`. First `b` receives `a`''s colour (red) and
+    then `a` is left with no colour: `null`.'

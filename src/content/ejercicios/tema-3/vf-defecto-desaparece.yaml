@@ -1,0 +1,31 @@
+tipo: test
+dificultad: media
+conceptos:
+- constructor-por-defecto
+enunciado:
+  es: ¿Verdadero o falso? Si una clase tiene un constructor con parámetros, se puede seguir creando objetos
+    con `new` sin argumentos.
+  en: True or false? If a class has a constructor with parameters, you can still create objects with `new`
+    and no arguments.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cuándo pone Java el constructor por defecto?
+  en: When does Java add the default constructor?
+explicacion:
+  es: El constructor por defecto solo existe si la clase no tiene ninguno. Si hay uno con parámetros y
+    quieres también `new Clase()`, tienes que escribir tú el constructor sin parámetros.
+  en: The default constructor only exists if the class has none. If there is one with parameters and you
+    also want `new Class()`, you have to write the no-parameter constructor yourself.

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- constructor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String c) {\n        color = c;\n \
+      \   }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Taza t = new Taza(\"verde\");\n        System.out.println(t.color);\n    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String c) {\n        color = c;\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Mug\
+      \ t = new Mug(\"green\");\n        System.out.println(t.color);\n    }\n}\n"
+respuestas:
+  es:
+  - verde
+  en:
+  - green
+pistas:
+- es: '`new Taza("verde")` ejecuta el constructor.'
+  en: '`new Mug("green")` runs the constructor.'
+explicacion:
+  es: '`new` crea el objeto y ejecuta el constructor con el argumento `"verde"`, que se guarda en el atributo
+    `color`.'
+  en: '`new` creates the object and runs the constructor with the argument `"green"`, which is stored
+    in the `color` attribute.'

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constructor-por-defecto
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Taza.java\nclass Taza {\n    String color;\n\n    Taza(String c) {\n        color = c;\n \
+      \   }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Taza a = new Taza(\"rojo\");\n        Taza b = new Taza();\n        System.out.println(a.color);\n\
+      \    }\n}\n"
+    en: "// Mug.java\nclass Mug {\n    String color;\n\n    Mug(String c) {\n        color = c;\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Mug\
+      \ a = new Mug(\"red\");\n        Mug b = new Mug();\n        System.out.println(a.color);\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: La línea `Taza b = new Taza();`
+    en: The line `Mug b = new Mug();`
+  correcta: true
+  porque:
+    es: La clase ya no tiene constructor sin parámetros.
+    en: The class no longer has a constructor with no parameters.
+- texto:
+    es: La línea `System.out.println(a.color);`
+    en: The line `System.out.println(a.color);`
+  porque:
+    es: Leer el atributo es correcto.
+    en: Reading the attribute is valid.
+- texto:
+    es: La línea `Taza a = new Taza("rojo");`
+    en: The line `Mug a = new Mug("red");`
+  porque:
+    es: Usa el constructor que existe.
+    en: It uses the constructor that exists.
+- texto:
+    es: La línea `Taza(String c) {`
+    en: The line `Mug(String c) {`
+  porque:
+    es: Es un constructor correcto.
+    en: It is a valid constructor.
+pistas:
+- es: ¿Cuándo existe el constructor por defecto?
+  en: When does the default constructor exist?
+explicacion:
+  es: El constructor por defecto solo existe si la clase no tiene ninguno. Al escribir `Taza(String c)`,
+    desaparece, y `new Taza()` deja de compilar.
+  en: The default constructor only exists if the class has none. Once `Mug(String c)` is written, it disappears,
+    and `new Mug()` no longer compiles.
