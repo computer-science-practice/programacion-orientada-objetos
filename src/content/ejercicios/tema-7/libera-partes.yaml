@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+- recolector-de-basura
+enunciado:
+  es: En una composición, ¿qué pasa con las partes cuando nadie apunta ya al todo?
+  en: In a composition, what happens to the parts when nothing points to the whole any more?
+opciones:
+- texto:
+    es: Hay que liberarlas a mano, una a una
+    en: They must be freed by hand, one by one
+  porque:
+    es: En Java no se libera a mano.
+    en: In Java nothing is freed by hand.
+- texto:
+    es: Pasan a ser de otro todo
+    en: They become part of another whole
+  porque:
+    es: Nadie las mueve.
+    en: Nobody moves them.
+- texto:
+    es: El recolector de basura las libera junto con el todo
+    en: The garbage collector frees them along with the whole
+  correcta: true
+  porque:
+    es: Solo el todo las apuntaba.
+    en: Only the whole pointed to them.
+- texto:
+    es: Siguen en memoria hasta que termina el programa
+    en: They stay in memory until the program ends
+  porque:
+    es: 'Nadie las apunta: se pueden liberar.'
+    en: 'Nobody points to them: they can be freed.'
+pistas:
+- es: ¿Quién más apuntaba a las partes?
+  en: Who else pointed to the parts?
+explicacion:
+  es: Como el todo no entrega sus partes, solo él las apunta. Cuando nadie apunta al todo, el recolector
+    de basura libera también sus partes.
+  en: Since the whole does not hand out its parts, only it points to them. When nothing points to the
+    whole, the garbage collector also frees its parts.

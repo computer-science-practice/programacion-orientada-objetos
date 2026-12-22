@@ -1,0 +1,77 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-un-todo
+- composicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Paso.java\nclass Paso {\n    private String texto;\n    private int minutos;\n\n    Paso(String\
+      \ texto, int minutos) {\n        this.texto = texto;\n        this.minutos = minutos;\n    }\n\n\
+      \    Paso(Paso otro) {\n        this(otro.texto, otro.minutos);\n    }\n\n    int getMinutos() {\n\
+      \        return minutos;\n    }\n\n    void setMinutos(int minutos) {\n        if (minutos > 0)\
+      \ {\n            this.minutos = minutos;\n        }\n    }\n}\n\n// Receta.java\nclass Receta {\n\
+      \    private Paso[] pasos = new Paso[10];\n    private int numPasos;\n\n    public Receta() {\n\
+      \    }\n\n    public Receta(Receta otra) {\n        pasos = otra.pasos;\n        numPasos = otra.numPasos;\n\
+      \    }\n\n    public void anadirPaso(String texto, int minutos) {\n        if (numPasos < pasos.length)\
+      \ {\n            pasos[numPasos] = new Paso(texto, minutos);\n            numPasos++;\n        }\n\
+      \    }\n\n    public void cambiarMinutos(int i, int minutos) {\n        if (i >= 0 && i < numPasos)\
+      \ {\n            pasos[i].setMinutos(minutos);\n        }\n    }\n\n    public int minutos() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numPasos; i++) {\n            total += pasos[i].getMinutos();\n\
+      \        }\n        return total;\n    }\n}\n\n// Principal.java\npublic class Principal {\n   \
+      \ public static void main(String[] args) {\n        Receta r = new Receta();\n        r.anadirPaso(\"\
+      Cortar\", 10);\n        r.anadirPaso(\"Hervir\", 15);\n        Receta copia = new Receta(r);\n \
+      \       copia.cambiarMinutos(1, 25);\n        System.out.println(r.minutos() + \" \" + copia.minutos());\n\
+      \    }\n}\n"
+    en: "// Step.java\nclass Step {\n    private String text;\n    private int minutes;\n\n    Step(String\
+      \ text, int minutes) {\n        this.text = text;\n        this.minutes = minutes;\n    }\n\n  \
+      \  Step(Step other) {\n        this(other.text, other.minutes);\n    }\n\n    int getMinutes() {\n\
+      \        return minutes;\n    }\n\n    void setMinutes(int minutes) {\n        if (minutes > 0)\
+      \ {\n            this.minutes = minutes;\n        }\n    }\n}\n\n// Recipe.java\nclass Recipe {\n\
+      \    private Step[] steps = new Step[10];\n    private int numSteps;\n\n    public Recipe() {\n\
+      \    }\n\n    public Recipe(Recipe other) {\n        steps = other.steps;\n        numSteps = other.numSteps;\n\
+      \    }\n\n    public void addStep(String text, int minutes) {\n        if (numSteps < steps.length)\
+      \ {\n            steps[numSteps] = new Step(text, minutes);\n            numSteps++;\n        }\n\
+      \    }\n\n    public void changeMinutes(int i, int minutes) {\n        if (i >= 0 && i < numSteps)\
+      \ {\n            steps[i].setMinutes(minutes);\n        }\n    }\n\n    public int minutes() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numSteps; i++) {\n            total += steps[i].getMinutes();\n\
+      \        }\n        return total;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Recipe r = new Recipe();\n        r.addStep(\"Chop\", 10);\n\
+      \        r.addStep(\"Boil\", 15);\n        Recipe copy = new Recipe(r);\n        copy.changeMinutes(1,\
+      \ 25);\n        System.out.println(r.minutes() + \" \" + copy.minutes());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `35 35`
+    en: Prints `35 35`
+  correcta: true
+  porque:
+    es: Las dos recetas comparten el vector de pasos.
+    en: Both recipes share the array of steps.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: 'Compila: el error es de diseño.'
+    en: 'It compiles: the mistake is in the design.'
+- texto:
+    es: Escribe `25 25`
+    en: Prints `25 25`
+  porque:
+    es: El cambio sí se hace, y se ve desde las dos.
+    en: The change does happen, and is seen from both.
+- texto:
+    es: Escribe `25 35`
+    en: Prints `25 35`
+  porque:
+    es: Así sería con una copia profunda.
+    en: That is how it would be with a deep copy.
+pistas:
+- es: 'Mira el constructor de copia: ¿crea un vector nuevo?'
+  en: 'Look at the copy constructor: does it create a new array?'
+explicacion:
+  es: '`pasos = otra.pasos` copia la referencia: las dos recetas comparten vector y pasos. Es una copia
+    superficial, y en una composición es un error: cambiar un paso de la copia cambia el original.'
+  en: '`steps = other.steps` copies the reference: both recipes share the array and the steps. It is a
+    shallow copy, and in a composition it is a mistake: changing a step of the copy changes the original.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-un-todo
+- agregacion
+enunciado:
+  es: ¿Por qué basta una copia superficial para copiar un menú, que es una agregación de platos?
+  en: Why is a shallow copy enough to copy a menu, which is an aggregation of dishes?
+opciones:
+- texto:
+    es: 'No basta: hay que copiar cada plato'
+    en: 'It is not enough: each dish must be copied'
+  porque:
+    es: Dejarían de ser los mismos platos.
+    en: They would stop being the same dishes.
+- texto:
+    es: Porque los platos son inmutables
+    en: Because the dishes are immutable
+  porque:
+    es: Tienen `setPrecio`.
+    en: They have `setPrice`.
+- texto:
+    es: Porque Java copia solo las partes de una agregación
+    en: Because Java automatically copies the parts of an aggregation
+  porque:
+    es: Java no copia nada solo.
+    en: Java copies nothing on its own.
+- texto:
+    es: Porque los platos ya se comparten entre menús
+    en: Because dishes are already shared between menus
+  correcta: true
+  porque:
+    es: Es lo que dice la agregación.
+    en: That is what aggregation says.
+pistas:
+- es: ¿Puede un plato estar en varios menús?
+  en: Can a dish be in several menus?
+explicacion:
+  es: En una agregación las partes se comparten a propósito, así que copiar las referencias está bien.
+    Lo que el menú nuevo sí necesita es su propio vector, para que añadir un plato a uno no lo añada al
+    otro.
+  en: In an aggregation the parts are shared on purpose, so copying the references is fine. What the new
+    menu does need is its own array, so that adding a dish to one does not add it to the other.

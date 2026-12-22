@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+enunciado:
+  es: ¿Qué es una composición?
+  en: What is a composition?
+opciones:
+- texto:
+    es: Un método que llama a otros métodos
+    en: A method that calls other methods
+  porque:
+    es: No es una relación entre clases.
+    en: It is not a relationship between classes.
+- texto:
+    es: Una relación entre un todo y unas partes que solo existen dentro de él
+    en: A relationship between a whole and parts that only exist inside it
+  correcta: true
+  porque:
+    es: Se crean con el todo y desaparecen con él.
+    en: They are created with the whole and disappear with it.
+- texto:
+    es: Una clase formada por la unión de otras dos
+    en: A class formed by joining two others
+  porque:
+    es: No se unen clases.
+    en: Classes are not joined.
+- texto:
+    es: Una relación en la que las partes se comparten entre varios todos
+    en: A relationship in which the parts are shared between several wholes
+  porque:
+    es: Eso es una agregación.
+    en: That is an aggregation.
+pistas:
+- es: Piensa en una factura y sus líneas.
+  en: Think of an invoice and its lines.
+explicacion:
+  es: En una composición cada parte pertenece a un solo todo y no tiene sentido sin él. Se dibuja con
+    un rombo lleno.
+  en: In a composition each part belongs to a single whole and makes no sense without it. It is drawn
+    with a filled diamond.

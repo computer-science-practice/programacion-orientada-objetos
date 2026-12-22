@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-un-todo
+enunciado:
+  es: ¿Qué es una copia superficial de un objeto que guarda otros objetos?
+  en: What is a shallow copy of an object that stores other objects?
+opciones:
+- texto:
+    es: Una copia que solo copia la mitad de los atributos
+    en: A copy that only copies half the attributes
+  porque:
+    es: Copia todos, pero las referencias apuntan a lo mismo.
+    en: It copies all of them, but the references point to the same things.
+- texto:
+    es: Una copia que comparte con el original sus partes
+    en: A copy that shares its parts with the original
+  correcta: true
+  porque:
+    es: Las partes no se copian.
+    en: The parts are not copied.
+- texto:
+    es: Una copia que se borra al terminar el método
+    en: A copy deleted when the method ends
+  porque:
+    es: No tiene que ver con cuánto dura.
+    en: It has nothing to do with how long it lasts.
+- texto:
+    es: Una copia que se hace con `=` entre dos variables
+    en: A copy made with `=` between two variables
+  porque:
+    es: 'Eso es un alias: ni siquiera hay objeto nuevo.'
+    en: 'That is an alias: there is not even a new object.'
+pistas:
+- es: ¿Se copian las partes o solo las referencias?
+  en: Are the parts copied or only the references?
+explicacion:
+  es: En una copia superficial el objeto nuevo apunta a las mismas partes que el original. Vale para una
+    agregación; en una composición hace falta una copia profunda.
+  en: In a shallow copy the new object points to the same parts as the original. It is fine for an aggregation;
+    a composition needs a deep copy.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-la-relacion
+- agregacion
+enunciado:
+  es: Si dudas entre asociación y agregación, ¿qué conviene dibujar?
+  en: If you are unsure between association and aggregation, what should you draw?
+opciones:
+- texto:
+    es: Una clase asociativa
+    en: An association class
+  porque:
+    es: Solo si la relación tiene datos propios.
+    en: Only if the relationship has its own data.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  porque:
+    es: 'Hay un atributo: no es una dependencia.'
+    en: 'There is an attribute: it is not a dependency.'
+- texto:
+    es: Una composición, por si acaso fuera necesaria
+    en: A composition, in case it were needed
+  porque:
+    es: La composición sí cambia el código.
+    en: Composition does change the code.
+- texto:
+    es: Una asociación, que siempre es correcta
+    en: An association, which is always correct
+  correcta: true
+  porque:
+    es: El rombo vacío añade poco.
+    en: The empty diamond adds little.
+pistas:
+- es: ¿Cambia el código con el rombo vacío?
+  en: Does the code change with the empty diamond?
+explicacion:
+  es: 'Ante la duda entre asociación y agregación, la asociación siempre es correcta: el rombo vacío no
+    cambia el código. La composición sí, y conviene marcarla siempre que se cumpla.'
+  en: 'When unsure between association and aggregation, the association is always correct: the empty diamond
+    does not change the code. Composition does, and it is worth marking whenever it holds.'

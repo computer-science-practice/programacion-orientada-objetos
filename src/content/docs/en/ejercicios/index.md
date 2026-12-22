@@ -21,3 +21,4 @@ fails. Every program has been compiled and run with Java 21.
 ## Relationships between objects
 
 6. [Associations](tema-6/) · [exam](tema-6/examen/)
+7. [Aggregation, composition and association classes](tema-7/) · [exam](tema-7/examen/)

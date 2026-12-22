@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-la-relacion
+- asociacion
+enunciado:
+  es: Un cliente y la ciudad donde vive. ¿Qué relación es?
+  en: A customer and the city where they live. What relationship is it?
+opciones:
+- texto:
+    es: Una clase asociativa
+    en: An association class
+  porque:
+    es: No hay datos de la pareja.
+    en: There is no data of the pair.
+- texto:
+    es: Una composición
+    en: A composition
+  porque:
+    es: Una ciudad no es parte de un cliente.
+    en: A city is not part of a customer.
+- texto:
+    es: Una agregación
+    en: An aggregation
+  porque:
+    es: Un cliente no es un todo formado por ciudades.
+    en: A customer is not a whole made of cities.
+- texto:
+    es: Una asociación
+    en: An association
+  correcta: true
+  porque:
+    es: No es un todo y sus partes.
+    en: It is not a whole and its parts.
+pistas:
+- es: ¿Es un todo y sus partes?
+  en: Is it a whole and its parts?
+explicacion:
+  es: 'La primera pregunta es si la relación es entre un todo y sus partes. Aquí no: es una asociación.'
+  en: 'The first question is whether the relationship is between a whole and its parts. Here it is not:
+    it is an association.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+- visibilidad
+enunciado:
+  es: En la receta, `Paso` no es pública y sus métodos tampoco. ¿Por qué?
+  en: In the recipe, `Step` is not public and nor are its methods. Why?
+opciones:
+- texto:
+    es: Porque solo la usa la receta, que está en su mismo paquete
+    en: Because only the recipe uses it, and it is in the same package
+  correcta: true
+  porque:
+    es: Nadie de fuera necesita los pasos.
+    en: Nobody outside needs the steps.
+- texto:
+    es: 'Por error: debería ser pública'
+    en: 'By mistake: it should be public'
+  porque:
+    es: Ocultarla es intencionado.
+    en: Hiding it is intentional.
+- texto:
+    es: Porque una parte de una composición no puede tener métodos públicos
+    en: Because a part of a composition cannot have public methods
+  porque:
+    es: Puede, pero aquí no hace falta.
+    en: It can, but here it is not needed.
+- texto:
+    es: Porque una clase no pública va más rápido
+    en: Because a non-public class runs faster
+  porque:
+    es: La visibilidad no cambia la velocidad.
+    en: Visibility does not change speed.
+pistas:
+- es: ¿Quién necesita conocer los pasos?
+  en: Who needs to know about the steps?
+explicacion:
+  es: Las partes de una composición solo las maneja el todo. Dejando `Paso` y sus métodos de paquete,
+    nadie de fuera puede crear pasos ni cambiarlos.
+  en: The parts of a composition are only handled by the whole. By leaving `Step` and its methods package-level,
+    nobody outside can create or change steps.

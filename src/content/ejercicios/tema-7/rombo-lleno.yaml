@@ -1,0 +1,69 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+enunciado:
+  es: ¿Qué relación muestra este diagrama?
+  en: What relationship does this diagram show?
+figura:
+  diagrama:
+    entidades:
+      receta:
+        nombre: Receta|Recipe
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+      paso:
+        nombre: Paso|Step
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- texto: String|- text: String'
+        - '- minutos: int|- minutes: int'
+    relaciones:
+    - de: receta
+      a: paso
+      m:
+      - '1'
+      - 1..10
+      roles:
+      - ''
+      - pasos|steps
+      tipo: composicion
+      flecha: a
+opciones:
+- texto:
+    es: Una composición
+    en: A composition
+  correcta: true
+  porque:
+    es: El rombo lleno, junto al todo.
+    en: The filled diamond, next to the whole.
+- texto:
+    es: Una agregación
+    en: An aggregation
+  porque:
+    es: Tendría el rombo vacío.
+    en: It would have an empty diamond.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  porque:
+    es: Sería una línea discontinua.
+    en: It would be a dashed line.
+- texto:
+    es: Una clase asociativa
+    en: An association class
+  porque:
+    es: Sería una clase unida a la línea.
+    en: It would be a class joined to the line.
+pistas:
+- es: ¿Cómo es el rombo?
+  en: What is the diamond like?
+explicacion:
+  es: 'El rombo lleno es una composición: cada paso es de una sola receta y no existe sin ella.'
+  en: 'The filled diamond is a composition: each step belongs to a single recipe and does not exist without
+    it.'

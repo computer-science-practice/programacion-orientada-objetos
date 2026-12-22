@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno {\n    private String nombre;\n\n    public Alumno(String nombre)\
+      \ {\n        this.nombre = nombre;\n    }\n}\n\n// Matricula.java\nclass Matricula {\n    private\
+      \ Alumno alumno;\n    private double nota;\n\n    Matricula(Alumno alumno, double nota) {\n    \
+      \    this.alumno = alumno;\n        this.nota = nota;\n    }\n\n    public double getNota() {\n\
+      \        return nota;\n    }\n\n    public void subir(double puntos) {\n        nota = Math.min(10,\
+      \ nota + puntos);\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Alumno ana = new Alumno(\"Ana\");\n        Matricula fisica = new\
+      \ Matricula(ana, 6);\n        Matricula historia = new Matricula(ana, 5);\n        fisica.subir(1);\n\
+      \        System.out.println(fisica.getNota() + \" \" + historia.getNota());\n    }\n}\n"
+    en: "// Student.java\nclass Student {\n    private String name;\n\n    public Student(String name)\
+      \ {\n        this.name = name;\n    }\n}\n\n// Enrolment.java\nclass Enrolment {\n    private Student\
+      \ student;\n    private double mark;\n\n    Enrolment(Student student, double mark) {\n        this.student\
+      \ = student;\n        this.mark = mark;\n    }\n\n    public double getMark() {\n        return\
+      \ mark;\n    }\n\n    public void raise(double points) {\n        mark = Math.min(10, mark + points);\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Student ana = new Student(\"Ana\");\n        Enrolment physics = new Enrolment(ana, 6);\n\
+      \        Enrolment history = new Enrolment(ana, 5);\n        physics.raise(1);\n        System.out.println(physics.getMark()\
+      \ + \" \" + history.getMark());\n    }\n}\n"
+respuestas:
+  es:
+  - 7.0 5.0
+  en:
+  - 7.0 5.0
+pistas:
+- es: Cada matrícula tiene su nota, aunque la alumna sea la misma.
+  en: Each enrolment has its own mark, even though the student is the same.
+explicacion:
+  es: 'La nota es de la matrícula, no de la alumna: subir la de física no toca la de historia. Escribe
+    7.0 y 5.0.'
+  en: 'The mark belongs to the enrolment, not to the student: raising the physics one does not touch the
+    history one. It prints 7.0 and 5.0.'

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Verdadero o falso? Si un socio puede apuntarse dos veces a la misma actividad, en días distintos,
+    la inscripción se dibuja como una clase normal con dos asociaciones, y no como una clase asociativa.
+  en: True or false? If a member can sign up twice for the same activity, on different days, the sign-up
+    is drawn as an ordinary class with two associations, not as an association class.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Cuántas veces relaciona una asociación a la misma pareja?
+  en: How many times does an association relate the same pair?
+explicacion:
+  es: 'Una clase asociativa admite un solo objeto por pareja. Si la misma pareja se repite, se dibuja
+    una clase normal con dos asociaciones. En Java no cambia nada: ya era una clase normal.'
+  en: 'An association class allows only one object per pair. If the same pair repeats, an ordinary class
+    with two associations is drawn. In Java nothing changes: it was already an ordinary class.'

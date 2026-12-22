@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-un-todo
+- encapsulacion
+enunciado:
+  es: En `Paso(Paso otro) { this(otro.texto, otro.minutos); }`, `texto` y `minutos` son `private`. ¿Por
+    qué compila?
+  en: In `Step(Step other) { this(other.text, other.minutes); }`, `text` and `minutes` are `private`.
+    Why does it compile?
+opciones:
+- texto:
+    es: Porque `this(...)` hace públicos los atributos
+    en: Because `this(...)` makes the attributes public
+  porque:
+    es: '`this(...)` solo llama a otro constructor.'
+    en: '`this(...)` only calls another constructor.'
+- texto:
+    es: Porque los constructores pueden saltarse `private`
+    en: Because constructors can bypass `private`
+  porque:
+    es: Los constructores no tienen ese permiso especial.
+    en: Constructors have no such special permission.
+- texto:
+    es: 'No compila: hay que usar consultores'
+    en: 'It does not compile: getters must be used'
+  porque:
+    es: Sí compila.
+    en: It does compile.
+- texto:
+    es: Porque `private` es de la clase, no de cada objeto
+    en: Because `private` is per class, not per object
+  correcta: true
+  porque:
+    es: La visibilidad es por clase, no por objeto.
+    en: Visibility is per class, not per object.
+pistas:
+- es: ¿`private` es de la clase o de cada objeto?
+  en: Is `private` per class or per object?
+explicacion:
+  es: '`private` limita el acceso a la clase, no al objeto: dentro de `Paso` se pueden leer los atributos
+    privados de cualquier paso. Así el constructor de copia crea un paso nuevo con los mismos datos.'
+  en: '`private` limits access to the class, not to the object: inside `Step` the private attributes of
+    any step can be read. That way the copy constructor creates a new step with the same data.'

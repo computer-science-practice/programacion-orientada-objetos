@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Cómo se programa en Java una clase asociativa?
+  en: How is an association class programmed in Java?
+opciones:
+- texto:
+    es: Con una palabra reservada especial de Java
+    en: With a special Java keyword
+  porque:
+    es: No existe.
+    en: It does not exist.
+- texto:
+    es: No se puede programar en Java
+    en: It cannot be programmed in Java
+  porque:
+    es: Se programa como una clase más.
+    en: It is programmed as one more class.
+- texto:
+    es: Como una clase normal que apunta a los dos extremos
+    en: As an ordinary class that points to both ends
+  correcta: true
+  porque:
+    es: Java no tiene asociaciones con atributos.
+    en: Java has no associations with attributes.
+- texto:
+    es: Con un atributo de tipo `double` en cada extremo
+    en: With a `double` attribute at each end
+  porque:
+    es: El dato es de la pareja, no de cada extremo.
+    en: The data belongs to the pair, not to each end.
+pistas:
+- es: ¿Tiene Java asociaciones con atributos?
+  en: Does Java have associations with attributes?
+explicacion:
+  es: Java no tiene asociaciones con atributos, así que la clase asociativa pasa a ser una clase normal
+    con un atributo para cada extremo y sus datos propios.
+  en: Java has no associations with attributes, so the association class becomes an ordinary class with
+    an attribute for each end and its own data.

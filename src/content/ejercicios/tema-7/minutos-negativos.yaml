@@ -1,0 +1,53 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- composicion
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Paso.java\nclass Paso {\n    private String texto;\n    private int minutos;\n\n    Paso(String\
+      \ texto, int minutos) {\n        this.texto = texto;\n        this.minutos = minutos;\n    }\n\n\
+      \    Paso(Paso otro) {\n        this(otro.texto, otro.minutos);\n    }\n\n    int getMinutos() {\n\
+      \        return minutos;\n    }\n\n    void setMinutos(int minutos) {\n        if (minutos > 0)\
+      \ {\n            this.minutos = minutos;\n        }\n    }\n}\n\n// Receta.java\nclass Receta {\n\
+      \    private Paso[] pasos = new Paso[10];\n    private int numPasos;\n\n    public Receta() {\n\
+      \    }\n\n    public void anadirPaso(String texto, int minutos) {\n        if (numPasos < pasos.length)\
+      \ {\n            pasos[numPasos] = new Paso(texto, minutos);\n            numPasos++;\n        }\n\
+      \    }\n\n    public void cambiarMinutos(int i, int minutos) {\n        if (i >= 0 && i < numPasos)\
+      \ {\n            pasos[i].setMinutos(minutos);\n        }\n    }\n\n    public int minutos() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numPasos; i++) {\n            total += pasos[i].getMinutos();\n\
+      \        }\n        return total;\n    }\n}\n\n// Principal.java\npublic class Principal {\n   \
+      \ public static void main(String[] args) {\n        Receta r = new Receta();\n        r.anadirPaso(\"\
+      Cortar\", 10);\n        r.anadirPaso(\"Hervir\", 15);\n        r.cambiarMinutos(0, -3);\n      \
+      \  System.out.println(r.minutos());\n    }\n}\n"
+    en: "// Step.java\nclass Step {\n    private String text;\n    private int minutes;\n\n    Step(String\
+      \ text, int minutes) {\n        this.text = text;\n        this.minutes = minutes;\n    }\n\n  \
+      \  Step(Step other) {\n        this(other.text, other.minutes);\n    }\n\n    int getMinutes() {\n\
+      \        return minutes;\n    }\n\n    void setMinutes(int minutes) {\n        if (minutes > 0)\
+      \ {\n            this.minutes = minutes;\n        }\n    }\n}\n\n// Recipe.java\nclass Recipe {\n\
+      \    private Step[] steps = new Step[10];\n    private int numSteps;\n\n    public Recipe() {\n\
+      \    }\n\n    public void addStep(String text, int minutes) {\n        if (numSteps < steps.length)\
+      \ {\n            steps[numSteps] = new Step(text, minutes);\n            numSteps++;\n        }\n\
+      \    }\n\n    public void changeMinutes(int i, int minutes) {\n        if (i >= 0 && i < numSteps)\
+      \ {\n            steps[i].setMinutes(minutes);\n        }\n    }\n\n    public int minutes() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numSteps; i++) {\n            total += steps[i].getMinutes();\n\
+      \        }\n        return total;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Recipe r = new Recipe();\n        r.addStep(\"Chop\", 10);\n\
+      \        r.addStep(\"Boil\", 15);\n        r.changeMinutes(0, -3);\n        System.out.println(r.minutes());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '25'
+  en:
+  - '25'
+pistas:
+- es: ¿Qué hace `setMinutos` con un número negativo?
+  en: What does `setMinutes` do with a negative number?
+explicacion:
+  es: 'La receta pasa el cambio al paso, y `setMinutos` no acepta minutos negativos. El paso sigue con
+    10: 10 + 15 = 25.'
+  en: 'The recipe passes the change to the step, and `setMinutes` does not accept negative minutes. The
+    step stays at 10: 10 + 15 = 25.'

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Verdadero o falso? Guardar en el curso un vector de alumnos y otro de notas, con cada nota en la
+    misma posición que su alumno, es tan buena idea como una clase `Matricula`.
+  en: True or false? Storing in the course one array of students and another of marks, with each mark
+    at the same position as its student, is as good an idea as an `Enrolment` class.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa si se quita un alumno y se olvida mover su nota?
+  en: What happens if a student is removed and their mark is not moved?
+explicacion:
+  es: Con dos vectores paralelos hay que mantener las dos posiciones a la vez, y un descuido descoloca
+    las notas. La clase asociativa guarda juntos al alumno y su nota, en un solo objeto.
+  en: With two parallel arrays both positions must be kept in step, and one slip misplaces the marks.
+    The association class keeps the student and their mark together, in a single object.

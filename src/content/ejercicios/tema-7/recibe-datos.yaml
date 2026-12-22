@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+enunciado:
+  es: ¿Por qué `anadirPaso` recibe un texto y unos minutos, y no un `Paso` ya creado?
+  en: Why does `addStep` receive a text and some minutes, and not an already created `Step`?
+opciones:
+- texto:
+    es: Para ahorrar memoria
+    en: To save memory
+  porque:
+    es: Se crea el mismo objeto.
+    en: The same object is created.
+- texto:
+    es: Para que nadie de fuera guarde una referencia al paso
+    en: So that nobody outside keeps a reference to the step
+  correcta: true
+  porque:
+    es: Así el paso es solo de la receta.
+    en: That way the step belongs only to the recipe.
+- texto:
+    es: Porque un método no puede recibir objetos como parámetro
+    en: Because a method cannot receive objects as a parameter
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque `Paso` no tiene constructor
+    en: Because `Step` has no constructor
+  porque:
+    es: Lo tiene.
+    en: It has one.
+pistas:
+- es: Si te dieran el paso hecho, ¿quién más podría cambiarlo?
+  en: If you were given the step ready-made, who else could change it?
+explicacion:
+  es: En una composición el todo crea sus partes. Si recibiera un paso hecho, quien lo creó conservaría
+    una referencia y podría cambiarlo, o añadirlo también a otra receta.
+  en: In a composition the whole creates its parts. If it received a ready-made step, whoever created
+    it would keep a reference and could change it, or add it to another recipe too.

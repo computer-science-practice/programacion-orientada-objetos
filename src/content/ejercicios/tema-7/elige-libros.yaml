@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-relacion
+- agregacion
+enunciado:
+  es: Una asignatura y sus libros recomendados, que otras asignaturas también recomiendan. ¿Qué relación
+    es?
+  en: A subject and its recommended books, which other subjects also recommend. What relationship is it?
+opciones:
+- texto:
+    es: Una clase asociativa sin atributos
+    en: An association class with no attributes
+  porque:
+    es: Sin datos de la pareja no hace falta.
+    en: Without data of the pair it is not needed.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  porque:
+    es: La asignatura guarda sus libros.
+    en: The subject stores its books.
+- texto:
+    es: Una agregación, o una asociación sin más
+    en: An aggregation, or a plain association
+  correcta: true
+  porque:
+    es: Los libros se comparten y existen por su cuenta.
+    en: The books are shared and exist on their own.
+- texto:
+    es: Una composición
+    en: A composition
+  porque:
+    es: Un libro está en varias asignaturas.
+    en: A book is in several subjects.
+pistas:
+- es: ¿Se comparten los libros?
+  en: Are the books shared?
+explicacion:
+  es: 'Los libros existen por su cuenta y están en varias asignaturas: agregación. Como el rombo vacío
+    no cambia el código, una asociación también sería correcta.'
+  en: 'The books exist on their own and are in several subjects: aggregation. Since the empty diamond
+    does not change the code, an association would also be correct.'

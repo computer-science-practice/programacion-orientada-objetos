@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+- encapsulacion
+enunciado:
+  es: Una receta añade `public Paso getPaso(int i) { return pasos[i]; }`. ¿Qué problema tiene?
+  en: A recipe adds `public Step getStep(int i) { return steps[i]; }`. What problem does it have?
+opciones:
+- texto:
+    es: Entrega una parte que se puede cambiar desde fuera
+    en: It hands out a part that can be changed from outside
+  correcta: true
+  porque:
+    es: Rompe la composición.
+    en: It breaks the composition.
+- texto:
+    es: Que devuelve una copia y el cambio se pierde
+    en: That it returns a copy and the change is lost
+  porque:
+    es: Devuelve la referencia, no una copia.
+    en: It returns the reference, not a copy.
+- texto:
+    es: 'Ninguno: los consultores siempre son correctos'
+    en: 'None: getters are always correct'
+  porque:
+    es: Este devuelve una parte que cambia.
+    en: This one returns a part that changes.
+- texto:
+    es: No compila, porque `pasos` es privado
+    en: It does not compile, because `steps` is private
+  porque:
+    es: Dentro de la clase se puede usar.
+    en: It can be used inside the class.
+pistas:
+- es: ¿Qué recibe quien llama a `getPaso`?
+  en: What does whoever calls `getStep` receive?
+explicacion:
+  es: 'El todo no debe entregar sus partes: quien reciba la referencia podría cambiar el paso o guardarlo
+    en otro sitio. Es mejor ofrecer métodos como `cambiarMinutos`.'
+  en: 'The whole should not hand out its parts: whoever receives the reference could change the step or
+    store it elsewhere. It is better to offer methods such as `changeMinutes`.'

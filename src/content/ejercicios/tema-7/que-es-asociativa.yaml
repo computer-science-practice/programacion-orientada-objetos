@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Qué es una clase asociativa?
+  en: What is an association class?
+opciones:
+- texto:
+    es: Una clase con una asociación consigo misma
+    en: A class with an association with itself
+  porque:
+    es: Eso es una asociación reflexiva.
+    en: That is a reflexive association.
+- texto:
+    es: Una clase que solo tiene métodos `static`
+    en: A class with only `static` methods
+  porque:
+    es: Esa sería una clase de utilidades.
+    en: That would be a utility class.
+- texto:
+    es: Una asociación con datos propios de la pareja
+    en: An association with data of its own, of the pair
+  correcta: true
+  porque:
+    es: Como la nota de un alumno en un curso.
+    en: Like a student's mark in a course.
+- texto:
+    es: Una clase que hereda de otras dos
+    en: A class that inherits from two others
+  porque:
+    es: No tiene que ver con la herencia.
+    en: It has nothing to do with inheritance.
+pistas:
+- es: '¿De quién es la nota: del alumno, del curso o de los dos juntos?'
+  en: 'Whose is the mark: the student''s, the course''s or both together?'
+explicacion:
+  es: 'Una clase asociativa es una asociación con atributos: datos que no son de ninguno de los dos extremos,
+    sino de la pareja. Se dibuja como una clase unida a la línea con una línea discontinua.'
+  en: 'An association class is an association with attributes: data that belongs to neither end, but to
+    the pair. It is drawn as a class joined to the line with a dashed line.'

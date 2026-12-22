@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-un-todo
+- composicion
+enunciado:
+  es: ¿Por qué una composición necesita una copia profunda?
+  en: Why does a composition need a deep copy?
+opciones:
+- texto:
+    es: Porque las partes son siempre inmutables
+    en: Because the parts are always immutable
+  porque:
+    es: Si lo fueran, no haría falta copiarlas.
+    en: If they were, there would be no need to copy them.
+- texto:
+    es: Porque así el programa va más rápido
+    en: Because the program runs faster that way
+  porque:
+    es: Copiar todo es más lento.
+    en: Copying everything is slower.
+- texto:
+    es: Porque Java no deja copiar referencias
+    en: Because Java does not allow references to be copied
+  porque:
+    es: Sí deja.
+    en: It does.
+- texto:
+    es: Porque cada parte es de un solo todo
+    en: Because each part belongs to a single whole
+  correcta: true
+  porque:
+    es: Si se compartieran, dejaría de ser una composición.
+    en: If they were shared, it would no longer be a composition.
+pistas:
+- es: ¿Puede una línea estar en dos facturas?
+  en: Can a line be in two invoices?
+explicacion:
+  es: En una composición cada parte pertenece a un solo todo. Una copia superficial pondría la misma parte
+    en dos todos, y cambiarla en uno la cambiaría en el otro.
+  en: In a composition each part belongs to a single whole. A shallow copy would put the same part in
+    two wholes, and changing it in one would change it in the other.

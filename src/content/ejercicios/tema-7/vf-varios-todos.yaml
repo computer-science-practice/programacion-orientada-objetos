@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agregacion
+enunciado:
+  es: ¿Verdadero o falso? En una agregación, una misma parte puede estar en varios todos a la vez.
+  en: True or false? In an aggregation, the same part can be in several wholes at once.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en una canción en dos listas.
+  en: Think of a song in two playlists.
+explicacion:
+  es: 'Las partes de una agregación existen por su cuenta y se pueden compartir: varios todos guardan
+    referencias a la misma parte.'
+  en: 'The parts of an aggregation exist on their own and can be shared: several wholes store references
+    to the same part.'

@@ -21,3 +21,4 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 ## Relaciones entre objetos
 
 6. [Asociaciones](tema-6/) · [examen](tema-6/examen/)
+7. [Agregación, composición y clases asociativas](tema-7/) · [examen](tema-7/examen/)

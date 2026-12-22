@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-un-todo
+- objeto-inmutable
+enunciado:
+  es: Si los pasos de una receta fueran inmutables, ¿cómo podría ser su constructor de copia?
+  en: If a recipe's steps were immutable, what could its copy constructor be like?
+opciones:
+- texto:
+    es: Un vector nuevo que apunte a los mismos pasos
+    en: A new array pointing to the same steps
+  correcta: true
+  porque:
+    es: Nadie puede cambiarlos, así que se comparten.
+    en: Nobody can change them, so they are shared.
+- texto:
+    es: No se puede copiar una receta con partes inmutables
+    en: A recipe with immutable parts cannot be copied
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: Hay que copiar cada paso igualmente
+    en: Each step must be copied all the same
+  porque:
+    es: Funcionaría, pero no hace falta.
+    en: It would work, but it is not needed.
+- texto:
+    es: '`pasos = otra.pasos;`'
+    en: '`steps = other.steps;`'
+  porque:
+    es: El vector sí cambia al añadir pasos.
+    en: The array does change when adding steps.
+pistas:
+- es: '¿Qué puede cambiar: las partes o el vector?'
+  en: 'What can change: the parts or the array?'
+explicacion:
+  es: Las partes inmutables se pueden compartir sin peligro, pero el vector nunca, porque cambia al añadir
+    pasos. Basta con un vector nuevo con las mismas referencias.
+  en: Immutable parts can be shared safely, but never the array, because it changes when steps are added.
+    A new array with the same references is enough.

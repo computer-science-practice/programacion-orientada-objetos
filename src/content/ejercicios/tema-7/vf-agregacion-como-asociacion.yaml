@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agregacion
+enunciado:
+  es: ¿Verdadero o falso? En Java, una agregación se programa igual que una asociación.
+  en: True or false? In Java, an aggregation is programmed the same way as an association.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿De dónde le llegan las partes al todo?
+  en: Where do the parts come from?
+explicacion:
+  es: El todo guarda referencias a partes que le llegan de fuera, como en cualquier asociación. El rombo
+    vacío cuenta algo del problema más que del código.
+  en: The whole stores references to parts that come from outside, as in any association. The empty diamond
+    says something about the problem rather than the code.

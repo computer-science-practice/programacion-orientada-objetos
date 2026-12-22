@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- agregacion
+- recolector-de-basura
+enunciado:
+  es: En `Menu m = new Menu(); Plato p = new Plato("Sopa", 5); m.anadir(p); m = null;`, ¿qué puede liberar
+    después el recolector de basura?
+  en: In `Menu m = new Menu(); Dish d = new Dish("Soup", 5); m.add(d); m = null;`, what can the garbage
+    collector free afterwards?
+opciones:
+- texto:
+    es: Nada, porque el menú tiene un plato
+    en: Nothing, because the menu has a dish
+  porque:
+    es: Nadie apunta ya al menú.
+    en: Nothing points to the menu any more.
+- texto:
+    es: El menú y su vector, pero no el plato
+    en: The menu and its array, but not the dish
+  correcta: true
+  porque:
+    es: La variable `p` sigue apuntando al plato.
+    en: The variable `p` still points to the dish.
+- texto:
+    es: Solo el plato
+    en: Only the dish
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: El menú, su vector y el plato
+    en: The menu, its array and the dish
+  porque:
+    es: El plato sigue apuntado desde fuera.
+    en: The dish is still pointed to from outside.
+pistas:
+- es: ¿Quién apunta a cada objeto después de `m = null`?
+  en: Who points to each object after `m = null`?
+explicacion:
+  es: 'Nadie apunta ya al menú, así que se puede liberar con su vector. El plato es una parte de una agregación:
+    existe por su cuenta, y `p` lo sigue apuntando.'
+  en: 'Nothing points to the menu any more, so it can be freed with its array. The dish is a part of an
+    aggregation: it exists on its own, and `d` still points to it.'

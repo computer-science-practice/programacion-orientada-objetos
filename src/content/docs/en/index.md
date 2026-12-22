@@ -46,7 +46,7 @@ order.
 ### Relationships between objects
 
 6. [Associations](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
-7. [Aggregation, composition and association classes](temario/tema-7/) · [summary](resumen/tema-7/)
+7. [Aggregation, composition and association classes](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 8. [Collections and generics](temario/tema-8/) · [summary](resumen/tema-8/)
 
 ### Inheritance

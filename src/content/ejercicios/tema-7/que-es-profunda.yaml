@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copiar-un-todo
+- composicion
+enunciado:
+  es: ¿Qué es una copia profunda de un todo?
+  en: What is a deep copy of a whole?
+opciones:
+- texto:
+    es: Una copia que comparte las partes pero no el vector
+    en: A copy that shares the parts but not the array
+  porque:
+    es: Las partes seguirían compartidas.
+    en: The parts would still be shared.
+- texto:
+    es: Una copia guardada en un atributo `static`
+    en: A copy stored in a `static` attribute
+  porque:
+    es: No tiene que ver con `static`.
+    en: It has nothing to do with `static`.
+- texto:
+    es: Una copia con partes nuevas, copiadas una a una
+    en: A copy with new parts, copied one by one
+  correcta: true
+  porque:
+    es: No comparte nada que pueda cambiar.
+    en: It shares nothing that can change.
+- texto:
+    es: Una copia que también copia las clases
+    en: A copy that also copies the classes
+  porque:
+    es: Se copian objetos, no clases.
+    en: Objects are copied, not classes.
+pistas:
+- es: ¿Qué tiene que tener nuevo el todo copiado?
+  en: What must the copied whole have that is new?
+explicacion:
+  es: En una copia profunda el todo nuevo tiene su vector y sus partes nuevas, copiadas una a una. Es
+    lo que necesita una composición.
+  en: In a deep copy the new whole has its own array and new parts, copied one by one. It is what a composition
+    needs.

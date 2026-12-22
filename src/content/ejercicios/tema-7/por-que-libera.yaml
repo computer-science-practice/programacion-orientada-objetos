@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion
+- agregacion
+- recolector-de-basura
+enunciado:
+  es: ¿Por qué el recolector puede liberar las partes de una composición junto con el todo, pero no siempre
+    las de una agregación?
+  en: Why can the collector free the parts of a composition along with the whole, but not always those
+    of an aggregation?
+opciones:
+- texto:
+    es: Porque las partes de una agregación son `static`
+    en: Because the parts of an aggregation are `static`
+  porque:
+    es: No tiene que ver con `static`.
+    en: It has nothing to do with `static`.
+- texto:
+    es: Porque el rombo vacío le dice al recolector que no las borre
+    en: Because the empty diamond tells the collector not to delete them
+  porque:
+    es: El recolector no lee diagramas.
+    en: The collector does not read diagrams.
+- texto:
+    es: Porque las partes de una composición se liberan a mano
+    en: Because the parts of a composition are freed by hand
+  porque:
+    es: En Java no se libera a mano.
+    en: In Java nothing is freed by hand.
+- texto:
+    es: Porque en una composición solo el todo apunta a sus partes
+    en: Because in a composition only the whole points to its parts
+  correcta: true
+  porque:
+    es: En una agregación, otros pueden apuntarlas.
+    en: In an aggregation, others may point to them.
+pistas:
+- es: El recolector libera lo que nadie apunta.
+  en: The collector frees what nothing points to.
+explicacion:
+  es: El recolector libera lo que ya no se puede alcanzar. En una composición el todo crea sus partes
+    y no las entrega, así que solo él las apunta. En una agregación las partes llegan de fuera y suelen
+    seguir apuntadas desde otros sitios.
+  en: The collector frees what can no longer be reached. In a composition the whole creates its parts
+    and does not hand them out, so only it points to them. In an aggregation the parts come from outside
+    and are usually still pointed to from elsewhere.

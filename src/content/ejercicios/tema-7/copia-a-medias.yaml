@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-un-todo
+- composicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Paso.java\nclass Paso {\n    private String texto;\n    private int minutos;\n\n    Paso(String\
+      \ texto, int minutos) {\n        this.texto = texto;\n        this.minutos = minutos;\n    }\n\n\
+      \    int getMinutos() {\n        return minutos;\n    }\n\n    void setMinutos(int minutos) {\n\
+      \        this.minutos = minutos;\n    }\n}\n\n// Receta.java\nclass Receta {\n    private Paso[]\
+      \ pasos = new Paso[10];\n    private int numPasos;\n\n    public Receta() {\n    }\n\n    public\
+      \ Receta(Receta otra) {\n        for (int i = 0; i < otra.numPasos; i++) {\n            pasos[i]\
+      \ = otra.pasos[i];\n        }\n        numPasos = otra.numPasos;\n    }\n\n    public void anadirPaso(String\
+      \ texto, int minutos) {\n        pasos[numPasos] = new Paso(texto, minutos);\n        numPasos++;\n\
+      \    }\n\n    public void cambiarMinutos(int i, int minutos) {\n        pasos[i].setMinutos(minutos);\n\
+      \    }\n\n    public int minutos() {\n        int total = 0;\n        for (int i = 0; i < numPasos;\
+      \ i++) {\n            total += pasos[i].getMinutos();\n        }\n        return total;\n    }\n\
+      }\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args) {\n\
+      \        Receta r = new Receta();\n        r.anadirPaso(\"Cortar\", 10);\n        r.anadirPaso(\"\
+      Hervir\", 15);\n        Receta copia = new Receta(r);\n        copia.cambiarMinutos(1, 25);\n  \
+      \      System.out.println(r.minutos() + \" \" + copia.minutos());\n    }\n}\n"
+    en: "// Step.java\nclass Step {\n    private String text;\n    private int minutes;\n\n    Step(String\
+      \ text, int minutes) {\n        this.text = text;\n        this.minutes = minutes;\n    }\n\n  \
+      \  int getMinutes() {\n        return minutes;\n    }\n\n    void setMinutes(int minutes) {\n  \
+      \      this.minutes = minutes;\n    }\n}\n\n// Recipe.java\nclass Recipe {\n    private Step[] steps\
+      \ = new Step[10];\n    private int numSteps;\n\n    public Recipe() {\n    }\n\n    public Recipe(Recipe\
+      \ other) {\n        for (int i = 0; i < other.numSteps; i++) {\n            steps[i] = other.steps[i];\n\
+      \        }\n        numSteps = other.numSteps;\n    }\n\n    public void addStep(String text, int\
+      \ minutes) {\n        steps[numSteps] = new Step(text, minutes);\n        numSteps++;\n    }\n\n\
+      \    public void changeMinutes(int i, int minutes) {\n        steps[i].setMinutes(minutes);\n  \
+      \  }\n\n    public int minutes() {\n        int total = 0;\n        for (int i = 0; i < numSteps;\
+      \ i++) {\n            total += steps[i].getMinutes();\n        }\n        return total;\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Recipe\
+      \ r = new Recipe();\n        r.addStep(\"Chop\", 10);\n        r.addStep(\"Boil\", 15);\n      \
+      \  Recipe copy = new Recipe(r);\n        copy.changeMinutes(1, 25);\n        System.out.println(r.minutes()\
+      \ + \" \" + copy.minutes());\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: 'Compila: el fallo es de diseño.'
+    en: 'It compiles: the flaw is in the design.'
+- texto:
+    es: Escribe `25 35`
+    en: Prints `25 35`
+  porque:
+    es: Haría falta copiar cada paso con `new`.
+    en: Each step would need copying with `new`.
+- texto:
+    es: Escribe `35 35`
+    en: Prints `35 35`
+  correcta: true
+  porque:
+    es: El vector es nuevo, pero los pasos son los mismos.
+    en: The array is new, but the steps are the same.
+- texto:
+    es: Escribe `25 25`
+    en: Prints `25 25`
+  porque:
+    es: El cambio sí se hace.
+    en: The change does happen.
+pistas:
+- es: '¿Qué se copia en el bucle: los pasos o las referencias?'
+  en: 'What is copied in the loop: the steps or the references?'
+explicacion:
+  es: 'El vector es nuevo, pero cada posición apunta al mismo paso que en el original. Cambiar un paso
+    de la copia lo cambia en las dos. Para una composición hay que crear cada paso de nuevo: `new Paso(otra.pasos[i])`.'
+  en: 'The array is new, but each position points to the same step as in the original. Changing a step
+    of the copy changes it in both. For a composition each step must be created anew: `new Step(other.steps[i])`.'

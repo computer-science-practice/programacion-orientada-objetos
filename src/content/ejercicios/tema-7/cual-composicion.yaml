@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+- elegir-la-relacion
+enunciado:
+  es: ¿Cuál de estas relaciones es una composición?
+  en: Which of these relationships is a composition?
+opciones:
+- texto:
+    es: Una lista de reproducción y sus canciones
+    en: A playlist and its songs
+  porque:
+    es: Las canciones están en varias listas.
+    en: The songs are in several playlists.
+- texto:
+    es: Un equipo y sus jugadores, que pueden cambiar de equipo
+    en: A team and its players, who can change team
+  porque:
+    es: Los jugadores existen por su cuenta.
+    en: The players exist on their own.
+- texto:
+    es: Una biblioteca y sus socios
+    en: A library and its members
+  porque:
+    es: No es un todo y sus partes.
+    en: It is not a whole and its parts.
+- texto:
+    es: Un tablero de ajedrez y sus 64 casillas
+    en: A chessboard and its 64 squares
+  correcta: true
+  porque:
+    es: Una casilla no tiene sentido sin su tablero.
+    en: A square makes no sense without its board.
+pistas:
+- es: ¿Qué parte deja de tener sentido sin su todo?
+  en: Which part stops making sense without its whole?
+explicacion:
+  es: 'Las casillas solo existen dentro de su tablero, pertenecen a uno solo y desaparecen con él: es
+    una composición.'
+  en: 'The squares only exist inside their board, belong to only one and disappear with it: it is a composition.'

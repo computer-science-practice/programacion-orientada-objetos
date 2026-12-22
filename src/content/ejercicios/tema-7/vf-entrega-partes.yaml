@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+enunciado:
+  es: ¿Verdadero o falso? En una composición, el todo debería tener un método público que devuelva cada
+    parte para que los demás la cambien.
+  en: True or false? In a composition, the whole should have a public method that returns each part so
+    that others can change it.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién puede tocar las partes?
+  en: Who can touch the parts?
+explicacion:
+  es: 'El todo no entrega sus partes: ofrece métodos que hacen el cambio él mismo, como `cambiarUnidades`.
+    Si las entregara, alguien de fuera podría cambiarlas sin que el todo se enterase.'
+  en: 'The whole does not hand out its parts: it offers methods that make the change itself, such as `changeUnits`.
+    If it handed them out, someone outside could change them without the whole knowing.'

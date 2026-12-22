@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase-asociativa
+- asociacion-bidireccional
+enunciado:
+  es: En el curso, las matrículas solo se navegan desde el curso. ¿Qué haría falta para saber los cursos
+    de un alumno?
+  en: In the course, the enrolments are only navigated from the course. What would be needed to know a
+    student's courses?
+opciones:
+- texto:
+    es: Un atributo `Curso curso` en el alumno
+    en: A `Course course` attribute in the student
+  porque:
+    es: Un alumno puede estar en varios cursos.
+    en: A student can be in several courses.
+- texto:
+    es: Que la matrícula guarde el curso y el alumno, sus matrículas
+    en: That the enrolment stores the course, and the student its enrolments
+  correcta: true
+  porque:
+    es: Con los cuidados de cualquier asociación en los dos sentidos.
+    en: With the care of any two-way association.
+- texto:
+    es: Hacer que `Matricula` sea `static`
+    en: Making `Enrolment` `static`
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: 'Nada: ya se puede, porque la matrícula apunta al alumno'
+    en: 'Nothing: it is already possible, because the enrolment points to the student'
+  porque:
+    es: Desde el alumno no se llega a la matrícula.
+    en: From the student you cannot reach the enrolment.
+pistas:
+- es: ¿Qué atributo le falta al alumno?
+  en: What attribute is the student missing?
+explicacion:
+  es: Para navegar desde el alumno, cada matrícula guarda también su curso y el alumno tiene su vector
+    de matrículas. Es una asociación en los dos sentidos, que hay que mantener de acuerdo.
+  en: To navigate from the student, each enrolment also stores its course and the student has its array
+    of enrolments. It is a two-way association, which must be kept in agreement.

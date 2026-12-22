@@ -1,0 +1,32 @@
+tipo: test
+dificultad: alta
+conceptos:
+- agregacion
+- elegir-la-relacion
+enunciado:
+  es: ¿Verdadero o falso? El rombo lleno de una composición cambia cómo se programa en Java, pero el rombo
+    vacío de una agregación no.
+  en: True or false? The filled diamond of a composition changes how it is programmed in Java, but the
+    empty diamond of an aggregation does not.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué hace distinto el código de una composición?
+  en: What makes the code of a composition different?
+explicacion:
+  es: 'Una agregación se programa igual que una asociación. Una composición sí cambia el código: el todo
+    crea sus partes, no las entrega y las copia al copiarse.'
+  en: 'An aggregation is programmed like an association. A composition does change the code: the whole
+    creates its parts, does not hand them out and copies them when copied.'

@@ -1,0 +1,66 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Paso.java\nclass Paso {\n    private int minutos;\n\n    Paso(int minutos) {\n        this.minutos\
+      \ = minutos;\n    }\n\n    int getMinutos() {\n        return minutos;\n    }\n\n    void setMinutos(int\
+      \ minutos) {\n        this.minutos = minutos;\n    }\n}\n\n// Receta.java\nclass Receta {\n    private\
+      \ Paso[] pasos = new Paso[10];\n    private int numPasos;\n\n    public void anadirPaso(int minutos)\
+      \ {\n        pasos[numPasos] = new Paso(minutos);\n        numPasos++;\n    }\n\n    public Paso\
+      \ getPaso(int i) {\n        return pasos[i];\n    }\n\n    public int minutos() {\n        int total\
+      \ = 0;\n        for (int i = 0; i < numPasos; i++) {\n            total += pasos[i].getMinutos();\n\
+      \        }\n        return total;\n    }\n}\n\n// Principal.java\npublic class Principal {\n   \
+      \ public static void main(String[] args) {\n        Receta r = new Receta();\n        r.anadirPaso(10);\n\
+      \        r.anadirPaso(15);\n        Paso p = r.getPaso(0);\n        p.setMinutos(84);\n        System.out.println(r.minutos());\n\
+      \    }\n}\n"
+    en: "// Step.java\nclass Step {\n    private int minutes;\n\n    Step(int minutes) {\n        this.minutes\
+      \ = minutes;\n    }\n\n    int getMinutes() {\n        return minutes;\n    }\n\n    void setMinutes(int\
+      \ minutes) {\n        this.minutes = minutes;\n    }\n}\n\n// Recipe.java\nclass Recipe {\n    private\
+      \ Step[] steps = new Step[10];\n    private int numSteps;\n\n    public void addStep(int minutes)\
+      \ {\n        steps[numSteps] = new Step(minutes);\n        numSteps++;\n    }\n\n    public Step\
+      \ getStep(int i) {\n        return steps[i];\n    }\n\n    public int minutes() {\n        int total\
+      \ = 0;\n        for (int i = 0; i < numSteps; i++) {\n            total += steps[i].getMinutes();\n\
+      \        }\n        return total;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Recipe r = new Recipe();\n        r.addStep(10);\n       \
+      \ r.addStep(15);\n        Step s = r.getStep(0);\n        s.setMinutes(84);\n        System.out.println(r.minutes());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `25`
+    en: Prints `25`
+  porque:
+    es: '`p` no es una copia: es el paso de la receta.'
+    en: '`s` is not a copy: it is the recipe''s step.'
+- texto:
+    es: No compila, porque `minutos` es `private`
+    en: It does not compile, because `minutes` is `private`
+  porque:
+    es: Se cambia con `setMinutos`.
+    en: It is changed with `setMinutes`.
+- texto:
+    es: Escribe `84`
+    en: Prints `84`
+  porque:
+    es: La receta suma los dos pasos.
+    en: The recipe adds both steps.
+- texto:
+    es: Escribe `99`
+    en: Prints `99`
+  correcta: true
+  porque:
+    es: '`getPaso` entrega la parte, y desde fuera se cambia.'
+    en: '`getStep` hands out the part, and it is changed from outside.'
+pistas:
+- es: ¿Qué devuelve `getPaso`?
+  en: What does `getStep` return?
+explicacion:
+  es: '`getPaso` devuelve la referencia al paso, y quien la recibe lo cambia sin pasar por la receta:
+    84 + 15 = 99. Por eso, en una composición, el todo no entrega sus partes.'
+  en: '`getStep` returns the reference to the step, and whoever receives it changes it without going through
+    the recipe: 84 + 15 = 99. That is why, in a composition, the whole does not hand out its parts.'

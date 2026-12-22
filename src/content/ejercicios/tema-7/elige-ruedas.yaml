@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-la-relacion
+- agregacion
+enunciado:
+  es: Un coche y sus ruedas, que el taller puede quitar y montar en otro coche. ¿Qué relación es?
+  en: A car and its wheels, which the garage can remove and fit on another car. What relationship is it?
+opciones:
+- texto:
+    es: Una clase asociativa
+    en: An association class
+  porque:
+    es: No hay datos propios de la pareja.
+    en: There is no data of the pair.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  porque:
+    es: El coche guarda sus ruedas.
+    en: The car stores its wheels.
+- texto:
+    es: Una agregación
+    en: An aggregation
+  correcta: true
+  porque:
+    es: Las ruedas existen por su cuenta y cambian de coche.
+    en: The wheels exist on their own and change car.
+- texto:
+    es: Una composición
+    en: A composition
+  porque:
+    es: Las ruedas no desaparecen con el coche.
+    en: The wheels do not disappear with the car.
+pistas:
+- es: ¿Puede una rueda seguir existiendo sin su coche?
+  en: Can a wheel keep existing without its car?
+explicacion:
+  es: 'Es un todo con sus partes, y las partes existen por su cuenta y pueden pasar a otro todo: agregación.'
+  en: 'It is a whole with its parts, and the parts exist on their own and can move to another whole: aggregation.'

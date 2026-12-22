@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-la-relacion
+- clase-asociativa
+enunciado:
+  es: Un médico atiende a muchos pacientes y un paciente va a varios médicos; hay que guardar el motivo
+    de la primera visita de cada paciente a cada médico. ¿Qué hace falta?
+  en: A doctor sees many patients and a patient sees several doctors; the reason for each patient's first
+    visit to each doctor must be stored. What is needed?
+opciones:
+- texto:
+    es: Un atributo `motivo` en el médico
+    en: A `reason` attribute in the doctor
+  porque:
+    es: Tendría un solo motivo para todos sus pacientes.
+    en: They would have a single reason for all their patients.
+- texto:
+    es: Una clase asociativa con el motivo
+    en: An association class with the reason
+  correcta: true
+  porque:
+    es: El motivo es de la pareja médico y paciente.
+    en: The reason belongs to the doctor and patient pair.
+- texto:
+    es: Una composición de médico y pacientes
+    en: A composition of doctor and patients
+  porque:
+    es: Un paciente no es parte de un médico.
+    en: A patient is not part of a doctor.
+- texto:
+    es: Un atributo `motivo` en el paciente
+    en: A `reason` attribute in the patient
+  porque:
+    es: Tendría un solo motivo para todos sus médicos.
+    en: They would have a single reason for all their doctors.
+pistas:
+- es: ¿De quién es el motivo?
+  en: Whose is the reason?
+explicacion:
+  es: 'La relación tiene datos propios, que no son de ninguno de los dos extremos: es una clase asociativa,
+    que en Java es una clase más.'
+  en: 'The relationship has its own data, belonging to neither end: it is an association class, which
+    in Java is one more class.'

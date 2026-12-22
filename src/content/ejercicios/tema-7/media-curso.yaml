@@ -1,0 +1,53 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno {\n    private String nombre;\n\n    public Alumno(String nombre)\
+      \ {\n        this.nombre = nombre;\n    }\n\n    public String getNombre() {\n        return nombre;\n\
+      \    }\n}\n\n// Matricula.java\nclass Matricula {\n    private Alumno alumno;\n    private double\
+      \ nota;\n\n    Matricula(Alumno alumno, double nota) {\n        this.alumno = alumno;\n        this.nota\
+      \ = nota;\n    }\n\n    public Alumno getAlumno() {\n        return alumno;\n    }\n\n    public\
+      \ double getNota() {\n        return nota;\n    }\n}\n\n// Curso.java\nclass Curso {\n    private\
+      \ Matricula[] matriculas = new Matricula[30];\n    private int numMatriculas;\n\n    public void\
+      \ matricular(Alumno a, double nota) {\n        if (numMatriculas < matriculas.length) {\n      \
+      \      matriculas[numMatriculas] = new Matricula(a, nota);\n            numMatriculas++;\n     \
+      \   }\n    }\n\n    public int getNumMatriculas() {\n        return numMatriculas;\n    }\n\n  \
+      \  public Matricula getMatricula(int i) {\n        return matriculas[i];\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Curso fisica = new\
+      \ Curso();\n        fisica.matricular(new Alumno(\"Ana\"), 6);\n        fisica.matricular(new Alumno(\"\
+      Luis\"), 8);\n        fisica.matricular(new Alumno(\"Eva\"), 7);\n        double suma = 0;\n   \
+      \     for (int i = 0; i < fisica.getNumMatriculas(); i++) {\n            suma += fisica.getMatricula(i).getNota();\n\
+      \        }\n        System.out.println(suma / fisica.getNumMatriculas());\n    }\n}\n"
+    en: "// Student.java\nclass Student {\n    private String name;\n\n    public Student(String name)\
+      \ {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n \
+      \   }\n}\n\n// Enrolment.java\nclass Enrolment {\n    private Student student;\n    private double\
+      \ mark;\n\n    Enrolment(Student student, double mark) {\n        this.student = student;\n    \
+      \    this.mark = mark;\n    }\n\n    public Student getStudent() {\n        return student;\n  \
+      \  }\n\n    public double getMark() {\n        return mark;\n    }\n}\n\n// Course.java\nclass Course\
+      \ {\n    private Enrolment[] enrolments = new Enrolment[30];\n    private int numEnrolments;\n\n\
+      \    public void enrol(Student a, double mark) {\n        if (numEnrolments < enrolments.length)\
+      \ {\n            enrolments[numEnrolments] = new Enrolment(a, mark);\n            numEnrolments++;\n\
+      \        }\n    }\n\n    public int getNumEnrolments() {\n        return numEnrolments;\n    }\n\
+      \n    public Enrolment getEnrolment(int i) {\n        return enrolments[i];\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Course physics = new\
+      \ Course();\n        physics.enrol(new Student(\"Ana\"), 6);\n        physics.enrol(new Student(\"\
+      Luis\"), 8);\n        physics.enrol(new Student(\"Eva\"), 7);\n        double sum = 0;\n       \
+      \ for (int i = 0; i < physics.getNumEnrolments(); i++) {\n            sum += physics.getEnrolment(i).getMark();\n\
+      \        }\n        System.out.println(sum / physics.getNumEnrolments());\n    }\n}\n"
+respuestas:
+  es:
+  - '7.0'
+  en:
+  - '7.0'
+pistas:
+- es: Las notas están en las matrículas.
+  en: The marks are in the enrolments.
+explicacion:
+  es: 'Cada nota está en su matrícula. La suma es 21 y hay 3 matrículas: la media es 7.0, un `double`.'
+  en: 'Each mark is in its enrolment. The sum is 21 and there are 3 enrolments: the average is 7.0, a
+    `double`.'

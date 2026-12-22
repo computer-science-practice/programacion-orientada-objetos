@@ -1,0 +1,60 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno {\n    private String nombre;\n\n    public Alumno(String nombre)\
+      \ {\n        this.nombre = nombre;\n    }\n\n    public String getNombre() {\n        return nombre;\n\
+      \    }\n}\n\n// Matricula.java\nclass Matricula {\n    private Alumno alumno;\n    private double\
+      \ nota;\n\n    Matricula(Alumno alumno, double nota) {\n        this.alumno = alumno;\n        this.nota\
+      \ = nota;\n    }\n\n    public Alumno getAlumno() {\n        return alumno;\n    }\n\n    public\
+      \ double getNota() {\n        return nota;\n    }\n}\n\n// Curso.java\nclass Curso {\n    private\
+      \ Matricula[] matriculas = new Matricula[30];\n    private int numMatriculas;\n\n    public void\
+      \ matricular(Alumno a, double nota) {\n        if (numMatriculas < matriculas.length) {\n      \
+      \      matriculas[numMatriculas] = new Matricula(a, nota);\n            numMatriculas++;\n     \
+      \   }\n    }\n\n    public int getNumMatriculas() {\n        return numMatriculas;\n    }\n\n  \
+      \  public Matricula getMatricula(int i) {\n        return matriculas[i];\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Alumno ana = new\
+      \ Alumno(\"Ana\");\n        Alumno leo = new Alumno(\"Leo\");\n        Curso fisica = new Curso();\n\
+      \        Curso historia = new Curso();\n        fisica.matricular(ana, 7);\n        fisica.matricular(leo,\
+      \ 6);\n        historia.matricular(leo, 8);\n        historia.matricular(ana, 5);\n        Curso[]\
+      \ cursos = {fisica, historia};\n        int cuenta = 0;\n        for (Curso c : cursos) {\n    \
+      \        for (int i = 0; i < c.getNumMatriculas(); i++) {\n                if (c.getMatricula(i).getAlumno()\
+      \ == ana) {\n                    cuenta++;\n                }\n            }\n        }\n      \
+      \  System.out.println(cuenta);\n    }\n}\n"
+    en: "// Student.java\nclass Student {\n    private String name;\n\n    public Student(String name)\
+      \ {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n \
+      \   }\n}\n\n// Enrolment.java\nclass Enrolment {\n    private Student student;\n    private double\
+      \ mark;\n\n    Enrolment(Student student, double mark) {\n        this.student = student;\n    \
+      \    this.mark = mark;\n    }\n\n    public Student getStudent() {\n        return student;\n  \
+      \  }\n\n    public double getMark() {\n        return mark;\n    }\n}\n\n// Course.java\nclass Course\
+      \ {\n    private Enrolment[] enrolments = new Enrolment[30];\n    private int numEnrolments;\n\n\
+      \    public void enrol(Student a, double mark) {\n        if (numEnrolments < enrolments.length)\
+      \ {\n            enrolments[numEnrolments] = new Enrolment(a, mark);\n            numEnrolments++;\n\
+      \        }\n    }\n\n    public int getNumEnrolments() {\n        return numEnrolments;\n    }\n\
+      \n    public Enrolment getEnrolment(int i) {\n        return enrolments[i];\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Student ana = new Student(\"\
+      Ana\");\n        Student leo = new Student(\"Leo\");\n        Course physics = new Course();\n \
+      \       Course history = new Course();\n        physics.enrol(ana, 7);\n        physics.enrol(leo,\
+      \ 6);\n        history.enrol(leo, 8);\n        history.enrol(ana, 5);\n        Course[] courses\
+      \ = {physics, history};\n        int count = 0;\n        for (Course c : courses) {\n          \
+      \  for (int i = 0; i < c.getNumEnrolments(); i++) {\n                if (c.getEnrolment(i).getStudent()\
+      \ == ana) {\n                    count++;\n                }\n            }\n        }\n       \
+      \ System.out.println(count);\n    }\n}\n"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: 'Desde Ana no se llega a sus matrículas: hay que recorrer los cursos.'
+  en: 'From Ana you cannot reach her enrolments: you have to go through the courses.'
+explicacion:
+  es: 'Las matrículas solo se navegan desde el curso, así que hay que mirar todas y comparar su alumno
+    con `==`. Ana está en los dos cursos: 2.'
+  en: 'Enrolments are only navigated from the course, so you have to look at all of them and compare their
+    student with `==`. Ana is in both courses: 2.'

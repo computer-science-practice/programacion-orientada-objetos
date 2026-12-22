@@ -1,0 +1,58 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- copiar-un-todo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Paso.java\nclass Paso {\n    private String texto;\n    private int minutos;\n\n    Paso(String\
+      \ texto, int minutos) {\n        this.texto = texto;\n        this.minutos = minutos;\n    }\n\n\
+      \    Paso(Paso otro) {\n        this(otro.texto, otro.minutos);\n    }\n\n    int getMinutos() {\n\
+      \        return minutos;\n    }\n\n    void setMinutos(int minutos) {\n        if (minutos > 0)\
+      \ {\n            this.minutos = minutos;\n        }\n    }\n}\n\n// Receta.java\nclass Receta {\n\
+      \    private Paso[] pasos = new Paso[10];\n    private int numPasos;\n\n    public Receta() {\n\
+      \    }\n\n    public Receta(Receta otra) {\n        for (int i = 0; i < otra.numPasos; i++) {\n\
+      \            pasos[i] = new Paso(otra.pasos[i]);\n        }\n        numPasos = otra.numPasos;\n\
+      \    }\n\n    public void anadirPaso(String texto, int minutos) {\n        if (numPasos < pasos.length)\
+      \ {\n            pasos[numPasos] = new Paso(texto, minutos);\n            numPasos++;\n        }\n\
+      \    }\n\n    public void cambiarMinutos(int i, int minutos) {\n        if (i >= 0 && i < numPasos)\
+      \ {\n            pasos[i].setMinutos(minutos);\n        }\n    }\n\n    public int minutos() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numPasos; i++) {\n            total += pasos[i].getMinutos();\n\
+      \        }\n        return total;\n    }\n}\n\n// Principal.java\npublic class Principal {\n   \
+      \ public static void main(String[] args) {\n        Receta r = new Receta();\n        r.anadirPaso(\"\
+      Cortar\", 10);\n        r.anadirPaso(\"Hervir\", 15);\n        Receta copia = new Receta(r);\n \
+      \       copia.anadirPaso(\"Servir\", 5);\n        r.anadirPaso(\"Hornear\", 30);\n        System.out.println(r.minutos()\
+      \ + \" \" + copia.minutos());\n    }\n}\n"
+    en: "// Step.java\nclass Step {\n    private String text;\n    private int minutes;\n\n    Step(String\
+      \ text, int minutes) {\n        this.text = text;\n        this.minutes = minutes;\n    }\n\n  \
+      \  Step(Step other) {\n        this(other.text, other.minutes);\n    }\n\n    int getMinutes() {\n\
+      \        return minutes;\n    }\n\n    void setMinutes(int minutes) {\n        if (minutes > 0)\
+      \ {\n            this.minutes = minutes;\n        }\n    }\n}\n\n// Recipe.java\nclass Recipe {\n\
+      \    private Step[] steps = new Step[10];\n    private int numSteps;\n\n    public Recipe() {\n\
+      \    }\n\n    public Recipe(Recipe other) {\n        for (int i = 0; i < other.numSteps; i++) {\n\
+      \            steps[i] = new Step(other.steps[i]);\n        }\n        numSteps = other.numSteps;\n\
+      \    }\n\n    public void addStep(String text, int minutes) {\n        if (numSteps < steps.length)\
+      \ {\n            steps[numSteps] = new Step(text, minutes);\n            numSteps++;\n        }\n\
+      \    }\n\n    public void changeMinutes(int i, int minutes) {\n        if (i >= 0 && i < numSteps)\
+      \ {\n            steps[i].setMinutes(minutes);\n        }\n    }\n\n    public int minutes() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numSteps; i++) {\n            total += steps[i].getMinutes();\n\
+      \        }\n        return total;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Recipe r = new Recipe();\n        r.addStep(\"Chop\", 10);\n\
+      \        r.addStep(\"Boil\", 15);\n        Recipe copy = new Recipe(r);\n        copy.addStep(\"\
+      Serve\", 5);\n        r.addStep(\"Bake\", 30);\n        System.out.println(r.minutes() + \" \" +\
+      \ copy.minutes());\n    }\n}\n"
+respuestas:
+  es:
+  - 55 30
+  en:
+  - 55 30
+pistas:
+- es: Con una copia profunda, cada receta tiene su vector.
+  en: With a deep copy, each recipe has its own array.
+explicacion:
+  es: Con la copia profunda cada receta tiene su vector y sus pasos. El original suma 10 + 15 + 30 = 55
+    y la copia 10 + 15 + 5 = 30.
+  en: With the deep copy each recipe has its own array and steps. The original adds 10 + 15 + 30 = 55
+    and the copy 10 + 15 + 5 = 30.

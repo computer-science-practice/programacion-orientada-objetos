@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+enunciado:
+  es: En una composición, ¿quién crea las partes?
+  en: In a composition, who creates the parts?
+opciones:
+- texto:
+    es: 'Nadie: las crea Java al crear el todo'
+    en: 'Nobody: Java creates them when the whole is created'
+  porque:
+    es: Java solo crea el vector vacío.
+    en: Java only creates the empty array.
+- texto:
+    es: Quien usa el todo, antes de pasárselas
+    en: Whoever uses the whole, before passing them
+  porque:
+    es: Así se haría en una agregación.
+    en: That is how it is done in an aggregation.
+- texto:
+    es: Cada parte se crea a sí misma con un método `static`
+    en: Each part creates itself with a `static` method
+  porque:
+    es: No es lo que define la composición.
+    en: It is not what defines composition.
+- texto:
+    es: El propio todo, con los datos que recibe
+    en: The whole itself, with the data it receives
+  correcta: true
+  porque:
+    es: Nadie le pasa una parte ya hecha.
+    en: Nobody passes it a ready-made part.
+pistas:
+- es: ¿Qué recibe un método como `anadirLinea`?
+  en: What does a method like `addLine` receive?
+explicacion:
+  es: 'En una composición el todo crea sus partes: recibe los datos y crea la parte dentro. Así nadie
+    de fuera tiene una referencia a ella.'
+  en: 'In a composition the whole creates its parts: it receives the data and creates the part inside.
+    That way nobody outside has a reference to it.'

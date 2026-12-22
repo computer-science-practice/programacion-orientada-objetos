@@ -1,0 +1,73 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-asociativa
+enunciado:
+  es: ¿Qué clases y atributos hacen falta en Java para este diagrama, si se navega desde la actividad?
+  en: What classes and attributes are needed in Java for this diagram, if navigating from the activity?
+figura:
+  diagrama:
+    entidades:
+      socio:
+        nombre: Socio|Member
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+      actividad:
+        nombre: Actividad|Activity
+        en:
+        - 2
+        - 0
+        atributos:
+        - '- titulo: String|- title: String'
+      inscripcion:
+        nombre: Inscripcion|SignUp
+        en:
+        - 1
+        - 1
+        atributos:
+        - '- dia: String|- day: String'
+    relaciones:
+    - de: socio
+      a: actividad
+      m:
+      - 0..*
+      - 0..*
+      asociativa: inscripcion
+opciones:
+- texto:
+    es: '`Actividad` con un vector de socios y otro de días'
+    en: '`Activity` with an array of members and another of days'
+  porque:
+    es: Dos vectores paralelos que hay que mantener a la vez.
+    en: Two parallel arrays that must be kept in step.
+- texto:
+    es: '`Socio` con un atributo `dia` y `Actividad` con un vector de socios'
+    en: '`Member` with a `day` attribute and `Activity` with an array of members'
+  porque:
+    es: El día es de la pareja, no del socio.
+    en: The day belongs to the pair, not to the member.
+- texto:
+    es: 'Solo `Socio` y `Actividad`: Java no tiene clases asociativas'
+    en: 'Only `Member` and `Activity`: Java has no association classes'
+  porque:
+    es: Por eso pasa a ser una clase normal.
+    en: That is why it becomes an ordinary class.
+- texto:
+    es: '`Inscripcion` con el socio y el día, y `Actividad` con sus inscripciones'
+    en: '`SignUp` with the member and the day, and `Activity` with its sign-ups'
+  correcta: true
+  porque:
+    es: La clase asociativa es una clase más.
+    en: The association class is one more class.
+pistas:
+- es: La clase asociativa apunta a los dos extremos.
+  en: The association class points to both ends.
+explicacion:
+  es: La clase asociativa pasa a ser una clase normal con sus datos (`dia`) y una referencia a cada extremo.
+    Si solo se navega desde la actividad, la actividad guarda sus inscripciones, y cada una guarda al
+    socio.
+  en: The association class becomes an ordinary class with its data (`day`) and a reference to each end.
+    If navigation is only from the activity, the activity stores its sign-ups, and each stores the member.

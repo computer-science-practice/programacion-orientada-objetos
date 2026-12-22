@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-relacion
+- composicion
+enunciado:
+  es: Una carpeta de un programa de notas y sus notas, que solo están en esa carpeta y se borran con ella.
+    ¿Qué relación es, y qué cambia en el código?
+  en: A folder in a notes app and its notes, which are only in that folder and are deleted with it. What
+    relationship is it, and what changes in the code?
+opciones:
+- texto:
+    es: 'Agregación: la carpeta recibe notas creadas fuera'
+    en: 'Aggregation: the folder receives notes created outside'
+  porque:
+    es: Las notas no existen fuera de la carpeta.
+    en: The notes do not exist outside the folder.
+- texto:
+    es: Composición, pero el código es igual que el de una asociación
+    en: Composition, but the code is the same as for an association
+  porque:
+    es: El código cambia.
+    en: The code changes.
+- texto:
+    es: Clase asociativa, porque cada nota tiene un texto
+    en: Association class, because each note has a text
+  porque:
+    es: El texto es de la nota, no de una pareja.
+    en: The text belongs to the note, not to a pair.
+- texto:
+    es: 'Composición: la carpeta crea sus notas, no las entrega y las copia al copiarse'
+    en: 'Composition: the folder creates its notes, does not hand them out, and copies them when copied'
+  correcta: true
+  porque:
+    es: La composición sí cambia el código.
+    en: Composition does change the code.
+pistas:
+- es: ¿Existen las notas sin su carpeta?
+  en: Do the notes exist without their folder?
+explicacion:
+  es: 'Cada nota es de una sola carpeta y desaparece con ella: composición. En Java eso significa que
+    el todo crea sus partes, no las entrega y, al copiarse, las copia una a una.'
+  en: 'Each note belongs to a single folder and disappears with it: composition. In Java that means the
+    whole creates its parts, does not hand them out and, when copied, copies them one by one.'

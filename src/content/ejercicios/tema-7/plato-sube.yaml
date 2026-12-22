@@ -1,0 +1,49 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- agregacion
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Plato.java\nclass Plato {\n    private String nombre;\n    private int precio;\n\n    public\
+      \ Plato(String nombre, int precio) {\n        this.nombre = nombre;\n        this.precio = precio;\n\
+      \    }\n\n    public int getPrecio() {\n        return precio;\n    }\n\n    public void setPrecio(int\
+      \ precio) {\n        this.precio = precio;\n    }\n}\n\n// Menu.java\nclass Menu {\n    private\
+      \ Plato[] platos = new Plato[5];\n    private int numPlatos;\n\n    public void anadir(Plato p)\
+      \ {\n        if (numPlatos < platos.length) {\n            platos[numPlatos] = p;\n            numPlatos++;\n\
+      \        }\n    }\n\n    public int total() {\n        int suma = 0;\n        for (int i = 0; i\
+      \ < numPlatos; i++) {\n            suma += platos[i].getPrecio();\n        }\n        return suma;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Plato sopa = new Plato(\"Sopa\", 5);\n        Menu comida = new Menu();\n        Menu\
+      \ cena = new Menu();\n        comida.anadir(sopa);\n        comida.anadir(new Plato(\"Arroz\", 8));\n\
+      \        cena.anadir(sopa);\n        cena.anadir(new Plato(\"Flan\", 3));\n        sopa.setPrecio(7);\n\
+      \        System.out.println(comida.total() + \" \" + cena.total());\n    }\n}\n"
+    en: "// Dish.java\nclass Dish {\n    private String name;\n    private int price;\n\n    public Dish(String\
+      \ name, int price) {\n        this.name = name;\n        this.price = price;\n    }\n\n    public\
+      \ int getPrice() {\n        return price;\n    }\n\n    public void setPrice(int price) {\n    \
+      \    this.price = price;\n    }\n}\n\n// Menu.java\nclass Menu {\n    private Dish[] dishes = new\
+      \ Dish[5];\n    private int numDishes;\n\n    public void add(Dish p) {\n        if (numDishes <\
+      \ dishes.length) {\n            dishes[numDishes] = p;\n            numDishes++;\n        }\n  \
+      \  }\n\n    public int total() {\n        int sum = 0;\n        for (int i = 0; i < numDishes; i++)\
+      \ {\n            sum += dishes[i].getPrice();\n        }\n        return sum;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Dish soup = new Dish(\"\
+      Soup\", 5);\n        Menu lunch = new Menu();\n        Menu dinner = new Menu();\n        lunch.add(soup);\n\
+      \        lunch.add(new Dish(\"Rice\", 8));\n        dinner.add(soup);\n        dinner.add(new Dish(\"\
+      Custard\", 3));\n        soup.setPrice(7);\n        System.out.println(lunch.total() + \" \" + dinner.total());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 15 10
+  en:
+  - 15 10
+pistas:
+- es: Los dos menús apuntan a la misma sopa.
+  en: Both menus point to the same soup.
+explicacion:
+  es: 'La sopa es una parte compartida: al subir su precio a 7, los dos menús lo ven. Comida: 7 + 8 =
+    15; cena: 7 + 3 = 10.'
+  en: 'The soup is a shared part: when its price goes up to 7, both menus see it. Lunch: 7 + 8 = 15; dinner:
+    7 + 3 = 10.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-la-relacion
+- composicion
+enunciado:
+  es: Un pedido de una tienda y sus líneas, cada una con un producto y unas unidades. ¿Qué relación es?
+  en: A shop order and its lines, each with a product and some units. What relationship is it?
+opciones:
+- texto:
+    es: Una composición
+    en: A composition
+  correcta: true
+  porque:
+    es: Una línea es de un solo pedido y no existe sin él.
+    en: A line belongs to a single order and does not exist without it.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  porque:
+    es: El pedido guarda sus líneas.
+    en: The order stores its lines.
+- texto:
+    es: Una asociación sin más
+    en: A plain association
+  porque:
+    es: Es un todo y sus partes.
+    en: It is a whole and its parts.
+- texto:
+    es: Una agregación
+    en: An aggregation
+  porque:
+    es: Una línea no se comparte entre pedidos.
+    en: A line is not shared between orders.
+pistas:
+- es: ¿Tiene sentido una línea sin su pedido?
+  en: Does a line make sense without its order?
+explicacion:
+  es: 'Cada línea pertenece a un solo pedido y no tiene sentido sin él: composición. El pedido crea sus
+    líneas y no las entrega.'
+  en: 'Each line belongs to a single order and makes no sense without it: composition. The order creates
+    its lines and does not hand them out.'

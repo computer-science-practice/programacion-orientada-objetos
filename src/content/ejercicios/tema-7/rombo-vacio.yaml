@@ -1,0 +1,70 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agregacion
+enunciado:
+  es: ¿Qué relación muestra este diagrama?
+  en: What relationship does this diagram show?
+figura:
+  diagrama:
+    entidades:
+      menu:
+        nombre: Menu
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- dia: String|- day: String'
+      plato:
+        nombre: Plato|Dish
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+        - '- precio: int|- price: int'
+    relaciones:
+    - de: menu
+      a: plato
+      m:
+      - 0..*
+      - 0..5
+      roles:
+      - ''
+      - platos|dishes
+      tipo: agregacion
+      flecha: a
+opciones:
+- texto:
+    es: Una composición
+    en: A composition
+  porque:
+    es: Tendría el rombo lleno.
+    en: It would have a filled diamond.
+- texto:
+    es: Una asociación en los dos sentidos
+    en: An association both ways
+  porque:
+    es: Tendría flechas en los dos extremos.
+    en: It would have arrows at both ends.
+- texto:
+    es: Una agregación
+    en: An aggregation
+  correcta: true
+  porque:
+    es: El rombo vacío, junto al todo.
+    en: The empty diamond, next to the whole.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  porque:
+    es: Sería una línea discontinua.
+    en: It would be a dashed line.
+pistas:
+- es: ¿Cómo es el rombo?
+  en: What is the diamond like?
+explicacion:
+  es: 'El rombo vacío es una agregación: un plato puede estar en varios menús y sigue existiendo aunque
+    un menú desaparezca.'
+  en: 'The empty diamond is an aggregation: a dish can be in several menus and keeps existing even if
+    a menu disappears.'

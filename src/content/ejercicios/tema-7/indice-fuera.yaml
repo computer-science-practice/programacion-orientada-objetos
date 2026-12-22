@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Paso.java\nclass Paso {\n    private String texto;\n    private int minutos;\n\n    Paso(String\
+      \ texto, int minutos) {\n        this.texto = texto;\n        this.minutos = minutos;\n    }\n\n\
+      \    Paso(Paso otro) {\n        this(otro.texto, otro.minutos);\n    }\n\n    int getMinutos() {\n\
+      \        return minutos;\n    }\n\n    void setMinutos(int minutos) {\n        if (minutos > 0)\
+      \ {\n            this.minutos = minutos;\n        }\n    }\n}\n\n// Receta.java\nclass Receta {\n\
+      \    private Paso[] pasos = new Paso[10];\n    private int numPasos;\n\n    public Receta() {\n\
+      \    }\n\n    public void anadirPaso(String texto, int minutos) {\n        if (numPasos < pasos.length)\
+      \ {\n            pasos[numPasos] = new Paso(texto, minutos);\n            numPasos++;\n        }\n\
+      \    }\n\n    public void cambiarMinutos(int i, int minutos) {\n        if (i >= 0 && i < numPasos)\
+      \ {\n            pasos[i].setMinutos(minutos);\n        }\n    }\n\n    public int minutos() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numPasos; i++) {\n            total += pasos[i].getMinutos();\n\
+      \        }\n        return total;\n    }\n}\n\n// Principal.java\npublic class Principal {\n   \
+      \ public static void main(String[] args) {\n        Receta r = new Receta();\n        r.anadirPaso(\"\
+      Cortar\", 10);\n        r.anadirPaso(\"Hervir\", 15);\n        r.cambiarMinutos(5, 40);\n      \
+      \  System.out.println(r.minutos());\n    }\n}\n"
+    en: "// Step.java\nclass Step {\n    private String text;\n    private int minutes;\n\n    Step(String\
+      \ text, int minutes) {\n        this.text = text;\n        this.minutes = minutes;\n    }\n\n  \
+      \  Step(Step other) {\n        this(other.text, other.minutes);\n    }\n\n    int getMinutes() {\n\
+      \        return minutes;\n    }\n\n    void setMinutes(int minutes) {\n        if (minutes > 0)\
+      \ {\n            this.minutes = minutes;\n        }\n    }\n}\n\n// Recipe.java\nclass Recipe {\n\
+      \    private Step[] steps = new Step[10];\n    private int numSteps;\n\n    public Recipe() {\n\
+      \    }\n\n    public void addStep(String text, int minutes) {\n        if (numSteps < steps.length)\
+      \ {\n            steps[numSteps] = new Step(text, minutes);\n            numSteps++;\n        }\n\
+      \    }\n\n    public void changeMinutes(int i, int minutes) {\n        if (i >= 0 && i < numSteps)\
+      \ {\n            steps[i].setMinutes(minutes);\n        }\n    }\n\n    public int minutes() {\n\
+      \        int total = 0;\n        for (int i = 0; i < numSteps; i++) {\n            total += steps[i].getMinutes();\n\
+      \        }\n        return total;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Recipe r = new Recipe();\n        r.addStep(\"Chop\", 10);\n\
+      \        r.addStep(\"Boil\", 15);\n        r.changeMinutes(5, 40);\n        System.out.println(r.minutes());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: La comprobación lo evita.
+    en: The check prevents it.
+- texto:
+    es: Escribe `25`
+    en: Prints `25`
+  correcta: true
+  porque:
+    es: '`cambiarMinutos` comprueba que la posición exista.'
+    en: '`changeMinutes` checks that the position exists.'
+- texto:
+    es: Escribe `65`
+    en: Prints `65`
+  porque:
+    es: No hay paso en la posición 5.
+    en: There is no step at position 5.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El índice solo se conoce al ejecutar.
+    en: The index is only known when running.
+pistas:
+- es: Solo hay dos pasos.
+  en: There are only two steps.
+explicacion:
+  es: El todo cambia sus partes él mismo y comprueba antes que la posición esté entre 0 y `numPasos`.
+    La 5 no lo está, así que no cambia nada.
+  en: The whole changes its parts itself and first checks that the position is between 0 and `numSteps`.
+    Position 5 is not, so nothing changes.

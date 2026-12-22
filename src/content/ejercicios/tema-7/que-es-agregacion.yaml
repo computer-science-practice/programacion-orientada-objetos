@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agregacion
+enunciado:
+  es: ¿Qué es una agregación?
+  en: What is an aggregation?
+opciones:
+- texto:
+    es: Una relación en la que las partes se crean y mueren con el todo
+    en: A relationship in which the parts are created and die with the whole
+  porque:
+    es: Eso es una composición.
+    en: That is a composition.
+- texto:
+    es: Una clase que usa otra sin guardarla
+    en: A class that uses another without storing it
+  porque:
+    es: Eso es una dependencia.
+    en: That is a dependency.
+- texto:
+    es: Una relación entre un todo y unas partes que existen por su cuenta
+    en: A relationship between a whole and parts that exist on their own
+  correcta: true
+  porque:
+    es: Pueden estar en varios todos.
+    en: They can be in several wholes.
+- texto:
+    es: Una asociación que tiene atributos propios
+    en: An association that has its own attributes
+  porque:
+    es: Eso es una clase asociativa.
+    en: That is an association class.
+pistas:
+- es: Piensa en una lista de reproducción y sus canciones.
+  en: Think of a playlist and its songs.
+explicacion:
+  es: En una agregación las partes se crean fuera del todo, pueden estar en varios todos a la vez y siguen
+    existiendo cuando el todo desaparece. Se dibuja con un rombo vacío.
+  en: In an aggregation the parts are created outside the whole, can be in several wholes at once, and
+    keep existing when the whole disappears. It is drawn with an empty diamond.

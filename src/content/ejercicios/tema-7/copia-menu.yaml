@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-un-todo
+- agregacion
+enunciado:
+  es: ¿Cómo debería ser un constructor de copia `Menu(Menu otro)` de la agregación de platos?
+  en: What should a copy constructor `Menu(Menu other)` of the dish aggregation be like?
+opciones:
+- texto:
+    es: Un vector nuevo con las mismas referencias a los platos
+    en: A new array with the same references to the dishes
+  correcta: true
+  porque:
+    es: Los platos se comparten; el vector, no.
+    en: The dishes are shared; the array is not.
+- texto:
+    es: Un vector nuevo con una copia de cada plato
+    en: A new array with a copy of each dish
+  porque:
+    es: Los platos dejarían de ser los mismos en los dos menús.
+    en: The dishes would stop being the same in both menus.
+- texto:
+    es: '`platos = otro.platos;`'
+    en: '`dishes = other.dishes;`'
+  porque:
+    es: Añadir un plato a uno lo añadiría al otro.
+    en: Adding a dish to one would add it to the other.
+- texto:
+    es: 'No hace falta constructor: basta `Menu m2 = m1;`'
+    en: 'No constructor needed: `Menu m2 = m1;` is enough'
+  porque:
+    es: Eso es un alias, no una copia.
+    en: That is an alias, not a copy.
+pistas:
+- es: Las partes de una agregación se comparten, pero el vector cambia al añadir.
+  en: The parts of an aggregation are shared, but the array changes when adding.
+explicacion:
+  es: 'En una agregación las partes se comparten, así que basta con copiar sus referencias. Pero el vector
+    es de cada menú: si se compartiera, añadir un plato a una copia escribiría en el vector de la otra.'
+  en: 'In an aggregation the parts are shared, so copying their references is enough. But the array belongs
+    to each menu: if it were shared, adding a dish to one copy would write into the other''s array.'

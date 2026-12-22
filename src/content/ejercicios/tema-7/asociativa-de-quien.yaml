@@ -1,0 +1,71 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-asociativa
+enunciado:
+  es: En este diagrama, ¿de quién es la `nota`?
+  en: In this diagram, whose is the `mark`?
+figura:
+  diagrama:
+    entidades:
+      alumno:
+        nombre: Alumno|Student
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+      curso:
+        nombre: Curso|Course
+        en:
+        - 2
+        - 0
+        atributos:
+        - '- titulo: String|- title: String'
+      matricula:
+        nombre: Matricula|Enrolment
+        en:
+        - 1
+        - 1
+        atributos:
+        - '- nota: double|- mark: double'
+    relaciones:
+    - de: alumno
+      a: curso
+      m:
+      - 0..*
+      - 0..*
+      asociativa: matricula
+opciones:
+- texto:
+    es: Del alumno
+    en: Of the student
+  porque:
+    es: Tendría la misma nota en todos sus cursos.
+    en: They would have the same mark in all their courses.
+- texto:
+    es: 'De nadie: es un dato que sobra'
+    en: 'Of nobody: it is unnecessary data'
+  porque:
+    es: Es justo lo que guarda la clase asociativa.
+    en: It is exactly what the association class stores.
+- texto:
+    es: De la pareja alumno y curso
+    en: Of the student and course pair
+  correcta: true
+  porque:
+    es: Un alumno tiene una nota distinta en cada curso.
+    en: A student has a different mark in each course.
+- texto:
+    es: Del curso
+    en: Of the course
+  porque:
+    es: Todos sus alumnos tendrían la misma nota.
+    en: All its students would have the same mark.
+pistas:
+- es: ¿Tiene un alumno la misma nota en todos los cursos?
+  en: Does a student have the same mark in every course?
+explicacion:
+  es: 'La nota no es del alumno ni del curso: es de la pareja. Por eso va en la clase asociativa `Matricula`.'
+  en: 'The mark is neither the student''s nor the course''s: it belongs to the pair. That is why it goes
+    in the association class `Enrolment`.'

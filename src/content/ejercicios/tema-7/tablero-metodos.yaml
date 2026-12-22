@@ -1,0 +1,69 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion
+enunciado:
+  es: Según el diagrama, ¿qué método público encaja con la composición?
+  en: According to the diagram, which public method fits the composition?
+figura:
+  diagrama:
+    entidades:
+      tablero:
+        nombre: Tablero|Board
+        en:
+        - 0
+        - 0
+        operaciones:
+        - '+ marcar(fila: int, columna: int)|+ mark(row: int, column: int)'
+      casilla:
+        nombre: Casilla|Square
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- marcada: boolean|- marked: boolean'
+    relaciones:
+    - de: tablero
+      a: casilla
+      m:
+      - '1'
+      - '64'
+      roles:
+      - ''
+      - casillas|squares
+      tipo: composicion
+      flecha: a
+opciones:
+- texto:
+    es: '`void anadirCasilla(Casilla c)`'
+    en: '`void addSquare(Square s)`'
+  porque:
+    es: Las casillas las crea el tablero.
+    en: The board creates the squares.
+- texto:
+    es: '`Casilla getCasilla(int fila, int columna)`'
+    en: '`Square getSquare(int row, int column)`'
+  porque:
+    es: Entregaría una parte.
+    en: It would hand out a part.
+- texto:
+    es: '`void setCasillas(Casilla[] casillas)`'
+    en: '`void setSquares(Square[] squares)`'
+  porque:
+    es: Recibiría partes hechas desde fuera.
+    en: It would receive parts made outside.
+- texto:
+    es: '`void marcar(int fila, int columna)`'
+    en: '`void mark(int row, int column)`'
+  correcta: true
+  porque:
+    es: El tablero cambia su casilla él mismo.
+    en: The board changes its square itself.
+pistas:
+- es: El todo crea sus partes y no las entrega.
+  en: The whole creates its parts and does not hand them out.
+explicacion:
+  es: 'En una composición, el todo no recibe partes hechas ni entrega las suyas: ofrece métodos que hacen
+    el cambio él mismo, como `marcar`.'
+  en: 'In a composition, the whole neither receives ready-made parts nor hands out its own: it offers
+    methods that make the change itself, such as `mark`.'

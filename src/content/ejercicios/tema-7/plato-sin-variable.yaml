@@ -1,0 +1,67 @@
+tipo: test
+dificultad: alta
+conceptos:
+- agregacion
+- recolector-de-basura
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Plato.java\nclass Plato {\n    private String nombre;\n    private int precio;\n\n    public\
+      \ Plato(String nombre, int precio) {\n        this.nombre = nombre;\n        this.precio = precio;\n\
+      \    }\n\n    public int getPrecio() {\n        return precio;\n    }\n\n    public void setPrecio(int\
+      \ precio) {\n        this.precio = precio;\n    }\n}\n\n// Menu.java\nclass Menu {\n    private\
+      \ Plato[] platos = new Plato[5];\n    private int numPlatos;\n\n    public void anadir(Plato p)\
+      \ {\n        if (numPlatos < platos.length) {\n            platos[numPlatos] = p;\n            numPlatos++;\n\
+      \        }\n    }\n\n    public int total() {\n        int suma = 0;\n        for (int i = 0; i\
+      \ < numPlatos; i++) {\n            suma += platos[i].getPrecio();\n        }\n        return suma;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Menu comida = new Menu();\n        Plato arroz = new Plato(\"Arroz\", 8);\n       \
+      \ comida.anadir(arroz);\n        arroz = null;\n        System.out.println(comida.total());\n  \
+      \  }\n}\n"
+    en: "// Dish.java\nclass Dish {\n    private String name;\n    private int price;\n\n    public Dish(String\
+      \ name, int price) {\n        this.name = name;\n        this.price = price;\n    }\n\n    public\
+      \ int getPrice() {\n        return price;\n    }\n\n    public void setPrice(int price) {\n    \
+      \    this.price = price;\n    }\n}\n\n// Menu.java\nclass Menu {\n    private Dish[] dishes = new\
+      \ Dish[5];\n    private int numDishes;\n\n    public void add(Dish p) {\n        if (numDishes <\
+      \ dishes.length) {\n            dishes[numDishes] = p;\n            numDishes++;\n        }\n  \
+      \  }\n\n    public int total() {\n        int sum = 0;\n        for (int i = 0; i < numDishes; i++)\
+      \ {\n            sum += dishes[i].getPrice();\n        }\n        return sum;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Menu lunch = new Menu();\n\
+      \        Dish rice = new Dish(\"Rice\", 8);\n        lunch.add(rice);\n        rice = null;\n  \
+      \      System.out.println(lunch.total());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `8`
+    en: Prints `8`
+  correcta: true
+  porque:
+    es: El menú sigue apuntando al plato.
+    en: The menu still points to the dish.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: 'El menú no guarda `null`: guarda el plato.'
+    en: 'The menu does not store `null`: it stores the dish.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Se puede dar `null` a una variable de objeto.
+    en: An object variable can be given `null`.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: Solo se ha perdido una de las referencias.
+    en: Only one of the references has been lost.
+pistas:
+- es: '`arroz = null` cambia la variable, no el menú.'
+  en: '`rice = null` changes the variable, not the menu.'
+explicacion:
+  es: '`arroz = null` hace que esa variable deje de apuntar al plato, pero el menú tiene su propia referencia.
+    El plato sigue existiendo y el total es 8.'
+  en: '`rice = null` makes that variable stop pointing to the dish, but the menu has its own reference.
+    The dish still exists and the total is 8.'

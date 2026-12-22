@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agregacion
+- elegir-la-relacion
+enunciado:
+  es: ¿Cuál de estas relaciones es una agregación?
+  en: Which of these relationships is an aggregation?
+opciones:
+- texto:
+    es: Un libro y sus páginas, que no existen fuera de él
+    en: A book and its pages, which do not exist outside it
+  porque:
+    es: Una página no tiene sentido sin su libro.
+    en: A page makes no sense without its book.
+- texto:
+    es: Un pedido y sus líneas, cada una de un solo pedido
+    en: An order and its lines, each from a single order
+  porque:
+    es: Cada línea es de un solo pedido.
+    en: Each line belongs to a single order.
+- texto:
+    es: Un grupo y sus músicos, que tocan también en otros grupos
+    en: A band and its musicians, who also play in other bands
+  correcta: true
+  porque:
+    es: Las partes se comparten y existen por su cuenta.
+    en: The parts are shared and exist on their own.
+- texto:
+    es: Un cliente y la ciudad donde vive
+    en: A customer and the city where they live
+  porque:
+    es: No es un todo y sus partes.
+    en: It is not a whole and its parts.
+pistas:
+- es: ¿Qué partes pueden estar en varios todos?
+  en: Which parts can be in several wholes?
+explicacion:
+  es: 'Un músico existe por su cuenta y puede estar en varios grupos: es una agregación.'
+  en: 'A musician exists on their own and can be in several bands: it is an aggregation.'

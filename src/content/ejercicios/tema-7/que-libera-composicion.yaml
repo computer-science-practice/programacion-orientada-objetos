@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+- recolector-de-basura
+enunciado:
+  es: En `Receta r = new Receta(); r.anadirPaso("Cortar", 10); r = null;`, ¿qué puede liberar el recolector
+    de basura?
+  en: In `Recipe r = new Recipe(); r.addStep("Chop", 10); r = null;`, what can the garbage collector free?
+opciones:
+- texto:
+    es: La receta, su vector y su paso
+    en: The recipe, its array and its step
+  correcta: true
+  porque:
+    es: Solo la receta apuntaba al paso.
+    en: Only the recipe pointed to the step.
+- texto:
+    es: Nada, hasta que termine el programa
+    en: Nothing, until the program ends
+  porque:
+    es: Ya no se puede llegar a ellos.
+    en: They can no longer be reached.
+- texto:
+    es: Solo la receta
+    en: Only the recipe
+  porque:
+    es: Sin la receta, nadie apunta a su vector ni a su paso.
+    en: Without the recipe, nothing points to its array or its step.
+- texto:
+    es: Solo el paso
+    en: Only the step
+  porque:
+    es: La receta tampoco tiene ya quien la apunte.
+    en: Nothing points to the recipe either.
+pistas:
+- es: ¿Quién apuntaba al paso?
+  en: Who pointed to the step?
+explicacion:
+  es: El paso lo creó la receta y nadie más lo apunta. Cuando nadie apunta a la receta, el recolector
+    puede liberar la receta, su vector y su paso.
+  en: The step was created by the recipe and nothing else points to it. When nothing points to the recipe,
+    the collector can free the recipe, its array and its step.
