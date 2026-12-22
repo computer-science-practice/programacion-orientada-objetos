@@ -1,0 +1,23 @@
+# La clínica: asociación en los dos sentidos, otra en uno solo y una dependencia.
+entidades:
+  dueno:
+    nombre: Dueno|Owner
+    en: [0, 0]
+    atributos: ['- nombre: String|- name: String', '- telefono: String|- phone: String']
+  mascota:
+    nombre: Mascota|Pet
+    en: [0, 1]
+    atributos: ['- nombre: String|- name: String']
+    operaciones: ['+ quienLaAtiende(): String|+ whoTreatsIt(): String', '+ telefonoDeContacto(): String|+ contactPhone(): String']
+  veterinario:
+    nombre: Veterinario|Vet
+    en: [0, 2]
+    atributos: ['- nombre: String|- name: String']
+  recordatorio:
+    nombre: Recordatorio|Reminder
+    en: [1, 1]
+    operaciones: [{ texto: '+ vacuna(m: Mascota): String|+ vaccine(p: Pet): String', estatico: true }]
+relaciones:
+  - { de: mascota, a: dueno, m: ['0..*', '1'], roles: ['mascotas|pets', 'dueno|owner'], flecha: ambas }
+  - { de: mascota, a: veterinario, m: ['0..*', '0..1'], roles: ['', 'veterinario|vet'], flecha: a }
+  - { de: recordatorio, a: mascota, tipo: dependencia }

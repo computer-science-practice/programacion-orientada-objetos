@@ -1,0 +1,13 @@
+nombre: { es: "Delegar", en: "Delegation" }
+tipo: regla
+definicion:
+  es: "Cada tarea la hace la clase que tiene los datos para hacerla, y si le falta algo, se lo pide al objeto que lo sabe. Quien usa un objeto le pide lo que quiere, no sus datos para hacerlo él."
+  en: "Each task is done by the class that has the data to do it, and if something is missing, it asks the object that knows. Whoever uses an object asks it for what they want, not for its data to do it themselves."
+ejemplo:
+  es: "luna.telefonoDeContacto() en lugar de luna.getDueno().getTelefono(): la mascota delega en su dueño."
+  en: "luna.contactPhone() instead of luna.getOwner().getPhone(): the pet delegates to its owner."
+alias: { es: ["pedir, no preguntar", "responsabilidades"], en: ["tell, don't ask", "responsibilities"] }
+relacionados: [mensaje, asociacion, encapsulacion]
+errores:
+  - es: "Escribir cadenas largas como a.getB().getC().getD(): quien las escribe depende de cómo están hechas todas esas clases."
+    en: "Writing long chains such as a.getB().getC().getD(): whoever writes them depends on how all those classes are built."

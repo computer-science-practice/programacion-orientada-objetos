@@ -1,0 +1,13 @@
+# Ana con sus dos mascotas; Luna tiene veterinaria y Coco no. Los textos van dentro de cada objeto.
+pila:
+  - metodo: main
+    variables:
+      ana: { ref: d1 }
+      luna: { ref: m1 }
+      coco: { ref: m2 }
+objetos:
+  d1: { clase: Dueno|Owner, campos: { nombre|name: '"Ana"', mascotas|pets: { ref: v1 }, numMascotas|numPets: 2 } }
+  v1: { clase: 'Mascota[]|Pet[]', elementos: [{ ref: m1 }, { ref: m2 }, null, null, null] }
+  m1: { clase: Mascota|Pet, campos: { nombre|name: '"Luna"', dueno|owner: { ref: d1 }, veterinario|vet: { ref: vt } } }
+  m2: { clase: Mascota|Pet, campos: { nombre|name: '"Coco"', dueno|owner: { ref: d1 }, veterinario|vet: null } }
+  vt: { clase: Veterinario|Vet, campos: { nombre|name: '"Dra. Ruiz"|"Dr. Ruiz"' } }

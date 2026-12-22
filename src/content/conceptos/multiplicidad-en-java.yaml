@@ -1,0 +1,12 @@
+nombre: { es: "Multiplicidad en Java", en: "Multiplicity in Java" }
+tipo: regla
+definicion:
+  es: "La multiplicidad del extremo al que se navega decide el atributo: 1, una referencia que nunca es null y se pide en el constructor; 0..1, una referencia que puede ser null; * o un máximo, varias referencias en un vector con contador (o en una lista, desde el tema 8)."
+  en: "The multiplicity of the end you navigate to decides the attribute: 1, a reference that is never null and is asked for in the constructor; 0..1, a reference that can be null; * or a maximum, several references in an array with a counter (or in a list, from topic 8)."
+ejemplo:
+  es: "Mascota pide el Dueno en el constructor (1), tiene un Veterinario que puede ser null (0..1) y Dueno guarda Mascota[] con numMascotas (*)."
+  en: "Pet asks for the Owner in the constructor (1), has a Vet that can be null (0..1) and Owner stores Pet[] with numPets (*)."
+relacionados: [asociacion, "null", { id: diseno-bases-datos/multiplicidad, nombre: { es: "Multiplicidad", en: "Multiplicity" } }]
+errores:
+  - es: "Usar una referencia 0..1 sin comprobar antes si es null."
+    en: "Using a 0..1 reference without first checking whether it is null."

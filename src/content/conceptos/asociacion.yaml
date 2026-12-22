@@ -1,0 +1,12 @@
+nombre: { es: "Asociación", en: "Association" }
+tipo: definicion
+definicion:
+  es: "Una relación entre clases cuyos objetos se conocen. En Java, un atributo que guarda una referencia al otro objeto, con el nombre del rol."
+  en: "A relationship between classes whose objects know each other. In Java, an attribute that stores a reference to the other object, named after the role."
+ejemplo:
+  es: "private Dueno dueno; en Mascota: cada mascota apunta a su dueño, y dos mascotas del mismo dueño apuntan al mismo objeto."
+  en: "private Owner owner; in Pet: each pet points to its owner, and two pets of the same owner point to the same object."
+relacionados: [navegabilidad, multiplicidad-en-java, asociacion-bidireccional, dependencia, { id: diseno-bases-datos/relacion, nombre: { es: "Asociación en el diseño conceptual", en: "Association in conceptual design" } }]
+errores:
+  - es: "Guardar un identificador del otro objeto, como en una base de datos, en lugar de la referencia."
+    en: "Storing an identifier of the other object, as in a database, instead of the reference."

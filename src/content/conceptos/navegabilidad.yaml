@@ -1,0 +1,12 @@
+nombre: { es: "Navegabilidad", en: "Navigability" }
+tipo: definicion
+definicion:
+  es: "En qué sentido se puede recorrer una asociación: desde qué clase se llega a la otra. Se dibuja con una flecha abierta en el extremo al que se llega, y en Java es un atributo en la clase de la que sale."
+  en: "In which direction an association can be traversed: from which class you reach the other. It is drawn with an open arrowhead at the end you reach, and in Java it is an attribute in the class it starts from."
+ejemplo:
+  es: "Una flecha de Mascota a Dueno: Mascota tiene un atributo Dueno y Dueno no sabe nada de sus mascotas."
+  en: "An arrow from Pet to Owner: Pet has an Owner attribute and Owner knows nothing about its pets."
+relacionados: [asociacion, asociacion-bidireccional]
+errores:
+  - es: "Poner la flecha al revés: apunta a la clase a la que se llega, no a la que guarda el atributo."
+    en: "Drawing the arrow the wrong way: it points to the class you reach, not to the one that holds the attribute."

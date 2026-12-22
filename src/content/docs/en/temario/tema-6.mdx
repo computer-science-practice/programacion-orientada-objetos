@@ -1,0 +1,355 @@
+---
+title: 'Topic 6. Associations'
+description: 'How the lines of a class diagram are programmed: an association is an attribute holding a reference; navigability says who stores it and multiplicity how many; two-way associations, delegation and dependencies.'
+sidebar:
+  label: '6. Associations'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+So far each class lived on its own. In a real program objects know each other: a song belongs to an
+album, an order belongs to a customer. This topic explains how those relationships are programmed. The
+example is a vet clinic: each pet has an owner, each owner can have several pets, and some pets have a
+regular vet.
+
+## What the diagram says
+
+Relationships between classes are drawn with the class diagrams used in
+[Database Design](https://computer-science-practice.github.io/diseno-bases-datos/en/). That subject
+explains what an [[diseno-bases-datos/relacion|association]] is, how to
+[[diseno-bases-datos/leer-las-multiplicidades|read multiplicities]] and what a
+[[diseno-bases-datos/papel-en-una-relacion|role]] is. In short:
+
+- A line between two classes says their objects are related.
+- The numbers at each end are the **multiplicity**: how many objects of that class are related to one
+  of the other. `1` is exactly one, `0..1` one or none, `*` or `0..*` any number.
+- The name next to an end is the **role**: the part that class plays there.
+
+<Diagrama nombre="tema-6/clinica" />
+
+It reads like this: each pet has exactly one owner, and each owner has any number of pets; each pet
+has one regular vet or none. The difference from Database Design is what is done with the diagram
+afterwards: there it was turned into tables, and here, into Java classes.
+
+## An association is an attribute
+
+<Explica concepto="asociacion">
+
+An object is related to another by storing a reference to it in an attribute. The association between
+pet and owner is programmed like this:
+
+```java
+public class Owner {
+    private String name;
+    private String phone;
+
+    public Owner(String name, String phone) {
+        this.name = name;
+        this.phone = phone;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+}
+```
+
+```java
+public class Pet {
+    private String name;
+    private Owner owner;
+
+    public Pet(String name, Owner owner) {
+        this.name = name;
+        this.owner = owner;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Owner getOwner() {
+        return owner;
+    }
+}
+```
+
+The attribute is of type `Owner`, is named after the diagram's role, `owner`, and does not store a copy
+of the owner, but a reference. If two pets belong to Ana, both point to the same object, and if Ana
+changes her phone number, the change shows from both.
+
+In a database, the relationship was stored with a foreign key in the pets table. With objects no
+identifier is needed: the reference already leads to the object.
+
+</Explica>
+
+## Navigability
+
+<Explica concepto="navegabilidad">
+
+With the code above, from a pet you reach its owner (`p.getOwner()`), but from an owner you do not
+reach their pets: `Owner` has no attribute that stores them. The association can only be traversed in
+one direction. That is its **navigability**, and in the diagram it is drawn with an open arrowhead at
+the end you can reach:
+
+- An arrow from `Pet` to `Owner`: `Pet` has an attribute of type `Owner`, and `Owner` knows nothing
+  about `Pet`.
+- An arrowhead at both ends: you can go both ways, and each class stores the other.
+- No arrowheads: the navigability has not been decided yet. It is usual at the start of a design, and
+  many read it as "both ways".
+
+In Database Design this was not needed: a query can traverse a relationship in either direction. In a
+program, each direction is an attribute that has to be stored and kept up. That is why you decide
+which directions are really needed: if the program never needs to know an owner's pets, the arrow
+towards `Owner` is enough.
+
+</Explica>
+
+## Multiplicity in the code
+
+<Explica concepto="multiplicidad-en-java">
+
+The multiplicity of the end you navigate to decides what the attribute is like:
+
+- **`1`**: an attribute that is never `null`. It is asked for in the constructor, like a pet's owner,
+  so that no object is born without it.
+- **`0..1`**: an attribute that can be `null`, which is how "none" is said. It has to be checked
+  before sending it a message.
+- **`*`, or a maximum such as `0..5`**: several references are needed. Until topic 8 they are stored
+  in an array with a counter of how many there are, like the
+  [[fundamentos-programacion/capacidad-y-ocupacion|tables]] of Programming Fundamentals. Topic 8
+  replaces it with a list.
+
+The regular vet is `0..1`:
+
+```java
+public class Vet {
+    private String name;
+
+    public Vet(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+```
+
+```java
+public class Pet {
+    private String name;
+    private Owner owner;
+    private Vet vet;   // may be null
+
+    public Pet(String name, Owner owner) {
+        this.name = name;
+        this.owner = owner;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Owner getOwner() {
+        return owner;
+    }
+
+    public void setVet(Vet vet) {
+        this.vet = vet;
+    }
+
+    public String whoTreatsIt() {
+        if (vet == null) {
+            return "Any vet on duty";
+        }
+        return vet.getName();
+    }
+}
+```
+
+The constructor does not ask for a vet, because a pet may not have one, and `whoTreatsIt` checks for
+`null` before using it. Without that check, the program would stop with a `NullPointerException` at
+the first pet without a vet.
+
+The owner's `1` only holds if nobody passes `null` to the constructor. The owner not being `null` is a
+[[fundamentos-programacion-2/precondicion|precondition]] of the constructor; topic 12 explains how to
+make the constructor check it.
+
+</Explica>
+
+## Both ways
+
+<Explica concepto="asociacion-bidireccional">
+
+If the clinic wants to call an owner to talk about all their pets, it also needs to navigate from
+`Owner` to `Pet`. Then each side stores the other: the pet, its owner, and the owner, an array with
+their pets.
+
+```java
+public class Owner {
+    public static final int MAX_PETS = 5;
+
+    private String name;
+    private String phone;
+    private Pet[] pets = new Pet[MAX_PETS];
+    private int numPets;
+
+    public Owner(String name, String phone) {
+        this.name = name;
+        this.phone = phone;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public int getNumPets() {
+        return numPets;
+    }
+
+    public Pet getPet(int i) {
+        return pets[i];
+    }
+
+    void addPet(Pet p) {
+        if (numPets < MAX_PETS) {
+            pets[numPets] = p;
+            numPets++;
+        }
+    }
+}
+```
+
+The two references say the same thing twice, and they have to agree: if the pet says its owner is Ana,
+Ana has to have it in her array. The safest way is for a single method to take care of both sides.
+Here `Pet`'s constructor does it, adding the pet to its owner:
+
+```java
+public Pet(String name, Owner owner) {
+    this.name = name;
+    this.owner = owner;
+    owner.addPet(this);
+}
+```
+
+`this` is the pet being created. `addPet` is not public, but package-level, so that nobody outside the
+package can add to Ana a pet that does not say it is hers.
+
+```java
+public class Clinic {
+    public static void main(String[] args) {
+        Owner ana = new Owner("Ana", "600 111 222");
+        Pet luna = new Pet("Luna", ana);
+        Pet coco = new Pet("Coco", ana);
+        luna.setVet(new Vet("Dr. Ruiz"));
+        for (int i = 0; i < ana.getNumPets(); i++) {
+            Pet p = ana.getPet(i);
+            System.out.println(p.getName() + ": " + p.whoTreatsIt());
+        }
+        System.out.println(coco.getOwner().getPhone());
+    }
+}
+```
+
+```text
+Luna: Dr. Ruiz
+Coco: Any vet on duty
+600 111 222
+```
+
+<Objetos nombre="tema-6/clinica" pie="At the end of main: each pet points to its owner, and the owner to her pets. To keep the arrows down, the texts go inside each object and the phone number is left out." />
+
+Even so, there is a gap: if Ana already has five pets, `addPet` does not add the sixth, but the pet
+does say Ana is its owner. Topic 12 shows how to stop that pet from being created at all.
+
+Keeping both sides up has a cost: if a pet changed owner, it would have to be removed from the old
+owner's array, its attribute changed and it added to the new one, all together. That is why an
+association is made navigable both ways only when the program needs it.
+
+An association can also join a class with itself, such as a pet's mother, which is another pet: it is
+a [[diseno-bases-datos/relacion-reflexiva|reflexive association]], and it is programmed the same way,
+with an attribute of type `Pet` inside `Pet`.
+
+</Explica>
+
+## Tell, don't ask
+
+<Explica concepto="delegacion">
+
+When objects know each other, each can ask the others for what they know how to do. To report the
+result of a vaccination you have to call the owner. One way of writing it, from outside:
+
+```java
+String phone = luna.getOwner().getPhone();
+```
+
+It works, but whoever writes it has to know that a pet has an owner and that the owner has a phone
+number. If tomorrow a pet's contact could be an animal shelter, every place where it was written would
+have to change. It is better for the pet to sort it out:
+
+```java
+public String contactPhone() {
+    return owner.getPhone();
+}
+```
+
+The pet does not know the phone number, but it knows whom to ask: it **delegates** to its owner. It is
+the same idea from topic 1 of sending messages instead of touching other objects' data, applied to
+several objects:
+
+- Each task is done by the class that has the data to do it.
+- Whoever uses an object asks it for what they want, instead of asking for its data to do it
+  themselves.
+- Long chains of calls, such as `a.getB().getC().getD()`, warn that a class knows too much about how
+  the others are built.
+
+</Explica>
+
+## Dependencies
+
+<Explica concepto="dependencia">
+
+Not every relationship between classes is an association. A class that prepares the text of reminders
+uses a pet, but does not store it:
+
+```java
+public class Reminder {
+    public static String vaccine(Pet p) {
+        return "Time to vaccinate " + p.getName() + ". Call " + p.contactPhone();
+    }
+}
+```
+
+`Reminder` has no attribute of type `Pet`: it only receives one as a parameter, uses it and forgets it.
+It is a **dependency**: if `Pet` changes, `Reminder` may have to change, but their objects are not
+linked. In the diagram it is drawn with a dashed line and an arrow towards the class used, like the one
+leaving `Reminder` in the diagram at the start. There is a dependency when a class uses another as a
+parameter, a local variable or the type a method returns, without storing it in an attribute.
+
+</Explica>
+
+## Practice
+
+1. A course has one teacher and between 5 and 30 students; a student can be on several courses. Draw
+   the diagram with multiplicities. If the program only needs to list the students of each course,
+   what navigability would you choose? Write the attributes.
+2. What happens to this program if a pet is created and `whoTreatsIt()` is called without the `null`
+   check?
+3. With the two-way association, write in `Pet` a method `changeOwner(Owner newOwner)` that leaves both
+   owners and the pet in agreement. Which method is `Owner` missing?
+4. Write in `Owner` a method that returns how many of their pets have no vet. Which method of `Pet` do
+   you need, if you do not want `Owner` to look at the `vet` attribute?
+5. A class `Invoice` has a method `static double total(Pet p, int visits)`. Is it an association or a
+   dependency? And if `Invoice` had an attribute `Pet patient`?

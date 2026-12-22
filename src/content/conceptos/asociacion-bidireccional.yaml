@@ -1,0 +1,15 @@
+nombre: { es: "Asociación en los dos sentidos", en: "Two-way association" }
+tipo: regla
+definicion:
+  es: "Si una asociación se navega en los dos sentidos, cada clase guarda la otra y las dos referencias tienen que estar de acuerdo. Lo más seguro es que un solo método actualice los dos lados."
+  en: "If an association is navigated both ways, each class stores the other and both references have to agree. The safest is for a single method to update both sides."
+ejemplo:
+  es: "El constructor de Mascota guarda su dueño y llama a dueno.anadirMascota(this)."
+  en: "Pet's constructor stores its owner and calls owner.addPet(this)."
+alias: { es: ["bidireccional"], en: ["bidirectional"] }
+relacionados: [navegabilidad, asociacion, this]
+errores:
+  - es: "Actualizar un lado y olvidar el otro: la mascota dice que es de Ana, pero Ana no la tiene."
+    en: "Updating one side and forgetting the other: the pet says it belongs to Ana, but Ana does not have it."
+  - es: "Hacer navegables los dos sentidos sin necesitarlo: es el doble de trabajo mantenerlos."
+    en: "Making both directions navigable without needing to: keeping them up is twice the work."

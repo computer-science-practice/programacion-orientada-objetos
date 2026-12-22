@@ -1,0 +1,12 @@
+nombre: { es: "Dependencia", en: "Dependency" }
+tipo: definicion
+definicion:
+  es: "Una clase usa otra como parámetro, variable local o tipo de retorno, sin guardarla en un atributo. Se dibuja con una línea discontinua y una flecha hacia la clase usada."
+  en: "A class uses another as a parameter, local variable or return type, without storing it in an attribute. It is drawn with a dashed line and an arrow towards the class used."
+ejemplo:
+  es: "Recordatorio.vacuna(Mascota m) usa la mascota que recibe y no la guarda."
+  en: "Reminder.vaccine(Pet p) uses the pet it receives and does not store it."
+relacionados: [asociacion]
+errores:
+  - es: "Dibujar una asociación cuando la clase solo recibe el otro objeto como parámetro."
+    en: "Drawing an association when the class only receives the other object as a parameter."

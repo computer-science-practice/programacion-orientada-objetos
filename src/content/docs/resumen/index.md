@@ -18,7 +18,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Relaciones entre objetos
 
-6. Asociaciones
+6. [Asociaciones](tema-6/)
 7. Agregación, composición y clases asociativas
 8. Colecciones y genéricos
 

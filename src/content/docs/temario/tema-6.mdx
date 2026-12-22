@@ -1,0 +1,354 @@
+---
+title: 'Tema 6. Asociaciones'
+description: 'Cómo se programan las líneas del diagrama de clases: una asociación es un atributo con una referencia; la navegabilidad dice quién la guarda y la multiplicidad, cuántas; asociaciones en los dos sentidos, delegar y dependencias.'
+sidebar:
+  label: '6. Asociaciones'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+Hasta ahora cada clase vivía sola. En un programa de verdad los objetos se conocen: una canción es de
+un disco, un pedido es de un cliente. Este tema explica cómo se programan esas relaciones. El ejemplo
+es una clínica veterinaria: cada mascota tiene un dueño, cada dueño puede tener varias mascotas, y
+algunas mascotas tienen un veterinario de cabecera.
+
+## Lo que dice el diagrama
+
+Las relaciones entre clases se dibujan con los diagramas de clases que se usan en
+[Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/). Allí se
+explica qué es una [[diseno-bases-datos/relacion|asociación]], cómo se
+[[diseno-bases-datos/leer-las-multiplicidades|leen las multiplicidades]] y qué es un
+[[diseno-bases-datos/papel-en-una-relacion|rol]]. En resumen:
+
+- Una línea entre dos clases dice que sus objetos se relacionan.
+- Los números de cada extremo son la **multiplicidad**: cuántos objetos de esa clase se relacionan con
+  uno de la otra. `1` es exactamente uno, `0..1` uno o ninguno, `*` o `0..*` cualquier número.
+- El nombre junto a un extremo es el **rol**: el papel que juega allí esa clase.
+
+<Diagrama nombre="tema-6/clinica" />
+
+Se lee así: cada mascota tiene exactamente un dueño, y cada dueño tiene cualquier número de mascotas;
+cada mascota tiene un veterinario de cabecera o ninguno. La diferencia con Diseño de Bases de Datos es
+lo que se hace después con el diagrama: allí se pasaba a tablas, y aquí, a clases de Java.
+
+## Una asociación es un atributo
+
+<Explica concepto="asociacion">
+
+Un objeto se relaciona con otro guardando una referencia a él en un atributo. La asociación entre
+mascota y dueño se programa así:
+
+```java
+public class Dueno {
+    private String nombre;
+    private String telefono;
+
+    public Dueno(String nombre, String telefono) {
+        this.nombre = nombre;
+        this.telefono = telefono;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+}
+```
+
+```java
+public class Mascota {
+    private String nombre;
+    private Dueno dueno;
+
+    public Mascota(String nombre, Dueno dueno) {
+        this.nombre = nombre;
+        this.dueno = dueno;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public Dueno getDueno() {
+        return dueno;
+    }
+}
+```
+
+El atributo es de tipo `Dueno`, se llama como el rol del diagrama, `dueno`, y no guarda una copia del
+dueño, sino una referencia. Si dos mascotas son de Ana, las dos apuntan al mismo objeto, y si Ana
+cambia de teléfono, el cambio se ve desde las dos.
+
+En una base de datos, la relación se guardaba con una clave foránea en la tabla de mascotas. En
+objetos no hace falta ningún identificador: la referencia ya lleva al objeto.
+
+</Explica>
+
+## Navegabilidad
+
+<Explica concepto="navegabilidad">
+
+Con el código anterior, desde una mascota se llega a su dueño (`m.getDueno()`), pero desde un dueño no
+se llega a sus mascotas: `Dueno` no tiene ningún atributo que las guarde. La asociación solo se puede
+recorrer en un sentido. Es su **navegabilidad**, y en el diagrama se dibuja con una punta de flecha
+abierta en el extremo al que se puede llegar:
+
+- Una flecha de `Mascota` a `Dueno`: `Mascota` tiene un atributo de tipo `Dueno`, y `Dueno` no sabe
+  nada de `Mascota`.
+- Flecha en los dos extremos: se puede ir en los dos sentidos, y cada clase guarda la otra.
+- Sin flechas: la navegabilidad no se ha decidido todavía. Es lo habitual al empezar un diseño, y
+  muchos lo leen como "en los dos sentidos".
+
+En Diseño de Bases de Datos no hacía falta: una consulta puede recorrer una relación en cualquier
+sentido. En un programa, cada sentido es un atributo que hay que guardar y mantener. Por eso se decide
+qué sentidos hacen falta de verdad: si el programa nunca necesita saber las mascotas de un dueño, basta
+con la flecha hacia `Dueno`.
+
+</Explica>
+
+## La multiplicidad en el código
+
+<Explica concepto="multiplicidad-en-java">
+
+La multiplicidad del extremo al que se navega decide cómo es el atributo:
+
+- **`1`**: un atributo que nunca es `null`. Se pide en el constructor, como el dueño de una mascota,
+  para que ningún objeto nazca sin él.
+- **`0..1`**: un atributo que puede ser `null`, que es como se dice "ninguno". Hay que comprobarlo
+  antes de enviarle un mensaje.
+- **`*`, o un máximo como `0..5`**: hacen falta varias referencias. Hasta el tema 8 se guardan en un
+  vector con un contador de cuántas hay, como las
+  [[fundamentos-programacion/capacidad-y-ocupacion|tablas]] de Fundamentos de la Programación. El
+  tema 8 lo cambia por una lista.
+
+El veterinario de cabecera es `0..1`:
+
+```java
+public class Veterinario {
+    private String nombre;
+
+    public Veterinario(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+}
+```
+
+```java
+public class Mascota {
+    private String nombre;
+    private Dueno dueno;
+    private Veterinario veterinario;   // puede ser null
+
+    public Mascota(String nombre, Dueno dueno) {
+        this.nombre = nombre;
+        this.dueno = dueno;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public Dueno getDueno() {
+        return dueno;
+    }
+
+    public void setVeterinario(Veterinario veterinario) {
+        this.veterinario = veterinario;
+    }
+
+    public String quienLaAtiende() {
+        if (veterinario == null) {
+            return "Cualquier veterinario de guardia";
+        }
+        return veterinario.getNombre();
+    }
+}
+```
+
+El constructor no pide veterinario, porque una mascota puede no tenerlo, y `quienLaAtiende` comprueba
+el `null` antes de usarlo. Sin esa comprobación, el programa se detendría con un
+`NullPointerException` con la primera mascota sin veterinario.
+
+El `1` del dueño solo se cumple si nadie pasa `null` al constructor. Que el dueño no sea `null` es una
+[[fundamentos-programacion-2/precondicion|precondición]] del constructor; el tema 12 explica cómo hacer
+que el constructor la compruebe.
+
+</Explica>
+
+## En los dos sentidos
+
+<Explica concepto="asociacion-bidireccional">
+
+Si la clínica quiere llamar a un dueño para hablar de todas sus mascotas, necesita navegar también de
+`Dueno` a `Mascota`. Entonces cada lado guarda al otro: la mascota, a su dueño, y el dueño, un vector
+con sus mascotas.
+
+```java
+public class Dueno {
+    public static final int MAX_MASCOTAS = 5;
+
+    private String nombre;
+    private String telefono;
+    private Mascota[] mascotas = new Mascota[MAX_MASCOTAS];
+    private int numMascotas;
+
+    public Dueno(String nombre, String telefono) {
+        this.nombre = nombre;
+        this.telefono = telefono;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public int getNumMascotas() {
+        return numMascotas;
+    }
+
+    public Mascota getMascota(int i) {
+        return mascotas[i];
+    }
+
+    void anadirMascota(Mascota m) {
+        if (numMascotas < MAX_MASCOTAS) {
+            mascotas[numMascotas] = m;
+            numMascotas++;
+        }
+    }
+}
+```
+
+Las dos referencias cuentan lo mismo dos veces, y tienen que estar de acuerdo: si la mascota dice que
+su dueña es Ana, Ana tiene que tenerla en su vector. La forma más segura es que un solo método se
+encargue de los dos lados. Aquí lo hace el constructor de `Mascota`, que añade la mascota a su dueño:
+
+```java
+public Mascota(String nombre, Dueno dueno) {
+    this.nombre = nombre;
+    this.dueno = dueno;
+    dueno.anadirMascota(this);
+}
+```
+
+`this` es la mascota que se está creando. `anadirMascota` no es pública, sino de paquete, para que
+desde fuera del paquete nadie pueda añadir a Ana una mascota que no dice que sea suya.
+
+```java
+public class Clinica {
+    public static void main(String[] args) {
+        Dueno ana = new Dueno("Ana", "600 111 222");
+        Mascota luna = new Mascota("Luna", ana);
+        Mascota coco = new Mascota("Coco", ana);
+        luna.setVeterinario(new Veterinario("Dra. Ruiz"));
+        for (int i = 0; i < ana.getNumMascotas(); i++) {
+            Mascota m = ana.getMascota(i);
+            System.out.println(m.getNombre() + ": " + m.quienLaAtiende());
+        }
+        System.out.println(coco.getDueno().getTelefono());
+    }
+}
+```
+
+```text
+Luna: Dra. Ruiz
+Coco: Cualquier veterinario de guardia
+600 111 222
+```
+
+<Objetos nombre="tema-6/clinica" pie="Al final de main: cada mascota apunta a su dueña, y la dueña, a sus mascotas. Para no llenar el dibujo de flechas, los textos van dentro de cada objeto y falta el teléfono." />
+
+Aun así, queda un hueco: si Ana ya tiene cinco mascotas, `anadirMascota` no añade la sexta, pero la
+mascota sí dice que Ana es su dueña. El tema 12 enseña a impedir que esa mascota llegue a crearse.
+
+Mantener los dos lados cuesta: si una mascota cambiara de dueño, habría que quitarla del vector del
+dueño antiguo, cambiar su atributo y añadirla al nuevo, todo junto. Por eso una asociación se hace
+navegable en los dos sentidos solo cuando el programa lo necesita.
+
+Una asociación también puede unir una clase consigo misma, como la madre de una mascota, que es otra
+mascota: es una [[diseno-bases-datos/relacion-reflexiva|asociación reflexiva]], y se programa igual,
+con un atributo de tipo `Mascota` dentro de `Mascota`.
+
+</Explica>
+
+## Pedir en lugar de preguntar
+
+<Explica concepto="delegacion">
+
+Cuando los objetos se conocen, cada uno puede pedir a los demás lo que sabe hacer. Para avisar del
+resultado de una vacuna hay que llamar al dueño. Una forma de escribirlo, desde fuera:
+
+```java
+String telefono = luna.getDueno().getTelefono();
+```
+
+Funciona, pero quien lo escribe tiene que saber que una mascota tiene un dueño y que el dueño tiene un
+teléfono. Si mañana el contacto de una mascota pudiera ser una protectora de animales, habría que
+cambiar todos los sitios donde se escribió. Es mejor que la mascota lo resuelva:
+
+```java
+public String telefonoDeContacto() {
+    return dueno.getTelefono();
+}
+```
+
+La mascota no sabe el teléfono, pero sabe a quién preguntárselo: **delega** en su dueño. Es la misma
+idea del tema 1 de enviar mensajes en lugar de tocar los datos de otros, aplicada a varios objetos:
+
+- Cada tarea la hace la clase que tiene los datos para hacerla.
+- Quien usa un objeto le pide lo que quiere, en lugar de pedirle sus datos para hacerlo él.
+- Las cadenas largas de llamadas, como `a.getB().getC().getD()`, avisan de que una clase sabe
+  demasiado sobre cómo están hechas las otras.
+
+</Explica>
+
+## Dependencias
+
+<Explica concepto="dependencia">
+
+No toda relación entre clases es una asociación. Una clase que prepara el texto de los recordatorios
+usa una mascota, pero no la guarda:
+
+```java
+public class Recordatorio {
+    public static String vacuna(Mascota m) {
+        return "Toca vacunar a " + m.getNombre() + ". Llame al " + m.telefonoDeContacto();
+    }
+}
+```
+
+`Recordatorio` no tiene ningún atributo de tipo `Mascota`: solo recibe una como parámetro, la usa
+y se olvida de ella. Es una **dependencia**: si `Mascota` cambia, `Recordatorio` puede tener que
+cambiar, pero sus objetos no están enlazados. En el diagrama se dibuja con una línea discontinua y una
+flecha hacia la clase que se usa, como la que sale de `Recordatorio` en el diagrama del principio.
+Hay dependencia cuando una clase usa otra como parámetro, como variable local o como tipo de lo que
+devuelve un método, sin guardarla en un atributo.
+
+</Explica>
+
+## Para practicar
+
+1. Un curso tiene un profesor y entre 5 y 30 alumnos; un alumno puede estar en varios cursos. Dibuja el
+   diagrama con multiplicidades. Si el programa solo necesita listar los alumnos de cada curso, ¿qué
+   navegabilidad pondrías? Escribe los atributos.
+2. ¿Qué pasa con este programa si se crea una mascota y se llama a `quienLaAtiende()` sin la
+   comprobación de `null`?
+3. Con la asociación en los dos sentidos, escribe en `Mascota` un método `cambiarDueno(Dueno nuevo)`
+   que deje los dos dueños y la mascota de acuerdo. ¿Qué método le falta a `Dueno`?
+4. Escribe en `Dueno` un método que devuelva cuántas de sus mascotas no tienen veterinario. ¿Qué
+   método de `Mascota` necesitas, si no quieres que `Dueno` mire el atributo `veterinario`?
+5. Una clase `Factura` tiene un método `static double total(Mascota m, int visitas)`. ¿Es una
+   asociación o una dependencia? ¿Y si `Factura` tuviera un atributo `Mascota paciente`?
