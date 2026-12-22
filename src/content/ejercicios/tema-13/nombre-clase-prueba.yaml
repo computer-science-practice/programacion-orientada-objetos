@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- junit
+enunciado:
+  es: Por costumbre, ¿cómo se llama la clase con las pruebas de `Hora`?
+  en: By custom, what is the class with the tests of `Time` called?
+respuestas:
+  es:
+  - HoraTest
+  en:
+  - TimeTest
+pistas:
+- es: Se llama como la clase, con algo al final.
+  en: It is named like the class, with something at the end.
+explicacion:
+  es: 'Las pruebas de una clase van en otra, que se llama como ella terminada en `Test`: `HoraTest`, `MonederoTest`…'
+  en: 'A class''s tests go in another one, named like it ending in `Test`: `TimeTest`, `WalletTest`…'

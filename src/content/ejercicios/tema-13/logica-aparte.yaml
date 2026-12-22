@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- codigo-facil-de-probar
+enunciado:
+  es: ¿Dónde conviene poner la lógica (calcular, decidir, guardar) para poder probarla?
+  en: Where should the logic (computing, deciding, storing) go to be testable?
+opciones:
+- texto:
+    es: En el `main`, junto a la entrada y la salida
+    en: In `main`, together with input and output
+  porque:
+    es: Ahí necesitaría a alguien que escriba.
+    en: There it would need someone typing.
+- texto:
+    es: En los métodos que leen del teclado
+    en: In the methods reading from the keyboard
+  porque:
+    es: Necesitan a alguien que escriba.
+    en: They need someone typing.
+- texto:
+    es: En clases que no leen ni escriben nada
+    en: In classes that neither read nor print anything
+  correcta: true
+  porque:
+    es: La entrada y la salida, en otras.
+    en: Input and output, in others.
+- texto:
+    es: En la clase de pruebas
+    en: In the test class
+  porque:
+    es: Las pruebas usan la lógica, no la contienen.
+    en: Tests use the logic, they do not contain it.
+pistas:
+- es: ¿Qué necesita una prueba para ejecutarse sola?
+  en: What does a test need to run by itself?
+explicacion:
+  es: La lógica va en clases que no leen ni escriben, y la entrada y la salida, en otras aparte. Así las
+    pruebas usan la lógica sin nadie delante.
+  en: Logic goes in classes that neither read nor print, and input and output in separate ones. That way
+    tests use the logic with nobody in front.

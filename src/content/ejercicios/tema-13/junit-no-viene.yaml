@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- junit
+enunciado:
+  es: ¿Qué hay que hacer para usar JUnit en un proyecto?
+  en: What must be done to use JUnit in a project?
+opciones:
+- texto:
+    es: Añadirlo, porque no viene con Java
+    en: Add it, because it does not come with Java
+  correcta: true
+  porque:
+    es: El entorno lo ofrece, o se descarga el lanzador.
+    en: The environment offers it, or the launcher is downloaded.
+- texto:
+    es: 'Nada: viene con Java como `ArrayList`'
+    en: 'Nothing: it comes with Java like `ArrayList`'
+  porque:
+    es: Es una biblioteca aparte.
+    en: It is a separate library.
+- texto:
+    es: Escribir un `main` en cada clase
+    en: Write a `main` in every class
+  porque:
+    es: No hace falta `main`.
+    en: No `main` is needed.
+- texto:
+    es: Cambiar de lenguaje de programación
+    en: Change programming language
+  porque:
+    es: Es de Java.
+    en: It is for Java.
+pistas:
+- es: ¿Viene JUnit con Java?
+  en: Does JUnit come with Java?
+explicacion:
+  es: 'JUnit no viene con Java: hay que añadirlo al proyecto. Los entornos de programación suelen ofrecerse
+    a hacerlo, y desde la terminal basta con descargar el lanzador de JUnit.'
+  en: 'JUnit does not come with Java: it has to be added to the project. Programming environments usually
+    offer to do it, and from the terminal it is enough to download the JUnit launcher.'

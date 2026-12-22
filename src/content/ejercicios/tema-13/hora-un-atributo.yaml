@@ -1,0 +1,52 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- prueba-unitaria
+- junit
+enunciado:
+  es: Esta `Hora` guarda los minutos desde medianoche. ¿Cuántas pruebas fallan?
+  en: This `Time` stores the minutes since midnight. How many tests fail?
+figura:
+  java:
+    es: "// Hora.java\nclass Hora {\n    private int minutosDelDia;\n\n    public Hora(int horas, int\
+      \ minutos) {\n        minutosDelDia = horas * 60 + minutos;\n    }\n\n    public int getHoras()\
+      \ {\n        return minutosDelDia / 60;\n    }\n\n    public int getMinutos() {\n        return\
+      \ minutosDelDia % 60;\n    }\n\n    public void sumarMinutos(int m) {\n        if (m >= 0) {\n \
+      \           minutosDelDia = (minutosDelDia + m) % (24 * 60);\n        }\n    }\n}\n\n// HoraTest.java\n\
+      public class HoraTest {\n    @Test\n    void sumarSinCambiarDeHora() {\n        Hora h = new Hora(10,\
+      \ 0);\n        h.sumarMinutos(30);\n        assertEquals(10, h.getHoras());\n        assertEquals(30,\
+      \ h.getMinutos());\n    }\n\n    @Test\n    void sumarHastaLaHoraEnPunto() {\n        Hora h = new\
+      \ Hora(10, 45);\n        h.sumarMinutos(15);\n        assertEquals(11, h.getHoras());\n        assertEquals(0,\
+      \ h.getMinutos());\n    }\n\n    @Test\n    void sumarPasadaLaMedianoche() {\n        Hora h = new\
+      \ Hora(23, 50);\n        h.sumarMinutos(20);\n        assertEquals(0, h.getHoras());\n        assertEquals(10,\
+      \ h.getMinutos());\n    }\n\n    @Test\n    void sumarNegativoNoCambiaNada() {\n        Hora h =\
+      \ new Hora(8, 15);\n        h.sumarMinutos(-30);\n        assertEquals(8, h.getHoras());\n     \
+      \   assertEquals(15, h.getMinutos());\n    }\n}\n"
+    en: "// Time.java\nclass Time {\n    private int minutesOfDay;\n\n    public Time(int hours, int minutes)\
+      \ {\n        minutesOfDay = hours * 60 + minutes;\n    }\n\n    public int getHours() {\n      \
+      \  return minutesOfDay / 60;\n    }\n\n    public int getMinutes() {\n        return minutesOfDay\
+      \ % 60;\n    }\n\n    public void addMinutes(int m) {\n        if (m >= 0) {\n            minutesOfDay\
+      \ = (minutesOfDay + m) % (24 * 60);\n        }\n    }\n}\n\n// TimeTest.java\npublic class TimeTest\
+      \ {\n    @Test\n    void addWithinTheHour() {\n        Time h = new Time(10, 0);\n        h.addMinutes(30);\n\
+      \        assertEquals(10, h.getHours());\n        assertEquals(30, h.getMinutes());\n    }\n\n \
+      \   @Test\n    void addUpToTheHour() {\n        Time h = new Time(10, 45);\n        h.addMinutes(15);\n\
+      \        assertEquals(11, h.getHours());\n        assertEquals(0, h.getMinutes());\n    }\n\n  \
+      \  @Test\n    void addPastMidnight() {\n        Time h = new Time(23, 50);\n        h.addMinutes(20);\n\
+      \        assertEquals(0, h.getHours());\n        assertEquals(10, h.getMinutes());\n    }\n\n  \
+      \  @Test\n    void addNegativeChangesNothing() {\n        Time h = new Time(8, 15);\n        h.addMinutes(-30);\n\
+      \        assertEquals(8, h.getHours());\n        assertEquals(15, h.getMinutes());\n    }\n}\n"
+respuestas:
+  es:
+  - '0'
+  - ninguna
+  en:
+  - '0'
+  - none
+pistas:
+- es: Las pruebas solo usan la interfaz pública.
+  en: The tests only use the public interface.
+explicacion:
+  es: 'Las cuatro pasan: solo usan el constructor, `sumarMinutos` y los dos `get`, que hacen lo mismo
+    con la otra representación.'
+  en: 'All four pass: they only use the constructor, `addMinutes` and the two `get` methods, which do
+    the same with the other representation.'

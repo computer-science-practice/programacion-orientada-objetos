@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué aserción comprueba que `a` y `b` apuntan al mismo objeto?
+  en: Which assertion checks that `a` and `b` point to the same object?
+opciones:
+- texto:
+    es: '`assertNotNull(a, b)`'
+    en: '`assertNotNull(a, b)`'
+  porque:
+    es: Solo mira si no es `null`.
+    en: It only looks at whether it is not `null`.
+- texto:
+    es: '`assertEquals(a, b)`'
+    en: '`assertEquals(a, b)`'
+  porque:
+    es: 'Usa `equals`: dos objetos iguales también pasan.'
+    en: 'It uses `equals`: two equal objects also pass.'
+- texto:
+    es: '`assertSame(a, b)`'
+    en: '`assertSame(a, b)`'
+  correcta: true
+  porque:
+    es: Mira si es el mismo objeto.
+    en: It looks at whether it is the same object.
+- texto:
+    es: '`assertTrue(a, b)`'
+    en: '`assertTrue(a, b)`'
+  porque:
+    es: '`assertTrue` recibe una condición.'
+    en: '`assertTrue` takes a condition.'
+pistas:
+- es: Igual no es lo mismo que el mismo.
+  en: Equal is not the same as the same one.
+explicacion:
+  es: '`assertSame(a, b)` comprueba que son el mismo objeto. `assertEquals` compara con `equals`, y pasa
+    también con dos objetos distintos que son iguales.'
+  en: '`assertSame(a, b)` checks they are the same object. `assertEquals` compares with `equals`, and
+    also passes with two different objects that are equal.'

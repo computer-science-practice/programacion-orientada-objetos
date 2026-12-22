@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prueba-unitaria
+enunciado:
+  es: ¿Qué es una prueba unitaria?
+  en: What is a unit test?
+opciones:
+- texto:
+    es: Un programa que busca errores de compilación
+    en: A program that looks for compile errors
+  porque:
+    es: Eso lo hace el compilador.
+    en: The compiler does that.
+- texto:
+    es: Una prueba que hace una persona usando el programa
+    en: A test a person does by using the program
+  porque:
+    es: Una prueba unitaria es código.
+    en: A unit test is code.
+- texto:
+    es: Un método que usa una clase y comprueba él solo el resultado
+    en: A method that uses a class and checks the result by itself
+  correcta: true
+  porque:
+    es: Nadie tiene que mirar la salida.
+    en: Nobody has to look at the output.
+- texto:
+    es: Un `main` que escribe resultados para revisarlos a mano
+    en: A `main` that prints results to review by hand
+  porque:
+    es: Es justo lo que las pruebas evitan.
+    en: That is exactly what tests avoid.
+pistas:
+- es: Es un caso de prueba escrito en Java.
+  en: It is a test case written in Java.
+explicacion:
+  es: Una prueba unitaria usa una pieza pequeña del programa, normalmente una clase, y comprueba por sí
+    misma que el resultado es el esperado. Se repite en un segundo cada vez que se cambia algo.
+  en: A unit test uses a small piece of the program, normally a class, and checks by itself that the result
+    is the expected one. It is repeated in a second every time something changes.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- codigo-facil-de-probar
+enunciado:
+  es: ¿Por qué cuesta probar un método que escribe su resultado con `System.out.println`?
+  en: Why is a method that prints its result with `System.out.println` hard to test?
+opciones:
+- texto:
+    es: Escribir en pantalla es muy lento
+    en: Printing to the screen is very slow
+  porque:
+    es: El problema no es la velocidad.
+    en: The problem is not speed.
+- texto:
+    es: Las pruebas no se ejecutan si escriben algo
+    en: Tests do not run if they print something
+  porque:
+    es: Se ejecutan igual.
+    en: They run all the same.
+- texto:
+    es: No devuelve nada que comparar con `assertEquals`
+    en: It returns nothing to compare with `assertEquals`
+  correcta: true
+  porque:
+    es: El resultado se va a la pantalla.
+    en: The result goes to the screen.
+- texto:
+    es: JUnit no deja usar `System.out.println`
+    en: JUnit does not allow `System.out.println`
+  porque:
+    es: Se puede usar.
+    en: It can be used.
+pistas:
+- es: ¿Qué compararía la aserción?
+  en: What would the assertion compare?
+explicacion:
+  es: Un método que escribe su resultado no deja nada que comparar. Si lo devuelve, como `ficha()`, se
+    prueba con un `assertEquals` y quien lo necesite lo escribe.
+  en: A method that prints its result leaves nothing to compare. If it returns it, like `profile()`, it
+    is tested with an `assertEquals` and whoever needs it prints it.

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- preparar-actuar-comprobar
+enunciado:
+  es: Una clase de pruebas tiene un método `@BeforeEach` y cinco pruebas. ¿Cuántas veces se ejecuta el
+    método `@BeforeEach` al ejecutarlas todas?
+  en: A test class has a `@BeforeEach` method and five tests. How many times does the `@BeforeEach` method
+    run when running them all?
+respuestas:
+  es:
+  - '5'
+  - cinco
+  en:
+  - '5'
+  - five
+pistas:
+- es: Una vez por…
+  en: Once per…
+explicacion:
+  es: '`@BeforeEach` se ejecuta antes de cada prueba: cinco veces, y cada prueba empieza con objetos recién
+    preparados.'
+  en: '`@BeforeEach` runs before each test: five times, and each test starts with freshly arranged objects.'

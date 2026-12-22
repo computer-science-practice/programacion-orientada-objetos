@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- junit
+enunciado:
+  es: ¿Verdadero o falso? Para ejecutar las pruebas de JUnit hace falta escribir un `main` que las llame.
+  en: True or false? To run JUnit tests you must write a `main` that calls them.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién busca los métodos con `@Test`?
+  en: Who looks for the methods with `@Test`?
+explicacion:
+  es: 'No hace falta `main`: JUnit busca los métodos con `@Test`, crea un objeto de la clase de pruebas
+    para cada uno y los ejecuta.'
+  en: 'No `main` is needed: JUnit looks for the methods with `@Test`, creates an object of the test class
+    for each and runs them.'

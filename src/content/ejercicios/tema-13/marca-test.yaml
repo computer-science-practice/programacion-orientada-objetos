@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- junit
+enunciado:
+  es: ¿Qué marca se escribe delante de cada método de prueba de JUnit?
+  en: Which mark is written in front of each JUnit test method?
+respuestas:
+  es:
+  - '@Test'
+  en:
+  - '@Test'
+pistas:
+- es: Empieza por `@`, como `@Override`.
+  en: It starts with `@`, like `@Override`.
+explicacion:
+  es: Cada prueba es un método sin parámetros marcado con `@Test`. JUnit busca esos métodos y los ejecuta.
+  en: Each test is a method without parameters marked with `@Test`. JUnit looks for those methods and
+    runs them.

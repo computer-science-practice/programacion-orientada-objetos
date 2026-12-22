@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- desarrollo-guiado-por-pruebas
+enunciado:
+  es: En el desarrollo guiado por pruebas, ¿qué pasa con la prueba recién escrita la primera vez que se
+    ejecuta?
+  en: In test-driven development, what happens to the newly written test the first time it runs?
+opciones:
+- texto:
+    es: Se borra y se escribe otra
+    en: It is deleted and another written
+  porque:
+    es: Se escribe el código que la haga pasar.
+    en: The code that makes it pass is written.
+- texto:
+    es: No se ejecuta hasta tener el código
+    en: It does not run until there is code
+  porque:
+    es: Se ejecuta, y falla.
+    en: It runs, and fails.
+- texto:
+    es: Falla, porque la clase aún no lo hace
+    en: It fails, because the class does not do it yet
+  correcta: true
+  porque:
+    es: O ni siquiera compila.
+    en: Or does not even compile.
+- texto:
+    es: Pasa, porque se ha escrito bien
+    en: It passes, because it was written well
+  porque:
+    es: El código aún no existe.
+    en: The code does not exist yet.
+pistas:
+- es: Primero la prueba, después el código.
+  en: First the test, then the code.
+explicacion:
+  es: El primer paso es una prueba de lo siguiente que tiene que hacer la clase. Falla (o no compila),
+    porque aún no lo hace; después se escribe el código más sencillo que la haga pasar.
+  en: The first step is a test of the next thing the class must do. It fails (or does not compile), because
+    it does not do it yet; then the simplest code that makes it pass is written.

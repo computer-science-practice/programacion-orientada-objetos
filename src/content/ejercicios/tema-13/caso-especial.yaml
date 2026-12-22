@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-casos-de-prueba
+enunciado:
+  es: Un método calcula la media de una lista de notas. ¿Qué caso especial conviene probar?
+  en: A method computes the average of a list of marks. Which special case should be tested?
+opciones:
+- texto:
+    es: La lista vacía
+    en: The empty list
+  correcta: true
+  porque:
+    es: No hay nada que dividir.
+    en: There is nothing to divide.
+- texto:
+    es: Una lista con tres notas normales
+    en: A list with three normal marks
+  porque:
+    es: Es un caso normal.
+    en: It is a normal case.
+- texto:
+    es: Una lista con notas ordenadas
+    en: A list with ordered marks
+  porque:
+    es: El orden no cambia la media.
+    en: The order does not change the average.
+- texto:
+    es: Una lista con notas de varios alumnos
+    en: A list with marks from several students
+  porque:
+    es: No cambia nada.
+    en: It changes nothing.
+pistas:
+- es: Piensa en el cero.
+  en: Think of zero.
+explicacion:
+  es: 'Los casos especiales son cero, una lista vacía, `null`… La media de una lista vacía divide entre
+    cero: hay que decidir qué hace y probarlo.'
+  en: 'Special cases are zero, an empty list, `null`… The average of an empty list divides by zero: you
+    must decide what it does and test it.'

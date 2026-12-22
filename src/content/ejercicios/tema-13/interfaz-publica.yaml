@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- prueba-unitaria
+- codigo-facil-de-probar
+enunciado:
+  es: Las pruebas de `Hora` solo usan sus métodos públicos. ¿Qué se gana?
+  en: The tests of `Time` only use its public methods. What is gained?
+opciones:
+- texto:
+    es: No hace falta `@Test`
+    en: '`@Test` is not needed'
+  porque:
+    es: Hace falta igual.
+    en: It is needed all the same.
+- texto:
+    es: Prueban también los atributos privados
+    en: They also test private attributes
+  porque:
+    es: No los ven.
+    en: They do not see them.
+- texto:
+    es: Se ejecutan más deprisa
+    en: They run faster
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+- texto:
+    es: Siguen sirviendo si cambia cómo guarda los datos
+    en: They still work if how it stores data changes
+  correcta: true
+  porque:
+    es: Se puede cambiar sin miedo.
+    en: It can be changed without fear.
+pistas:
+- es: Piensa en las dos versiones de `Hora` del tema 4.
+  en: Think of the two versions of `Time` from topic 4.
+explicacion:
+  es: Unas pruebas que solo usan la interfaz pública pasan con cualquier representación, y avisan si un
+    cambio rompe algo. Así se puede cambiar una clase sin miedo.
+  en: Tests that only use the public interface pass with any representation, and warn if a change breaks
+    something. That way a class can be changed without fear.

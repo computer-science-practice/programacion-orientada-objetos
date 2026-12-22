@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asercion
+enunciado:
+  es: En `assertEquals(a, b)`, ¿qué va en `a`?
+  en: In `assertEquals(a, b)`, what goes in `a`?
+opciones:
+- texto:
+    es: El valor que da el programa
+    en: The value the program gives
+  porque:
+    es: Ese va segundo.
+    en: That one goes second.
+- texto:
+    es: El mensaje que sale si falla
+    en: The message shown if it fails
+  porque:
+    es: El mensaje, si lo hay, va al final.
+    en: The message, if any, goes last.
+- texto:
+    es: El nombre de la prueba
+    en: The name of the test
+  porque:
+    es: El nombre es el del método.
+    en: The name is the method's.
+- texto:
+    es: El valor esperado
+    en: The expected value
+  correcta: true
+  porque:
+    es: El que sale de verdad va segundo.
+    en: The actual one goes second.
+pistas:
+- es: '`assertEquals(550, m.getSaldo())`.'
+  en: '`assertEquals(550, m.getBalance())`.'
+explicacion:
+  es: En `assertEquals`, el valor esperado va primero y el real después. Si se cambian, la prueba funciona
+    igual, pero cuando falla el mensaje lo dice al revés.
+  en: In `assertEquals`, the expected value goes first and the actual one second. If they are swapped,
+    the test works the same, but when it fails the message says it the wrong way round.

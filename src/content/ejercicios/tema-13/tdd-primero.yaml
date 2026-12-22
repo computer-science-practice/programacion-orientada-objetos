@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desarrollo-guiado-por-pruebas
+enunciado:
+  es: En el desarrollo guiado por pruebas, ¿qué se escribe primero?
+  en: In test-driven development, what is written first?
+opciones:
+- texto:
+    es: Todo el código de la clase, y después las pruebas
+    en: All the class's code, and then the tests
+  porque:
+    es: Es el orden de siempre, no este.
+    en: That is the usual order, not this one.
+- texto:
+    es: La prueba de lo siguiente que tiene que hacer la clase
+    en: The test of the next thing the class must do
+  correcta: true
+  porque:
+    es: Y falla, porque aún no lo hace.
+    en: And it fails, because it does not do it yet.
+- texto:
+    es: El diagrama UML de todas las clases
+    en: The UML diagram of all classes
+  porque:
+    es: No dice nada del diagrama.
+    en: It says nothing about the diagram.
+- texto:
+    es: Un `main` que pruebe la clase a mano
+    en: A `main` that tests the class by hand
+  porque:
+    es: Las pruebas son automáticas.
+    en: The tests are automatic.
+pistas:
+- es: El nombre lo dice.
+  en: The name says it.
+explicacion:
+  es: 'El desarrollo guiado por pruebas le da la vuelta al orden: primero una prueba que falla, después
+    el código más sencillo que la haga pasar y después ordenar el código.'
+  en: 'Test-driven development turns the order round: first a failing test, then the simplest code that
+    makes it pass and then tidying the code.'

@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- probar-excepciones
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba?
+  en: What does JUnit say about this test?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n  \
+      \      if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n \
+      \       }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n}\n\n// CuentaTest.java\npublic class CuentaTest {\n    @Test\n    void saldoNegativoNoSeAdmite()\
+      \ {\n        try {\n            new Cuenta(-5);\n            fail(\"Debía lanzar\");\n        }\
+      \ catch (IllegalStateException e) {\n            // es lo esperado\n        }\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance)\
+      \ {\n        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n}\n\n// AccountTest.java\npublic class AccountTest {\n    @Test\n    void\
+      \ negativeBalanceIsRejected() {\n        try {\n            new Account(-5);\n            fail(\"\
+      Should throw\");\n        } catch (IllegalStateException e) {\n            // es lo esperado\n \
+      \       }\n    }\n}\n"
+opciones:
+- texto:
+    es: 'Que falla: se llega al `fail`'
+    en: 'That it fails: the `fail` is reached'
+  porque:
+    es: El constructor lanza antes.
+    en: The constructor throws first.
+- texto:
+    es: 'Que pasa: no se llega al `fail`'
+    en: 'That it passes: the `fail` is not reached'
+  porque:
+    es: Pero la excepción sigue subiendo.
+    en: But the exception keeps going up.
+- texto:
+    es: 'Que falla: la excepción no se captura'
+    en: 'That it fails: the exception is not caught'
+  correcta: true
+  porque:
+    es: Una excepción que se escapa hace fallar la prueba.
+    en: An escaping exception makes the test fail.
+- texto:
+    es: Que no compila
+    en: That it does not compile
+  porque:
+    es: Todo es correcto.
+    en: Everything is valid.
+pistas:
+- es: ¿Encaja la `IllegalArgumentException` en ese `catch`?
+  en: Does the `IllegalArgumentException` fit that `catch`?
+explicacion:
+  es: El constructor lanza una `IllegalArgumentException`, se salta el `fail`, pero el `catch` es de otra
+    clase. La excepción sale de la prueba, y JUnit la da por fallida.
+  en: The constructor throws an `IllegalArgumentException`, the `fail` is skipped, but the `catch` is
+    of another class. The exception leaves the test, and JUnit counts it as failed.

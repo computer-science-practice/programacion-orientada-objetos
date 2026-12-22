@@ -1,0 +1,53 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- junit
+- elegir-casos-de-prueba
+enunciado:
+  es: ¿Cuántas de estas pruebas fallan?
+  en: How many of these tests fail?
+figura:
+  java:
+    es: "// Hora.java\nclass Hora {\n    private int horas;\n    private int minutos;\n\n    public Hora(int\
+      \ horas, int minutos) {\n        this.horas = horas;\n        this.minutos = minutos;\n    }\n\n\
+      \    public int getHoras() {\n        return horas;\n    }\n\n    public int getMinutos() {\n  \
+      \      return minutos;\n    }\n\n    public void sumarMinutos(int m) {\n        minutos = minutos\
+      \ + m;\n        if (minutos > 60) {\n            horas = horas + 1;\n            minutos = minutos\
+      \ - 60;\n        }\n    }\n}\n\n// HoraTest.java\npublic class HoraTest {\n    @Test\n    void sumarSinCambiarDeHora()\
+      \ {\n        Hora h = new Hora(10, 0);\n        h.sumarMinutos(30);\n        assertEquals(10, h.getHoras());\n\
+      \        assertEquals(30, h.getMinutos());\n    }\n\n    @Test\n    void sumarHastaLaHoraEnPunto()\
+      \ {\n        Hora h = new Hora(10, 45);\n        h.sumarMinutos(15);\n        assertEquals(11, h.getHoras());\n\
+      \        assertEquals(0, h.getMinutos());\n    }\n\n    @Test\n    void sumarPasadaLaMedianoche()\
+      \ {\n        Hora h = new Hora(23, 50);\n        h.sumarMinutos(20);\n        assertEquals(0, h.getHoras());\n\
+      \        assertEquals(10, h.getMinutos());\n    }\n\n    @Test\n    void sumarNegativoNoCambiaNada()\
+      \ {\n        Hora h = new Hora(8, 15);\n        h.sumarMinutos(-30);\n        assertEquals(8, h.getHoras());\n\
+      \        assertEquals(15, h.getMinutos());\n    }\n}\n"
+    en: "// Time.java\nclass Time {\n    private int hours;\n    private int minutes;\n\n    public Time(int\
+      \ hours, int minutes) {\n        this.hours = hours;\n        this.minutes = minutes;\n    }\n\n\
+      \    public int getHours() {\n        return hours;\n    }\n\n    public int getMinutes() {\n  \
+      \      return minutes;\n    }\n\n    public void addMinutes(int m) {\n        minutes = minutes\
+      \ + m;\n        if (minutes > 60) {\n            hours = hours + 1;\n            minutes = minutes\
+      \ - 60;\n        }\n    }\n}\n\n// TimeTest.java\npublic class TimeTest {\n    @Test\n    void addWithinTheHour()\
+      \ {\n        Time h = new Time(10, 0);\n        h.addMinutes(30);\n        assertEquals(10, h.getHours());\n\
+      \        assertEquals(30, h.getMinutes());\n    }\n\n    @Test\n    void addUpToTheHour() {\n  \
+      \      Time h = new Time(10, 45);\n        h.addMinutes(15);\n        assertEquals(11, h.getHours());\n\
+      \        assertEquals(0, h.getMinutes());\n    }\n\n    @Test\n    void addPastMidnight() {\n  \
+      \      Time h = new Time(23, 50);\n        h.addMinutes(20);\n        assertEquals(0, h.getHours());\n\
+      \        assertEquals(10, h.getMinutes());\n    }\n\n    @Test\n    void addNegativeChangesNothing()\
+      \ {\n        Time h = new Time(8, 15);\n        h.addMinutes(-30);\n        assertEquals(8, h.getHours());\n\
+      \        assertEquals(15, h.getMinutes());\n    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: 'Prueba cada caso: 10:00 + 30, 10:45 + 15, 23:50 + 20 y 8:15 − 30.'
+  en: 'Try each case: 10:00 + 30, 10:45 + 15, 23:50 + 20 and 8:15 − 30.'
+explicacion:
+  es: Solo pasa la normal. 10:45 + 15 deja 10:60, porque 60 no es mayor que 60 (límite); 23:50 + 20 da
+    24:10 (medianoche), y −30 se suma sin comprobar (datos no válidos).
+  en: Only the normal one passes. 10:45 + 15 leaves 10:60, because 60 is not greater than 60 (boundary);
+    23:50 + 20 gives 24:10 (midnight), and −30 is added without checking (invalid data).

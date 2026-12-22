@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- asercion
+enunciado:
+  es: ¿Para qué sirve `"saldo tras pagar"` en `assertEquals(550, m.getSaldo(), "saldo tras pagar")`?
+  en: What is `"balance after paying"` for in `assertEquals(550, m.getBalance(), "balance after paying")`?
+opciones:
+- texto:
+    es: Se escribe siempre, pase o falle
+    en: It is printed always, pass or fail
+  porque:
+    es: Solo si falla.
+    en: Only if it fails.
+- texto:
+    es: Es el nombre que JUnit da a la prueba
+    en: It is the name JUnit gives the test
+  porque:
+    es: El nombre es el del método.
+    en: The name is the method's.
+- texto:
+    es: Es el valor que se compara con 550
+    en: It is the value compared with 550
+  porque:
+    es: Se compara `getSaldo()`.
+    en: '`getBalance()` is compared.'
+- texto:
+    es: Es un mensaje que sale si la aserción falla
+    en: It is a message shown if the assertion fails
+  correcta: true
+  porque:
+    es: Ayuda a ver qué ha fallado.
+    en: It helps see what failed.
+pistas:
+- es: Va al final, y es un texto.
+  en: It goes last, and it is a text.
+explicacion:
+  es: Todas las aserciones admiten un último parámetro con un mensaje, que se escribe si la aserción falla.
+  en: All assertions accept a last parameter with a message, which is printed if the assertion fails.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- desarrollo-guiado-por-pruebas
+enunciado:
+  es: ¿Cuál es el orden de un paso del desarrollo guiado por pruebas?
+  en: What is the order of a step in test-driven development?
+opciones:
+- texto:
+    es: Código, prueba que lo pasa, ordenar
+    en: Code, test that passes it, tidy up
+  porque:
+    es: La prueba va primero.
+    en: The test goes first.
+- texto:
+    es: Prueba que falla, código que la pasa, ordenar
+    en: Failing test, code that passes it, tidy up
+  correcta: true
+  porque:
+    es: Y vuelta a empezar.
+    en: And back to the start.
+- texto:
+    es: Ordenar, prueba que falla, código
+    en: Tidy up, failing test, code
+  porque:
+    es: Se ordena con las pruebas pasando.
+    en: Tidying is done with tests passing.
+- texto:
+    es: Prueba que falla, ordenar, código
+    en: Failing test, tidy up, code
+  porque:
+    es: Se ordena después de que pase.
+    en: Tidying comes after it passes.
+pistas:
+- es: Se ordena con la seguridad de que las pruebas avisan.
+  en: Tidying is done with the safety of tests that warn.
+explicacion:
+  es: Primero una prueba que falla; después el código más sencillo que la haga pasar; después se ordena
+    el código, con las pruebas avisando si algo se rompe. Y vuelta a empezar.
+  en: First a failing test; then the simplest code that makes it pass; then the code is tidied, with tests
+    warning if something breaks. And back to the start.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-casos-de-prueba
+enunciado:
+  es: '`votar(int opcion)` de una encuesta con 3 opciones admite 0, 1 y 2. ¿Qué casos de prueba son los
+    mejores?'
+  en: '`vote(int option)` of a poll with 3 options accepts 0, 1 and 2. Which test cases are best?'
+opciones:
+- texto:
+    es: 1, 1 y 1, para estar seguros
+    en: 1, 1 and 1, to be sure
+  porque:
+    es: Repetir no añade nada.
+    en: Repeating adds nothing.
+- texto:
+    es: Una normal, 0 y 2, y una no válida
+    en: A normal one, 0 and 2, and an invalid one
+  correcta: true
+  porque:
+    es: Normal, límites y lo que falla.
+    en: Normal, boundaries and what fails.
+- texto:
+    es: Solo la 1, que es la del medio
+    en: Only 1, the middle one
+  porque:
+    es: Falta lo demás.
+    en: The rest is missing.
+- texto:
+    es: Todas las opciones de 0 a 100
+    en: All options from 0 to 100
+  porque:
+    es: Muchas, sin elegir.
+    en: Many, without choosing.
+pistas:
+- es: Normal, límites y lo que tiene que fallar.
+  en: Normal, boundaries and what must fail.
+explicacion:
+  es: Un caso normal, los valores límite (0 y 2, los extremos) y lo que tiene que fallar (3, que no existe)
+    prueban más con menos casos que muchas pruebas iguales.
+  en: A normal case, the boundary values (0 and 2, the extremes) and what must fail (3, which does not
+    exist) test more with fewer cases than many similar tests.

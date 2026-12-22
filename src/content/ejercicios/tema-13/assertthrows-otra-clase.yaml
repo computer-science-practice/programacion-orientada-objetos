@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- probar-excepciones
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba?
+  en: What does JUnit say about this test?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n  \
+      \      if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n \
+      \       }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n}\n\n// CuentaTest.java\npublic class CuentaTest {\n    @Test\n    void saldoNegativoNoSeAdmite()\
+      \ {\n        assertThrows(IllegalStateException.class, () -> new Cuenta(-5));\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance)\
+      \ {\n        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n}\n\n// AccountTest.java\npublic class AccountTest {\n    @Test\n    void\
+      \ negativeBalanceIsRejected() {\n        assertThrows(IllegalStateException.class, () -> new Account(-5));\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: 'Que pasa: las dos son `RuntimeException`'
+    en: 'That it passes: both are `RuntimeException`'
+  porque:
+    es: Son clases hermanas.
+    en: They are sibling classes.
+- texto:
+    es: Que no compila
+    en: That it does not compile
+  porque:
+    es: El compilador no sabe qué se lanzará.
+    en: The compiler does not know what will be thrown.
+- texto:
+    es: 'Que pasa: se lanza una excepción'
+    en: 'That it passes: an exception is thrown'
+  porque:
+    es: Tiene que ser la que se dice.
+    en: It must be the one stated.
+- texto:
+    es: 'Que falla: la excepción es de otra clase'
+    en: 'That it fails: the exception is of another class'
+  correcta: true
+  porque:
+    es: Se lanza una `IllegalArgumentException`.
+    en: An `IllegalArgumentException` is thrown.
+pistas:
+- es: ¿Qué lanza el constructor?
+  en: What does the constructor throw?
+explicacion:
+  es: '`assertThrows` comprueba que se lanza una excepción de la clase que se le dice. El constructor
+    lanza una `IllegalArgumentException`, que no es una `IllegalStateException`, y la prueba falla.'
+  en: '`assertThrows` checks that an exception of the given class is thrown. The constructor throws an
+    `IllegalArgumentException`, which is not an `IllegalStateException`, and the test fails.'

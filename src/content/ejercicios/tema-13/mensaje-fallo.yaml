@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- junit
+- asercion
+enunciado:
+  es: 'JUnit dice `pagarRestaDelSaldo() ✘ expected: <550> but was: <1000>`. ¿Qué ha pasado?'
+  en: 'JUnit says `payingSubtracts() ✘ expected: <550> but was: <1000>`. What has happened?'
+opciones:
+- texto:
+    es: La clase de pruebas no compila
+    en: The test class does not compile
+  porque:
+    es: Se ha ejecutado y ha fallado.
+    en: It ran and failed.
+- texto:
+    es: La prueba ha pasado con un aviso
+    en: The test passed with a warning
+  porque:
+    es: '`✘` es que ha fallado.'
+    en: '`✘` means it failed.'
+- texto:
+    es: Se esperaba 1000 y ha salido 550
+    en: 1000 was expected and 550 came out
+  porque:
+    es: '"Expected" es lo esperado: 550.'
+    en: '"Expected" is the expected one: 550.'
+- texto:
+    es: Se esperaba un saldo de 550 y era 1000
+    en: A balance of 550 was expected and it was 1000
+  correcta: true
+  porque:
+    es: '`pagar` no ha restado nada.'
+    en: '`pay` has subtracted nothing.'
+pistas:
+- es: '"Expected" es "esperado"; "was", "era".'
+  en: '"Expected" is the expected value; "was", the actual one.'
+explicacion:
+  es: 'JUnit dice qué esperaba la aserción y qué ha salido. Aquí esperaba 550 y el saldo era 1000: `pagar`
+    no ha restado lo pagado.'
+  en: 'JUnit says what the assertion expected and what came out. Here it expected 550 and the balance
+    was 1000: `pay` has not subtracted what was paid.'

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba? `Punto` no escribe `equals`.
+  en: What does JUnit say about this test? `Point` does not write `equals`.
+figura:
+  java:
+    es: "// Punto.java\nclass Punto {\n    private int x;\n    private int y;\n\n    public Punto(int\
+      \ x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n}\n\n// PuntoTest.java\npublic class\
+      \ PuntoTest {\n    @Test\n    void mismoPunto() {\n        assertEquals(new Punto(1, 2), new Punto(1,\
+      \ 2));\n    }\n}\n"
+    en: "// Point.java\nclass Point {\n    private int x;\n    private int y;\n\n    public Point(int\
+      \ x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n}\n\n// PointTest.java\npublic class\
+      \ PointTest {\n    @Test\n    void samePoint() {\n        assertEquals(new Point(1, 2), new Point(1,\
+      \ 2));\n    }\n}\n"
+opciones:
+- texto:
+    es: 'Que falla: sin `equals`, solo es igual a sí mismo'
+    en: 'That it fails: without `equals`, it is only equal to itself'
+  correcta: true
+  porque:
+    es: Usa el `equals` de `Object`.
+    en: It uses `Object`'s `equals`.
+- texto:
+    es: 'Que pasa: `assertEquals` compara con `==`'
+    en: 'That it passes: `assertEquals` compares with `==`'
+  porque:
+    es: Con `==` también fallaría.
+    en: With `==` it would fail too.
+- texto:
+    es: 'Que pasa: tienen los mismos atributos'
+    en: 'That it passes: they have the same attributes'
+  porque:
+    es: '`assertEquals` no mira los atributos.'
+    en: '`assertEquals` does not look at attributes.'
+- texto:
+    es: 'Que no compila: falta `equals`'
+    en: 'That it does not compile: `equals` is missing'
+  porque:
+    es: Lo hereda de `Object`.
+    en: It inherits it from `Object`.
+pistas:
+- es: ¿Qué hace el `equals` de `Object`?
+  en: What does `Object`'s `equals` do?
+explicacion:
+  es: '`assertEquals` compara objetos con `equals`. `Punto` hereda el de `Object`, que solo da `true`
+    con el mismo objeto, y aquí hay dos.'
+  en: '`assertEquals` compares objects with `equals`. `Point` inherits `Object`''s, which only gives `true`
+    with the same object, and here there are two.'

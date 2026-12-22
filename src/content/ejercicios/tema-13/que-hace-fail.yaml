@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué hace `fail("Debía lanzar")` en una prueba?
+  en: What does `fail("Should throw")` do in a test?
+opciones:
+- texto:
+    es: Lanza una `IllegalArgumentException`
+    en: Throws an `IllegalArgumentException`
+  porque:
+    es: Es una aserción de JUnit.
+    en: It is a JUnit assertion.
+- texto:
+    es: Hace fallar la prueba si se llega a esa línea
+    en: It makes the test fail if that line is reached
+  correcta: true
+  porque:
+    es: Marca un sitio al que no se debe llegar.
+    en: It marks a place that must not be reached.
+- texto:
+    es: Comprueba que el método ha fallado
+    en: Checks that the method has failed
+  porque:
+    es: No mira ningún método.
+    en: It looks at no method.
+- texto:
+    es: Escribe el mensaje y sigue con la prueba
+    en: Prints the message and goes on with the test
+  porque:
+    es: La prueba falla ahí.
+    en: The test fails there.
+pistas:
+- es: Se usa en una línea a la que no se debería llegar.
+  en: It is used on a line that should not be reached.
+explicacion:
+  es: '`fail` hace fallar la prueba siempre que se llega a esa línea, con su mensaje. Sirve para marcar
+    un sitio al que no se debería llegar.'
+  en: '`fail` makes the test fail whenever that line is reached, with its message. It serves to mark a
+    place that should not be reached.'

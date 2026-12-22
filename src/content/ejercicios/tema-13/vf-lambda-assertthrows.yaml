@@ -1,0 +1,31 @@
+tipo: test
+dificultad: media
+conceptos:
+- probar-excepciones
+enunciado:
+  es: ¿Verdadero o falso? En `assertThrows(IllegalArgumentException.class, () -> new Mascota("Max", null))`,
+    la parte `() -> new Mascota("Max", null)` se ejecuta antes de llamar a `assertThrows`.
+  en: True or false? In `assertThrows(IllegalArgumentException.class, () -> new Pet("Max", null))`, the
+    part `() -> new Pet("Max", null)` runs before `assertThrows` is called.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Si se ejecutara antes, ¿quién capturaría la excepción?
+  en: If it ran before, who would catch the exception?
+explicacion:
+  es: '`() -> …` es el código escrito para que `assertThrows` lo ejecute cuando quiera, dentro de su propia
+    comprobación. Si se ejecutara antes, la excepción saldría de la prueba sin que `assertThrows` la viera.'
+  en: '`() -> …` is code written for `assertThrows` to run when it wants, inside its own check. If it
+    ran before, the exception would leave the test without `assertThrows` seeing it.'

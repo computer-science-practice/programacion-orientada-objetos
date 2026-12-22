@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- preparar-actuar-comprobar
+enunciado:
+  es: Una prueba llamada `pruebaMonedero` paga, recarga, paga de nuevo y comprueba todo al final. ¿Qué
+    problema tiene?
+  en: A test called `walletTest` pays, tops up, pays again and checks everything at the end. What problem
+    does it have?
+opciones:
+- texto:
+    es: Si falla, no se sabe qué se ha roto
+    en: If it fails, you cannot tell what broke
+  correcta: true
+  porque:
+    es: Prueba varias cosas a la vez.
+    en: It tests several things at once.
+- texto:
+    es: No compila con más de una llamada
+    en: It does not compile with more than one call
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: JUnit la ejecuta varias veces
+    en: JUnit runs it several times
+  porque:
+    es: Una sola vez.
+    en: Only once.
+- texto:
+    es: Nunca puede fallar
+    en: It can never fail
+  porque:
+    es: Sí puede, si una aserción no se cumple.
+    en: It can, if an assertion does not hold.
+pistas:
+- es: ¿Qué dice el nombre cuando falla?
+  en: What does the name say when it fails?
+explicacion:
+  es: Una prueba que mezcla varias cosas, con un nombre que no dice cuál, no explica nada cuando falla.
+    Mejor varias pruebas, cada una de una cosa, preparando, actuando y comprobando.
+  en: A test that mixes several things, with a name that does not say which, explains nothing when it
+    fails. Better several tests, each of one thing, arranging, acting and asserting.

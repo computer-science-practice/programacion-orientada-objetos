@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- preparar-actuar-comprobar
+- junit
+enunciado:
+  es: '¿Qué pruebas pasan? No hay `@BeforeEach`: el monedero se crea en la declaración del atributo.'
+  en: 'Which tests pass? There is no `@BeforeEach`: the wallet is created in the attribute''s declaration.'
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        if (centimos <= 0 || centimos > saldo) {\n    \
+      \        return false;\n        }\n        saldo = saldo - centimos;\n        return true;\n   \
+      \ }\n}\n\n// MonederoTest.java\npublic class MonederoTest {\n    private Monedero monedero = new\
+      \ Monedero(1000);\n\n    @Test\n    void primera() {\n        assertTrue(monedero.pagar(600));\n\
+      \        assertEquals(400, monedero.getSaldo());\n    }\n\n    @Test\n    void segunda() {\n   \
+      \     assertTrue(monedero.pagar(600));\n        assertEquals(400, monedero.getSaldo());\n    }\n\
+      }\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        if (cents <= 0 || cents > balance) {\n            return false;\n\
+      \        }\n        balance = balance - cents;\n        return true;\n    }\n}\n\n// WalletTest.java\n\
+      public class WalletTest {\n    private Wallet wallet = new Wallet(1000);\n\n    @Test\n    void\
+      \ first() {\n        assertTrue(wallet.pay(600));\n        assertEquals(400, wallet.getBalance());\n\
+      \    }\n\n    @Test\n    void second() {\n        assertTrue(wallet.pay(600));\n        assertEquals(400,\
+      \ wallet.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: Solo la que se ejecute primero
+    en: Only the one that runs first
+  porque:
+    es: No comparten el monedero.
+    en: They do not share the wallet.
+- texto:
+    es: Las dos
+    en: Both
+  correcta: true
+  porque:
+    es: Cada una tiene su objeto de pruebas.
+    en: Each has its own test object.
+- texto:
+    es: 'Ninguna: hace falta `@BeforeEach`'
+    en: 'None: `@BeforeEach` is needed'
+  porque:
+    es: El atributo ya se crea en cada objeto.
+    en: The attribute is already created in each object.
+- texto:
+    es: Solo `primera`
+    en: Only `first`
+  porque:
+    es: El orden no importa aquí.
+    en: The order does not matter here.
+pistas:
+- es: JUnit crea un objeto de la clase de pruebas para cada prueba.
+  en: JUnit creates an object of the test class for each test.
+explicacion:
+  es: JUnit crea un objeto de `MonederoTest` para cada prueba, y cada objeto inicializa su propio atributo
+    con un monedero de 1000. Las dos pagan 600 de un monedero nuevo.
+  en: JUnit creates a `WalletTest` object for each test, and each object initialises its own attribute
+    with a wallet of 1000. Both pay 600 from a new wallet.

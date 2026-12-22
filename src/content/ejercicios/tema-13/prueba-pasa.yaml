@@ -1,0 +1,61 @@
+tipo: test
+dificultad: baja
+conceptos:
+- junit
+- asercion
+enunciado:
+  es: ¿Qué dice JUnit al ejecutar esta prueba?
+  en: What does JUnit say when running this test?
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        if (centimos <= 0 || centimos > saldo) {\n    \
+      \        return false;\n        }\n        saldo = saldo - centimos;\n        return true;\n   \
+      \ }\n}\n\n// MonederoTest.java\npublic class MonederoTest {\n    @Test\n    void pagarRestaDelSaldo()\
+      \ {\n        Monedero m = new Monedero(1000);\n        m.pagar(450);\n        assertEquals(550,\
+      \ m.getSaldo());\n    }\n}\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        if (cents <= 0 || cents > balance) {\n            return false;\n\
+      \        }\n        balance = balance - cents;\n        return true;\n    }\n}\n\n// WalletTest.java\n\
+      public class WalletTest {\n    @Test\n    void payingSubtracts() {\n        Wallet m = new Wallet(1000);\n\
+      \        m.pay(450);\n        assertEquals(550, m.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: Que pasa
+    en: That it passes
+  correcta: true
+  porque:
+    es: 1000 − 450 = 550.
+    en: 1000 − 450 = 550.
+- texto:
+    es: 'Que falla: le falta un `main`'
+    en: 'That it fails: it lacks a `main`'
+  porque:
+    es: JUnit no lo necesita.
+    en: JUnit does not need one.
+- texto:
+    es: 'Que falla: el saldo es 1000'
+    en: 'That it fails: the balance is 1000'
+  porque:
+    es: '`pagar` resta lo pagado.'
+    en: '`pay` subtracts what is paid.'
+- texto:
+    es: 'Que falla: `pagar` devuelve `true` sin comprobarlo'
+    en: 'That it fails: `pay` returns `true` unchecked'
+  porque:
+    es: No comprobar algo no hace fallar la prueba.
+    en: Not checking something does not make the test fail.
+pistas:
+- es: Haz la cuenta.
+  en: Do the sum.
+explicacion:
+  es: La prueba prepara un monedero de 1000, paga 450 y comprueba que el saldo es 550. Es lo que queda,
+    así que pasa.
+  en: The test prepares a wallet of 1000, pays 450 and checks the balance is 550. That is what is left,
+    so it passes.

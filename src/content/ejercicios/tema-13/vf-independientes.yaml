@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- preparar-actuar-comprobar
+enunciado:
+  es: ¿Verdadero o falso? Una prueba puede contar con lo que dejó la anterior, porque JUnit las ejecuta
+    en el orden en que están escritas.
+  en: True or false? A test can count on what the previous one left, because JUnit runs them in the order
+    they are written.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Promete JUnit algún orden?
+  en: Does JUnit promise any order?
+explicacion:
+  es: 'JUnit no promete ejecutar las pruebas en el orden escrito. Tienen que ser independientes: una que
+    depende de otra pasa o falla según el orden.'
+  en: 'JUnit does not promise to run tests in the written order. They must be independent: one that depends
+    on another passes or fails depending on the order.'

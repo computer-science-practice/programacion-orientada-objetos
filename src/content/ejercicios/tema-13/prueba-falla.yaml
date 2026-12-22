@@ -1,0 +1,60 @@
+tipo: test
+dificultad: baja
+conceptos:
+- junit
+- asercion
+enunciado:
+  es: ¿Qué dice JUnit al ejecutar esta prueba? `pagar` tiene un error.
+  en: What does JUnit say when running this test? `pay` has a bug.
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        if (centimos <= 0 || centimos > saldo) {\n    \
+      \        return false;\n        }\n        return true;\n    }\n}\n\n// MonederoTest.java\npublic\
+      \ class MonederoTest {\n    @Test\n    void pagarRestaDelSaldo() {\n        Monedero m = new Monedero(1000);\n\
+      \        m.pagar(450);\n        assertEquals(550, m.getSaldo());\n    }\n}\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        if (cents <= 0 || cents > balance) {\n            return false;\n\
+      \        }\n        return true;\n    }\n}\n\n// WalletTest.java\npublic class WalletTest {\n  \
+      \  @Test\n    void payingSubtracts() {\n        Wallet m = new Wallet(1000);\n        m.pay(450);\n\
+      \        assertEquals(550, m.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: Que pasa, porque `pagar` devuelve `true`
+    en: That it passes, because `pay` returns `true`
+  porque:
+    es: Lo que se comprueba es el saldo.
+    en: What is checked is the balance.
+- texto:
+    es: Que no compila
+    en: That it does not compile
+  porque:
+    es: El error es de lo que hace, no de cómo se escribe.
+    en: The bug is in what it does, not how it is written.
+- texto:
+    es: 'Que falla: esperaba 1000 y ha salido 550'
+    en: 'That it fails: it expected 1000 and got 550'
+  porque:
+    es: El esperado es el primero, 550.
+    en: The expected one is the first, 550.
+- texto:
+    es: 'Que falla: esperaba 550 y ha salido 1000'
+    en: 'That it fails: it expected 550 and got 1000'
+  correcta: true
+  porque:
+    es: '`pagar` no resta nada.'
+    en: '`pay` subtracts nothing.'
+pistas:
+- es: Mira qué hace `pagar` con el saldo.
+  en: Look at what `pay` does with the balance.
+explicacion:
+  es: '`pagar` comprueba y devuelve `true`, pero se olvida de restar. El saldo sigue en 1000 y JUnit dice
+    `expected: <550> but was: <1000>`.'
+  en: '`pay` checks and returns `true`, but forgets to subtract. The balance stays at 1000 and JUnit says
+    `expected: <550> but was: <1000>`.'

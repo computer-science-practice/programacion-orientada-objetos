@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- probar-excepciones
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba? Esta `Cuenta` no comprueba nada en su constructor.
+  en: What does JUnit say about this test? This `Account` checks nothing in its constructor.
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n  \
+      \      this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n    }\n\
+      }\n\n// CuentaTest.java\npublic class CuentaTest {\n    @Test\n    void saldoNegativoNoSeAdmite()\
+      \ {\n        assertThrows(IllegalArgumentException.class, () -> new Cuenta(-5));\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance)\
+      \ {\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n        return balance;\n\
+      \    }\n}\n\n// AccountTest.java\npublic class AccountTest {\n    @Test\n    void negativeBalanceIsRejected()\
+      \ {\n        assertThrows(IllegalArgumentException.class, () -> new Account(-5));\n    }\n}\n"
+opciones:
+- texto:
+    es: 'Que falla: no se lanza nada'
+    en: 'That it fails: nothing is thrown'
+  correcta: true
+  porque:
+    es: '`assertThrows` lo exige.'
+    en: '`assertThrows` demands it.'
+- texto:
+    es: 'Que pasa: no hay ningún error'
+    en: 'That it passes: there is no error'
+  porque:
+    es: Que no haya excepción es el error.
+    en: No exception is the error.
+- texto:
+    es: 'Que no compila: falta `fail`'
+    en: 'That it does not compile: `fail` is missing'
+  porque:
+    es: '`assertThrows` no lo necesita.'
+    en: '`assertThrows` does not need it.'
+- texto:
+    es: 'Que pasa: la cuenta se crea bien'
+    en: 'That it passes: the account is created fine'
+  porque:
+    es: Se esperaba que no se creara.
+    en: It was expected not to be created.
+pistas:
+- es: '`assertThrows` hace lo mismo que el `try` con `fail`.'
+  en: '`assertThrows` does the same as the `try` with `fail`.'
+explicacion:
+  es: '`assertThrows` falla si el código no lanza la excepción, como el `fail` dentro del `try`. Aquí
+    `new Cuenta(-5)` crea la cuenta sin quejarse y la prueba falla.'
+  en: '`assertThrows` fails if the code does not throw the exception, like the `fail` inside the `try`.
+    Here `new Account(-5)` creates the account without complaint and the test fails.'

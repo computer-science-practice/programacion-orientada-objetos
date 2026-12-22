@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué aserción comprueba que `buscar("Pala")` devuelve `null`?
+  en: Which assertion checks that `find("Spade")` returns `null`?
+opciones:
+- texto:
+    es: '`assertNotNull(buscar("Pala"));`'
+    en: '`assertNotNull(find("Spade"));`'
+  porque:
+    es: Comprueba lo contrario.
+    en: It checks the opposite.
+- texto:
+    es: '`assertFalse(buscar("Pala"));`'
+    en: '`assertFalse(find("Spade"));`'
+  porque:
+    es: Es para condiciones.
+    en: It is for conditions.
+- texto:
+    es: '`assertSame(buscar("Pala"));`'
+    en: '`assertSame(find("Spade"));`'
+  porque:
+    es: Compara dos objetos.
+    en: It compares two objects.
+- texto:
+    es: '`assertNull(buscar("Pala"));`'
+    en: '`assertNull(find("Spade"));`'
+  correcta: true
+  porque:
+    es: Falla si no es `null`.
+    en: It fails if it is not `null`.
+pistas:
+- es: El nombre lo dice.
+  en: The name says it.
+explicacion:
+  es: '`assertNull(x)` comprueba que `x` es `null`, y `assertNotNull(x)`, que no lo es.'
+  en: '`assertNull(x)` checks that `x` is `null`, and `assertNotNull(x)` that it is not.'

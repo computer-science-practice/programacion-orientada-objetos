@@ -33,3 +33,4 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 ## Programas sólidos
 
 12. [Excepciones](tema-12/) · [examen](tema-12/examen/)
+13. [Pruebas unitarias](tema-13/) · [examen](tema-13/examen/)

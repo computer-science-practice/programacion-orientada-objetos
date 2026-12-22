@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- probar-excepciones
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba?
+  en: What does JUnit say about this test?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n  \
+      \      if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n \
+      \       }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n}\n\n// CuentaTest.java\npublic class CuentaTest {\n    @Test\n    void saldoNegativoNoSeAdmite()\
+      \ {\n        assertThrows(IllegalArgumentException.class, () -> new Cuenta(-5));\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance)\
+      \ {\n        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n}\n\n// AccountTest.java\npublic class AccountTest {\n    @Test\n    void\
+      \ negativeBalanceIsRejected() {\n        assertThrows(IllegalArgumentException.class, () -> new\
+      \ Account(-5));\n    }\n}\n"
+opciones:
+- texto:
+    es: Que pasa
+    en: That it passes
+  correcta: true
+  porque:
+    es: El constructor lanza esa excepción.
+    en: The constructor throws that exception.
+- texto:
+    es: 'Que no compila: falta `try`'
+    en: 'That it does not compile: `try` is missing'
+  porque:
+    es: '`assertThrows` ya lo hace.'
+    en: '`assertThrows` does it already.'
+- texto:
+    es: Que falla, porque no se crea la cuenta
+    en: That it fails, because the account is not created
+  porque:
+    es: No crearla es lo correcto.
+    en: Not creating it is right.
+- texto:
+    es: Que falla, porque se lanza una excepción
+    en: That it fails, because an exception is thrown
+  porque:
+    es: Es justo lo que comprueba.
+    en: It is exactly what it checks.
+pistas:
+- es: '`assertThrows` falla si no se lanza la excepción.'
+  en: '`assertThrows` fails if the exception is not thrown.'
+explicacion:
+  es: '`assertThrows` ejecuta `new Cuenta(-5)` y comprueba que lanza una `IllegalArgumentException`. El
+    constructor la lanza, así que la prueba pasa.'
+  en: '`assertThrows` runs `new Account(-5)` and checks it throws an `IllegalArgumentException`. The constructor
+    throws it, so the test passes.'

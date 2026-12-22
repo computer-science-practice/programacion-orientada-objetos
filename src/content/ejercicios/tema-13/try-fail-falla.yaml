@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- probar-excepciones
+- asercion
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba? Esta `Cuenta` no comprueba nada en su constructor.
+  en: What does JUnit say about this test? This `Account` checks nothing in its constructor.
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n  \
+      \      this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n    }\n\
+      }\n\n// CuentaTest.java\npublic class CuentaTest {\n    @Test\n    void saldoNegativoNoSeAdmite()\
+      \ {\n        try {\n            new Cuenta(-5);\n            fail(\"Debía lanzar IllegalArgumentException\"\
+      );\n        } catch (IllegalArgumentException e) {\n            // es lo esperado\n        }\n \
+      \   }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance)\
+      \ {\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n        return balance;\n\
+      \    }\n}\n\n// AccountTest.java\npublic class AccountTest {\n    @Test\n    void negativeBalanceIsRejected()\
+      \ {\n        try {\n            new Account(-5);\n            fail(\"Should throw IllegalArgumentException\"\
+      );\n        } catch (IllegalArgumentException e) {\n            // es lo esperado\n        }\n \
+      \   }\n}\n"
+opciones:
+- texto:
+    es: 'Que pasa: no hay ninguna excepción'
+    en: 'That it passes: there is no exception'
+  porque:
+    es: Sin excepción, se llega al `fail`.
+    en: Without an exception, the `fail` is reached.
+- texto:
+    es: 'Que falla: se llega al `fail`'
+    en: 'That it fails: the `fail` is reached'
+  correcta: true
+  porque:
+    es: No se lanza nada.
+    en: Nothing is thrown.
+- texto:
+    es: 'Que no compila: falta `throws`'
+    en: 'That it does not compile: `throws` is missing'
+  porque:
+    es: Es no comprobada.
+    en: It is unchecked.
+- texto:
+    es: 'Que pasa: el `catch` está vacío'
+    en: 'That it passes: the `catch` is empty'
+  porque:
+    es: El `catch` no se ejecuta.
+    en: The `catch` does not run.
+pistas:
+- es: Si no se lanza nada, ¿a qué línea se llega?
+  en: If nothing is thrown, which line is reached?
+explicacion:
+  es: El constructor no lanza nada, así que se llega a `fail` y la prueba falla con su mensaje. Así detecta
+    que falta la comprobación.
+  en: The constructor throws nothing, so `fail` is reached and the test fails with its message. That is
+    how it detects the check is missing.

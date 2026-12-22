@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- probar-excepciones
+enunciado:
+  es: ¿Qué aserción de JUnit comprueba en una línea que un código lanza una excepción?
+  en: Which JUnit assertion checks in one line that some code throws an exception?
+respuestas:
+  es:
+  - assertThrows
+  en:
+  - assertThrows
+pistas:
+- es: '"Afirma que lanza".'
+  en: '"Asserts it throws".'
+explicacion:
+  es: '`assertThrows(IllegalArgumentException.class, () -> …)` ejecuta el código y falla si no lanza esa
+    excepción.'
+  en: '`assertThrows(IllegalArgumentException.class, () -> …)` runs the code and fails if it does not
+    throw that exception.'

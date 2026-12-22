@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué es el tercer parámetro en `assertEquals(0.3, total, 0.0001)`?
+  en: What is the third parameter in `assertEquals(0.3, total, 0.0001)`?
+opciones:
+- texto:
+    es: El mensaje que sale si falla
+    en: The message shown if it fails
+  porque:
+    es: El mensaje es un texto.
+    en: The message is a text.
+- texto:
+    es: El valor esperado
+    en: The expected value
+  porque:
+    es: El esperado es el primero.
+    en: The expected one is the first.
+- texto:
+    es: El margen admitido entre los dos valores
+    en: The margin allowed between the two values
+  correcta: true
+  porque:
+    es: Los decimales no son exactos.
+    en: Decimals are not exact.
+- texto:
+    es: El número de decimales que se comparan
+    en: The number of decimals compared
+  porque:
+    es: Es una diferencia, no una cuenta de cifras.
+    en: It is a difference, not a digit count.
+pistas:
+- es: Es un número, no un texto.
+  en: It is a number, not a text.
+explicacion:
+  es: 'Con números con decimales, el tercer parámetro es el margen: la prueba pasa si la diferencia entre
+    el esperado y el real no lo supera. Un mensaje sería un texto.'
+  en: 'With decimal numbers, the third parameter is the margin: the test passes if the difference between
+    expected and actual does not exceed it. A message would be a text.'

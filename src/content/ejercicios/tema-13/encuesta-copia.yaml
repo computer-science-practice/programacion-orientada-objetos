@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- junit
+- codigo-facil-de-probar
+enunciado:
+  es: ¿Qué prueba falla?
+  en: Which test fails?
+figura:
+  java:
+    es: "// Encuesta.java\nclass Encuesta {\n    private int[] votos;\n\n    public Encuesta(int opciones)\
+      \ {\n        votos = new int[opciones];\n    }\n\n    public void votar(int opcion) {\n        votos[opcion]++;\n\
+      \    }\n\n    public int[] getVotos() {\n        return votos;\n    }\n}\n\n// EncuestaTest.java\n\
+      public class EncuestaTest {\n    @Test\n    void votarSumaUnVoto() {\n        Encuesta e = new Encuesta(3);\n\
+      \        e.votar(1);\n        assertEquals(1, e.getVotos()[1]);\n    }\n\n    @Test\n    void getVotosDaUnaCopia()\
+      \ {\n        Encuesta e = new Encuesta(3);\n        int[] v = e.getVotos();\n        v[0] = 5;\n\
+      \        assertEquals(0, e.getVotos()[0]);\n    }\n}\n"
+    en: "// Poll.java\nclass Poll {\n    private int[] votes;\n\n    public Poll(int options) {\n    \
+      \    votes = new int[options];\n    }\n\n    public void vote(int option) {\n        votes[option]++;\n\
+      \    }\n\n    public int[] getVotes() {\n        return votes;\n    }\n}\n\n// PollTest.java\npublic\
+      \ class PollTest {\n    @Test\n    void voteAddsOne() {\n        Poll e = new Poll(3);\n       \
+      \ e.vote(1);\n        assertEquals(1, e.getVotes()[1]);\n    }\n\n    @Test\n    void getVotesGivesACopy()\
+      \ {\n        Poll e = new Poll(3);\n        int[] v = e.getVotes();\n        v[0] = 5;\n       \
+      \ assertEquals(0, e.getVotes()[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: Votar funciona.
+    en: Voting works.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Desde fuera se cambia la encuesta.
+    en: The poll is changed from outside.
+- texto:
+    es: '`votarSumaUnVoto`'
+    en: '`voteAddsOne`'
+  porque:
+    es: Votar suma bien.
+    en: Voting adds fine.
+- texto:
+    es: '`getVotosDaUnaCopia`'
+    en: '`getVotesGivesACopy`'
+  correcta: true
+  porque:
+    es: '`getVotos` da su propio vector.'
+    en: '`getVotes` gives its own array.'
+pistas:
+- es: '¿Qué devuelve `getVotos`: el vector o una copia?'
+  en: 'What does `getVotes` return: the array or a copy?'
+explicacion:
+  es: '`getVotos` devuelve el vector del objeto, y cambiar `v[0]` cambia la encuesta. Es el problema de
+    devolver un atributo que se puede cambiar, que la prueba detecta.'
+  en: '`getVotes` returns the object''s array, and changing `v[0]` changes the poll. It is the problem
+    of returning a changeable attribute, which the test detects.'

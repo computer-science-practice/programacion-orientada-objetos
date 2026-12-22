@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- preparar-actuar-comprobar
+enunciado:
+  es: ¿Por qué conviene que cada prueba compruebe una sola cosa, que dice su nombre?
+  en: Why should each test check a single thing, which its name says?
+opciones:
+- texto:
+    es: Porque así se ejecutan más deprisa
+    en: Because that way they run faster
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+- texto:
+    es: Porque el nombre se usa como valor esperado
+    en: Because the name is used as expected value
+  porque:
+    es: El nombre no se compara con nada.
+    en: The name is compared with nothing.
+- texto:
+    es: Porque JUnit no deja más de una aserción
+    en: Because JUnit does not allow more than one assertion
+  porque:
+    es: Se pueden poner varias.
+    en: Several can be used.
+- texto:
+    es: Porque cuando falla, el nombre ya dice qué se ha roto
+    en: Because when it fails, the name already says what broke
+  correcta: true
+  porque:
+    es: '`sePuedePagarElSaldoExacto ✘` se explica solo.'
+    en: '`canPayExactBalance ✘` explains itself.'
+pistas:
+- es: JUnit dice el nombre de las pruebas que fallan.
+  en: JUnit says the names of failing tests.
+explicacion:
+  es: 'Una prueba que prueba una sola cosa y lo dice en su nombre se explica sola cuando falla: JUnit
+    da su nombre, y el nombre dice qué se ha roto.'
+  en: 'A test that tests a single thing and says so in its name explains itself when it fails: JUnit gives
+    its name, and the name says what broke.'

@@ -1,0 +1,59 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué dice JUnit de esta prueba? `pagar` no resta nada.
+  en: What does JUnit say about this test? `pay` subtracts nothing.
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        if (centimos <= 0 || centimos > saldo) {\n    \
+      \        return false;\n        }\n        return true;\n    }\n}\n\n// MonederoTest.java\npublic\
+      \ class MonederoTest {\n    @Test\n    void pagarRestaDelSaldo() {\n        Monedero m = new Monedero(1000);\n\
+      \        m.pagar(450);\n        assertEquals(m.getSaldo(), 550);\n    }\n}\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        if (cents <= 0 || cents > balance) {\n            return false;\n\
+      \        }\n        return true;\n    }\n}\n\n// WalletTest.java\npublic class WalletTest {\n  \
+      \  @Test\n    void payingSubtracts() {\n        Wallet m = new Wallet(1000);\n        m.pay(450);\n\
+      \        assertEquals(m.getBalance(), 550);\n    }\n}\n"
+opciones:
+- texto:
+    es: '`expected: <550> but was: <1000>`'
+    en: '`expected: <550> but was: <1000>`'
+  porque:
+    es: Sería así con el orden correcto.
+    en: It would be like that in the right order.
+- texto:
+    es: '`expected: <1000> but was: <550>`'
+    en: '`expected: <1000> but was: <550>`'
+  correcta: true
+  porque:
+    es: Toma el primero por el esperado.
+    en: It takes the first as the expected one.
+- texto:
+    es: 'Nada: la prueba pasa'
+    en: 'Nothing: the test passes'
+  porque:
+    es: 1000 no es 550.
+    en: 1000 is not 550.
+- texto:
+    es: Que no compila por el orden
+    en: That it does not compile because of the order
+  porque:
+    es: 'Los dos son `int`: compila.'
+    en: 'Both are `int`: it compiles.'
+pistas:
+- es: JUnit toma el primero por el valor esperado.
+  en: JUnit takes the first as the expected value.
+explicacion:
+  es: 'La prueba falla igual, porque 1000 no es 550, pero JUnit toma el primero por el esperado y el mensaje
+    lo dice al revés: confunde a quien lo lee.'
+  en: 'The test fails anyway, because 1000 is not 550, but JUnit takes the first as the expected one and
+    the message says it the wrong way round: it confuses the reader.'

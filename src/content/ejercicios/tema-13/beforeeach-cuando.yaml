@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- preparar-actuar-comprobar
+enunciado:
+  es: ¿Cuándo ejecuta JUnit un método marcado con `@BeforeEach`?
+  en: When does JUnit run a method marked with `@BeforeEach`?
+opciones:
+- texto:
+    es: Antes de cada prueba de la clase
+    en: Before each test of the class
+  correcta: true
+  porque:
+    es: Una vez por prueba.
+    en: Once per test.
+- texto:
+    es: Solo cuando una prueba falla
+    en: Only when a test fails
+  porque:
+    es: Se ejecuta siempre.
+    en: It always runs.
+- texto:
+    es: Después de cada prueba
+    en: After each test
+  porque:
+    es: '"Before" es "antes".'
+    en: '"Before" is before.'
+- texto:
+    es: Una sola vez, antes de la primera prueba
+    en: Only once, before the first test
+  porque:
+    es: Se repite antes de cada una.
+    en: It is repeated before each one.
+pistas:
+- es: Mira el nombre.
+  en: Look at the name.
+explicacion:
+  es: '`@BeforeEach` marca un método que JUnit ejecuta antes de cada prueba. Sirve para la parte de preparar
+    cuando es la misma en todas.'
+  en: '`@BeforeEach` marks a method JUnit runs before each test. It serves for the arranging part when
+    it is the same in all of them.'

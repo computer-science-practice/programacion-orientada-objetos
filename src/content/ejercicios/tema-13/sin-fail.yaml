@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- probar-excepciones
+- asercion
+enunciado:
+  es: Esta `Cuenta` no comprueba el saldo. ¿Qué dice JUnit de la prueba?
+  en: This `Account` does not check the balance. What does JUnit say about the test?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n  \
+      \      this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n    }\n\
+      }\n\n// CuentaTest.java\npublic class CuentaTest {\n    @Test\n    void saldoNegativoNoSeAdmite()\
+      \ {\n        try {\n            new Cuenta(-5);\n        } catch (IllegalArgumentException e) {\n\
+      \            // es lo esperado\n        }\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance)\
+      \ {\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n        return balance;\n\
+      \    }\n}\n\n// AccountTest.java\npublic class AccountTest {\n    @Test\n    void negativeBalanceIsRejected()\
+      \ {\n        try {\n            new Account(-5);\n        } catch (IllegalArgumentException e) {\n\
+      \            // es lo esperado\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: Que no compila
+    en: That it does not compile
+  porque:
+    es: Todo es correcto.
+    en: Everything is valid.
+- texto:
+    es: Que pasa, aunque la clase tiene el error
+    en: That it passes, though the class has the bug
+  correcta: true
+  porque:
+    es: Le falta el `fail`.
+    en: It lacks the `fail`.
+- texto:
+    es: Que falla, porque no se lanza nada
+    en: That it fails, because nothing is thrown
+  porque:
+    es: Nada lo comprueba.
+    en: Nothing checks it.
+- texto:
+    es: Que falla, porque el `catch` está vacío
+    en: That it fails, because the `catch` is empty
+  porque:
+    es: El `catch` ni se ejecuta.
+    en: The `catch` does not even run.
+pistas:
+- es: ¿Qué hace fallar una prueba?
+  en: What makes a test fail?
+explicacion:
+  es: Sin `fail` detrás de `new Cuenta(-5)`, si no se lanza nada la prueba termina sin ninguna aserción
+    fallida y pasa. Una prueba que no puede fallar no prueba nada.
+  en: Without `fail` after `new Account(-5)`, if nothing is thrown the test ends without any failed assertion
+    and passes. A test that cannot fail tests nothing.

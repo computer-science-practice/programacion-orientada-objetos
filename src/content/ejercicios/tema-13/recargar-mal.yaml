@@ -1,0 +1,71 @@
+tipo: test
+dificultad: media
+conceptos:
+- junit
+- elegir-casos-de-prueba
+enunciado:
+  es: ¿Qué prueba falla?
+  en: Which test fails?
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        saldo = saldo + centimos;\n    }\n\n    public boolean pagar(int centimos) {\n    \
+      \    if (centimos <= 0 || centimos > saldo) {\n            return false;\n        }\n        saldo\
+      \ = saldo - centimos;\n        return true;\n    }\n}\n\n// MonederoTest.java\npublic class MonederoTest\
+      \ {\n    private Monedero monedero;\n\n    @BeforeEach\n    void preparar() {\n        monedero\
+      \ = new Monedero(1000);\n    }\n\n    @Test\n    void pagarRestaDelSaldo() {\n        assertTrue(monedero.pagar(450));\n\
+      \        assertEquals(550, monedero.getSaldo());\n    }\n\n    @Test\n    void noSePagaMasQueElSaldo()\
+      \ {\n        assertFalse(monedero.pagar(1001));\n        assertEquals(1000, monedero.getSaldo());\n\
+      \    }\n\n    @Test\n    void sePuedePagarElSaldoExacto() {\n        assertTrue(monedero.pagar(1000));\n\
+      \        assertEquals(0, monedero.getSaldo());\n    }\n\n    @Test\n    void recargarNegativoNoCambiaNada()\
+      \ {\n        monedero.recargar(-200);\n        assertEquals(1000, monedero.getSaldo());\n    }\n\
+      }\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        balance = balance + cents;\n    }\n\n    public boolean pay(int cents) {\n        if\
+      \ (cents <= 0 || cents > balance) {\n            return false;\n        }\n        balance = balance\
+      \ - cents;\n        return true;\n    }\n}\n\n// WalletTest.java\npublic class WalletTest {\n  \
+      \  private Wallet wallet;\n\n    @BeforeEach\n    void setUp() {\n        wallet = new Wallet(1000);\n\
+      \    }\n\n    @Test\n    void payingSubtracts() {\n        assertTrue(wallet.pay(450));\n      \
+      \  assertEquals(550, wallet.getBalance());\n    }\n\n    @Test\n    void cannotPayMoreThanBalance()\
+      \ {\n        assertFalse(wallet.pay(1001));\n        assertEquals(1000, wallet.getBalance());\n\
+      \    }\n\n    @Test\n    void canPayExactBalance() {\n        assertTrue(wallet.pay(1000));\n  \
+      \      assertEquals(0, wallet.getBalance());\n    }\n\n    @Test\n    void negativeTopUpChangesNothing()\
+      \ {\n        wallet.topUp(-200);\n        assertEquals(1000, wallet.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: '`pagarRestaDelSaldo`'
+    en: '`payingSubtracts`'
+  porque:
+    es: '`pagar` está bien.'
+    en: '`pay` is fine.'
+- texto:
+    es: '`sePuedePagarElSaldoExacto`'
+    en: '`canPayExactBalance`'
+  porque:
+    es: '`pagar` está bien.'
+    en: '`pay` is fine.'
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: '`recargar` ya no comprueba nada.'
+    en: '`topUp` no longer checks anything.'
+- texto:
+    es: '`recargarNegativoNoCambiaNada`'
+    en: '`negativeTopUpChangesNothing`'
+  correcta: true
+  porque:
+    es: Ahora resta 200.
+    en: Now it subtracts 200.
+pistas:
+- es: ¿Qué hace `recargar(-200)`?
+  en: What does `topUp(-200)` do?
+explicacion:
+  es: '`recargar` suma sin comprobar, así que recargar −200 deja 800. La prueba de lo que tiene que fallar
+    (datos no válidos) lo detecta.'
+  en: '`topUp` adds without checking, so topping up −200 leaves 800. The test of what must fail (invalid
+    data) detects it.'

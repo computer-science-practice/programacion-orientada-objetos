@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asercion
+enunciado:
+  es: ¿Cómo se comprueba que `m.pagar(450)` devuelve `true`?
+  en: How do you check that `m.pay(450)` returns `true`?
+opciones:
+- texto:
+    es: '`assertTrue(m.pagar(450));`'
+    en: '`assertTrue(m.pay(450));`'
+  correcta: true
+  porque:
+    es: Falla si la condición es falsa.
+    en: It fails if the condition is false.
+- texto:
+    es: '`if (m.pagar(450)) { }`'
+    en: '`if (m.pay(450)) { }`'
+  porque:
+    es: No hace fallar nada.
+    en: It makes nothing fail.
+- texto:
+    es: '`assertSame(m.pagar(450));`'
+    en: '`assertSame(m.pay(450));`'
+  porque:
+    es: Compara dos objetos.
+    en: It compares two objects.
+- texto:
+    es: '`assertNull(m.pagar(450));`'
+    en: '`assertNull(m.pay(450));`'
+  porque:
+    es: Es para comprobar que algo es `null`.
+    en: It is for checking something is `null`.
+pistas:
+- es: Hay una aserción para condiciones ciertas.
+  en: There is an assertion for true conditions.
+explicacion:
+  es: '`assertTrue(condicion)` hace fallar la prueba si la condición no es cierta, y `assertFalse`, si
+    no es falsa.'
+  en: '`assertTrue(condition)` makes the test fail if the condition is not true, and `assertFalse` if
+    it is not false.'

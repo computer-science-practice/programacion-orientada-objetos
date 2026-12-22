@@ -1,0 +1,69 @@
+tipo: test
+dificultad: alta
+conceptos:
+- junit
+- elegir-casos-de-prueba
+enunciado:
+  es: Este `pagar` no comprueba que la cantidad sea positiva. ¿Qué prueba falla?
+  en: This `pay` does not check that the amount is positive. Which test fails?
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        if (centimos > saldo) {\n            return false;\n\
+      \        }\n        saldo = saldo - centimos;\n        return true;\n    }\n}\n\n// MonederoTest.java\n\
+      public class MonederoTest {\n    private Monedero monedero;\n\n    @BeforeEach\n    void preparar()\
+      \ {\n        monedero = new Monedero(1000);\n    }\n\n    @Test\n    void pagarRestaDelSaldo() {\n\
+      \        assertTrue(monedero.pagar(450));\n        assertEquals(550, monedero.getSaldo());\n   \
+      \ }\n\n    @Test\n    void noSePagaMasQueElSaldo() {\n        assertFalse(monedero.pagar(1001));\n\
+      \        assertEquals(1000, monedero.getSaldo());\n    }\n\n    @Test\n    void pagarCeroNoHaceNada()\
+      \ {\n        assertFalse(monedero.pagar(0));\n        assertEquals(1000, monedero.getSaldo());\n\
+      \    }\n}\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        if (cents > balance) {\n            return false;\n        }\n\
+      \        balance = balance - cents;\n        return true;\n    }\n}\n\n// WalletTest.java\npublic\
+      \ class WalletTest {\n    private Wallet wallet;\n\n    @BeforeEach\n    void setUp() {\n      \
+      \  wallet = new Wallet(1000);\n    }\n\n    @Test\n    void payingSubtracts() {\n        assertTrue(wallet.pay(450));\n\
+      \        assertEquals(550, wallet.getBalance());\n    }\n\n    @Test\n    void cannotPayMoreThanBalance()\
+      \ {\n        assertFalse(wallet.pay(1001));\n        assertEquals(1000, wallet.getBalance());\n\
+      \    }\n\n    @Test\n    void payingZeroDoesNothing() {\n        assertFalse(wallet.pay(0));\n \
+      \       assertEquals(1000, wallet.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: '`pagarRestaDelSaldo`'
+    en: '`payingSubtracts`'
+  porque:
+    es: 450 se paga bien.
+    en: 450 is paid fine.
+- texto:
+    es: '`noSePagaMasQueElSaldo`'
+    en: '`cannotPayMoreThanBalance`'
+  porque:
+    es: 1001 sigue sin pagarse.
+    en: 1001 is still not paid.
+- texto:
+    es: 'Ninguna: el saldo no cambia al pagar 0'
+    en: 'None: the balance does not change paying 0'
+  porque:
+    es: Pero `pagar` devuelve `true`.
+    en: But `pay` returns `true`.
+- texto:
+    es: '`pagarCeroNoHaceNada`'
+    en: '`payingZeroDoesNothing`'
+  correcta: true
+  porque:
+    es: Devuelve `true` al pagar 0.
+    en: It returns `true` when paying 0.
+pistas:
+- es: ¿Qué devuelve `pagar(0)`?
+  en: What does `pay(0)` return?
+explicacion:
+  es: Pagar 0 no cambia el saldo, pero `pagar` devuelve `true` y el `assertFalse` falla. Por eso se prueban
+    los casos especiales, como el cero.
+  en: Paying 0 does not change the balance, but `pay` returns `true` and the `assertFalse` fails. That
+    is why special cases, like zero, are tested.

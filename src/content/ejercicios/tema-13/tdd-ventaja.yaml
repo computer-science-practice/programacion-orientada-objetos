@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- desarrollo-guiado-por-pruebas
+enunciado:
+  es: ¿Qué obliga a decidir antes el desarrollo guiado por pruebas?
+  en: What does test-driven development force you to decide first?
+opciones:
+- texto:
+    es: Cómo se guardan los datos, antes que nada
+    en: How data is stored, before anything else
+  porque:
+    es: La prueba no ve los atributos.
+    en: The test does not see attributes.
+- texto:
+    es: Qué entorno de programación se usará
+    en: Which programming environment will be used
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Cuántas clases tendrá el programa
+    en: How many classes the program will have
+  porque:
+    es: Avanza de prueba en prueba.
+    en: It goes test by test.
+- texto:
+    es: Cómo se usa el método, antes de cómo se hace
+    en: How the method is used, before how it is done
+  correcta: true
+  porque:
+    es: Nombre, parámetros, qué devuelve.
+    en: Name, parameters, what it returns.
+pistas:
+- es: La prueba llama al método antes de que exista.
+  en: The test calls the method before it exists.
+explicacion:
+  es: Escribir antes la prueba obliga a decidir cómo se usa el método (nombre, parámetros, qué devuelve)
+    antes de pensar en cómo se hace, que es el orden correcto. Y al terminar, todo el código tiene pruebas.
+  en: Writing the test first forces you to decide how the method is used (name, parameters, what it returns)
+    before thinking how it is done, which is the right order. And at the end, all the code has tests.

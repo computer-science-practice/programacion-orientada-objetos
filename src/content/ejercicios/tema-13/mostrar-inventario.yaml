@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- codigo-facil-de-probar
+enunciado:
+  es: '`void mostrarInventario()` escribe la ficha de cada herramienta con `println`. ¿Cómo se hace fácil
+    de probar?'
+  en: '`void showInventory()` prints each tool''s profile with `println`. How is it made easy to test?'
+opciones:
+- texto:
+    es: Probarlo a mano mirando la pantalla
+    en: Test it by hand looking at the screen
+  porque:
+    es: Es lo que las pruebas evitan.
+    en: That is what tests avoid.
+- texto:
+    es: Que devuelva un `String` con las fichas
+    en: Make it return a `String` with the profiles
+  correcta: true
+  porque:
+    es: Y quien lo necesite lo escribe.
+    en: And whoever needs it prints it.
+- texto:
+    es: Que escriba también un mensaje al terminar
+    en: Make it also print a message at the end
+  porque:
+    es: Sigue sin devolver nada.
+    en: It still returns nothing.
+- texto:
+    es: Que sea `static`
+    en: Make it `static`
+  porque:
+    es: No cambia lo que devuelve.
+    en: It does not change what it returns.
+pistas:
+- es: ¿Qué compara `assertEquals`?
+  en: What does `assertEquals` compare?
+explicacion:
+  es: Si el método devuelve el texto en lugar de escribirlo, se prueba con un `assertEquals`, y quien
+    quiera verlo lo escribe con `println`.
+  en: If the method returns the text instead of printing it, it is tested with an `assertEquals`, and
+    whoever wants to see it prints it with `println`.

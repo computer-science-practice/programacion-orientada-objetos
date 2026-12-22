@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- junit
+enunciado:
+  es: Con este `getVotos`, ¿qué pruebas pasan?
+  en: With this `getVotes`, which tests pass?
+figura:
+  java:
+    es: "// Encuesta.java\nclass Encuesta {\n    private int[] votos;\n\n    public Encuesta(int opciones)\
+      \ {\n        votos = new int[opciones];\n    }\n\n    public void votar(int opcion) {\n        votos[opcion]++;\n\
+      \    }\n\n    public int[] getVotos() {\n        return Arrays.copyOf(votos, votos.length);\n  \
+      \  }\n}\n\n// EncuestaTest.java\npublic class EncuestaTest {\n    @Test\n    void votarSumaUnVoto()\
+      \ {\n        Encuesta e = new Encuesta(3);\n        e.votar(1);\n        assertEquals(1, e.getVotos()[1]);\n\
+      \    }\n\n    @Test\n    void getVotosDaUnaCopia() {\n        Encuesta e = new Encuesta(3);\n  \
+      \      int[] v = e.getVotos();\n        v[0] = 5;\n        assertEquals(0, e.getVotos()[0]);\n \
+      \   }\n}\n"
+    en: "// Poll.java\nclass Poll {\n    private int[] votes;\n\n    public Poll(int options) {\n    \
+      \    votes = new int[options];\n    }\n\n    public void vote(int option) {\n        votes[option]++;\n\
+      \    }\n\n    public int[] getVotes() {\n        return Arrays.copyOf(votes, votes.length);\n  \
+      \  }\n}\n\n// PollTest.java\npublic class PollTest {\n    @Test\n    void voteAddsOne() {\n    \
+      \    Poll e = new Poll(3);\n        e.vote(1);\n        assertEquals(1, e.getVotes()[1]);\n    }\n\
+      \n    @Test\n    void getVotesGivesACopy() {\n        Poll e = new Poll(3);\n        int[] v = e.getVotes();\n\
+      \        v[0] = 5;\n        assertEquals(0, e.getVotes()[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Solo `getVotosDaUnaCopia`
+    en: Only `getVotesGivesACopy`
+  porque:
+    es: Cada `getVotos` copia los votos de ese momento.
+    en: Each `getVotes` copies the votes at that moment.
+- texto:
+    es: Solo `votarSumaUnVoto`
+    en: Only `voteAddsOne`
+  porque:
+    es: La copia protege el vector.
+    en: The copy protects the array.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: La copia tiene los mismos votos.
+    en: The copy has the same votes.
+- texto:
+    es: Las dos
+    en: Both
+  correcta: true
+  porque:
+    es: Fuera se cambia una copia.
+    en: Outside, a copy is changed.
+pistas:
+- es: '`Arrays.copyOf` da un vector nuevo.'
+  en: '`Arrays.copyOf` gives a new array.'
+explicacion:
+  es: '`getVotos` devuelve una copia: votar se ve en ella, pero cambiar la copia no cambia la encuesta.
+    Las mismas pruebas confirman el arreglo.'
+  en: '`getVotes` returns a copy: voting shows in it, but changing the copy does not change the poll.
+    The same tests confirm the fix.'

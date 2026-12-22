@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-casos-de-prueba
+enunciado:
+  es: '`pagar(centimos)` no paga si `centimos` es mayor que el saldo. Con un saldo de 1000, ¿qué caso
+    es un valor límite?'
+  en: '`pay(cents)` does not pay if `cents` is greater than the balance. With a balance of 1000, which
+    case is a boundary value?'
+opciones:
+- texto:
+    es: Pagar 1000, justo el saldo
+    en: Paying 1000, exactly the balance
+  correcta: true
+  porque:
+    es: Ahí un `<` en lugar de un `<=` cambia el resultado.
+    en: There a `<` instead of a `<=` changes the result.
+- texto:
+    es: Pagar 5000, mucho más que el saldo
+    en: Paying 5000, much more than the balance
+  porque:
+    es: Está lejos del límite.
+    en: It is far from the boundary.
+- texto:
+    es: Recargar 200 y pagar 100
+    en: Topping up 200 and paying 100
+  porque:
+    es: No está en ningún límite.
+    en: It is on no boundary.
+- texto:
+    es: Pagar 450, un pago normal
+    en: Paying 450, a normal payment
+  porque:
+    es: Es un caso normal.
+    en: It is a normal case.
+pistas:
+- es: ¿Dónde cambia de pagar a no pagar?
+  en: Where does it change from paying to not paying?
+explicacion:
+  es: 'Los valores límite están donde el resultado cambia: pagar justo el saldo. Es donde suelen esconderse
+    los errores de `<` y `<=`.'
+  en: 'Boundary values are where the result changes: paying exactly the balance. It is where `<` and `<=`
+    mistakes usually hide.'

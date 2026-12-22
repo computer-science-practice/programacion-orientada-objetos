@@ -1,0 +1,71 @@
+tipo: test
+dificultad: media
+conceptos:
+- junit
+- elegir-casos-de-prueba
+enunciado:
+  es: ¿Qué prueba falla?
+  en: Which test fails?
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        if (centimos <= 0 || centimos >= saldo) {\n   \
+      \         return false;\n        }\n        saldo = saldo - centimos;\n        return true;\n  \
+      \  }\n}\n\n// MonederoTest.java\npublic class MonederoTest {\n    private Monedero monedero;\n\n\
+      \    @BeforeEach\n    void preparar() {\n        monedero = new Monedero(1000);\n    }\n\n    @Test\n\
+      \    void pagarRestaDelSaldo() {\n        assertTrue(monedero.pagar(450));\n        assertEquals(550,\
+      \ monedero.getSaldo());\n    }\n\n    @Test\n    void noSePagaMasQueElSaldo() {\n        assertFalse(monedero.pagar(1001));\n\
+      \        assertEquals(1000, monedero.getSaldo());\n    }\n\n    @Test\n    void sePuedePagarElSaldoExacto()\
+      \ {\n        assertTrue(monedero.pagar(1000));\n        assertEquals(0, monedero.getSaldo());\n\
+      \    }\n\n    @Test\n    void recargarNegativoNoCambiaNada() {\n        monedero.recargar(-200);\n\
+      \        assertEquals(1000, monedero.getSaldo());\n    }\n}\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        if (cents <= 0 || cents >= balance) {\n            return false;\n\
+      \        }\n        balance = balance - cents;\n        return true;\n    }\n}\n\n// WalletTest.java\n\
+      public class WalletTest {\n    private Wallet wallet;\n\n    @BeforeEach\n    void setUp() {\n \
+      \       wallet = new Wallet(1000);\n    }\n\n    @Test\n    void payingSubtracts() {\n        assertTrue(wallet.pay(450));\n\
+      \        assertEquals(550, wallet.getBalance());\n    }\n\n    @Test\n    void cannotPayMoreThanBalance()\
+      \ {\n        assertFalse(wallet.pay(1001));\n        assertEquals(1000, wallet.getBalance());\n\
+      \    }\n\n    @Test\n    void canPayExactBalance() {\n        assertTrue(wallet.pay(1000));\n  \
+      \      assertEquals(0, wallet.getBalance());\n    }\n\n    @Test\n    void negativeTopUpChangesNothing()\
+      \ {\n        wallet.topUp(-200);\n        assertEquals(1000, wallet.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: '`noSePagaMasQueElSaldo`'
+    en: '`cannotPayMoreThanBalance`'
+  porque:
+    es: 1001 sigue sin pagarse.
+    en: 1001 is still not paid.
+- texto:
+    es: '`pagarRestaDelSaldo`'
+    en: '`payingSubtracts`'
+  porque:
+    es: 450 se paga bien.
+    en: 450 is paid fine.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Una prueba está justo en el límite.
+    en: One test is right on the boundary.
+- texto:
+    es: '`sePuedePagarElSaldoExacto`'
+    en: '`canPayExactBalance`'
+  correcta: true
+  porque:
+    es: Con `>=` no se paga el saldo exacto.
+    en: With `>=` the exact balance is not paid.
+pistas:
+- es: Compara la condición de `pagar` con la del tema 4.
+  en: Compare `pay`'s condition with topic 4's.
+explicacion:
+  es: '`pagar` usa `centimos >= saldo` en lugar de `>`, y no deja pagar justo el saldo. Solo lo detecta
+    la prueba del valor límite.'
+  en: '`pay` uses `cents >= balance` instead of `>`, and does not allow paying exactly the balance. Only
+    the boundary value test detects it.'

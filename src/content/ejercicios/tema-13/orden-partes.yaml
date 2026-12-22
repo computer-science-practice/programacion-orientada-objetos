@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- preparar-actuar-comprobar
+enunciado:
+  es: ¿En qué orden van las partes de una prueba bien escrita?
+  en: In what order do the parts of a well-written test go?
+opciones:
+- texto:
+    es: Actuar, comprobar y preparar
+    en: Act, assert and arrange
+  porque:
+    es: Sin preparar, no hay con qué actuar.
+    en: Without arranging, there is nothing to act on.
+- texto:
+    es: Comprobar, preparar y actuar
+    en: Assert, arrange and act
+  porque:
+    es: No hay nada que comprobar antes de actuar.
+    en: There is nothing to check before acting.
+- texto:
+    es: Da igual el orden
+    en: The order does not matter
+  porque:
+    es: Cada parte usa la anterior.
+    en: Each part uses the previous one.
+- texto:
+    es: Preparar, actuar y comprobar
+    en: Arrange, act and assert
+  correcta: true
+  porque:
+    es: Objetos, la llamada y las aserciones.
+    en: Objects, the call and the assertions.
+pistas:
+- es: Primero hacen falta los objetos.
+  en: First the objects are needed.
+explicacion:
+  es: Una prueba prepara los objetos, actúa llamando al método que se prueba y comprueba el resultado
+    con aserciones.
+  en: A test arranges the objects, acts by calling the method under test and asserts the result with assertions.

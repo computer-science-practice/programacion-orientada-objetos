@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asercion
+enunciado:
+  es: '`assertTrue(m.getSaldo() == 550)` y `assertEquals(550, m.getSaldo())` fallan en los mismos casos.
+    ¿Por qué es mejor la segunda?'
+  en: '`assertTrue(m.getBalance() == 550)` and `assertEquals(550, m.getBalance())` fail in the same cases.
+    Why is the second better?'
+opciones:
+- texto:
+    es: Al fallar, dice qué esperaba y qué ha salido
+    en: When failing, it says what it expected and what came out
+  correcta: true
+  porque:
+    es: '`assertTrue` solo sabe que era falso.'
+    en: '`assertTrue` only knows it was false.'
+- texto:
+    es: La primera pasa aunque el saldo sea otro
+    en: The first passes even if the balance differs
+  porque:
+    es: Fallan en los mismos casos.
+    en: They fail in the same cases.
+- texto:
+    es: '`assertTrue` no admite `==`'
+    en: '`assertTrue` does not accept `==`'
+  porque:
+    es: Admite cualquier condición.
+    en: It accepts any condition.
+- texto:
+    es: Es más rápida
+    en: It is faster
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+pistas:
+- es: ¿Qué sabe `assertTrue` cuando falla?
+  en: What does `assertTrue` know when it fails?
+explicacion:
+  es: '`assertEquals` recibe los dos valores y, si falla, dice `expected: <550> but was: <1000>`. `assertTrue`
+    solo recibe `false` y no puede decir más.'
+  en: '`assertEquals` receives both values and, if it fails, says `expected: <550> but was: <1000>`. `assertTrue`
+    only receives `false` and cannot say more.'

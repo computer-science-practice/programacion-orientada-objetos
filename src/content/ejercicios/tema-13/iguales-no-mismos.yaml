@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué pruebas pasan? `Fecha` escribe `equals`.
+  en: Which tests pass? `Date` writes `equals`.
+figura:
+  java:
+    es: "// Fecha.java\nclass Fecha {\n    private int dia;\n    private int mes;\n\n    public Fecha(int\
+      \ dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\n    @Override\n  \
+      \  public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n            return false;\n\
+      \        }\n        Fecha f = (Fecha) o;\n        return dia == f.dia && mes == f.mes;\n    }\n\n\
+      \    @Override\n    public int hashCode() {\n        return 31 * dia + mes;\n    }\n}\n\n// FechaTest.java\n\
+      public class FechaTest {\n    @Test\n    void sonIguales() {\n        assertEquals(new Fecha(1,\
+      \ 2), new Fecha(1, 2));\n    }\n\n    @Test\n    void sonElMismo() {\n        assertSame(new Fecha(1,\
+      \ 2), new Fecha(1, 2));\n    }\n}\n"
+    en: "// Date.java\nclass Date {\n    private int day;\n    private int month;\n\n    public Date(int\
+      \ day, int month) {\n        this.day = day;\n        this.month = month;\n    }\n\n    @Override\n\
+      \    public boolean equals(Object o) {\n        if (!(o instanceof Date)) {\n            return\
+      \ false;\n        }\n        Date f = (Date) o;\n        return day == f.day && month == f.month;\n\
+      \    }\n\n    @Override\n    public int hashCode() {\n        return 31 * day + month;\n    }\n\
+      }\n\n// DateTest.java\npublic class DateTest {\n    @Test\n    void areEqual() {\n        assertEquals(new\
+      \ Date(1, 2), new Date(1, 2));\n    }\n\n    @Test\n    void areTheSame() {\n        assertSame(new\
+      \ Date(1, 2), new Date(1, 2));\n    }\n}\n"
+opciones:
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: '`assertSame` no usa `equals`.'
+    en: '`assertSame` does not use `equals`.'
+- texto:
+    es: Solo `sonIguales`
+    en: Only `areEqual`
+  correcta: true
+  porque:
+    es: Son iguales, pero dos objetos.
+    en: They are equal, but two objects.
+- texto:
+    es: Solo `sonElMismo`
+    en: Only `areTheSame`
+  porque:
+    es: 'Son dos `new`: dos objetos.'
+    en: 'They are two `new`: two objects.'
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: '`assertEquals` usa el `equals` de `Fecha`.'
+    en: '`assertEquals` uses `Date`''s `equals`.'
+pistas:
+- es: ¿Cuál usa `equals` y cuál mira si es el mismo objeto?
+  en: Which one uses `equals` and which looks at whether it is the same object?
+explicacion:
+  es: '`assertEquals` compara con `equals`, y las dos fechas son iguales. `assertSame` comprueba que sean
+    el mismo objeto, y son dos objetos distintos.'
+  en: '`assertEquals` compares with `equals`, and both dates are equal. `assertSame` checks they are the
+    same object, and they are two different objects.'

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: media
+conceptos:
+- codigo-facil-de-probar
+enunciado:
+  es: ¿Verdadero o falso? Si una clase es difícil de probar, suele ser señal de que hace demasiado.
+  en: True or false? If a class is hard to test, it is usually a sign it does too much.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué necesita un método que hace diez cosas?
+  en: What does a method that does ten things need?
+explicacion:
+  es: 'El código fácil de probar se parece mucho al bien diseñado: cada clase y cada método hacen una
+    sola cosa. Una clase difícil de probar suele hacer demasiado.'
+  en: 'Easy-to-test code looks a lot like well-designed code: each class and method does a single thing.
+    A class that is hard to test usually does too much.'

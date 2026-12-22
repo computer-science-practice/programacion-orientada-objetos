@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-casos-de-prueba
+enunciado:
+  es: Las pruebas de `pagar` solo pagan 100, 200 y 300 con un saldo de 1000. ¿Qué les falta?
+  en: The tests of `pay` only pay 100, 200 and 300 with a balance of 1000. What are they missing?
+opciones:
+- texto:
+    es: 'Nada: tres pruebas bastan siempre'
+    en: 'Nothing: three tests are always enough'
+  porque:
+    es: Son tres del mismo tipo.
+    en: They are three of the same kind.
+- texto:
+    es: Repetir las mismas pruebas otra vez
+    en: Repeat the same tests again
+  porque:
+    es: No añade nada.
+    en: It adds nothing.
+- texto:
+    es: El límite y lo que tiene que fallar
+    en: The boundary and what must fail
+  correcta: true
+  porque:
+    es: El saldo exacto, más del saldo, cero…
+    en: The exact balance, more than the balance, zero…
+- texto:
+    es: Más pagos normales, como 400
+    en: More normal payments, like 400
+  porque:
+    es: Ya hay casos normales.
+    en: There are normal cases already.
+pistas:
+- es: Las tres son casos normales.
+  en: The three are normal cases.
+explicacion:
+  es: Además de un caso normal, se prueban los valores límite (pagar justo el saldo), los casos especiales
+    (pagar cero) y lo que tiene que fallar (pagar más del saldo).
+  en: Besides a normal case, test the boundary values (paying exactly the balance), the special cases
+    (paying zero) and what must fail (paying more than the balance).

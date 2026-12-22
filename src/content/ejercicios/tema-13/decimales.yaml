@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- asercion
+enunciado:
+  es: ¿Qué pruebas pasan?
+  en: Which tests pass?
+figura:
+  java:
+    es: "public class DecimalesTest {\n    @Test\n    void sinMargen() {\n        assertEquals(0.3, 0.1\
+      \ + 0.2);\n    }\n\n    @Test\n    void conMargen() {\n        assertEquals(0.3, 0.1 + 0.2, 0.0001);\n\
+      \    }\n}\n"
+    en: "public class DecimalsTest {\n    @Test\n    void withoutMargin() {\n        assertEquals(0.3,\
+      \ 0.1 + 0.2);\n    }\n\n    @Test\n    void withMargin() {\n        assertEquals(0.3, 0.1 + 0.2,\
+      \ 0.0001);\n    }\n}\n"
+opciones:
+- texto:
+    es: Solo `conMargen`
+    en: Only `withMargin`
+  correcta: true
+  porque:
+    es: Las cuentas con decimales no son exactas.
+    en: Sums with decimals are not exact.
+- texto:
+    es: Solo `sinMargen`
+    en: Only `withoutMargin`
+  porque:
+    es: El margen ayuda, no estorba.
+    en: The margin helps, not hinders.
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: 0,1 + 0,2 no da justo 0,3.
+    en: 0.1 + 0.2 does not give exactly 0.3.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Con margen, la diferencia es despreciable.
+    en: With a margin, the difference is negligible.
+pistas:
+- es: ¿Da 0,1 + 0,2 exactamente 0,3 en un ordenador?
+  en: Does 0.1 + 0.2 give exactly 0.3 in a computer?
+explicacion:
+  es: 'Con decimales, las cuentas no son exactas: 0,1 + 0,2 da 0,30000000000000004. Se compara con un
+    margen, el tercer número.'
+  en: 'With decimals, sums are not exact: 0.1 + 0.2 gives 0.30000000000000004. Compare with a margin,
+    the third number.'

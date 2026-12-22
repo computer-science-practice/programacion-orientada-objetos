@@ -1,0 +1,73 @@
+tipo: test
+dificultad: alta
+conceptos:
+- junit
+- elegir-casos-de-prueba
+enunciado:
+  es: ¿Qué prueba falla?
+  en: Which test fails?
+figura:
+  java:
+    es: "// Monedero.java\nclass Monedero {\n    private int saldo;\n\n    public Monedero(int saldoInicial)\
+      \ {\n        if (saldoInicial > 0) {\n            saldo = saldoInicial;\n        }\n    }\n\n  \
+      \  public int getSaldo() {\n        return saldo;\n    }\n\n    public void recargar(int centimos)\
+      \ {\n        if (centimos > 0) {\n            saldo = saldo + centimos;\n        }\n    }\n\n  \
+      \  public boolean pagar(int centimos) {\n        saldo = saldo - centimos;\n        if (centimos\
+      \ <= 0 || saldo < 0) {\n            return false;\n        }\n        return true;\n    }\n}\n\n\
+      // MonederoTest.java\npublic class MonederoTest {\n    private Monedero monedero;\n\n    @BeforeEach\n\
+      \    void preparar() {\n        monedero = new Monedero(1000);\n    }\n\n    @Test\n    void pagarRestaDelSaldo()\
+      \ {\n        assertTrue(monedero.pagar(450));\n        assertEquals(550, monedero.getSaldo());\n\
+      \    }\n\n    @Test\n    void noSePagaMasQueElSaldo() {\n        assertFalse(monedero.pagar(1001));\n\
+      \        assertEquals(1000, monedero.getSaldo());\n    }\n\n    @Test\n    void sePuedePagarElSaldoExacto()\
+      \ {\n        assertTrue(monedero.pagar(1000));\n        assertEquals(0, monedero.getSaldo());\n\
+      \    }\n\n    @Test\n    void recargarNegativoNoCambiaNada() {\n        monedero.recargar(-200);\n\
+      \        assertEquals(1000, monedero.getSaldo());\n    }\n}\n"
+    en: "// Wallet.java\nclass Wallet {\n    private int balance;\n\n    public Wallet(int initialBalance)\
+      \ {\n        if (initialBalance > 0) {\n            balance = initialBalance;\n        }\n    }\n\
+      \n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int cents)\
+      \ {\n        if (cents > 0) {\n            balance = balance + cents;\n        }\n    }\n\n    public\
+      \ boolean pay(int cents) {\n        balance = balance - cents;\n        if (cents <= 0 || balance\
+      \ < 0) {\n            return false;\n        }\n        return true;\n    }\n}\n\n// WalletTest.java\n\
+      public class WalletTest {\n    private Wallet wallet;\n\n    @BeforeEach\n    void setUp() {\n \
+      \       wallet = new Wallet(1000);\n    }\n\n    @Test\n    void payingSubtracts() {\n        assertTrue(wallet.pay(450));\n\
+      \        assertEquals(550, wallet.getBalance());\n    }\n\n    @Test\n    void cannotPayMoreThanBalance()\
+      \ {\n        assertFalse(wallet.pay(1001));\n        assertEquals(1000, wallet.getBalance());\n\
+      \    }\n\n    @Test\n    void canPayExactBalance() {\n        assertTrue(wallet.pay(1000));\n  \
+      \      assertEquals(0, wallet.getBalance());\n    }\n\n    @Test\n    void negativeTopUpChangesNothing()\
+      \ {\n        wallet.topUp(-200);\n        assertEquals(1000, wallet.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: '`sePuedePagarElSaldoExacto`'
+    en: '`canPayExactBalance`'
+  porque:
+    es: El saldo queda en 0, que no es menor que 0.
+    en: The balance is left at 0, which is not below 0.
+- texto:
+    es: 'Ninguna: devuelve lo que debe'
+    en: 'None: it returns what it should'
+  porque:
+    es: Devolver bien no basta.
+    en: Returning well is not enough.
+- texto:
+    es: '`pagarRestaDelSaldo`'
+    en: '`payingSubtracts`'
+  porque:
+    es: Resta y devuelve `true`.
+    en: It subtracts and returns `true`.
+- texto:
+    es: '`noSePagaMasQueElSaldo`'
+    en: '`cannotPayMoreThanBalance`'
+  correcta: true
+  porque:
+    es: Devuelve `false`, pero ya ha restado.
+    en: It returns `false`, but has already subtracted.
+pistas:
+- es: Mira qué pasa con el saldo cuando `pagar` devuelve `false`.
+  en: Look at what happens to the balance when `pay` returns `false`.
+explicacion:
+  es: '`pagar` resta antes de comprobar. Con 1001, devuelve `false` (el `assertFalse` pasa), pero deja
+    el saldo en −1 y el `assertEquals(1000, …)` falla. Por eso conviene comprobar también que no cambia
+    nada.'
+  en: '`pay` subtracts before checking. With 1001, it returns `false` (the `assertFalse` passes), but
+    leaves the balance at −1 and the `assertEquals(1000, …)` fails. That is why it is worth also checking
+    nothing changes.'
