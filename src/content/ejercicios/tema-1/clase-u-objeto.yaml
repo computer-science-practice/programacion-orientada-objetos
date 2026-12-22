@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase
+- instancia
+enunciado:
+  es: En una aplicación de alquiler de bicicletas, ¿cuál de estas es una clase y no un objeto?
+  en: In a bike rental application, which of these is a class and not an object?
+opciones:
+- texto:
+    es: Bicicleta
+    en: Bike
+  correcta: true
+  porque:
+    es: Describe qué datos y qué comportamiento tiene cualquier bicicleta.
+    en: It describes the data and behaviour of any bike.
+- texto:
+    es: La bicicleta de la base de la plaza Mayor que tiene la rueda pinchada
+    en: The bike at the Main Square station with a flat tyre
+  porque:
+    es: 'Es una bicicleta concreta: un objeto.'
+    en: 'It is a specific bike: an object.'
+- texto:
+    es: La bicicleta que alquiló Lucía esta mañana
+    en: The bike Lucía rented this morning
+  porque:
+    es: 'Es una bicicleta concreta: un objeto.'
+    en: 'It is a specific bike: an object.'
+- texto:
+    es: La bicicleta roja con el número 14
+    en: The red bike with number 14
+  porque:
+    es: 'Es una bicicleta concreta, con sus valores: un objeto.'
+    en: 'It is a specific bike, with its own values: an object.'
+pistas:
+- es: Una clase no tiene valores concretos; un objeto sí.
+  en: A class has no specific values; an object does.
+explicacion:
+  es: Una clase describe a todos los objetos de un tipo sin dar valores concretos. Las otras opciones
+    hablan de una bicicleta concreta, que es un objeto de la clase Bicicleta.
+  en: A class describes every object of a type without giving specific values. The other options talk
+    about a specific bike, which is an object of the class Bike.

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- estado-de-un-objeto
+enunciado:
+  es: Según este diagrama, ¿cuál es el estado del objeto?
+  en: According to this diagram, what is the state of the object?
+figura:
+  diagrama:
+    entidades:
+      r1:
+        nombre: 'r1: Reserva|r1: Booking'
+        en:
+        - 0
+        - 0
+        objeto: true
+        atributos:
+        - personas = 4|people = 4
+        - hora = "21:00"|time = "21:00"
+        - confirmada = no|confirmed = no
+opciones:
+- texto:
+    es: Que puede confirmarse y cancelarse
+    en: That it can be confirmed and cancelled
+  porque:
+    es: Eso es comportamiento, y los objetos no lo muestran.
+    en: That is behaviour, and objects do not show it.
+- texto:
+    es: Que es para 4 personas a las 21:00 y sin confirmar
+    en: That it is for 4 people at 21:00 and not confirmed
+  correcta: true
+  porque:
+    es: Son los valores de sus atributos.
+    en: Those are the values of its attributes.
+- texto:
+    es: Que es un objeto que pertenece a la clase Reserva
+    en: That it is an object belonging to the class Booking
+  porque:
+    es: Eso es su clase, no su estado.
+    en: That is its class, not its state.
+- texto:
+    es: Que el objeto se llama r1 en el diagrama
+    en: That the object is called r1 in the diagram
+  porque:
+    es: El nombre identifica al objeto en el diagrama, pero no es su estado.
+    en: The name identifies the object in the diagram, but it is not its state.
+pistas:
+- es: El estado son valores.
+  en: State is values.
+explicacion:
+  es: 'El estado de un objeto son los valores de sus atributos en ese momento: aquí, 4 personas, a las
+    21:00 y sin confirmar.'
+  en: 'The state of an object is the values of its attributes at that moment: here, 4 people, at 21:00
+    and not confirmed.'

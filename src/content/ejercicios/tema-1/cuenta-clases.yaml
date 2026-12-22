@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: '"En un torneo de ajedrez, cada partida enfrenta a dos jugadores. Cada jugador tiene un nombre y
+    una puntuación. Al terminar, la partida anota el resultado y suma los puntos al ganador." ¿Cuáles
+    de estos sustantivos son clases? Marca todas.'
+  en: '"In a chess tournament, each game pits two players against each other. Each player has a name and
+    a score. When it ends, the game records the result and adds the points to the winner." Which of these
+    nouns are classes? Mark all of them.'
+opciones:
+- texto:
+    es: Puntuación
+    en: Score
+  porque:
+    es: Es un número que describe al jugador.
+    en: It is a number that describes the player.
+- texto:
+    es: Partida
+    en: Game
+  correcta: true
+  porque:
+    es: Tiene jugadores y un resultado, y sabe anotarlo.
+    en: It has players and a result, and can record it.
+- texto:
+    es: Resultado
+    en: Result
+  porque:
+    es: Es un dato que anota la partida.
+    en: It is a piece of data the game records.
+- texto:
+    es: Jugador
+    en: Player
+  correcta: true
+  porque:
+    es: Tiene datos propios (nombre, puntuación) y recibe puntos.
+    en: It has its own data (name, score) and receives points.
+pistas:
+- es: ¿Cuáles tienen a su vez datos o comportamiento?
+  en: Which of them have data or behaviour of their own?
+explicacion:
+  es: 'Jugador y Partida tienen datos y comportamiento propios: son clases. Puntuación y resultado solo
+    describen a otra clase, así que son atributos. Anotar y sumar son operaciones.'
+  en: 'Player and Game have their own data and behaviour: they are classes. Score and result only describe
+    another class, so they are attributes. Record and add are operations.'

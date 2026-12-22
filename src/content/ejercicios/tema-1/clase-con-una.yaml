@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+- clase
+enunciado:
+  es: En un programa de una sola tienda, alguien dice que Tienda no puede ser una clase porque solo habrá
+    un objeto. ¿Tiene razón?
+  en: In a program for a single shop, someone says Shop cannot be a class because there will only be one
+    object. Are they right?
+opciones:
+- texto:
+    es: 'Sí: con un solo objeto hay que usar funciones aparte'
+    en: 'Yes: with a single object you have to use separate functions'
+  porque:
+    es: Eso sería volver a la programación estructurada.
+    en: That would be going back to structured programming.
+- texto:
+    es: 'Sí: una clase necesita al menos dos objetos'
+    en: 'Yes: a class needs at least two objects'
+  porque:
+    es: No existe esa regla.
+    en: There is no such rule.
+- texto:
+    es: No, pero solo si la tienda no tiene atributos
+    en: No, but only if the shop has no attributes
+  porque:
+    es: 'Al revés: tiene sentido justamente si tiene datos propios.'
+    en: 'The opposite: it makes sense precisely if it has its own data.'
+- texto:
+    es: 'No: puede ser una clase si tiene datos y comportamiento propios'
+    en: 'No: it can be a class if it has its own data and behaviour'
+  correcta: true
+  porque:
+    es: Lo que decide es si tiene responsabilidad propia, no cuántos objetos habrá.
+    en: What decides is whether it has a responsibility of its own, not how many objects there will be.
+pistas:
+- es: ¿Qué criterio del método habla del número de objetos?
+  en: Which criterion of the method talks about the number of objects?
+explicacion:
+  es: Un sustantivo es una clase si tiene datos y comportamiento propios. Que en este programa solo haya
+    una tienda no cambia eso.
+  en: A noun is a class if it has its own data and behaviour. That there is only one shop in this program
+    does not change that.

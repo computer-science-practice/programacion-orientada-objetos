@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paradigma-de-programacion
+enunciado:
+  es: En la programación estructurada (la de C), ¿dónde están las operaciones que cambian los datos de
+    una estructura?
+  en: In structured programming (as in C), where are the operations that change the data in a structure?
+opciones:
+- texto:
+    es: Dentro de la propia estructura, junto a sus campos
+    en: Inside the structure itself, next to its fields
+  porque:
+    es: Eso es lo que hace un objeto, no una estructura de C.
+    en: That is what an object does, not a C structure.
+- texto:
+    es: En funciones aparte, que reciben la estructura y la cambian
+    en: In separate functions, which receive the structure and change it
+  correcta: true
+  porque:
+    es: 'Así se programa en C: la estructura solo guarda datos.'
+    en: 'That is how C is programmed: the structure only holds data.'
+- texto:
+    es: 'En ningún sitio: los datos de una estructura no se pueden cambiar'
+    en: 'Nowhere: the data in a structure cannot be changed'
+  porque:
+    es: Claro que se pueden cambiar, desde cualquier función que reciba la estructura.
+    en: Of course it can be changed, from any function that receives the structure.
+- texto:
+    es: En el compilador, que las genera solo
+    en: In the compiler, which generates them on its own
+  porque:
+    es: El compilador no escribe las operaciones del programa.
+    en: The compiler does not write the program's operations.
+pistas:
+- es: Recuerda cómo se escribía en C una función que suma un ingreso a una cuenta.
+  en: Remember how a function that adds a deposit to an account was written in C.
+explicacion:
+  es: 'En la programación estructurada los datos y las funciones van separados: las funciones reciben
+    los datos y los cambian. Por eso cualquier función puede tocar cualquier dato.'
+  en: 'In structured programming data and functions are kept apart: functions receive the data and change
+    it. That is why any function can touch any data.'

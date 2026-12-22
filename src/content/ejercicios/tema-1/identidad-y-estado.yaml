@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identidad-de-un-objeto
+- estado-de-un-objeto
+enunciado:
+  es: Hay dos objetos Vaso, a y b, los dos con 200 ml de agua. Se bebe 50 ml de a. ¿Cómo quedan?
+  en: There are two Glass objects, a and b, both with 200 ml of water. 50 ml is drunk from a. How are
+    they left?
+opciones:
+- texto:
+    es: a desaparece y queda solo b
+    en: a disappears and only b is left
+  porque:
+    es: Beber no destruye el vaso.
+    en: Drinking does not destroy the glass.
+- texto:
+    es: 'a con 150 ml y b con 200 ml: son dos objetos distintos'
+    en: 'a with 150 ml and b with 200 ml: they are two different objects'
+  correcta: true
+  porque:
+    es: Cada objeto tiene su propio estado.
+    en: Each object has its own state.
+- texto:
+    es: Los dos con 150 ml, porque tenían el mismo estado
+    en: Both with 150 ml, because they had the same state
+  porque:
+    es: Tener el mismo estado no los une.
+    en: Having the same state does not join them.
+- texto:
+    es: Los dos con 200 ml, porque los objetos no cambian
+    en: Both with 200 ml, because objects do not change
+  porque:
+    es: El estado cambia con el comportamiento.
+    en: State changes through behaviour.
+pistas:
+- es: Antes de beber, ¿eran el mismo vaso o dos?
+  en: Before drinking, were they the same glass or two?
+explicacion:
+  es: Dos objetos con el mismo estado siguen siendo dos objetos con identidad propia. Cambiar el estado
+    de a no cambia el de b.
+  en: Two objects with the same state are still two objects with their own identity. Changing a's state
+    does not change b's.

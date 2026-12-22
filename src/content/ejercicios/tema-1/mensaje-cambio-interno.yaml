@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mensaje
+- programacion-orientada-a-objetos
+enunciado:
+  es: Un objeto Termostato entiende el mensaje temperatura(). Se cambia por dentro para leerla de otro
+    sensor. ¿Qué tienen que cambiar los objetos que le envían ese mensaje?
+  en: A Thermostat object understands the message temperature(). It is changed inside to read it from
+    a different sensor. What do the objects that send it that message have to change?
+opciones:
+- texto:
+    es: Tienen que cambiar el nombre del mensaje
+    en: They have to change the message name
+  porque:
+    es: El mensaje sigue siendo el mismo.
+    en: The message is still the same.
+- texto:
+    es: Tienen que volver a crearse
+    en: They have to be created again
+  porque:
+    es: Cambiar el código de una clase no obliga a eso.
+    en: Changing a class's code does not require that.
+- texto:
+    es: Todos tienen que leer el sensor nuevo por su cuenta
+    en: They all have to read the new sensor themselves
+  porque:
+    es: Eso rompería la idea de pedirlo con un mensaje.
+    en: That would break the idea of asking for it with a message.
+- texto:
+    es: Nada, mientras siga entendiendo el mismo mensaje
+    en: Nothing, as long as it still understands the same message
+  correcta: true
+  porque:
+    es: Solo dependen de qué mensaje entiende, no de cómo lo cumple.
+    en: They only depend on which message it understands, not on how it carries it out.
+pistas:
+- es: ¿Qué sabe de él quien le envía el mensaje?
+  en: What does the sender of the message know about it?
+explicacion:
+  es: Quien envía un mensaje solo sabe qué mensajes entiende el otro. Si el termostato cambia cómo obtiene
+    la temperatura, pero sigue entendiendo temperatura(), nadie más tiene que cambiar.
+  en: Whoever sends a message only knows which messages the other understands. If the thermostat changes
+    how it gets the temperature but still understands temperature(), nobody else has to change.

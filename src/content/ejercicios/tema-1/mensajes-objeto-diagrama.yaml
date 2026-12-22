@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mensaje
+- clase
+enunciado:
+  es: Según la caja de la clase, ¿qué mensaje no se le puede enviar a un objeto Cuenta?
+  en: According to the class box, which message cannot be sent to an Account object?
+figura:
+  diagrama:
+    entidades:
+      cuenta:
+        nombre: Cuenta|Account
+        en:
+        - 0
+        - 0
+        atributos:
+        - titular|holder
+        - saldo|balance
+        operaciones:
+        - ingresar(cantidad)|deposit(amount)
+        - retirar(cantidad)|withdraw(amount)
+        - saldo()|balance()
+opciones:
+- texto:
+    es: cambiarTitular()
+    en: changeHolder()
+  correcta: true
+  porque:
+    es: No es una operación de la clase.
+    en: It is not an operation of the class.
+- texto:
+    es: saldo()
+    en: balance()
+  porque:
+    es: Está entre las operaciones.
+    en: It is among the operations.
+- texto:
+    es: retirar(cantidad)
+    en: withdraw(amount)
+  porque:
+    es: Está entre las operaciones.
+    en: It is among the operations.
+- texto:
+    es: ingresar(cantidad)
+    en: deposit(amount)
+  porque:
+    es: Está entre las operaciones.
+    en: It is among the operations.
+pistas:
+- es: Los mensajes que entiende un objeto son las operaciones de su clase.
+  en: The messages an object understands are its class's operations.
+explicacion:
+  es: Un objeto entiende los mensajes que corresponden a las operaciones de su clase. Que la clase tenga
+    el atributo titular no significa que se pueda cambiar desde fuera.
+  en: An object understands the messages that correspond to its class's operations. That the class has
+    a holder attribute does not mean it can be changed from outside.

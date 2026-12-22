@@ -1,0 +1,31 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase
+enunciado:
+  es: ¿Verdadero o falso? Al encontrar las clases, una clase con una responsabilidad clara es mejor que
+    una que lo hace todo.
+  en: True or false? When finding the classes, a class with a clear responsibility is better than one
+    that does everything.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en dónde buscarías un fallo.
+  en: Think about where you would look for a bug.
+explicacion:
+  es: 'Cada clase debería tener una responsabilidad clara: así se sabe qué hace, dónde buscar los fallos
+    y qué cambiar. Una clase que lo hace todo vuelve a los problemas de la programación estructurada.'
+  en: 'Each class should have a clear responsibility: that way you know what it does, where to look for
+    bugs and what to change. A class that does everything brings back the problems of structured programming.'

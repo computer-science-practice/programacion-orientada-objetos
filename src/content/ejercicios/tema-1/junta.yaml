@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programacion-orientada-a-objetos
+enunciado:
+  es: ¿Qué junta cada objeto en la programación orientada a objetos?
+  en: What does each object bring together in object-oriented programming?
+opciones:
+- texto:
+    es: El código y su documentación
+    en: The code and its documentation
+  porque:
+    es: La documentación no forma parte del objeto.
+    en: The documentation is not part of the object.
+- texto:
+    es: Sus datos y las operaciones que los usan
+    en: Its data and the operations that use them
+  correcta: true
+  porque:
+    es: 'Es la idea central: los datos y lo que se hace con ellos van juntos.'
+    en: 'That is the central idea: data and what is done with it go together.'
+- texto:
+    es: Todas las funciones del programa en un solo archivo
+    en: All the functions of the program in a single file
+  porque:
+    es: Un objeto no agrupa funciones de cualquier tipo, solo las que trabajan con sus datos.
+    en: An object does not group functions of any kind, only those that work with its data.
+- texto:
+    es: Los datos de todos los objetos del mismo programa
+    en: The data of every object in the same program
+  porque:
+    es: Cada objeto guarda sus propios datos, no los de los demás.
+    en: Each object keeps its own data, not the others' data.
+pistas:
+- es: Piensa en qué separaba la programación estructurada.
+  en: Think about what structured programming kept apart.
+explicacion:
+  es: En la programación estructurada los datos van en estructuras y las funciones aparte; un objeto junta
+    sus datos con las operaciones que los usan.
+  en: In structured programming data goes in structures and functions go apart; an object brings its data
+    together with the operations that use it.

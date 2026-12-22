@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mensaje
+enunciado:
+  es: Cuando un objeto envía un mensaje a otro, ¿qué necesita saber del otro?
+  en: When an object sends a message to another, what does it need to know about the other?
+opciones:
+- texto:
+    es: Qué mensajes entiende
+    en: Which messages it understands
+  correcta: true
+  porque:
+    es: 'Es lo único que necesita: cómo los cumple es cosa del otro.'
+    en: 'That is all it needs: how they are carried out is the other''s business.'
+- texto:
+    es: Cómo está escrito cada uno de sus métodos
+    en: How each of its methods is written
+  porque:
+    es: El que envía el mensaje no depende de cómo se cumple.
+    en: The sender does not depend on how the message is carried out.
+- texto:
+    es: Cuántos objetos más hay de su clase
+    en: How many more objects there are of its class
+  porque:
+    es: Eso no hace falta para pedirle algo.
+    en: That is not needed to ask it something.
+- texto:
+    es: Cómo guarda sus datos por dentro
+    en: How it stores its data inside
+  porque:
+    es: Justamente eso no necesita saberlo.
+    en: That is exactly what it does not need to know.
+pistas:
+- es: Cuando pides un café en un bar, ¿necesitas saber cómo funciona la cafetera?
+  en: When you order a coffee in a bar, do you need to know how the coffee machine works?
+explicacion:
+  es: Quien envía un mensaje solo sabe qué mensajes entiende el otro, no cómo los cumple. Así el otro
+    puede cambiar su forma de hacerlo sin que nadie más cambie.
+  en: Whoever sends a message only knows which messages the other understands, not how it carries them
+    out. So the other can change how it does it without anyone else changing.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- programacion-orientada-a-objetos
+- clase
+enunciado:
+  es: Una empresa tiene una clase Fecha bien hecha en su programa de nóminas. Empieza un programa de reservas.
+    ¿Qué ventaja de los objetos aprovecha?
+  en: A company has a well-made Date class in its payroll program. It starts a booking program. Which
+    advantage of objects does it take advantage of?
+opciones:
+- texto:
+    es: Puede copiar los objetos del programa de nóminas
+    en: It can copy the objects of the payroll program
+  porque:
+    es: Se reutiliza la clase, no los objetos de otro programa.
+    en: The class is reused, not another program's objects.
+- texto:
+    es: Puede reutilizar la clase Fecha en el programa nuevo
+    en: It can reuse the Date class in the new program
+  correcta: true
+  porque:
+    es: Una clase con una responsabilidad clara se puede llevar a otro programa.
+    en: A class with a clear responsibility can be taken to another program.
+- texto:
+    es: Ya no tiene que probar el programa nuevo
+    en: It no longer has to test the new program
+  porque:
+    es: Siempre hay que probarlo.
+    en: It always has to be tested.
+- texto:
+    es: Ya no tiene que escribir ninguna clase nueva
+    en: It no longer has to write any new class
+  porque:
+    es: Reutilizar una clase no hace las demás.
+    en: Reusing one class does not make the others.
+pistas:
+- es: ¿Qué se lleva de un programa a otro, la clase o sus objetos?
+  en: What is taken from one program to another, the class or its objects?
+explicacion:
+  es: Una clase que junta sus datos con su comportamiento y tiene una responsabilidad clara se puede reutilizar
+    en otro programa. Los objetos se crearán de nuevo en el programa de reservas.
+  en: A class that brings its data together with its behaviour and has a clear responsibility can be reused
+    in another program. The objects will be created again in the booking program.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- programacion-orientada-a-objetos
+enunciado:
+  es: Una tienda decide guardar los precios en céntimos en lugar de en euros. Si el programa está bien
+    orientado a objetos, ¿qué hay que cambiar?
+  en: A shop decides to store prices in cents instead of euros. If the program is well object-oriented,
+    what has to change?
+opciones:
+- texto:
+    es: Solo la clase que guarda el precio
+    en: Only the class that stores the price
+  correcta: true
+  porque:
+    es: Los demás le piden el precio con mensajes y no saben cómo lo guarda.
+    en: The others ask it for the price with messages and do not know how it stores it.
+- texto:
+    es: Todas las funciones que usen un precio
+    en: Every function that uses a price
+  porque:
+    es: Eso pasaría si el dato estuviera a la vista de todos.
+    en: That would happen if the data were visible to everyone.
+- texto:
+    es: Nada, porque los objetos no guardan números
+    en: Nothing, because objects do not store numbers
+  porque:
+    es: Claro que los guardan.
+    en: Of course they store them.
+- texto:
+    es: Todo el programa, desde cero
+    en: The whole program, from scratch
+  porque:
+    es: El cambio se queda dentro de una clase.
+    en: The change stays inside one class.
+pistas:
+- es: Quien envía un mensaje no sabe cómo se cumple.
+  en: Whoever sends a message does not know how it is carried out.
+explicacion:
+  es: Como cada objeto es responsable de sus datos y los demás solo le envían mensajes, cambiar cómo se
+    guarda un dato se queda dentro de su clase.
+  en: Since each object is responsible for its data and the others only send it messages, changing how
+    a piece of data is stored stays inside its class.

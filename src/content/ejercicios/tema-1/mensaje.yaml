@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mensaje
+enunciado:
+  es: En programación orientada a objetos, ¿qué es un mensaje?
+  en: In object-oriented programming, what is a message?
+opciones:
+- texto:
+    es: Un texto que el programa escribe en la pantalla
+    en: A text the program writes on the screen
+  porque:
+    es: Eso es una salida del programa, no un mensaje entre objetos.
+    en: That is program output, not a message between objects.
+- texto:
+    es: Un aviso de error del compilador
+    en: An error warning from the compiler
+  porque:
+    es: No tiene que ver con cómo colaboran los objetos.
+    en: That has nothing to do with how objects work together.
+- texto:
+    es: Un comentario que explica el código
+    en: A comment that explains the code
+  porque:
+    es: Los comentarios no se envían entre objetos.
+    en: Comments are not sent between objects.
+- texto:
+    es: Lo que un objeto le pide a otro que haga
+    en: What one object asks another to do
+  correcta: true
+  porque:
+    es: 'Es la definición: un objeto envía un mensaje y el otro lo cumple a su manera.'
+    en: 'That is the definition: one object sends a message and the other carries it out in its own way.'
+pistas:
+- es: Piensa en cómo colaboran los objetos de un programa.
+  en: Think about how the objects of a program work together.
+explicacion:
+  es: 'Los objetos colaboran enviándose mensajes: uno pide algo y el otro lo hace con su propio comportamiento.'
+  en: 'Objects work together by sending messages: one asks for something and the other does it with its
+    own behaviour.'

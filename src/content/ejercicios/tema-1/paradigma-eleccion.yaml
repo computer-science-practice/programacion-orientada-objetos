@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- paradigma-de-programacion
+- programacion-orientada-a-objetos
+enunciado:
+  es: ¿Para qué tipo de programa compensa más la orientación a objetos que la programación estructurada?
+  en: For what kind of program does object orientation pay off more than structured programming?
+opciones:
+- texto:
+    es: Para cualquier programa que use bucles
+    en: For any program that uses loops
+  porque:
+    es: Los bucles existen en los dos paradigmas.
+    en: Loops exist in both paradigms.
+- texto:
+    es: Para programas que no guardan datos
+    en: For programs that store no data
+  porque:
+    es: Los objetos juntan datos y comportamiento; sin datos, poco que juntar.
+    en: Objects bring data and behaviour together; with no data, there is little to bring together.
+- texto:
+    es: Para un programa de diez líneas que suma dos números
+    en: For a ten-line program that adds two numbers
+  porque:
+    es: En algo tan pequeño no hay nada que repartir.
+    en: In something so small there is nothing to split.
+- texto:
+    es: Para un programa grande que irá cambiando con el tiempo
+    en: For a large program that will keep changing over time
+  correcta: true
+  porque:
+    es: Repartir los datos en responsables hace los cambios más locales.
+    en: Giving data to responsible objects keeps changes local.
+pistas:
+- es: ¿Cuándo aparecían los problemas de la programación estructurada?
+  en: When did the problems of structured programming appear?
+explicacion:
+  es: 'Los problemas de la programación estructurada aparecen en programas grandes: cualquier función
+    toca cualquier dato y cada cambio obliga a revisar mucho. Ahí es donde más se gana con objetos.'
+  en: 'The problems of structured programming appear in large programs: any function touches any data
+    and each change means checking a lot. That is where objects help most.'

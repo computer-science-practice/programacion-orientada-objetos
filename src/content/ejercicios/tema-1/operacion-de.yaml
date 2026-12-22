@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: '"El bibliotecario presta un libro a un lector y anota la fecha de devolución." ¿Qué operación sale
+    de este enunciado?'
+  en: '"The librarian lends a book to a reader and writes down the return date." Which operation comes
+    out of this description?'
+opciones:
+- texto:
+    es: prestar
+    en: lend
+  correcta: true
+  porque:
+    es: Sale del verbo "presta".
+    en: It comes from the verb "lends".
+- texto:
+    es: libro
+    en: book
+  porque:
+    es: 'Es un sustantivo: una clase candidata.'
+    en: 'It is a noun: a candidate class.'
+- texto:
+    es: lector
+    en: reader
+  porque:
+    es: 'Es un sustantivo: una clase candidata.'
+    en: 'It is a noun: a candidate class.'
+- texto:
+    es: fecha de devolución
+    en: return date
+  porque:
+    es: Es un dato, no una operación.
+    en: It is a piece of data, not an operation.
+pistas:
+- es: Busca los verbos.
+  en: Look for the verbs.
+explicacion:
+  es: Los verbos dan las operaciones (prestar, anotar); los sustantivos, las clases candidatas (bibliotecario,
+    libro, lector) o sus datos (fecha de devolución).
+  en: Verbs give the operations (lend, write down); nouns give the candidate classes (librarian, book,
+    reader) or their data (return date).

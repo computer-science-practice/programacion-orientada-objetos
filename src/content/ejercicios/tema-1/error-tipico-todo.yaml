@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: Al diseñar una agenda, alguien propone las clases Agenda, Contacto, Nombre, Teléfono, Correo y Cumpleaños.
+    ¿Qué error típico comete?
+  en: When designing an address book, someone proposes the classes AddressBook, Contact, Name, Phone,
+    Email and Birthday. What typical mistake are they making?
+opciones:
+- texto:
+    es: Hace una clase de cada sustantivo, aunque varios son datos
+    en: They make a class of every noun, although several are data
+  correcta: true
+  porque:
+    es: Nombre, teléfono, correo y cumpleaños describen al contacto.
+    en: Name, phone, email and birthday describe the contact.
+- texto:
+    es: 'Le faltan clases: debería haber una por cada contacto'
+    en: 'They are missing classes: there should be one for each contact'
+  porque:
+    es: Cada contacto es un objeto de la misma clase.
+    en: Each contact is an object of the same class.
+- texto:
+    es: Agenda no debería ser una clase, porque solo hay una
+    en: AddressBook should not be a class, because there is only one
+  porque:
+    es: Que haya un solo objeto no impide que sea una clase.
+    en: Having a single object does not stop it from being a class.
+- texto:
+    es: 'Ninguno: cuantas más clases tenga, mejor es el diseño'
+    en: 'None: the more classes it has, the better the design'
+  porque:
+    es: Las clases de más complican el diseño sin ganar nada.
+    en: Unnecessary classes complicate the design for no gain.
+pistas:
+- es: ¿Cuáles de ellas tendrían datos o comportamiento propios?
+  en: Which of them would have their own data or behaviour?
+explicacion:
+  es: Uno de los errores típicos es hacer una clase de cada sustantivo. Los que solo describen a otro
+    (nombre, teléfono, correo, cumpleaños) son atributos de Contacto, salvo que el problema les dé datos
+    y operaciones propios.
+  en: One typical mistake is making a class of every noun. Those that only describe another (name, phone,
+    email, birthday) are attributes of Contact, unless the problem gives them their own data and operations.

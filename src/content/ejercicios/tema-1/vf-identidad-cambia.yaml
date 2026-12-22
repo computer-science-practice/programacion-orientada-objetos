@@ -1,0 +1,29 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identidad-de-un-objeto
+enunciado:
+  es: ¿Verdadero o falso? Si un objeto cambia todos sus datos, pasa a ser otro objeto.
+  en: True or false? If an object changes all its data, it becomes a different object.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Una persona que cambia de nombre, dirección y teléfono, ¿es otra persona?
+  en: Is a person who changes their name, address and phone a different person?
+explicacion:
+  es: 'La identidad no depende del estado: un objeto puede cambiar todos sus datos y sigue siendo el mismo
+    objeto. Al revés, dos objetos con los mismos datos siguen siendo dos.'
+  en: 'Identity does not depend on state: an object can change all its data and still be the same object.
+    Conversely, two objects with the same data are still two.'

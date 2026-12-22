@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- abstraccion
+enunciado:
+  es: ¿Qué es la abstracción al diseñar una clase?
+  en: What is abstraction when designing a class?
+opciones:
+- texto:
+    es: Escribir la clase con el menor número de líneas posible
+    en: Writing the class with as few lines as possible
+  porque:
+    es: La abstracción no trata de la longitud del código.
+    en: Abstraction is not about code length.
+- texto:
+    es: Quedarse solo con los datos y operaciones que importan para el problema
+    en: Keeping only the data and operations that matter for the problem
+  correcta: true
+  porque:
+    es: 'Es la definición: se ignora lo que no hace falta.'
+    en: 'That is the definition: whatever is not needed is ignored.'
+- texto:
+    es: Copiar todos los datos que tiene la cosa en el mundo real
+    en: Copying every piece of data the thing has in the real world
+  porque:
+    es: 'Eso es justo lo contrario: se elige lo que importa.'
+    en: 'That is exactly the opposite: you choose what matters.'
+- texto:
+    es: Usar nombres en inglés para las clases
+    en: Using English names for classes
+  porque:
+    es: Los nombres no tienen que ver con la abstracción.
+    en: Names have nothing to do with abstraction.
+pistas:
+- es: Una persona tiene miles de características. ¿Cuántas necesita un programa de nóminas?
+  en: A person has thousands of features. How many does a payroll program need?
+explicacion:
+  es: Abstraer es quedarse con lo que importa para el problema. Un programa de nóminas guarda el sueldo
+    de una persona, pero no su color de ojos.
+  en: Abstracting is keeping what matters for the problem. A payroll program stores a person's salary,
+    but not their eye colour.

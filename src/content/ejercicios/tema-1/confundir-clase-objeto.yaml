@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase
+- instancia
+enunciado:
+  es: 'Un compañero escribe: "La clase Alumno tiene nota 7,5". ¿Qué error comete?'
+  en: 'A classmate writes: "The class Student has mark 7.5". What mistake are they making?'
+opciones:
+- texto:
+    es: Debería decir que la clase Alumno tiene nota 10
+    en: They should say the class Student has mark 10
+  porque:
+    es: El problema no es el número, sino ponerlo en la clase.
+    en: The problem is not the number but putting it in the class.
+- texto:
+    es: Las notas no pueden ser atributos
+    en: Marks cannot be attributes
+  porque:
+    es: Pueden serlo, pero de cada objeto.
+    en: They can, but of each object.
+- texto:
+    es: 'Ninguno: las clases guardan las notas de sus alumnos'
+    en: 'None: classes store their students'' marks'
+  porque:
+    es: Cada objeto guarda sus propios valores.
+    en: Each object stores its own values.
+- texto:
+    es: 'Confunde la clase con uno de sus objetos: la nota es de cada alumno'
+    en: 'They confuse the class with one of its objects: the mark belongs to each student'
+  correcta: true
+  porque:
+    es: La clase solo dice que todo alumno tiene una nota.
+    en: The class only says that every student has a mark.
+pistas:
+- es: ¿Todos los alumnos tienen un 7,5?
+  en: Do all students have a 7.5?
+explicacion:
+  es: La clase dice qué datos tiene cada alumno (una nota); los valores concretos son de cada objeto.
+    Decir que la clase tiene un 7,5 confunde la clase con un alumno.
+  en: The class says which data each student has (a mark); the specific values belong to each object.
+    Saying the class has a 7.5 confuses the class with a student.

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensaje
+enunciado:
+  es: ¿Verdadero o falso? Dos objetos distintos pueden entender el mismo mensaje y cumplirlo de formas
+    distintas.
+  en: True or false? Two different objects can understand the same message and carry it out in different
+    ways.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Pide "enciéndete" a una lámpara y a un horno.
+  en: Ask a lamp and an oven to "switch on".
+explicacion:
+  es: Quien envía el mensaje solo sabe qué pide; cómo se cumple lo decide cada objeto. Una lámpara y un
+    horno pueden entender "encender" y hacer cosas muy distintas.
+  en: The sender only knows what it asks; how it is carried out is decided by each object. A lamp and
+    an oven can both understand "switch on" and do very different things.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+- estado-de-un-objeto
+enunciado:
+  es: En un videoclub, la clase Socio calcula el recargo de un alquiler mirando las fechas que guarda
+    cada Alquiler. ¿Qué cambio mejora el diseño?
+  en: In a video shop, the Member class calculates a rental's surcharge by looking at the dates each Rental
+    stores. Which change improves the design?
+opciones:
+- texto:
+    es: Que el propio Alquiler calcule su recargo y el socio se lo pida
+    en: Letting the Rental calculate its own surcharge, with the member asking it
+  correcta: true
+  porque:
+    es: La operación pasa a la clase que tiene los datos.
+    en: The operation moves to the class that has the data.
+- texto:
+    es: Copiar las fechas del alquiler dentro del socio
+    en: Copying the rental's dates into the member
+  porque:
+    es: Duplicar los datos hace que puedan no coincidir.
+    en: Duplicating data means it may not match.
+- texto:
+    es: 'Ninguno: el socio es quien paga, así que el cálculo es suyo'
+    en: 'None: the member pays, so the calculation is theirs'
+  porque:
+    es: Quién paga no decide dónde va el cálculo, sino quién tiene los datos.
+    en: Who pays does not decide where the calculation goes, but who has the data.
+- texto:
+    es: Que una función aparte calcule todos los recargos
+    en: Letting a separate function calculate every surcharge
+  porque:
+    es: Vuelve a separar los datos de su comportamiento.
+    en: It separates data from behaviour again.
+pistas:
+- es: ¿Qué clase tiene los datos que usa el cálculo?
+  en: Which class has the data the calculation uses?
+explicacion:
+  es: Una operación encaja en la clase que tiene los datos que necesita. El alquiler conoce sus fechas,
+    así que debería calcular su recargo; el socio solo le envía un mensaje.
+  en: An operation fits in the class that has the data it needs. The rental knows its dates, so it should
+    calculate its surcharge; the member only sends it a message.

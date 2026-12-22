@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- identidad-de-un-objeto
+- instancia
+enunciado:
+  es: Una biblioteca tiene dos ejemplares del mismo libro, de la misma edición. ¿Cómo hay que pensarlos
+    en el programa?
+  en: A library has two copies of the same book, from the same edition. How should they be thought of
+    in the program?
+opciones:
+- texto:
+    es: Como un solo objeto, porque sus datos son iguales
+    en: As a single object, because their data is the same
+  porque:
+    es: Tener los mismos datos no los hace el mismo objeto.
+    en: Having the same data does not make them the same object.
+- texto:
+    es: Como dos clases distintas
+    en: As two different classes
+  porque:
+    es: Son dos instancias de la misma clase.
+    en: They are two instances of the same class.
+- texto:
+    es: Como dos objetos distintos, aunque tengan los mismos datos
+    en: As two different objects, even if they have the same data
+  correcta: true
+  porque:
+    es: Cada ejemplar puede estar prestado o no por su cuenta.
+    en: Each copy can be on loan or not independently.
+- texto:
+    es: Como un objeto y una copia de su clase
+    en: As an object and a copy of its class
+  porque:
+    es: Una clase no es un ejemplar.
+    en: A class is not a copy of a book.
+pistas:
+- es: Si prestas uno, ¿está prestado el otro?
+  en: If you lend one, is the other on loan?
+explicacion:
+  es: 'Son dos instancias de la misma clase con el mismo estado, pero con identidades distintas: prestar
+    una no cambia la otra.'
+  en: 'They are two instances of the same class with the same state, but with different identities: lending
+    one does not change the other.'

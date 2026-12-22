@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paradigma-de-programacion
+enunciado:
+  es: ¿Qué es un paradigma de programación?
+  en: What is a programming paradigm?
+opciones:
+- texto:
+    es: Una manera de repartir un programa en piezas y de pensar cómo colaboran
+    en: A way of splitting a program into pieces and of thinking how they work together
+  correcta: true
+  porque:
+    es: 'Es la definición: estructurada y orientada a objetos son dos paradigmas.'
+    en: 'That is the definition: structured and object-oriented are two paradigms.'
+- texto:
+    es: Un lenguaje de programación concreto, como C o Java
+    en: A specific programming language, such as C or Java
+  porque:
+    es: Un lenguaje puede seguir uno o varios paradigmas, pero no es un paradigma.
+    en: A language can follow one or more paradigms, but it is not a paradigm.
+- texto:
+    es: El programa que traduce el código a instrucciones de la máquina
+    en: The program that translates code into machine instructions
+  porque:
+    es: Eso es un compilador.
+    en: That is a compiler.
+- texto:
+    es: Un conjunto de reglas para escribir los nombres de las variables
+    en: A set of rules for naming variables
+  porque:
+    es: Eso son convenciones de estilo, no una manera de organizar el programa.
+    en: Those are style conventions, not a way of organising the program.
+pistas:
+- es: Piensa en lo que tienen en común la programación de C y la de este curso, aunque las dos escriban
+    bucles.
+  en: Think about what C programming and the programming in this course have in common, even though both
+    write loops.
+explicacion:
+  es: 'Un paradigma es una forma de organizar un programa: en qué piezas se reparte y cómo se relacionan.
+    La programación estructurada separa datos y funciones; la orientada a objetos los junta en objetos.'
+  en: 'A paradigm is a way of organising a program: which pieces it is split into and how they relate.
+    Structured programming keeps data and functions apart; object-oriented programming puts them together
+    in objects.'

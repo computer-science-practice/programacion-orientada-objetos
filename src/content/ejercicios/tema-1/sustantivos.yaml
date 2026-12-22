@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: Para encontrar las clases de un programa a partir del enunciado, ¿por dónde se empieza?
+  en: To find a program's classes from its description, where do you start?
+opciones:
+- texto:
+    es: Por el número de líneas que tendrá el programa
+    en: With the number of lines the program will have
+  porque:
+    es: El tamaño no dice qué clases hacen falta.
+    en: The size does not say which classes are needed.
+- texto:
+    es: Por los adjetivos, que son los objetos
+    en: With the adjectives, which are the objects
+  porque:
+    es: Los adjetivos suelen describir valores de un atributo.
+    en: Adjectives usually describe values of an attribute.
+- texto:
+    es: Por los verbos, que son las clases
+    en: With the verbs, which are the classes
+  porque:
+    es: Los verbos dan las operaciones.
+    en: The verbs give the operations.
+- texto:
+    es: Por los sustantivos del enunciado, que son las candidatas
+    en: With the nouns in the description, which are the candidates
+  correcta: true
+  porque:
+    es: Es el primer paso del método.
+    en: That is the first step of the method.
+pistas:
+- es: ¿Qué tipo de palabra nombra las cosas del problema?
+  en: What kind of word names the things in the problem?
+explicacion:
+  es: Los sustantivos del enunciado son las clases candidatas. Después se descartan los que solo son un
+    dato de otra clase, y los verbos dan las operaciones.
+  en: The nouns in the description are the candidate classes. Then those that are only a piece of data
+    of another class are discarded, and the verbs give the operations.

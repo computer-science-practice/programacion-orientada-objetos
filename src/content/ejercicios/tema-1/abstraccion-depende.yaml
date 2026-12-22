@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- abstraccion
+enunciado:
+  es: La clase Perro de una clínica veterinaria y la de un concurso de belleza canina tienen atributos
+    distintos. ¿Por qué?
+  en: The class Dog in a vet clinic and in a dog beauty show have different attributes. Why?
+opciones:
+- texto:
+    es: Porque cada programa se queda con lo que necesita su problema
+    en: Because each program keeps what its problem needs
+  correcta: true
+  porque:
+    es: No hay una única buena abstracción de un perro.
+    en: There is no single good abstraction of a dog.
+- texto:
+    es: Porque una de las dos está mal diseñada
+    en: Because one of them is badly designed
+  porque:
+    es: Las dos pueden estar bien para su problema.
+    en: Both can be right for their problem.
+- texto:
+    es: Porque en Java cada clase tiene que tener atributos distintos
+    en: Because in Java each class must have different attributes
+  porque:
+    es: No existe esa regla.
+    en: There is no such rule.
+- texto:
+    es: Porque los perros de cada programa son de razas distintas
+    en: Because the dogs in each program are of different breeds
+  porque:
+    es: La raza sería un valor, no un motivo para cambiar la clase.
+    en: The breed would be a value, not a reason to change the class.
+pistas:
+- es: Piensa en qué le importa a cada programa de un perro.
+  en: Think about what each program cares about in a dog.
+explicacion:
+  es: La abstracción es quedarse con lo que importa para el problema. A la clínica le importan las vacunas
+    y el peso; al concurso, la raza y las puntuaciones.
+  en: Abstraction is keeping what matters for the problem. The clinic cares about vaccines and weight;
+    the show, about breed and scores.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identidad-de-un-objeto
+enunciado:
+  es: ¿Qué significa que un objeto tiene identidad?
+  en: What does it mean that an object has identity?
+opciones:
+- texto:
+    es: Que es él y no otro, aunque otro tenga los mismos datos
+    en: That it is itself and no other, even if another has the same data
+  correcta: true
+  porque:
+    es: Es la definición de identidad.
+    en: That is the definition of identity.
+- texto:
+    es: Que sus datos no pueden cambiar en ningún momento
+    en: That its data can never change at any moment
+  porque:
+    es: El estado puede cambiar y el objeto sigue siendo el mismo.
+    en: The state can change and the object is still the same.
+- texto:
+    es: Que es el único objeto que existe de su clase
+    en: That it is the only object of its class that exists
+  porque:
+    es: Una clase puede tener muchos objetos, y cada uno tiene su identidad.
+    en: A class can have many objects, and each one has its identity.
+- texto:
+    es: Que tiene un atributo llamado id que lo distingue
+    en: That it has an attribute called id that tells it apart
+  porque:
+    es: La identidad no depende de ningún atributo.
+    en: Identity does not depend on any attribute.
+pistas:
+- es: Piensa en dos gemelos que visten igual.
+  en: Think of two twins dressed the same.
+explicacion:
+  es: 'La identidad es lo que hace que un objeto sea él mismo: dos objetos con el mismo estado siguen
+    siendo dos, y un objeto que cambia su estado sigue siendo el mismo.'
+  en: 'Identity is what makes an object itself: two objects with the same state are still two, and an
+    object that changes its state is still the same one.'

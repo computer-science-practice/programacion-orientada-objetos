@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identidad-de-un-objeto
+enunciado:
+  es: ¿Verdadero o falso? Dos objetos de la clase Moneda con el mismo valor y el mismo año son el mismo
+    objeto.
+  en: True or false? Two objects of the class Coin with the same value and the same year are the same
+    object.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa si tienes dos monedas de un euro del mismo año en el bolsillo?
+  en: What happens if you have two one-euro coins from the same year in your pocket?
+explicacion:
+  es: 'Cada objeto tiene su propia identidad: dos objetos con el mismo estado siguen siendo dos objetos
+    distintos. Si uno cambia, el otro no.'
+  en: 'Each object has its own identity: two objects with the same state are still two different objects.
+    If one changes, the other does not.'

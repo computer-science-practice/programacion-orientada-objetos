@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estado-de-un-objeto
+- mensaje
+enunciado:
+  es: En un juego, un objeto Personaje tiene vida = 100. Una función aparte hace vida = vida - 30 sobre
+    cualquier personaje, sin pasar por él. ¿Qué principio se rompe?
+  en: In a game, a Character object has health = 100. A separate function does health = health - 30 on
+    any character, without going through it. Which principle is broken?
+opciones:
+- texto:
+    es: Que el estado solo cambie por el comportamiento del objeto
+    en: That state only changes through the object's behaviour
+  correcta: true
+  porque:
+    es: El personaje debería recibir un mensaje como recibirGolpe(30).
+    en: The character should receive a message such as takeHit(30).
+- texto:
+    es: Que una clase no guarde valores concretos
+    en: That a class holds no specific values
+  porque:
+    es: Aquí se cambia un objeto, no la clase.
+    en: Here an object is changed, not the class.
+- texto:
+    es: Que los objetos tengan sus propias operaciones
+    en: That objects have their own operations
+  porque:
+    es: Se pueden tener operaciones y aun así cambiar los datos desde fuera.
+    en: You can have operations and still change data from outside.
+- texto:
+    es: Que cada objeto tenga su propia identidad
+    en: That each object has its own identity
+  porque:
+    es: El personaje sigue teniendo su identidad.
+    en: The character still has its identity.
+pistas:
+- es: ¿Quién debería poder cambiar la vida del personaje?
+  en: Who should be able to change the character's health?
+explicacion:
+  es: En un buen diseño, el estado solo cambia por el comportamiento del propio objeto. Si cualquiera
+    puede restar vida, nadie controla que no baje de 0 y un error podría estar en cualquier sitio.
+  en: In a good design, state only changes through the object's own behaviour. If anyone can subtract
+    health, nobody controls that it does not go below 0 and a bug could be anywhere.

@@ -1,0 +1,33 @@
+tipo: test
+dificultad: alta
+conceptos:
+- programacion-orientada-a-objetos
+- paradigma-de-programacion
+enunciado:
+  es: ¿Verdadero o falso? Un programa orientado a objetos no tiene problemas de mantenimiento, sea cual
+    sea su diseño.
+  en: True or false? An object-oriented program has no maintenance problems, whatever its design.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa con una clase que lo hace todo y deja que cualquiera cambie sus datos?
+  en: What happens with a class that does everything and lets anyone change its data?
+explicacion:
+  es: 'Las ventajas de los objetos llegan con un buen reparto: cada clase con una responsabilidad clara
+    y sus datos cambiando solo por su comportamiento. Un mal diseño con clases repite los problemas de
+    la programación estructurada.'
+  en: 'The advantages of objects come with a good split: each class with a clear responsibility and its
+    data changing only through its behaviour. A bad design with classes repeats the problems of structured
+    programming.'

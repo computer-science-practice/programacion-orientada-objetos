@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+- mensaje
+enunciado:
+  es: En una aplicación de un hotel, hay que saber si una habitación está libre unas fechas. Hay clases
+    Hotel, Habitación y Reserva, y cada habitación conoce sus reservas. ¿Quién debería responder a ese
+    mensaje?
+  en: In a hotel application, you need to know whether a room is free on some dates. There are classes
+    Hotel, Room and Booking, and each room knows its bookings. Who should answer that message?
+opciones:
+- texto:
+    es: Una función aparte que reciba todas las reservas
+    en: A separate function that receives every booking
+  porque:
+    es: Es la forma de la programación estructurada.
+    en: That is the structured programming approach.
+- texto:
+    es: El hotel, recorriendo los datos de cada reserva por su cuenta
+    en: The hotel, going through each booking's data itself
+  porque:
+    es: Así el hotel trabaja con datos que no son suyos.
+    en: That way the hotel works with data that is not its own.
+- texto:
+    es: 'Nadie: no es una operación, sino un atributo'
+    en: 'Nobody: it is not an operation but an attribute'
+  porque:
+    es: 'Depende de las fechas que se pregunten: es una operación.'
+    en: 'It depends on the dates asked about: it is an operation.'
+- texto:
+    es: La habitación, porque tiene los datos para responder
+    en: The room, because it has the data to answer
+  correcta: true
+  porque:
+    es: El comportamiento va con los datos que usa.
+    en: Behaviour goes with the data it uses.
+pistas:
+- es: ¿Quién tiene los datos necesarios para contestar?
+  en: Who has the data needed to answer?
+explicacion:
+  es: Una operación encaja en la clase que tiene los datos que necesita. La habitación conoce sus reservas,
+    así que es quien mejor sabe si está libre. El hotel puede preguntárselo con un mensaje.
+  en: An operation fits in the class that has the data it needs. The room knows its bookings, so it knows
+    best whether it is free. The hotel can ask it with a message.

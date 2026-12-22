@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase
+enunciado:
+  es: ¿Verdadero o falso? Una clase guarda los valores concretos de los datos de cada objeto.
+  en: True or false? A class holds the specific values of each object's data.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Tiene sentido preguntar de qué color es la clase Coche?
+  en: Does it make sense to ask what colour the class Car is?
+explicacion:
+  es: Una clase solo dice qué datos y qué comportamiento tiene cada objeto de un tipo; los valores concretos
+    los tiene cada objeto.
+  en: A class only says which data and which behaviour each object of a type has; the specific values
+    belong to each object.

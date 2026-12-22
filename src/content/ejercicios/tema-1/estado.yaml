@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estado-de-un-objeto
+enunciado:
+  es: ¿Qué es el estado de un objeto?
+  en: What is the state of an object?
+opciones:
+- texto:
+    es: La lista de operaciones que sabe hacer
+    en: The list of operations it can do
+  porque:
+    es: Eso es su comportamiento.
+    en: That is its behaviour.
+- texto:
+    es: Si el programa ha terminado bien o con un error
+    en: Whether the program has ended correctly or with an error
+  porque:
+    es: Eso no tiene que ver con un objeto concreto.
+    en: That has nothing to do with a particular object.
+- texto:
+    es: Los valores de sus datos en un momento dado
+    en: The values of its data at a given moment
+  correcta: true
+  porque:
+    es: 'Es la definición: el estado puede cambiar con el tiempo.'
+    en: 'That is the definition: the state can change over time.'
+- texto:
+    es: La clase a la que pertenece
+    en: The class it belongs to
+  porque:
+    es: La clase dice qué datos tiene, no qué valores tienen ahora.
+    en: The class says which data it has, not which values they have now.
+pistas:
+- es: 'Piensa en una lámpara: ¿qué puede cambiar mientras la usas?'
+  en: 'Think of a lamp: what can change while you use it?'
+explicacion:
+  es: 'El estado de un objeto son los valores de sus datos en un momento dado: una lámpara puede estar
+    encendida ahora y apagada después, y sigue siendo la misma lámpara.'
+  en: 'The state of an object is the values of its data at a given moment: a lamp can be on now and off
+    later, and it is still the same lamp.'

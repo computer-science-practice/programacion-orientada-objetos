@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programacion-orientada-a-objetos
+enunciado:
+  es: ¿Qué ventaja tiene que cada dato tenga un objeto responsable?
+  en: What is the advantage of every piece of data having a responsible object?
+opciones:
+- texto:
+    es: El programa ya no necesita usar bucles
+    en: The program no longer needs to use loops
+  porque:
+    es: Los bucles siguen haciendo falta dentro de las operaciones.
+    en: Loops are still needed inside the operations.
+- texto:
+    es: Si un dato está mal, el fallo está en una sola clase
+    en: If a value is wrong, the bug is in a single class
+  correcta: true
+  porque:
+    es: Solo su objeto lo cambia, así que solo hay que mirar allí.
+    en: Only its object changes it, so that is the only place to look.
+- texto:
+    es: El programa ocupa bastante menos memoria
+    en: The program uses quite a lot less memory
+  porque:
+    es: No se gana memoria por repartir así los datos.
+    en: No memory is saved by organising data like this.
+- texto:
+    es: Ya no hace falta probar el programa
+    en: There is no longer any need to test the program
+  porque:
+    es: Un buen reparto ayuda, pero no sustituye a las pruebas.
+    en: A good split helps, but it does not replace testing.
+pistas:
+- es: Si un saldo sale negativo, ¿dónde buscarías el fallo?
+  en: If a balance turns out negative, where would you look for the bug?
+explicacion:
+  es: Cuando solo el propio objeto cambia sus datos, un dato erróneo apunta a una sola clase. En la programación
+    estructurada, cualquier función podría haberlo estropeado.
+  en: When only the object itself changes its data, a wrong value points to a single class. In structured
+    programming, any function could have broken it.

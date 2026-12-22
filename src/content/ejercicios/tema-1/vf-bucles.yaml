@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programacion-orientada-a-objetos
+enunciado:
+  es: ¿Verdadero o falso? En la programación orientada a objetos se siguen usando bucles, condicionales
+    y funciones.
+  en: True or false? Object-oriented programming still uses loops, conditionals and functions.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Las operaciones de un objeto tienen que estar escritas de alguna manera.
+  en: An object's operations have to be written somehow.
+explicacion:
+  es: 'La orientación a objetos cambia cómo se reparte el programa, no cómo se escribe cada operación:
+    dentro siguen los bucles, los condicionales y las funciones.'
+  en: 'Object orientation changes how the program is split, not how each operation is written: loops,
+    conditionals and functions are still there inside.'

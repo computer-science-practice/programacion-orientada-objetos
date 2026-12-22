@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- instancia
+enunciado:
+  es: En UML, ¿cómo se escribe el nombre de un objeto llamado miBici de la clase Bicicleta?
+  en: In UML, how is the name of an object called myBike of the class Bike written?
+opciones:
+- texto:
+    es: 'Bicicleta: miBici, subrayado'
+    en: 'Bike: myBike, underlined'
+  porque:
+    es: 'El orden es al revés: primero el nombre del objeto.'
+    en: 'The order is the other way round: the object''s name first.'
+- texto:
+    es: 'miBici: Bicicleta, subrayado'
+    en: 'myBike: Bike, underlined'
+  correcta: true
+  porque:
+    es: 'Es la notación de un objeto: nombre, dos puntos y clase, subrayado.'
+    en: 'That is the notation for an object: name, colon and class, underlined.'
+- texto:
+    es: miBici, sin subrayar y sin la clase
+    en: myBike, not underlined and without the class
+  porque:
+    es: Así no se sabe de qué clase es, y un objeto va subrayado.
+    en: That way you cannot tell its class, and an object is underlined.
+- texto:
+    es: Bicicleta(miBici), en negrita
+    en: Bike(myBike), in bold
+  porque:
+    es: No es la notación de UML.
+    en: That is not UML notation.
+pistas:
+- es: Primero el objeto, luego su clase.
+  en: First the object, then its class.
+explicacion:
+  es: 'En UML, un objeto se escribe nombre: Clase y subrayado, con el valor de cada atributo debajo.'
+  en: 'In UML, an object is written name: Class and underlined, with the value of each attribute below.'

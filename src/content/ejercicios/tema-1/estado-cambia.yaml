@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- estado-de-un-objeto
+- identidad-de-un-objeto
+enunciado:
+  es: Un termostato marca 19 grados. Alguien lo sube a 21. ¿Qué ha pasado con el objeto?
+  en: A thermostat is set to 19 degrees. Someone turns it up to 21. What has happened to the object?
+opciones:
+- texto:
+    es: No ha cambiado nada, porque el estado no puede cambiar
+    en: Nothing has changed, because state cannot change
+  porque:
+    es: 'El estado cambia con el tiempo: es justo lo que lo define.'
+    en: 'State changes over time: that is exactly what defines it.'
+- texto:
+    es: Se ha convertido en otro objeto distinto
+    en: It has become a different object
+  porque:
+    es: Cambiar un valor no crea otro objeto.
+    en: Changing a value does not create another object.
+- texto:
+    es: Ha cambiado su clase
+    en: Its class has changed
+  porque:
+    es: Sigue siendo un termostato.
+    en: It is still a thermostat.
+- texto:
+    es: Ha cambiado su estado, pero sigue siendo el mismo objeto
+    en: Its state has changed, but it is still the same object
+  correcta: true
+  porque:
+    es: El estado cambia; la identidad, no.
+    en: The state changes; the identity does not.
+pistas:
+- es: Separa lo que cambia de lo que no.
+  en: Separate what changes from what does not.
+explicacion:
+  es: 'El estado son los valores de los datos en un momento: al subirlo, cambia de 19 a 21. Pero el termostato
+    sigue siendo el mismo, porque su identidad no depende de su estado.'
+  en: 'State is the values of the data at a moment: turning it up changes it from 19 to 21. But the thermostat
+    is still the same one, because its identity does not depend on its state.'

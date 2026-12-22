@@ -1,0 +1,57 @@
+tipo: test
+dificultad: alta
+conceptos:
+- abstraccion
+- clase
+enunciado:
+  es: Este diagrama es la clase Alumno de un programa. ¿Para qué problema encaja mejor?
+  en: This diagram is the Student class of a program. Which problem does it fit best?
+figura:
+  diagrama:
+    entidades:
+      alumno:
+        nombre: Alumno|Student
+        en:
+        - 0
+        - 0
+        atributos:
+        - nombre|name
+        - alergias|allergies
+        - saldo|balance
+        operaciones:
+        - pagarMenu()|payForMeal()
+        - puedeComer(plato)|canEat(dish)
+opciones:
+- texto:
+    es: Para el transporte escolar, que organiza rutas y paradas
+    en: For the school bus, which organises routes and stops
+  porque:
+    es: No tiene dirección ni parada.
+    en: It has no address or stop.
+- texto:
+    es: Para el comedor escolar, que cobra los menús y cuida las alergias
+    en: For the school canteen, which charges for meals and watches allergies
+  correcta: true
+  porque:
+    es: Alergias, menús y saldo son lo que importa al comedor.
+    en: Allergies, meals and balance are what matter to the canteen.
+- texto:
+    es: Para cualquier programa del colegio, porque tiene todos los datos de un alumno
+    en: For any school program, because it has all a student's data
+  porque:
+    es: No hay una abstracción que valga para todo.
+    en: No abstraction works for everything.
+- texto:
+    es: Para la secretaría, que guarda las notas y las asignaturas
+    en: For the school office, which stores marks and subjects
+  porque:
+    es: Le faltarían las notas y las asignaturas.
+    en: It would be missing the marks and subjects.
+pistas:
+- es: ¿Qué problema necesita justo esos datos?
+  en: Which problem needs exactly that data?
+explicacion:
+  es: La abstracción depende del problema. Las alergias, el saldo y las operaciones pagarMenu y puedeComer
+    encajan con un comedor; otros programas del mismo colegio verían al alumno de otra forma.
+  en: Abstraction depends on the problem. Allergies, balance and the operations payForMeal and canEat
+    fit a canteen; other programs in the same school would see the student differently.

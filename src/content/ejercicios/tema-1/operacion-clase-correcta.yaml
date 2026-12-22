@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: En una tienda online, ¿en qué clase encaja mejor la operación "calcular el total" de una compra
+    con sus productos?
+  en: In an online shop, which class does the operation "calculate the total" of a purchase with its products
+    fit best?
+opciones:
+- texto:
+    es: Producto, porque tiene el precio
+    en: Product, because it has the price
+  porque:
+    es: Un producto no sabe cuántos hay en el pedido ni qué otros productos lleva.
+    en: A product does not know how many are in the order or what other products it has.
+- texto:
+    es: Tienda, porque lo sabe todo de todos
+    en: Shop, because it knows everything about everyone
+  porque:
+    es: Una clase que lo hace todo es un error de diseño.
+    en: A class that does everything is a design mistake.
+- texto:
+    es: Pedido, que conoce sus productos
+    en: Order, which knows its products
+  correcta: true
+  porque:
+    es: Tiene los datos que necesita la operación.
+    en: It has the data the operation needs.
+- texto:
+    es: Cliente, porque es quien paga
+    en: Customer, because they are the one who pays
+  porque:
+    es: El cliente no conoce los productos de cada pedido.
+    en: The customer does not know each order's products.
+pistas:
+- es: ¿Qué objeto conoce todos los productos de esa compra y sus cantidades?
+  en: Which object knows all the products in that purchase and their quantities?
+explicacion:
+  es: Una operación va en la clase que tiene los datos que usa. El pedido conoce sus líneas; puede pedir
+    a cada producto su precio y sumar.
+  en: An operation goes in the class that has the data it uses. The order knows its lines; it can ask
+    each product for its price and add up.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase
+enunciado:
+  es: '"Un termómetro guarda la temperatura que marca y sabe ponerse a cero y medir." ¿Qué caja UML le
+    corresponde?'
+  en: '"A thermometer stores the temperature it shows and can reset itself and measure." Which UML box
+    matches it?'
+opciones:
+- texto:
+    es: Nombre temperatura, atributo Termometro y operación medir()
+    en: Name temperature, attribute Thermometer and operation measure()
+  porque:
+    es: La clase es el termómetro, no la temperatura.
+    en: The class is the thermometer, not the temperature.
+- texto:
+    es: Nombre Termometro, atributo temperatura y operaciones ponerACero() y medir()
+    en: Name Thermometer, attribute temperature and operations reset() and measure()
+  correcta: true
+  porque:
+    es: Nombre arriba, datos en medio y comportamiento abajo.
+    en: Name at the top, data in the middle and behaviour at the bottom.
+- texto:
+    es: Nombre medir, sin atributos y con la operación Termometro()
+    en: Name measure, no attributes and the operation Thermometer()
+  porque:
+    es: Medir es una operación, no la clase.
+    en: Measuring is an operation, not the class.
+- texto:
+    es: Nombre Termometro, atributos ponerACero y medir, y operación temperatura()
+    en: Name Thermometer, attributes reset and measure, and operation temperature()
+  porque:
+    es: Ha cambiado los datos por las operaciones.
+    en: It swaps the data and the operations.
+pistas:
+- es: Lo que guarda son atributos; lo que sabe hacer, operaciones.
+  en: What it stores are attributes; what it can do, operations.
+explicacion:
+  es: La caja lleva el nombre de la clase (Termometro), sus atributos (temperatura) y sus operaciones
+    (ponerACero(), medir()).
+  en: The box has the class name (Thermometer), its attributes (temperature) and its operations (reset(),
+    measure()).

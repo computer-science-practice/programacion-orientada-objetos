@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: En el enunciado "El socio reserva una pista", ¿qué da el verbo "reserva"?
+  en: In the description "The member books a court", what does the verb "books" give?
+opciones:
+- texto:
+    es: Un objeto
+    en: An object
+  porque:
+    es: Los objetos son cosas concretas, no acciones.
+    en: Objects are specific things, not actions.
+- texto:
+    es: Una clase
+    en: A class
+  porque:
+    es: Las clases salen de los sustantivos.
+    en: Classes come from the nouns.
+- texto:
+    es: Una operación
+    en: An operation
+  correcta: true
+  porque:
+    es: Los verbos suelen dar las operaciones de las clases.
+    en: Verbs usually give the classes' operations.
+- texto:
+    es: Un atributo
+    en: An attribute
+  porque:
+    es: Los atributos son datos, y suelen ser sustantivos o adjetivos.
+    en: Attributes are data, usually nouns or adjectives.
+pistas:
+- es: ¿Una reserva es algo que se guarda o algo que se hace?
+  en: Is booking something that is stored or something that is done?
+explicacion:
+  es: 'Los verbos del enunciado dan las operaciones: aquí, una operación reservar. Los sustantivos (socio,
+    pista) son las clases candidatas.'
+  en: 'The verbs in the description give the operations: here, an operation book. The nouns (member, court)
+    are the candidate classes.'

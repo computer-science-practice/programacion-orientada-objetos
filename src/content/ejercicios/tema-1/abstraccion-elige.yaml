@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- abstraccion
+enunciado:
+  es: Una aplicación de una biblioteca solo presta libros y avisa de los retrasos. ¿Qué atributos de Libro
+    sobran?
+  en: A library application only lends books and warns about late returns. Which attributes of Book are
+    unnecessary?
+opciones:
+- texto:
+    es: La fecha en la que hay que devolverlo
+    en: The date it is due back
+  porque:
+    es: Es lo que permite avisar de los retrasos.
+    en: It is what makes it possible to warn about delays.
+- texto:
+    es: El número de páginas y el color de la cubierta
+    en: The number of pages and the cover colour
+  correcta: true
+  porque:
+    es: No hacen falta para prestar ni para avisar de retrasos.
+    en: They are not needed for lending or for warning about delays.
+- texto:
+    es: El título
+    en: The title
+  porque:
+    es: Hace falta para identificar el libro al prestarlo y en los avisos.
+    en: It is needed to identify the book when lending it and in the warnings.
+- texto:
+    es: Si está prestado
+    en: Whether it is on loan
+  porque:
+    es: Es imprescindible para prestar.
+    en: It is essential for lending.
+pistas:
+- es: Repasa qué hace la aplicación con cada dato.
+  en: Go over what the application does with each piece of data.
+explicacion:
+  es: Abstraer es quedarse con lo que importa para el problema. Para prestar y avisar de retrasos hacen
+    falta el título, si está prestado y la fecha de devolución; las páginas y el color no se usan.
+  en: Abstracting is keeping what matters for the problem. To lend and warn about delays you need the
+    title, whether it is on loan and the due date; the pages and colour are not used.

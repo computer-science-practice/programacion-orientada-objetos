@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensaje
+- programacion-orientada-a-objetos
+enunciado:
+  es: Un programa de un parking tiene objetos Plaza con un dato ocupada. Cuando entra un coche, ¿qué forma
+    encaja con la orientación a objetos?
+  en: A car park program has Space objects with a piece of data occupied. When a car comes in, which approach
+    fits object orientation?
+opciones:
+- texto:
+    es: Que cualquier parte del programa cambie el dato ocupada de la plaza
+    en: Letting any part of the program change the space's occupied data
+  porque:
+    es: Así el dato no tiene un responsable, como en la programación estructurada.
+    en: That way the data has no one responsible for it, as in structured programming.
+- texto:
+    es: Guardar las plazas ocupadas en una función aparte
+    en: Storing the occupied spaces in a separate function
+  porque:
+    es: Separa los datos de su objeto, que es lo que se quiere evitar.
+    en: It separates the data from its object, which is what we want to avoid.
+- texto:
+    es: Pedirle a la plaza que se ocupe, enviándole un mensaje
+    en: Asking the space to become occupied, by sending it a message
+  correcta: true
+  porque:
+    es: La plaza cambia su propio dato con su comportamiento.
+    en: The space changes its own data with its behaviour.
+- texto:
+    es: Borrar la plaza y crear otra ocupada
+    en: Deleting the space and creating an occupied one
+  porque:
+    es: La plaza es la misma; solo cambia su estado.
+    en: The space is the same; only its state changes.
+pistas:
+- es: ¿Quién debería poder cambiar los datos de una plaza?
+  en: Who should be able to change a space's data?
+explicacion:
+  es: 'En un buen diseño, el estado de un objeto solo cambia por su propio comportamiento: se le envía
+    un mensaje (ocuparse) y la plaza actualiza su dato.'
+  en: 'In a good design, an object''s state only changes through its own behaviour: you send it a message
+    (become occupied) and the space updates its data.'

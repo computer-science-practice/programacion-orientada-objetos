@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase
+enunciado:
+  es: En UML, una clase se dibuja como una caja con tres partes. ¿Qué va en cada parte, de arriba abajo?
+  en: In UML, a class is drawn as a box with three parts. What goes in each part, from top to bottom?
+figura:
+  diagrama:
+    entidades:
+      lampara:
+        nombre: Lampara|Lamp
+        en:
+        - 0
+        - 0
+        atributos:
+        - encendida|on
+        - potencia|power
+        operaciones:
+        - encender()|switchOn()
+        - apagar()|switchOff()
+opciones:
+- texto:
+    es: El nombre, los objetos y los atributos
+    en: The name, the objects and the attributes
+  porque:
+    es: Los objetos no se dibujan dentro de su clase.
+    en: Objects are not drawn inside their class.
+- texto:
+    es: El nombre, los atributos y las operaciones
+    en: The name, the attributes and the operations
+  correcta: true
+  porque:
+    es: Es el orden de la caja de una clase.
+    en: That is the order of a class box.
+- texto:
+    es: Los atributos, el nombre y las operaciones
+    en: The attributes, the name and the operations
+  porque:
+    es: El nombre va siempre arriba.
+    en: The name always goes at the top.
+- texto:
+    es: El nombre, las operaciones y los atributos
+    en: The name, the operations and the attributes
+  porque:
+    es: Los atributos van antes que las operaciones.
+    en: The attributes go before the operations.
+pistas:
+- es: 'Mira el ejemplo: ¿qué está arriba del todo?'
+  en: 'Look at the example: what is at the very top?'
+explicacion:
+  es: La caja de una clase tiene arriba el nombre, en medio los atributos y abajo las operaciones.
+  en: A class box has the name at the top, the attributes in the middle and the operations at the bottom.

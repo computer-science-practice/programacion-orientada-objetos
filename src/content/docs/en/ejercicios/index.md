@@ -1,0 +1,15 @@
+---
+title: Exercises
+description: Interactive exercises for Object-Oriented Design and Programming, multiple-choice and short-answer.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive questions, each linked to the concepts it practises: multiple-choice and short-answer,
+checked instantly. Many are about a short program: what it prints, whether it compiles, or which line
+fails. Every program has been compiled and run with Java 21.
+
+## Objects and classes
+
+1. [Why objects](tema-1/) · [exam](tema-1/examen/)

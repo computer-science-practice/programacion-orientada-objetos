@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+- abstraccion
+enunciado:
+  es: Un programa de envíos guarda una dirección por cliente. Hace falta comprobar el código postal, calcular
+    la zona de reparto y poder tener varias direcciones por cliente. ¿Qué es mejor?
+  en: A delivery program stores an address per customer. The postcode must be checked, the delivery zone
+    calculated, and a customer may have several addresses. What is better?
+opciones:
+- texto:
+    es: Descartarla, porque una dirección siempre es un dato
+    en: Discarding it, because an address is always a piece of data
+  porque:
+    es: 'Depende del problema: aquí tiene comportamiento propio.'
+    en: 'It depends on the problem: here it has its own behaviour.'
+- texto:
+    es: Dejarla como un atributo de texto del cliente
+    en: Keeping it as a text attribute of the customer
+  porque:
+    es: Un texto no sabe comprobar el código postal ni calcular la zona, y solo cabría una.
+    en: A text cannot check the postcode or calculate the zone, and only one would fit.
+- texto:
+    es: 'Hacer una clase por cada campo: Calle, Número y Código postal'
+    en: 'Making a class for each field: Street, Number and Postcode'
+  porque:
+    es: Son simples datos de la dirección.
+    en: They are simple pieces of data of the address.
+- texto:
+    es: Hacer de Dirección una clase, con sus datos y sus operaciones
+    en: Making Address a class, with its own data and operations
+  correcta: true
+  porque:
+    es: 'Ya no es un simple dato: tiene datos propios y comportamiento.'
+    en: 'It is no longer a simple piece of data: it has its own data and behaviour.'
+pistas:
+- es: ¿Tiene la dirección datos y comportamiento propios en este problema?
+  en: Does the address have its own data and behaviour in this problem?
+explicacion:
+  es: 'Un sustantivo se descarta como clase cuando solo es un dato de otra. Aquí la dirección tiene varios
+    datos, operaciones propias y puede haber varias por cliente: es una clase. En otro problema podría
+    bastar un texto.'
+  en: 'A noun is discarded as a class when it is only a piece of data of another. Here the address has
+    several pieces of data, its own operations, and a customer can have several: it is a class. In another
+    problem a text might be enough.'

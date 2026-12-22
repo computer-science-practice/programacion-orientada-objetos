@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instancia
+enunciado:
+  es: ¿Qué representa esta caja?
+  en: What does this box represent?
+figura:
+  diagrama:
+    entidades:
+      ana:
+        nombre: 'ana: Socio|ana: Member'
+        en:
+        - 0
+        - 0
+        objeto: true
+        atributos:
+        - nombre = "Ana Ruiz"|name = "Ana Ruiz"
+        - cuota = 30|fee = 30
+opciones:
+- texto:
+    es: Dos clases, ana y Socio
+    en: Two classes, ana and Member
+  porque:
+    es: 'Es una sola caja: un objeto y el nombre de su clase.'
+    en: 'It is a single box: an object and the name of its class.'
+- texto:
+    es: Una operación de la clase Socio
+    en: An operation of the class Member
+  porque:
+    es: Las operaciones van en la parte de abajo de la caja de una clase.
+    en: Operations go in the bottom part of a class box.
+- texto:
+    es: Un objeto de la clase Socio, llamado ana
+    en: An object of the class Member, called ana
+  correcta: true
+  porque:
+    es: 'El nombre subrayado con la forma nombre: Clase es un objeto, y los atributos llevan su valor.'
+    en: 'An underlined name of the form name: Class is an object, and the attributes carry their value.'
+- texto:
+    es: Una clase llamada ana
+    en: A class called ana
+  porque:
+    es: Una clase no lleva valores en los atributos ni el nombre subrayado.
+    en: A class has no values in its attributes and its name is not underlined.
+pistas:
+- es: Fíjate en el nombre subrayado y en los atributos.
+  en: Look at the underlined name and at the attributes.
+explicacion:
+  es: 'En UML, un objeto se dibuja con el nombre subrayado, de la forma nombre: Clase, y cada atributo
+    con su valor.'
+  en: 'In UML, an object is drawn with its name underlined, in the form name: Class, and each attribute
+    with its value.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: '"Cada socio del gimnasio tiene un nombre, un teléfono y una cuota mensual." ¿Cuál de estos sustantivos
+    es una clase y no un dato de otra?'
+  en: '"Each gym member has a name, a phone number and a monthly fee." Which of these nouns is a class
+    and not a piece of data of another?'
+opciones:
+- texto:
+    es: Cuota
+    en: Fee
+  porque:
+    es: Aquí es solo un número que guarda el socio.
+    en: Here it is only a number the member stores.
+- texto:
+    es: Teléfono
+    en: Phone number
+  porque:
+    es: Es solo un dato del socio.
+    en: It is only a piece of data of the member.
+- texto:
+    es: Socio
+    en: Member
+  correcta: true
+  porque:
+    es: 'Tiene sus propios datos (nombre, teléfono, cuota): es una clase.'
+    en: 'It has its own data (name, phone, fee): it is a class.'
+- texto:
+    es: Nombre
+    en: Name
+  porque:
+    es: Es solo un dato del socio.
+    en: It is only a piece of data of the member.
+pistas:
+- es: ¿Cuál de ellos tiene a su vez otros datos?
+  en: Which of them has other data of its own?
+explicacion:
+  es: Un sustantivo que solo describe a otro (nombre, teléfono, cuota) es un atributo. Socio es una clase
+    porque tiene sus propios datos y comportamiento.
+  en: A noun that only describes another (name, phone, fee) is an attribute. Member is a class because
+    it has its own data and behaviour.

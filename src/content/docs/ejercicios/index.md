@@ -1,0 +1,15 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Diseño y Programación Orientada a Objetos, de tipo test y de respuesta corta.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Preguntas interactivas, cada una ligada a los conceptos que practica: de tipo test y de respuesta
+corta, con corrección al momento. Muchas tratan de un programa corto: qué escribe, si compila o qué
+línea falla. Todos los programas se han compilado y ejecutado con Java 21.
+
+## Objetos y clases
+
+1. [Por qué objetos](tema-1/) · [examen](tema-1/examen/)

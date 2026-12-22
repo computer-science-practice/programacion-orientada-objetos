@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: '"Cada pedido de la tienda tiene una fecha y un cliente; cada cliente tiene un correo." ¿De quién
+    es el atributo correo?'
+  en: '"Each order in the shop has a date and a customer; each customer has an email." Whose attribute
+    is email?'
+opciones:
+- texto:
+    es: Del cliente
+    en: The customer's
+  correcta: true
+  porque:
+    es: El enunciado dice que cada cliente tiene un correo.
+    en: The description says that each customer has an email.
+- texto:
+    es: De la tienda
+    en: The shop's
+  porque:
+    es: La tienda no tiene un correo en el enunciado.
+    en: The shop has no email in the description.
+- texto:
+    es: 'De nadie: el correo es una clase'
+    en: 'Nobody''s: email is a class'
+  porque:
+    es: Es solo un dato, sin datos propios.
+    en: It is only a piece of data, with no data of its own.
+- texto:
+    es: Del pedido
+    en: The order's
+  porque:
+    es: El pedido tiene una fecha y un cliente, no un correo propio.
+    en: The order has a date and a customer, not an email of its own.
+pistas:
+- es: Lee de quién dice el enunciado que es cada dato.
+  en: Read whose data the description says each item is.
+explicacion:
+  es: Un atributo va en la clase a la que describe. El correo describe al cliente; un pedido puede llegar
+    al correo a través de su cliente.
+  en: An attribute goes in the class it describes. The email describes the customer; an order can reach
+    the email through its customer.

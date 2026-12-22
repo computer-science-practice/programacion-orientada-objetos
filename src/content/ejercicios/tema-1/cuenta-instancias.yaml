@@ -1,0 +1,49 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- instancia
+enunciado:
+  es: ¿Cuántos objetos de la clase Socio hay en este diagrama? Escribe el número.
+  en: How many objects of the class Member are there in this diagram? Write the number.
+figura:
+  diagrama:
+    entidades:
+      ana:
+        nombre: 'ana: Socio|ana: Member'
+        en:
+        - 0
+        - 0
+        objeto: true
+        atributos:
+        - nombre = "Ana"|name = "Ana"
+      luis:
+        nombre: 'luis: Socio|luis: Member'
+        en:
+        - 1
+        - 0
+        objeto: true
+        atributos:
+        - nombre = "Luis"|name = "Luis"
+      sala:
+        nombre: 'salaAzul: Sala|blueRoom: Room'
+        en:
+        - 2
+        - 0
+        objeto: true
+        atributos:
+        - plazas = 12|seats = 12
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Mira lo que va después de los dos puntos en cada nombre.
+  en: Look at what comes after the colon in each name.
+explicacion:
+  es: Cada caja con el nombre subrayado es un objeto, y lo que va después de los dos puntos es su clase.
+    Hay dos de Socio (ana y luis) y uno de Sala.
+  en: Each box with an underlined name is an object, and what comes after the colon is its class. There
+    are two Member objects (ana and luis) and one Room object.

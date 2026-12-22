@@ -37,7 +37,7 @@ order.
 
 ### Objects and classes
 
-1. [Why objects](temario/tema-1/) · [summary](resumen/tema-1/)
+1. [Why objects](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. [From C to Java](temario/tema-2/) · [summary](resumen/tema-2/)
 3. [Classes and objects](temario/tema-3/) · [summary](resumen/tema-3/)
 4. [Encapsulation](temario/tema-4/) · [summary](resumen/tema-4/)

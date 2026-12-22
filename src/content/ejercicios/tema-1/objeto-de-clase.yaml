@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- instancia
+- clase
+enunciado:
+  es: ¿Qué objeto encaja con esta clase?
+  en: Which object matches this class?
+figura:
+  diagrama:
+    entidades:
+      cafetera:
+        nombre: Cafetera|CoffeeMaker
+        en:
+        - 0
+        - 0
+        atributos:
+        - modelo|model
+        - tazas|cups
+        - encendida|on
+        operaciones:
+        - encender()|switchOn()
+        - apagar()|switchOff()
+opciones:
+- texto:
+    es: Una cafetera con encender() y apagar()
+    en: A coffee maker with switchOn() and switchOff()
+  porque:
+    es: Eso son operaciones; un objeto se describe con los valores de sus atributos.
+    en: Those are operations; an object is described by its attribute values.
+- texto:
+    es: Una cafetera con modelo "Expreso 2", 6 tazas y encendida = no
+    en: A coffee maker with model "Expreso 2", 6 cups and on = no
+  correcta: true
+  porque:
+    es: Tiene un valor para cada atributo de la clase.
+    en: It has a value for each attribute of the class.
+- texto:
+    es: Una cafetera con modelo "Expreso 2" y precio 80
+    en: A coffee maker with model "Expreso 2" and price 80
+  porque:
+    es: La clase no tiene precio, y le faltan atributos.
+    en: The class has no price, and attributes are missing.
+- texto:
+    es: La clase Cafetera con tazas = 6
+    en: The class CoffeeMaker with cups = 6
+  porque:
+    es: Una clase no lleva valores.
+    en: A class has no values.
+pistas:
+- es: Un objeto da un valor a cada atributo de su clase.
+  en: An object gives a value to each attribute of its class.
+explicacion:
+  es: 'Un objeto de la clase Cafetera tiene un valor para cada atributo: modelo, tazas y encendida. No
+    puede tener atributos que su clase no tiene.'
+  en: 'An object of the class CoffeeMaker has a value for each attribute: model, cups and on. It cannot
+    have attributes its class does not have.'

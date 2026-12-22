@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- abstraccion
+enunciado:
+  es: La aplicación de una biblioteca empieza a recomendar libros según el género que más lee cada lector.
+    ¿Qué pasa con la clase Libro?
+  en: A library application starts recommending books according to the genre each reader reads most. What
+    happens to the Book class?
+opciones:
+- texto:
+    es: 'Nada: una clase bien hecha no cambia nunca'
+    en: 'Nothing: a well-made class never changes'
+  porque:
+    es: Si cambia el problema, puede cambiar lo que importa.
+    en: If the problem changes, what matters can change.
+- texto:
+    es: Necesita un dato nuevo, el género, porque el problema ha cambiado
+    en: It needs a new piece of data, the genre, because the problem has changed
+  correcta: true
+  porque:
+    es: La abstracción se queda con lo que importa, y ahora importa el género.
+    en: Abstraction keeps what matters, and now the genre matters.
+- texto:
+    es: Hay que crear una clase distinta para cada género
+    en: A different class must be created for each genre
+  porque:
+    es: El género es un valor de cada libro, no un tipo distinto de clase.
+    en: The genre is a value of each book, not a different kind of class.
+- texto:
+    es: Hay que guardar todos los datos posibles del libro por si acaso
+    en: All possible data about the book must be stored just in case
+  porque:
+    es: Eso va contra la abstracción.
+    en: That goes against abstraction.
+pistas:
+- es: La abstracción depende del problema. ¿Ha cambiado el problema?
+  en: Abstraction depends on the problem. Has the problem changed?
+explicacion:
+  es: La abstracción se queda con lo que importa para el problema. Al añadir recomendaciones por género,
+    el género pasa a importar y Libro lo necesita. No se añaden datos por si acaso.
+  en: Abstraction keeps what matters for the problem. When genre recommendations are added, the genre
+    starts to matter and Book needs it. Data is not added just in case.

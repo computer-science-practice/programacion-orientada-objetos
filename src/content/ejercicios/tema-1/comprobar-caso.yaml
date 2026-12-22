@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: ¿Cuál es el último paso del método para encontrar las clases?
+  en: What is the last step of the method for finding classes?
+opciones:
+- texto:
+    es: Escribir todo el código antes de pensar en las clases
+    en: Writing all the code before thinking about the classes
+  porque:
+    es: El método es justo para pensarlas antes.
+    en: The method is precisely for thinking about them first.
+- texto:
+    es: Quitar todas las operaciones para simplificar
+    en: Removing all the operations to simplify
+  porque:
+    es: Las operaciones son parte del diseño.
+    en: Operations are part of the design.
+- texto:
+    es: Convertir cada atributo en una clase
+    en: Turning each attribute into a class
+  porque:
+    es: Va al revés del paso de descartar datos.
+    en: That goes against the step of discarding data.
+- texto:
+    es: Comprobar el diseño con un caso concreto del enunciado
+    en: Checking the design with a specific case from the description
+  correcta: true
+  porque:
+    es: Seguir un caso real descubre lo que falta o sobra.
+    en: Following a real case reveals what is missing or unnecessary.
+pistas:
+- es: Después de sacar clases, datos y operaciones, ¿cómo sabes que funcionan juntos?
+  en: After getting the classes, data and operations, how do you know they work together?
+explicacion:
+  es: 'El método termina con una comprobación: se sigue un caso concreto (un préstamo, una reserva) y
+    se mira si cada paso tiene una clase que lo haga con sus datos.'
+  en: 'The method ends with a check: you follow a specific case (a loan, a booking) and see whether each
+    step has a class that does it with its data.'

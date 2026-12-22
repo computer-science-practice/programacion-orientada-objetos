@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- instancia
+- clase
+enunciado:
+  es: Este diagrama muestra una clase y un objeto suyo. ¿Qué está mal en el objeto?
+  en: This diagram shows a class and one of its objects. What is wrong with the object?
+figura:
+  diagrama:
+    entidades:
+      maceta:
+        nombre: Maceta|Pot
+        en:
+        - 0
+        - 0
+        atributos:
+        - planta|plant
+        - litros|litres
+        operaciones:
+        - regar()|water()
+      m1:
+        nombre: 'm1: Maceta|m1: Pot'
+        en:
+        - 1
+        - 0
+        objeto: true
+        atributos:
+        - planta = "Albahaca"|plant = "Basil"
+        - litros = 2|litres = 2
+        - color = "rojo"|colour = "red"
+opciones:
+- texto:
+    es: No dibuja las operaciones
+    en: It does not show the operations
+  porque:
+    es: Los objetos no repiten las operaciones de su clase.
+    en: Objects do not repeat their class's operations.
+- texto:
+    es: Tiene valores en los atributos
+    en: It has values in its attributes
+  porque:
+    es: Eso es lo propio de un objeto.
+    en: That is what an object has.
+- texto:
+    es: Tiene un atributo, color, que su clase no tiene
+    en: It has an attribute, colour, that its class does not have
+  correcta: true
+  porque:
+    es: Un objeto solo tiene los atributos de su clase.
+    en: An object only has the attributes of its class.
+- texto:
+    es: Su nombre lleva el de la clase después de los dos puntos
+    en: Its name has the class name after the colon
+  porque:
+    es: 'Es la notación correcta, nombre: Clase.'
+    en: 'That is the correct notation, name: Class.'
+pistas:
+- es: Compara los atributos del objeto con los de la clase.
+  en: Compare the object's attributes with the class's.
+explicacion:
+  es: Un objeto da un valor a cada atributo de su clase, y no puede tener otros. Si las macetas tuvieran
+    color, habría que añadirlo a la clase Maceta.
+  en: An object gives a value to each attribute of its class, and it cannot have others. If pots had a
+    colour, it would have to be added to the class Pot.

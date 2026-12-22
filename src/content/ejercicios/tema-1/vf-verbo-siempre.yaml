@@ -1,0 +1,29 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: ¿Verdadero o falso? Cada verbo del enunciado se convierte en una operación, sin excepción.
+  en: True or false? Every verb in the description becomes an operation, without exception.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Piensa en "el sistema tiene socios" o "la sala es grande".
+  en: Think of "the system has members" or "the room is big".
+explicacion:
+  es: 'Los verbos son candidatos a operaciones, igual que los sustantivos lo son a clases: hay que decidir.
+    "Tener" o "ser" suelen hablar de atributos o relaciones, no de algo que el objeto hace.'
+  en: 'Verbs are candidate operations, just as nouns are candidate classes: you have to decide. "Have"
+    or "be" usually talk about attributes or relationships, not about something the object does.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- paradigma-de-programacion
+enunciado:
+  es: En un programa grande en C, el saldo de una cuenta aparece mal. ¿Por qué cuesta encontrar el fallo?
+  en: In a large C program, an account's balance comes out wrong. Why is the bug hard to find?
+opciones:
+- texto:
+    es: Porque C no deja guardar números con decimales
+    en: Because C cannot store numbers with decimals
+  porque:
+    es: C tiene tipos decimales.
+    en: C has decimal types.
+- texto:
+    es: Porque cualquier función puede haber cambiado el saldo
+    en: Because any function could have changed the balance
+  correcta: true
+  porque:
+    es: No hay un único responsable del dato.
+    en: There is no single owner of the data.
+- texto:
+    es: Porque en C no se pueden escribir funciones propias
+    en: Because you cannot write your own functions in C
+  porque:
+    es: C se organiza precisamente en funciones.
+    en: C is organised precisely in functions.
+- texto:
+    es: Porque las estructuras de C no se pueden imprimir
+    en: Because C structures cannot be printed
+  porque:
+    es: Sí se pueden imprimir sus campos.
+    en: Their fields can be printed.
+pistas:
+- es: ¿Quién puede tocar el saldo en la programación estructurada?
+  en: Who can touch the balance in structured programming?
+explicacion:
+  es: En la programación estructurada los datos están separados de las funciones, y cualquiera puede cambiarlos.
+    En un programa grande hay que revisar muchas funciones para encontrar quién lo estropeó.
+  en: In structured programming data is separate from functions, and anyone can change it. In a large
+    program you have to check many functions to find who broke it.

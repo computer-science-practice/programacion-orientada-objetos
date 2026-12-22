@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- estado-de-un-objeto
+enunciado:
+  es: Un ascensor recibe el mensaje "sube al piso 5". ¿De qué depende lo que hace?
+  en: A lift receives the message "go up to floor 5". What does what it does depend on?
+opciones:
+- texto:
+    es: 'Solo del mensaje: hace siempre lo mismo'
+    en: 'Only on the message: it always does the same'
+  porque:
+    es: El comportamiento suele depender del estado.
+    en: Behaviour usually depends on the state.
+- texto:
+    es: 'De su estado: por ejemplo, del piso en el que está'
+    en: 'On its state: for example, on the floor it is on'
+  correcta: true
+  porque:
+    es: Si ya está en el 5, no se mueve; si está en el 2, sube.
+    en: If it is already on 5, it does not move; if it is on 2, it goes up.
+- texto:
+    es: De la clase del objeto que le envía el mensaje
+    en: On the class of the object sending the message
+  porque:
+    es: Quien lo pide no cambia cómo se cumple.
+    en: Whoever asks does not change how it is carried out.
+- texto:
+    es: De cuántos ascensores haya en el edificio
+    en: On how many lifts there are in the building
+  porque:
+    es: Cada ascensor responde con su propio estado.
+    en: Each lift responds with its own state.
+pistas:
+- es: ¿Hace lo mismo si ya está en el piso 5?
+  en: Does it do the same if it is already on floor 5?
+explicacion:
+  es: 'En un objeto, el comportamiento y el estado van unidos: el mismo mensaje puede tener efectos distintos
+    según el estado, y el comportamiento es lo que cambia el estado.'
+  en: 'In an object, behaviour and state go together: the same message can have different effects depending
+    on the state, and behaviour is what changes the state.'

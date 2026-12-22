@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificar-las-clases
+enunciado:
+  es: '"Un cine tiene salas. Cada sala tiene un número y un aforo. En cada sala se proyectan sesiones,
+    cada una con su película y su hora." ¿Qué sustantivo se descarta como clase?'
+  en: '"A cinema has screens. Each screen has a number and a capacity. Showings take place in each screen,
+    each with its film and its time." Which noun is discarded as a class?'
+opciones:
+- texto:
+    es: Aforo
+    en: Capacity
+  correcta: true
+  porque:
+    es: Es solo un número que describe a la sala.
+    en: It is only a number that describes the screen.
+- texto:
+    es: Película
+    en: Film
+  porque:
+    es: Cada sesión tiene una película, que tendría sus propios datos (título, duración).
+    en: Each showing has a film, which would have its own data (title, length).
+- texto:
+    es: Sala
+    en: Screen
+  porque:
+    es: 'Tiene sus propios datos y sesiones: es una clase.'
+    en: 'It has its own data and showings: it is a class.'
+- texto:
+    es: Sesión
+    en: Showing
+  porque:
+    es: 'Tiene película y hora: es una clase.'
+    en: 'It has a film and a time: it is a class.'
+pistas:
+- es: ¿Cuál no tendría datos propios?
+  en: Which one would have no data of its own?
+explicacion:
+  es: 'Se descartan como clases los sustantivos que solo son un dato de otra: el aforo es un número de
+    la sala. Sala, sesión y película tienen datos propios.'
+  en: 'Nouns that are only a piece of data of another are discarded as classes: the capacity is a number
+    of the screen. Screen, showing and film have data of their own.'

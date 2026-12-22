@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instancia
+enunciado:
+  es: ¿Qué es una instancia de la clase Película?
+  en: What is an instance of the class Film?
+opciones:
+- texto:
+    es: Una operación de la clase Película
+    en: An operation of the class Film
+  porque:
+    es: Las operaciones son el comportamiento, no los objetos.
+    en: Operations are the behaviour, not the objects.
+- texto:
+    es: Una película concreta, con sus propios valores
+    en: A specific film, with its own values
+  correcta: true
+  porque:
+    es: Instancia es otra forma de decir objeto de una clase.
+    en: Instance is another way of saying object of a class.
+- texto:
+    es: La lista de atributos que tiene toda película
+    en: The list of attributes every film has
+  porque:
+    es: Eso lo describe la clase, no una instancia.
+    en: The class describes that, not an instance.
+- texto:
+    es: Una copia exacta de la clase Película
+    en: An exact copy of the class Film
+  porque:
+    es: 'Una instancia no copia la clase: es un objeto hecho según ella.'
+    en: 'An instance does not copy the class: it is an object made according to it.'
+pistas:
+- es: Instancia y objeto se usan casi como sinónimos.
+  en: Instance and object are used almost as synonyms.
+explicacion:
+  es: Cada objeto de una clase es una instancia de ella, con sus propios valores. Todas las películas
+    del catálogo son instancias de Película.
+  en: Each object of a class is an instance of it, with its own values. All the films in the catalogue
+    are instances of Film.

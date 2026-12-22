@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto
+enunciado:
+  es: Un objeto tiene datos y comportamiento. ¿Qué tercera cosa tiene?
+  en: An object has data and behaviour. What third thing does it have?
+opciones:
+- texto:
+    es: Un nombre de archivo propio
+    en: A file name of its own
+  porque:
+    es: Los objetos no son archivos.
+    en: Objects are not files.
+- texto:
+    es: Una copia de todas las clases del programa
+    en: A copy of every class in the program
+  porque:
+    es: Un objeto pertenece a una clase, pero no copia las demás.
+    en: An object belongs to a class, but it does not copy the others.
+- texto:
+    es: Un número de línea en el código fuente
+    en: A line number in the source code
+  porque:
+    es: Los objetos existen mientras el programa se ejecuta, no son líneas de código.
+    en: Objects exist while the program runs; they are not lines of code.
+- texto:
+    es: 'Identidad: es ese objeto y no otro'
+    en: 'Identity: it is that object and no other'
+  correcta: true
+  porque:
+    es: Es la tercera característica de todo objeto.
+    en: That is the third feature of every object.
+pistas:
+- es: Dos objetos con los mismos datos, ¿son el mismo objeto?
+  en: Are two objects with the same data the same object?
+explicacion:
+  es: 'Todo objeto tiene datos (su estado), comportamiento (lo que sabe hacer) e identidad: aunque otro
+    tenga los mismos datos, siguen siendo dos objetos.'
+  en: 'Every object has data (its state), behaviour (what it can do) and identity: even if another has
+    the same data, they are still two objects.'
