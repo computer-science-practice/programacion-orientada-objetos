@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        try {\n     \
+      \       int n = Integer.parseInt(\"doce\");\n            System.out.println(n);\n        } catch\
+      \ (NumberFormatException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n\
+      }\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        try {\n          \
+      \  int n = Integer.parseInt(\"twelve\");\n            System.out.println(n);\n        } catch (NumberFormatException\
+      \ e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `NumberFormatException`
+    en: Prints `NumberFormatException`
+  porque:
+    es: '`getMessage` no da la clase.'
+    en: '`getMessage` does not give the class.'
+- texto:
+    es: Se detiene con `NumberFormatException`
+    en: It stops with `NumberFormatException`
+  porque:
+    es: El `catch` la captura.
+    en: The `catch` catches it.
+- texto:
+    es: 'Escribe `For input string: "doce"`'
+    en: 'Prints `For input string: "twelve"`'
+  correcta: true
+  porque:
+    es: Es la explicación de la excepción.
+    en: It is the exception's explanation.
+- texto:
+    es: Escribe `doce`
+    en: Prints `twelve`
+  porque:
+    es: El mensaje lleva más texto.
+    en: The message has more text.
+pistas:
+- es: '`getMessage()` da la explicación de la excepción.'
+  en: '`getMessage()` gives the exception''s explanation.'
+explicacion:
+  es: '`e` es el objeto excepción, y `e.getMessage()` da su explicación: el mismo texto que sale tras
+    la clase cuando nadie la captura.'
+  en: '`e` is the exception object, and `e.getMessage()` gives its explanation: the same text shown after
+    the class when nobody catches it.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué es una excepción en Java?
+  en: What is an exception in Java?
+opciones:
+- texto:
+    es: Un objeto que se crea cuando algo falla al ejecutar
+    en: An object created when something fails at run time
+  correcta: true
+  porque:
+    es: E interrumpe lo que se estaba haciendo.
+    en: And it interrupts what was being done.
+- texto:
+    es: Un error que el compilador encuentra en el código
+    en: An error the compiler finds in the code
+  porque:
+    es: 'Eso es un error de compilación: el programa ni se ejecuta.'
+    en: 'That is a compile error: the program does not even run.'
+- texto:
+    es: Un caso especial de un `if` que no se cumple
+    en: A special case of an `if` that does not hold
+  porque:
+    es: Un `if` falso no interrumpe nada.
+    en: A false `if` interrupts nothing.
+- texto:
+    es: Un aviso que se escribe pero no detiene nada
+    en: A warning that is printed but stops nothing
+  porque:
+    es: Si nadie la captura, detiene el programa.
+    en: If nobody catches it, it stops the program.
+pistas:
+- es: Piensa en `Integer.parseInt("doce")`.
+  en: Think of `Integer.parseInt("twelve")`.
+explicacion:
+  es: Una excepción es un objeto que Java crea cuando algo sale mal al ejecutar el programa, y que interrumpe
+    lo que se estaba haciendo.
+  en: An exception is an object Java creates when something goes wrong while running the program, and
+    which interrupts what was being done.

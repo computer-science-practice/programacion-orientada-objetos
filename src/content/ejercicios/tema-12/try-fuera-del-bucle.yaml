@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String[] entradas\
+      \ = {\"1\", \"x\", \"3\"};\n        int total = 0;\n        try {\n            for (String t : entradas)\
+      \ {\n                total += Integer.parseInt(t);\n            }\n        } catch (NumberFormatException\
+      \ e) {\n            total = total * 10;\n        }\n        System.out.println(total);\n    }\n\
+      }\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String[] inputs =\
+      \ {\"1\", \"x\", \"3\"};\n        int total = 0;\n        try {\n            for (String t : inputs)\
+      \ {\n                total += Integer.parseInt(t);\n            }\n        } catch (NumberFormatException\
+      \ e) {\n            total = total * 10;\n        }\n        System.out.println(total);\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - '10'
+  en:
+  - '10'
+pistas:
+- es: El `try` está fuera del bucle. ¿Se suma el `"3"`?
+  en: The `try` is outside the loop. Is `"3"` added?
+explicacion:
+  es: 'Suma 1, y `"x"` lanza la excepción. Como el `try` encierra todo el bucle, el resto del bucle se
+    salta: el `"3"` no se suma, y el `catch` deja 1 × 10 = 10.'
+  en: 'It adds 1, and `"x"` throws the exception. As the `try` wraps the whole loop, the rest of the loop
+    is skipped: `"3"` is not added, and the `catch` leaves 1 × 10 = 10.'

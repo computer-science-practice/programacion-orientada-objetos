@@ -1,0 +1,45 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- excepcion-propia
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// PrestamoException.java\nclass PrestamoException extends Exception {\n    public PrestamoException(String\
+      \ mensaje) {\n        super(mensaje);\n    }\n}\n\n// SinStockException.java\nclass SinStockException\
+      \ extends PrestamoException {\n    public SinStockException(String mensaje) {\n        super(mensaje);\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    static void pedir(int unidades) throws\
+      \ PrestamoException {\n        if (unidades > 5) {\n            throw new PrestamoException(\"Demasiadas\"\
+      );\n        }\n        if (unidades > 3) {\n            throw new SinStockException(\"Sin stock\"\
+      );\n        }\n    }\n\n    public static void main(String[] args) {\n        int[] pedidos = {2,\
+      \ 4, 6};\n        String r = \"\";\n        for (int u : pedidos) {\n            try {\n       \
+      \         pedir(u);\n                r += \"ok \";\n            } catch (SinStockException e) {\n\
+      \                r += \"stock \";\n            } catch (PrestamoException e) {\n               \
+      \ r += \"otro \";\n            }\n        }\n        System.out.println(r);\n    }\n}\n"
+    en: "// LoanException.java\nclass LoanException extends Exception {\n    public LoanException(String\
+      \ message) {\n        super(message);\n    }\n}\n\n// NoStockException.java\nclass NoStockException\
+      \ extends LoanException {\n    public NoStockException(String message) {\n        super(message);\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    static void order(int units) throws LoanException\
+      \ {\n        if (units > 5) {\n            throw new LoanException(\"Too many\");\n        }\n \
+      \       if (units > 3) {\n            throw new NoStockException(\"No stock\");\n        }\n   \
+      \ }\n\n    public static void main(String[] args) {\n        int[] orders = {2, 4, 6};\n       \
+      \ String r = \"\";\n        for (int u : orders) {\n            try {\n                order(u);\n\
+      \                r += \"ok \";\n            } catch (NoStockException e) {\n                r +=\
+      \ \"stock \";\n            } catch (LoanException e) {\n                r += \"other \";\n     \
+      \       }\n        }\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - ok stock otro
+  en:
+  - ok stock other
+pistas:
+- es: '`SinStockException` es una subclase, y va primero.'
+  en: '`NoStockException` is a subclass, and it goes first.'
+explicacion:
+  es: 2 va bien. 4 lanza una `SinStockException`, que encaja en el primer `catch`. 6 lanza una `PrestamoException`,
+    que no es una `SinStockException` y cae en el segundo.
+  en: 2 goes well. 4 throws a `NoStockException`, which fits the first `catch`. 6 throws a `LoanException`,
+    which is not a `NoStockException` and falls into the second.

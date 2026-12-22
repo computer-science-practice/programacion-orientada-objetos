@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lanzar-excepcion
+enunciado:
+  es: Se pide abrir una puerta que ya está abierta. ¿Qué excepción de la biblioteca de Java conviene lanzar?
+  en: A door that is already open is asked to open. Which exception from the Java library should it throw?
+opciones:
+- texto:
+    es: '`NullPointerException`'
+    en: '`NullPointerException`'
+  porque:
+    es: No ha llegado ningún `null`.
+    en: No `null` has arrived.
+- texto:
+    es: '`ArrayIndexOutOfBoundsException`'
+    en: '`ArrayIndexOutOfBoundsException`'
+  porque:
+    es: No hay ningún vector.
+    en: There is no array.
+- texto:
+    es: '`IllegalStateException`'
+    en: '`IllegalStateException`'
+  correcta: true
+  porque:
+    es: El objeto no está en condiciones de hacerlo.
+    en: The object is not in a fit state to do it.
+- texto:
+    es: '`IllegalArgumentException`'
+    en: '`IllegalArgumentException`'
+  porque:
+    es: '`abrir()` no recibe ningún parámetro.'
+    en: '`open()` receives no parameter.'
+pistas:
+- es: El fallo está en el estado de la puerta.
+  en: The fault is in the door's state.
+explicacion:
+  es: '`IllegalStateException` es para cuando el objeto no está en condiciones de hacer lo que se le pide,
+    aunque los parámetros estén bien.'
+  en: '`IllegalStateException` is for when the object is not in a fit state to do what is asked, even
+    if the parameters are fine.'

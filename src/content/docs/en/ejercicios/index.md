@@ -29,3 +29,7 @@ fails. Every program has been compiled and run with Java 21.
 9. [Inheritance](tema-9/) · [exam](tema-9/examen/)
 10. [Polymorphism](tema-10/) · [exam](tema-10/examen/)
 11. [Abstract classes and interfaces](tema-11/) · [exam](tema-11/examen/)
+
+## Robust programs
+
+12. [Exceptions](tema-12/) · [exam](tema-12/examen/)

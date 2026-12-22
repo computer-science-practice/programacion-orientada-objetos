@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- excepcion-comprobada
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// SaldoInsuficienteException.java\nclass SaldoInsuficienteException extends Exception {\n  \
+      \  public SaldoInsuficienteException(String mensaje) {\n        super(mensaje);\n    }\n}\n\n//\
+      \ Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n      \
+      \  if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n     \
+      \   }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n\n    public void sacar(int cantidad) throws SaldoInsuficienteException {\n        if (cantidad\
+      \ <= 0) {\n            throw new IllegalArgumentException(\"Cantidad no válida\");\n        }\n\
+      \        if (cantidad > saldo) {\n            throw new SaldoInsuficienteException(\"Faltan \" +\
+      \ (cantidad - saldo));\n        }\n        saldo -= cantidad;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Cuenta c = new Cuenta(100);\n\
+      \        c.sacar(50);\n        System.out.println(c.getSaldo());\n    }\n}\n"
+    en: "// InsufficientFundsException.java\nclass InsufficientFundsException extends Exception {\n  \
+      \  public InsufficientFundsException(String message) {\n        super(message);\n    }\n}\n\n//\
+      \ Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance) {\n\
+      \        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n\n    public void withdraw(int amount) throws InsufficientFundsException\
+      \ {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"Invalid amount\"\
+      );\n        }\n        if (amount > balance) {\n            throw new InsufficientFundsException(\"\
+      Short by \" + (amount - balance));\n        }\n        balance -= amount;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Account c = new Account(100);\n\
+      \        c.withdraw(50);\n        System.out.println(c.getBalance());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(c.getSaldo());`
+    en: The line `System.out.println(c.getBalance());`
+  porque:
+    es: '`getSaldo` no lanza nada.'
+    en: '`getBalance` throws nothing.'
+- texto:
+    es: La línea `Cuenta c = new Cuenta(100);`
+    en: The line `Account c = new Account(100);`
+  porque:
+    es: Su excepción no es comprobada.
+    en: Its exception is not checked.
+- texto:
+    es: La línea `c.sacar(50);`
+    en: The line `c.withdraw(50);`
+  correcta: true
+  porque:
+    es: Puede lanzar una comprobada que nadie trata.
+    en: It may throw a checked one nobody handles.
+- texto:
+    es: 'Ninguna: escribe `50`'
+    en: 'None: it prints `50`'
+  porque:
+    es: El compilador no deja olvidar la comprobada.
+    en: The compiler does not let you forget the checked one.
+pistas:
+- es: ¿Qué dice la cabecera de `sacar`?
+  en: What does `withdraw`'s header say?
+explicacion:
+  es: '`sacar` declara `throws SaldoInsuficienteException`, que es comprobada. Quien la llama tiene que
+    capturarla o declararla, y `main` no hace ninguna de las dos cosas.'
+  en: '`withdraw` declares `throws InsufficientFundsException`, which is checked. Whoever calls it must
+    catch it or declare it, and `main` does neither.'

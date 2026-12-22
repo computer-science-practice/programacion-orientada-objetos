@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- propagacion-de-excepciones
+- finally
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static String r = \"\";\n\n    static int b(String t) {\n     \
+      \   r += \"b1 \";\n        int n = Integer.parseInt(t);\n        r += \"b2 \";\n        return n;\n\
+      \    }\n\n    static int a(String t) {\n        r += \"a1 \";\n        try {\n            return\
+      \ b(t);\n        } finally {\n            r += \"fa \";\n        }\n    }\n\n    public static void\
+      \ main(String[] args) {\n        try {\n            a(\"x\");\n            r += \"m \";\n      \
+      \  } catch (NumberFormatException e) {\n            r += \"c\";\n        }\n        System.out.println(r);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    static String r = \"\";\n\n    static int b(String t) {\n        r +=\
+      \ \"b1 \";\n        int n = Integer.parseInt(t);\n        r += \"b2 \";\n        return n;\n   \
+      \ }\n\n    static int a(String t) {\n        r += \"a1 \";\n        try {\n            return b(t);\n\
+      \        } finally {\n            r += \"fa \";\n        }\n    }\n\n    public static void main(String[]\
+      \ args) {\n        try {\n            a(\"x\");\n            r += \"m \";\n        } catch (NumberFormatException\
+      \ e) {\n            r += \"c\";\n        }\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - a1 b1 fa c
+  en:
+  - a1 b1 fa c
+pistas:
+- es: '`a` no captura nada, pero tiene un `finally`.'
+  en: '`a` catches nothing, but has a `finally`.'
+explicacion:
+  es: '`b` falla tras `b1`. La excepción sube a `a`, que no la captura pero ejecuta su `finally` (`fa`)
+    antes de dejarla seguir. `main` salta `m` y la captura (`c`).'
+  en: '`b` fails after `b1`. The exception goes up to `a`, which does not catch it but runs its `finally`
+    (`fa`) before letting it go on. `main` skips `m` and catches it (`c`).'

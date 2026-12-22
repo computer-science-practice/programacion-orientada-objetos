@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- finally
+enunciado:
+  es: ¿Verdadero o falso? El bloque `finally` se ejecuta también cuando el `try` termina sin errores.
+  en: True or false? The `finally` block also runs when the `try` ends without errors.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: '"Pase lo que pase".'
+  en: '"Whatever happens".'
+explicacion:
+  es: '`finally` se ejecuta siempre: si el `try` termina bien, si falla y lo captura un `catch`, si la
+    excepción sigue subiendo y si el `try` hace `return`.'
+  en: '`finally` always runs: if the `try` ends well, if it fails and a `catch` catches it, if the exception
+    keeps going up and if the `try` does `return`.'

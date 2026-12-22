@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(Integer.parseInt(\"\
+      12\") + Integer.parseInt(\"7\"));\n        System.out.println(Integer.parseInt(\"doce\"));\n   \
+      \     System.out.println(\"fin\");\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Integer.parseInt(\"\
+      12\") + Integer.parseInt(\"7\"));\n        System.out.println(Integer.parseInt(\"twelve\"));\n \
+      \       System.out.println(\"end\");\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `19` y después se detiene con un error
+    en: Prints `19` and then stops with an error
+  correcta: true
+  porque:
+    es: '`"doce"` no es un número.'
+    en: '`"twelve"` is not a number.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no sabe qué texto llegará a `parseInt`.
+    en: The compiler does not know what text will reach `parseInt`.
+- texto:
+    es: Escribe `19`, el error y `fin`
+    en: Prints `19`, the error and `end`
+  porque:
+    es: El error detiene el programa antes de `fin`.
+    en: The error stops the program before `end`.
+- texto:
+    es: Escribe `127` y después se detiene con un error
+    en: Prints `127` and then stops with an error
+  porque:
+    es: '`parseInt` da números, que se suman.'
+    en: '`parseInt` gives numbers, which are added.'
+pistas:
+- es: ¿Qué hace `parseInt` con un texto que no es un número?
+  en: What does `parseInt` do with a text that is not a number?
+explicacion:
+  es: '`Integer.parseInt` convierte un texto en un número. Con `"doce"` lanza una `NumberFormatException`,
+    y como nadie la captura, el programa se detiene sin llegar a escribir `fin`.'
+  en: '`Integer.parseInt` converts a text into a number. With `"twelve"` it throws a `NumberFormatException`,
+    and as nobody catches it, the program stops without printing `end`.'

@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- finally
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static String r = \"\";\n\n    static int contar(String texto)\
+      \ {\n        r += \"E\";\n        try {\n            return Integer.parseInt(texto);\n        }\
+      \ finally {\n            r += \"T\";\n        }\n    }\n\n    public static void main(String[] args)\
+      \ {\n        try {\n            contar(\"5\");\n            contar(\"cinco\");\n            r +=\
+      \ \"X\";\n        } catch (NumberFormatException e) {\n            r += \"C\";\n        }\n    \
+      \    System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    static String r = \"\";\n\n    static int count(String text) {\n   \
+      \     r += \"E\";\n        try {\n            return Integer.parseInt(text);\n        } finally\
+      \ {\n            r += \"T\";\n        }\n    }\n\n    public static void main(String[] args) {\n\
+      \        try {\n            count(\"5\");\n            count(\"five\");\n            r += \"X\"\
+      ;\n        } catch (NumberFormatException e) {\n            r += \"C\";\n        }\n        System.out.println(r);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - ETETC
+  en:
+  - ETETC
+pistas:
+- es: El `finally` se ejecuta tanto con `return` como con la excepción.
+  en: The `finally` runs both with `return` and with the exception.
+explicacion:
+  es: 'Con `"5"`, el `try` hace `return` y antes se ejecuta el `finally`: `ET`. Con `"cinco"`, falla,
+    se ejecuta el `finally` y la excepción sube: `ET`. `main` salta la `X` y la captura: `C`.'
+  en: 'With `"5"`, the `try` does `return` and the `finally` runs first: `ET`. With `"five"`, it fails,
+    the `finally` runs and the exception goes up: `ET`. `main` skips the `X` and catches it: `C`.'

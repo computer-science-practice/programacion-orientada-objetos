@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-usar-excepciones
+- excepcion-comprobada
+enunciado:
+  es: Un método abre un fichero cuyo nombre escribe el usuario, y puede no existir. ¿Qué conviene?
+  en: A method opens a file whose name the user types, and it may not exist. What is best?
+opciones:
+- texto:
+    es: Una `IllegalArgumentException`, como un parámetro mal
+    en: An `IllegalArgumentException`, like a bad parameter
+  porque:
+    es: No es un error de programación.
+    en: It is not a programming error.
+- texto:
+    es: Una comprobada, para que quien llama no lo olvide
+    en: A checked one, so the caller does not forget it
+  correcta: true
+  porque:
+    es: Es un problema ajeno al programa.
+    en: It is a problem outside the program.
+- texto:
+    es: Una `IllegalStateException`, como un estado mal
+    en: An `IllegalStateException`, like a bad state
+  porque:
+    es: El objeto no está en mal estado.
+    en: The object is not in a bad state.
+- texto:
+    es: Capturarla en el método con un `catch` vacío
+    en: Catch it in the method with an empty `catch`
+  porque:
+    es: Esconde el problema.
+    en: It hides the problem.
+pistas:
+- es: ¿Puede pasar aunque el programa esté bien escrito?
+  en: Can it happen even if the program is well written?
+explicacion:
+  es: 'Un fichero que no existe es un problema ajeno al programa, que puede pasar aunque esté bien escrito
+    y que quien llama tiene que tratar: una excepción comprobada, como `IOException`, obliga a no olvidarlo.'
+  en: 'A file that does not exist is a problem outside the program, which can happen even if it is well
+    written and which the caller must handle: a checked exception, like `IOException`, forces them not
+    to forget it.'

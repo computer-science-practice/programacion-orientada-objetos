@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        try {\n     \
+      \       System.out.println(Integer.parseInt(\"1,5\"));\n        } catch (RuntimeException e) {\n\
+      \            System.out.println(\"Capturada\");\n        }\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        try {\n          \
+      \  System.out.println(Integer.parseInt(\"1,5\"));\n        } catch (RuntimeException e) {\n    \
+      \        System.out.println(\"Caught\");\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `1.5`
+    en: Prints `1.5`
+  porque:
+    es: '`parseInt` es para números enteros.'
+    en: '`parseInt` is for whole numbers.'
+- texto:
+    es: Se detiene con `NumberFormatException`
+    en: It stops with `NumberFormatException`
+  porque:
+    es: El `catch` la captura.
+    en: The `catch` catches it.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Se puede capturar una superclase.
+    en: A superclass can be caught.
+- texto:
+    es: Escribe `Capturada`
+    en: Prints `Caught`
+  correcta: true
+  porque:
+    es: Es una subclase de `RuntimeException`.
+    en: It is a subclass of `RuntimeException`.
+pistas:
+- es: '`NumberFormatException` hereda de `IllegalArgumentException`, que hereda de `RuntimeException`.'
+  en: '`NumberFormatException` inherits from `IllegalArgumentException`, which inherits from `RuntimeException`.'
+explicacion:
+  es: Un `catch` captura su clase y todas sus subclases. `NumberFormatException` es una `RuntimeException`,
+    así que el `catch` la captura.
+  en: A `catch` catches its class and all its subclasses. `NumberFormatException` is a `RuntimeException`,
+    so the `catch` catches it.

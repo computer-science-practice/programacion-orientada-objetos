@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Verdadero o falso? Una excepción es un objeto, de una clase como `NumberFormatException`.
+  en: True or false? An exception is an object, of a class such as `NumberFormatException`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Se crea con `new`.
+  en: It is created with `new`.
+explicacion:
+  es: Las excepciones son objetos de clases que heredan de `Throwable`. Se pueden guardar en una variable
+    y enviarles mensajes, como `getMessage()`.
+  en: Exceptions are objects of classes that inherit from `Throwable`. They can be stored in a variable
+    and sent messages, such as `getMessage()`.

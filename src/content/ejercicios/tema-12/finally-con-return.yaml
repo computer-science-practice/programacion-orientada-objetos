@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- finally
+enunciado:
+  es: Si el `try` hace `return`, ¿se ejecuta su `finally`?
+  en: If the `try` does `return`, does its `finally` run?
+opciones:
+- texto:
+    es: 'No: `return` termina el método al momento'
+    en: 'No: `return` ends the method at once'
+  porque:
+    es: '`finally` va antes.'
+    en: '`finally` comes first.'
+- texto:
+    es: Solo si también hay un `catch`
+    en: Only if there is also a `catch`
+  porque:
+    es: No depende del `catch`.
+    en: It does not depend on the `catch`.
+- texto:
+    es: No compila un `return` dentro de un `try`
+    en: A `return` inside a `try` does not compile
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: Sí, antes de que el método termine
+    en: Yes, before the method ends
+  correcta: true
+  porque:
+    es: '`finally` se ejecuta siempre.'
+    en: '`finally` always runs.'
+pistas:
+- es: '"Pase lo que pase".'
+  en: '"Whatever happens".'
+explicacion:
+  es: 'El `finally` se ejecuta siempre, también cuando el `try` hace `return`: primero el `finally` y
+    después el método devuelve el valor.'
+  en: 'The `finally` always runs, also when the `try` does `return`: first the `finally` and then the
+    method returns the value.'

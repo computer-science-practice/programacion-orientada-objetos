@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    static int contar(int n) {\n        return contar(n + 1);\n   \
+      \ }\n\n    public static void main(String[] args) {\n        System.out.println(contar(0));\n  \
+      \  }\n}\n"
+    en: "public class Main {\n    static int count(int n) {\n        return count(n + 1);\n    }\n\n \
+      \   public static void main(String[] args) {\n        System.out.println(count(0));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: '`contar` nunca devuelve nada.'
+    en: '`count` never returns anything.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Un método puede llamarse a sí mismo.
+    en: A method can call itself.
+- texto:
+    es: Se detiene con `ArrayIndexOutOfBoundsException`
+    en: It stops with `ArrayIndexOutOfBoundsException`
+  porque:
+    es: No hay ningún vector.
+    en: There is no array.
+- texto:
+    es: Se detiene con `StackOverflowError`
+    en: It stops with `StackOverflowError`
+  correcta: true
+  porque:
+    es: La pila de llamadas se llena.
+    en: The call stack fills up.
+pistas:
+- es: ¿Cuándo termina la recursión?
+  en: When does the recursion end?
+explicacion:
+  es: 'La recursión no termina nunca: cada llamada ocupa sitio en la pila, hasta que se llena y Java lanza
+    un `StackOverflowError`, un `Error` grave de la máquina virtual.'
+  en: 'The recursion never ends: each call takes space on the stack, until it fills up and Java throws
+    a `StackOverflowError`, a serious `Error` of the virtual machine.'

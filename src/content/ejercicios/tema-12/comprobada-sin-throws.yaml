@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion-propia
+- excepcion-comprobada
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// AgotadoException.java\nclass AgotadoException extends Exception {\n    public AgotadoException(String\
+      \ mensaje) {\n        super(mensaje);\n    }\n}\n\n// Principal.java\npublic class Principal {\n\
+      \    static void vender(int quedan) {\n        if (quedan == 0) {\n            throw new AgotadoException(\"\
+      Agotado\");\n        }\n    }\n\n    public static void main(String[] args) {\n        vender(3);\n\
+      \        vender(0);\n        System.out.println(\"Fin\");\n    }\n}\n"
+    en: "// SoldOutException.java\nclass SoldOutException extends Exception {\n    public SoldOutException(String\
+      \ message) {\n        super(message);\n    }\n}\n\n// Main.java\npublic class Main {\n    static\
+      \ void sell(int left) {\n        if (left == 0) {\n            throw new SoldOutException(\"Sold\
+      \ out\");\n        }\n    }\n\n    public static void main(String[] args) {\n        sell(3);\n\
+      \        sell(0);\n        System.out.println(\"End\");\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `super(mensaje);`
+    en: The line `super(message);`
+  porque:
+    es: Pasa el mensaje a `Exception`.
+    en: It passes the message to `Exception`.
+- texto:
+    es: La línea `class AgotadoException extends Exception {`
+    en: The line `class SoldOutException extends Exception {`
+  porque:
+    es: Heredar de `Exception` es correcto.
+    en: Inheriting from `Exception` is valid.
+- texto:
+    es: La línea `vender(0);`
+    en: The line `sell(0);`
+  porque:
+    es: '`vender` no declara nada que `main` tenga que tratar.'
+    en: '`sell` declares nothing `main` must handle.'
+- texto:
+    es: La línea `throw new AgotadoException("Agotado");`
+    en: The line `throw new SoldOutException("Sold out");`
+  correcta: true
+  porque:
+    es: Lanza una comprobada sin declararla.
+    en: It throws a checked one without declaring it.
+pistas:
+- es: Ahora hereda de `Exception`.
+  en: Now it inherits from `Exception`.
+explicacion:
+  es: Heredando de `Exception`, `AgotadoException` es comprobada. `vender` la lanza sin capturarla ni
+    declararla con `throws`, y el error está en el `throw`.
+  en: Inheriting from `Exception`, `SoldOutException` is checked. `sell` throws it without catching it
+    or declaring it with `throws`, and the error is at the `throw`.

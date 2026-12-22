@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- finally
+- propagacion-de-excepciones
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    static int contar(String texto) {\n        System.out.println(\"\
+      Empieza\");\n        try {\n            return Integer.parseInt(texto);\n        } finally {\n \
+      \           System.out.println(\"Termina\");\n        }\n    }\n\n    public static void main(String[]\
+      \ args) {\n        System.out.println(contar(\"cinco\"));\n    }\n}\n"
+    en: "public class Main {\n    static int count(String text) {\n        System.out.println(\"Starts\"\
+      );\n        try {\n            return Integer.parseInt(text);\n        } finally {\n           \
+      \ System.out.println(\"Ends\");\n        }\n    }\n\n    public static void main(String[] args)\
+      \ {\n        System.out.println(count(\"five\"));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Empieza` y `Termina`, y después se detiene con el error
+    en: Prints `Starts` and `Ends`, and then stops with the error
+  correcta: true
+  porque:
+    es: El `finally` va antes de que la excepción siga.
+    en: The `finally` comes before the exception goes on.
+- texto:
+    es: Escribe `Empieza` y después se detiene con un error
+    en: Prints `Starts` and then stops with an error
+  porque:
+    es: El `finally` se ejecuta también.
+    en: The `finally` runs too.
+- texto:
+    es: Escribe `Empieza`, `Termina` y `5`
+    en: Prints `Starts`, `Ends` and `5`
+  porque:
+    es: '`"cinco"` no es un número.'
+    en: '`"five"` is not a number.'
+- texto:
+    es: 'No compila: el `try` no tiene `catch`'
+    en: 'It does not compile: the `try` has no `catch`'
+  porque:
+    es: Basta con el `finally`.
+    en: The `finally` is enough.
+pistas:
+- es: Nadie captura la excepción, pero hay un `finally` por el camino.
+  en: Nobody catches the exception, but there is a `finally` on the way.
+explicacion:
+  es: '`parseInt` falla. Antes de que la excepción salga de `contar`, se ejecuta el `finally`, que escribe
+    `Termina`. Luego sigue subiendo, nadie la captura y el programa se detiene.'
+  en: '`parseInt` fails. Before the exception leaves `count`, the `finally` runs and prints `Ends`. Then
+    it keeps going up, nobody catches it and the program stops.'

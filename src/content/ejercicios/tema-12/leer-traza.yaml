@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion
+enunciado:
+  es: Un programa se detiene y el mensaje dice `at Caja.cobrar(Caja.java:12)`. ¿Qué indica?
+  en: A program stops and the message says `at Till.charge(Till.java:12)`. What does it tell you?
+opciones:
+- texto:
+    es: Que `cobrar` se ha ejecutado 12 veces
+    en: That `charge` has run 12 times
+  porque:
+    es: No cuenta llamadas.
+    en: It does not count calls.
+- texto:
+    es: Que el error está en la línea 12 de `main`
+    en: That the error is on line 12 of `main`
+  porque:
+    es: 'Dice el método: `cobrar`.'
+    en: 'It names the method: `charge`.'
+- texto:
+    es: Que hay 12 errores en la clase `Caja`
+    en: That there are 12 errors in the class `Till`
+  porque:
+    es: El número es una línea.
+    en: The number is a line.
+- texto:
+    es: Que pasaba por la línea 12, dentro de `cobrar`
+    en: That it was going through line 12, inside `charge`
+  correcta: true
+  porque:
+    es: Es una de las líneas de por dónde pasaba.
+    en: It is one of the lines showing where it was going.
+pistas:
+- es: Las líneas `at` dicen por dónde pasaba el programa.
+  en: The `at` lines say where the program was going through.
+explicacion:
+  es: Cada línea `at` del mensaje dice un método y la línea del archivo por la que pasaba el programa,
+    desde donde nació la excepción hasta `main`. Es lo primero que hay que leer.
+  en: Each `at` line of the message gives a method and the file line the program was going through, from
+    where the exception was born up to `main`. It is the first thing to read.

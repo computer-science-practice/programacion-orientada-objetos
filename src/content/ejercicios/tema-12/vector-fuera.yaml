@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {4,\
+      \ 5, 6};\n        System.out.println(v[3]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {4, 5, 6};\n\
+      \        System.out.println(v[3]);\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no comprueba las posiciones.
+    en: The compiler does not check positions.
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  porque:
+    es: No hay ningún `null`.
+    en: There is no `null`.
+- texto:
+    es: Se detiene con `ArrayIndexOutOfBoundsException`
+    en: It stops with `ArrayIndexOutOfBoundsException`
+  correcta: true
+  porque:
+    es: La posición 3 no existe.
+    en: Position 3 does not exist.
+- texto:
+    es: Escribe `6`
+    en: Prints `6`
+  porque:
+    es: El último está en la posición 2.
+    en: The last one is at position 2.
+pistas:
+- es: Las posiciones empiezan en 0.
+  en: Positions start at 0.
+explicacion:
+  es: Un vector de 3 elementos tiene las posiciones 0, 1 y 2. Usar la 3 lanza una `ArrayIndexOutOfBoundsException`
+    al ejecutar.
+  en: An array of 3 elements has positions 0, 1 and 2. Using position 3 throws an `ArrayIndexOutOfBoundsException`
+    at run time.

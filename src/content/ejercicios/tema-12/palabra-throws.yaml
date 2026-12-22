@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- excepcion-comprobada
+enunciado:
+  es: ¿Qué palabra va en la cabecera de un método para avisar de que deja subir una excepción comprobada?
+  en: Which word goes in a method's header to warn that it lets a checked exception go up?
+respuestas:
+  es:
+  - throws
+  en:
+  - throws
+pistas:
+- es: Se parece a la que lanza, pero no es la misma.
+  en: It looks like the one that throws, but it is not the same.
+explicacion:
+  es: Con `throws` en la cabecera, como en `void esperar() throws InterruptedException`, el método avisa
+    de que puede dejar subir esa excepción. `throw`, sin `s`, es la que la lanza.
+  en: With `throws` in the header, as in `void wait() throws InterruptedException`, the method warns that
+    it may let that exception go up. `throw`, without `s`, is the one that throws it.

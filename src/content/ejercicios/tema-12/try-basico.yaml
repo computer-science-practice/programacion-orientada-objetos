@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String r = \"\
+      \";\n        try {\n            r += \"A\";\n            int n = Integer.parseInt(\"x\");\n    \
+      \        r += \"B\";\n        } catch (NumberFormatException e) {\n            r += \"C\";\n   \
+      \     }\n        r += \"D\";\n        System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String r = \"\";\n\
+      \        try {\n            r += \"A\";\n            int n = Integer.parseInt(\"x\");\n        \
+      \    r += \"B\";\n        } catch (NumberFormatException e) {\n            r += \"C\";\n       \
+      \ }\n        r += \"D\";\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - ACD
+  en:
+  - ACD
+pistas:
+- es: Cuando algo falla dentro del `try`, ¿se ejecuta el resto del `try`?
+  en: When something fails inside the `try`, does the rest of the `try` run?
+explicacion:
+  es: Se añade `A`, falla `parseInt`, el resto del `try` se salta (`B` no) y se ejecuta el `catch` (`C`).
+    Después el programa sigue con normalidad (`D`).
+  en: '`A` is added, `parseInt` fails, the rest of the `try` is skipped (no `B`) and the `catch` runs
+    (`C`). Then the program goes on normally (`D`).'

@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- excepcion-propia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// FaltaException.java\nclass FaltaException extends Exception {\n    private int falta;\n\n\
+      \    public FaltaException(int falta) {\n        super(\"Faltan \" + falta);\n        this.falta\
+      \ = falta;\n    }\n\n    public int getFalta() {\n        return falta;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    static void pagar(int precio, int dinero) throws FaltaException {\n\
+      \        if (dinero < precio) {\n            throw new FaltaException(precio - dinero);\n      \
+      \  }\n    }\n\n    public static void main(String[] args) {\n        int[] dineros = {10, 3, 7};\n\
+      \        int total = 0;\n        for (int d : dineros) {\n            try {\n                pagar(8,\
+      \ d);\n            } catch (FaltaException e) {\n                total += e.getFalta();\n      \
+      \      }\n        }\n        System.out.println(total);\n    }\n}\n"
+    en: "// ShortException.java\nclass ShortException extends Exception {\n    private int missing;\n\n\
+      \    public ShortException(int missing) {\n        super(\"Short by \" + missing);\n        this.missing\
+      \ = missing;\n    }\n\n    public int getMissing() {\n        return missing;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    static void pay(int price, int money) throws ShortException {\n       \
+      \ if (money < price) {\n            throw new ShortException(price - money);\n        }\n    }\n\
+      \n    public static void main(String[] args) {\n        int[] amounts = {10, 3, 7};\n        int\
+      \ total = 0;\n        for (int d : amounts) {\n            try {\n                pay(8, d);\n \
+      \           } catch (ShortException e) {\n                total += e.getMissing();\n           \
+      \ }\n        }\n        System.out.println(total);\n    }\n}\n"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: La excepción lleva un atributo con lo que falta.
+  en: The exception carries an attribute with what is missing.
+explicacion:
+  es: 'Una excepción propia es una clase y puede tener atributos. Con 10 no falta nada; con 3 faltan 5
+    y con 7 falta 1: 5 + 1 = 6.'
+  en: 'Your own exception is a class and can have attributes. With 10 nothing is missing; with 3, 5 are
+    missing and with 7, 1: 5 + 1 = 6.'

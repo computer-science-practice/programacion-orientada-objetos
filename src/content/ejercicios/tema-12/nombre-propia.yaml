@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- excepcion-propia
+enunciado:
+  es: Por costumbre, ¿en qué palabra termina el nombre de una clase de excepción, como `PrestamoRechazado…`?
+  en: By custom, which word ends the name of an exception class, like `LoanRefused…`?
+respuestas:
+  es:
+  - Exception
+  en:
+  - Exception
+pistas:
+- es: Mira `NumberFormatException`.
+  en: Look at `NumberFormatException`.
+explicacion:
+  es: 'El nombre de una excepción termina en `Exception`: `PrestamoRechazadoException`, `NumberFormatException`…
+    Así se ve a primera vista qué es.'
+  en: 'An exception''s name ends in `Exception`: `LoanRefusedException`, `NumberFormatException`… That
+    way what it is can be seen at first glance.'

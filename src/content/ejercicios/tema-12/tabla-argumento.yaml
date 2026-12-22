@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lanzar-excepcion
+enunciado:
+  es: Un método `setEdad(int edad)` recibe `-3`. ¿Qué excepción de la biblioteca de Java conviene lanzar?
+  en: A method `setAge(int age)` receives `-3`. Which exception from the Java library should it throw?
+opciones:
+- texto:
+    es: '`UnsupportedOperationException`'
+    en: '`UnsupportedOperationException`'
+  porque:
+    es: Es para una operación que el objeto no hace.
+    en: It is for an operation the object does not do.
+- texto:
+    es: '`NumberFormatException`'
+    en: '`NumberFormatException`'
+  porque:
+    es: Es para un texto que no es un número.
+    en: It is for a text that is not a number.
+- texto:
+    es: '`IllegalArgumentException`'
+    en: '`IllegalArgumentException`'
+  correcta: true
+  porque:
+    es: Un parámetro no tiene un valor válido.
+    en: A parameter does not have a valid value.
+- texto:
+    es: '`IllegalStateException`'
+    en: '`IllegalStateException`'
+  porque:
+    es: Es para un objeto que no está en condiciones, con parámetros bien.
+    en: It is for an object not in a fit state, with good parameters.
+pistas:
+- es: El problema está en el parámetro.
+  en: The problem is in the parameter.
+explicacion:
+  es: Cuando un parámetro no tiene un valor válido, la excepción adecuada es `IllegalArgumentException`,
+    con un mensaje que diga qué ha fallado.
+  en: When a parameter does not have a valid value, the right exception is `IllegalArgumentException`,
+    with a message saying what failed.

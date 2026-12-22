@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- excepcion-comprobada
+enunciado:
+  es: ¿Qué línea no compila? `Thread.sleep` puede lanzar una `InterruptedException`, que es comprobada.
+  en: Which line does not compile? `Thread.sleep` can throw an `InterruptedException`, which is checked.
+figura:
+  java:
+    es: "public class Principal {\n    static void esperar() {\n        Thread.sleep(10);\n    }\n\n \
+      \   public static void main(String[] args) {\n        esperar();\n        System.out.println(\"\
+      Listo\");\n    }\n}\n"
+    en: "public class Main {\n    static void pause() {\n        Thread.sleep(10);\n    }\n\n    public\
+      \ static void main(String[] args) {\n        pause();\n        System.out.println(\"Done\");\n \
+      \   }\n}\n"
+opciones:
+- texto:
+    es: 'Ninguna: espera y escribe `Listo`'
+    en: 'None: it pauses and prints `Done`'
+  porque:
+    es: Hay una comprobada sin tratar.
+    en: There is an unhandled checked one.
+- texto:
+    es: La línea `Thread.sleep(10);`
+    en: The line `Thread.sleep(10);`
+  correcta: true
+  porque:
+    es: Ni la captura ni la declara.
+    en: It neither catches nor declares it.
+- texto:
+    es: La línea `static void esperar() {`
+    en: The line `static void pause() {`
+  porque:
+    es: La cabecera en sí es correcta.
+    en: The header itself is valid.
+- texto:
+    es: La línea `esperar();`
+    en: The line `pause();`
+  porque:
+    es: '`esperar` no declara ninguna excepción.'
+    en: '`pause` declares no exception.'
+pistas:
+- es: Una comprobada se captura o se declara con `throws`.
+  en: A checked one is caught or declared with `throws`.
+explicacion:
+  es: 'El error está donde se llama a `Thread.sleep`: `esperar` ni captura la `InterruptedException` ni
+    la declara con `throws`. Con `throws InterruptedException` en su cabecera, el error pasaría a `main`.'
+  en: 'The error is where `Thread.sleep` is called: `pause` neither catches the `InterruptedException`
+    nor declares it with `throws`. With `throws InterruptedException` in its header, the error would move
+    to `main`.'

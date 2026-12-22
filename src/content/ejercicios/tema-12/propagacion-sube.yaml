@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- propagacion-de-excepciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static String r = \"\";\n\n    static int b(String t) {\n     \
+      \   r += \"b1 \";\n        int n = Integer.parseInt(t);\n        r += \"b2 \";\n        return n;\n\
+      \    }\n\n    static int a(String t) {\n        r += \"a1 \";\n        int n = b(t);\n        r\
+      \ += \"a2 \";\n        return n;\n    }\n\n    public static void main(String[] args) {\n      \
+      \  try {\n            a(\"x\");\n            r += \"m \";\n        } catch (NumberFormatException\
+      \ e) {\n            r += \"c\";\n        }\n        System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    static String r = \"\";\n\n    static int b(String t) {\n        r +=\
+      \ \"b1 \";\n        int n = Integer.parseInt(t);\n        r += \"b2 \";\n        return n;\n   \
+      \ }\n\n    static int a(String t) {\n        r += \"a1 \";\n        int n = b(t);\n        r +=\
+      \ \"a2 \";\n        return n;\n    }\n\n    public static void main(String[] args) {\n        try\
+      \ {\n            a(\"x\");\n            r += \"m \";\n        } catch (NumberFormatException e)\
+      \ {\n            r += \"c\";\n        }\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - a1 b1 c
+  en:
+  - a1 b1 c
+pistas:
+- es: La excepción nace en `b` y sube hasta quien la captura.
+  en: The exception is born in `b` and goes up to whoever catches it.
+explicacion:
+  es: '`parseInt` falla dentro de `b`, que termina sin `b2`; la excepción pasa a `a`, que termina sin
+    `a2`, y a `main`, que salta `m` y la captura. Es la propagación por la pila de llamadas.'
+  en: '`parseInt` fails inside `b`, which ends without `b2`; the exception passes to `a`, which ends without
+    `a2`, and to `main`, which skips `m` and catches it. It is propagation up the call stack.'

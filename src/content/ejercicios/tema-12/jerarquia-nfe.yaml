@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- excepcion-comprobada
+enunciado:
+  es: ¿De qué clase es subclase `NumberFormatException`?
+  en: Which class is `NumberFormatException` a subclass of?
+opciones:
+- texto:
+    es: '`Error`'
+    en: '`Error`'
+  porque:
+    es: '`Error` es para fallos graves de la máquina virtual.'
+    en: '`Error` is for serious failures of the virtual machine.'
+- texto:
+    es: '`IllegalStateException`'
+    en: '`IllegalStateException`'
+  porque:
+    es: El fallo está en el parámetro, no en un estado.
+    en: The fault is in the parameter, not in a state.
+- texto:
+    es: '`NullPointerException`'
+    en: '`NullPointerException`'
+  porque:
+    es: Son clases hermanas.
+    en: They are sibling classes.
+- texto:
+    es: '`IllegalArgumentException`'
+    en: '`IllegalArgumentException`'
+  correcta: true
+  porque:
+    es: Un texto que no es un número es un parámetro no válido.
+    en: A text that is not a number is an invalid parameter.
+pistas:
+- es: 'Piensa en qué ha fallado: lo que recibe `parseInt`.'
+  en: 'Think about what failed: what `parseInt` receives.'
+explicacion:
+  es: '`NumberFormatException` es un tipo de `IllegalArgumentException`, que es una `RuntimeException`:
+    no es comprobada.'
+  en: '`NumberFormatException` is a kind of `IllegalArgumentException`, which is a `RuntimeException`:
+    it is unchecked.'

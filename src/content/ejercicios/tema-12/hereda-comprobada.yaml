@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion-propia
+- excepcion-comprobada
+enunciado:
+  es: Para que una excepción propia sea comprobada, ¿de qué clase hereda?
+  en: For your own exception to be checked, which class does it inherit from?
+opciones:
+- texto:
+    es: '`Exception`'
+    en: '`Exception`'
+  correcta: true
+  porque:
+    es: Sin pasar por `RuntimeException`.
+    en: Without going through `RuntimeException`.
+- texto:
+    es: '`Error`'
+    en: '`Error`'
+  porque:
+    es: '`Error` es para fallos graves de la máquina virtual.'
+    en: '`Error` is for serious failures of the virtual machine.'
+- texto:
+    es: '`RuntimeException`'
+    en: '`RuntimeException`'
+  porque:
+    es: Así sería no comprobada.
+    en: That way it would be unchecked.
+- texto:
+    es: '`IllegalArgumentException`'
+    en: '`IllegalArgumentException`'
+  porque:
+    es: 'Es una `RuntimeException`: no comprobada.'
+    en: 'It is a `RuntimeException`: unchecked.'
+pistas:
+- es: Las de `RuntimeException` no son comprobadas.
+  en: The `RuntimeException` ones are not checked.
+explicacion:
+  es: Una excepción propia hereda de `Exception` si ha de ser comprobada, o de `RuntimeException` si no.
+  en: Your own exception inherits from `Exception` if it is to be checked, or from `RuntimeException`
+    if not.

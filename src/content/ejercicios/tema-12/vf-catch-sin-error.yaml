@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Verdadero o falso? Si nada falla dentro del `try`, el `catch` se ejecuta igualmente al terminar.
+  en: True or false? If nothing fails inside the `try`, the `catch` still runs at the end.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Para qué es el `catch`?
+  en: What is the `catch` for?
+explicacion:
+  es: El `catch` solo se ejecuta si dentro del `try` se lanza una excepción de su clase. Lo que se ejecuta
+    siempre es el `finally`.
+  en: The `catch` only runs if an exception of its class is thrown inside the `try`. What always runs
+    is the `finally`.

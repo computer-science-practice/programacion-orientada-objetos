@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {3,\
+      \ 6};\n        String[] textos = {\"1\", \"dos\", \"4\"};\n        int total = 0;\n        int fallos\
+      \ = 0;\n        for (String t : textos) {\n            try {\n                total += v[Integer.parseInt(t)];\n\
+      \            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {\n            \
+      \    fallos++;\n            }\n        }\n        System.out.println(total + \" \" + fallos);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {3, 6};\n\
+      \        String[] texts = {\"1\", \"two\", \"4\"};\n        int total = 0;\n        int failures\
+      \ = 0;\n        for (String t : texts) {\n            try {\n                total += v[Integer.parseInt(t)];\n\
+      \            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {\n            \
+      \    failures++;\n            }\n        }\n        System.out.println(total + \" \" + failures);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 6 2
+  en:
+  - 6 2
+pistas:
+- es: El `catch` captura las dos clases.
+  en: The `catch` catches both classes.
+explicacion:
+  es: '`"1"` suma `v[1]`, 6. `"dos"` lanza una `NumberFormatException` y `"4"`, una `ArrayIndexOutOfBoundsException`:
+    el mismo `catch` captura las dos, así que hay 2 fallos.'
+  en: '`"1"` adds `v[1]`, 6. `"two"` throws a `NumberFormatException` and `"4"` an `ArrayIndexOutOfBoundsException`:
+    the same `catch` catches both, so there are 2 failures.'

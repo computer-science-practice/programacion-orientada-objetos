@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lanzar-excepcion
+enunciado:
+  es: ¿Qué palabra de Java lanza una excepción, como en `… new IllegalArgumentException("Sin dueño");`?
+  en: Which Java word throws an exception, as in `… new IllegalArgumentException("No owner");`?
+respuestas:
+  es:
+  - throw
+  en:
+  - throw
+pistas:
+- es: En inglés, "lanzar".
+  en: It means "throw".
+explicacion:
+  es: '`throw` lanza la excepción que se acaba de crear con `new`, y termina el método en ese momento.'
+  en: '`throw` throws the exception just created with `new`, and ends the method at that moment.'

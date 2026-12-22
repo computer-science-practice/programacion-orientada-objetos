@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué tiene de malo `catch (Exception e) { }`?
+  en: What is wrong with `catch (Exception e) { }`?
+opciones:
+- texto:
+    es: Solo captura las excepciones comprobadas
+    en: It only catches checked exceptions
+  porque:
+    es: '`Exception` incluye también las no comprobadas.'
+    en: '`Exception` also includes unchecked ones.'
+- texto:
+    es: Hace que el programa se detenga siempre
+    en: It makes the program always stop
+  porque:
+    es: 'Al revés: no deja que se detenga.'
+    en: 'The opposite: it does not let it stop.'
+- texto:
+    es: 'No compila: un `catch` no puede estar vacío'
+    en: 'It does not compile: a `catch` cannot be empty'
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: Esconde el error y el programa sigue con datos mal
+    en: It hides the error and the program goes on with bad data
+  correcta: true
+  porque:
+    es: Nadie se entera de que algo falló.
+    en: Nobody finds out something failed.
+pistas:
+- es: ¿Qué pasa con la excepción?
+  en: What happens to the exception?
+explicacion:
+  es: 'Un `catch` vacío captura la excepción y no hace nada: el programa sigue con datos mal y nadie se
+    entera. Es uno de los peores errores posibles.'
+  en: 'An empty `catch` catches the exception and does nothing: the program goes on with bad data and
+    nobody finds out. It is one of the worst possible mistakes.'

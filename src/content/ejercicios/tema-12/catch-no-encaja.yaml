@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        try {\n     \
+      \       System.out.println(Integer.parseInt(\"diez\"));\n        } catch (NullPointerException e)\
+      \ {\n            System.out.println(\"Nulo\");\n        }\n        System.out.println(\"Fin\");\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        try {\n          \
+      \  System.out.println(Integer.parseInt(\"ten\"));\n        } catch (NullPointerException e) {\n\
+      \            System.out.println(\"Null\");\n        }\n        System.out.println(\"End\");\n  \
+      \  }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Nulo`
+    en: Prints `Null`
+  porque:
+    es: El `catch` solo captura `NullPointerException`.
+    en: The `catch` only catches `NullPointerException`.
+- texto:
+    es: Escribe `Fin`
+    en: Prints `End`
+  porque:
+    es: La excepción no se captura y no llega ahí.
+    en: The exception is not caught and never gets there.
+- texto:
+    es: Se detiene con `NumberFormatException`
+    en: It stops with `NumberFormatException`
+  correcta: true
+  porque:
+    es: El `catch` no es de su clase.
+    en: The `catch` is not of its class.
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  porque:
+    es: No se envía nada a `null`.
+    en: Nothing is sent to `null`.
+pistas:
+- es: ¿De qué clase es la excepción, y de qué clase es el `catch`?
+  en: What class is the exception, and what class is the `catch`?
+explicacion:
+  es: Un `catch` solo captura su clase de excepción y sus subclases. `NumberFormatException` no es una
+    `NullPointerException`, así que sigue subiendo y detiene el programa.
+  en: A `catch` only catches its exception class and its subclasses. `NumberFormatException` is not a
+    `NullPointerException`, so it keeps going up and stops the program.

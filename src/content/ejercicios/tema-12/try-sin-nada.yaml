@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- finally
+- try-catch
+enunciado:
+  es: ¿Qué tiene que llevar un bloque `try` detrás?
+  en: What must a `try` block have after it?
+opciones:
+- texto:
+    es: Al menos un `catch` o un `finally`
+    en: At least one `catch` or one `finally`
+  correcta: true
+  porque:
+    es: Puede llevar los dos.
+    en: It can have both.
+- texto:
+    es: Un solo `catch`, nunca varios
+    en: A single `catch`, never several
+  porque:
+    es: Puede llevar varios.
+    en: It can have several.
+- texto:
+    es: Siempre un `catch` y un `finally`
+    en: Always a `catch` and a `finally`
+  porque:
+    es: Basta con uno de los dos.
+    en: One of the two is enough.
+- texto:
+    es: 'Nada: puede ir solo'
+    en: 'Nothing: it can go alone'
+  porque:
+    es: Un `try` solo no compila.
+    en: A `try` on its own does not compile.
+pistas:
+- es: ¿Hay `try` con `finally` y sin `catch` en el temario?
+  en: Is there a `try` with `finally` and no `catch` in the theory?
+explicacion:
+  es: Un `try` puede llevar `catch`, `finally` o los dos, pero al menos uno.
+  en: A `try` can have `catch`, `finally` or both, but at least one.

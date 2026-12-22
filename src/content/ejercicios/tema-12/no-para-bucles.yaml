@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-usar-excepciones
+enunciado:
+  es: ¿Por qué no conviene usar una excepción para salir de un bucle?
+  en: Why should an exception not be used to leave a loop?
+opciones:
+- texto:
+    es: Confunde a quien lee y es más lenta que una condición
+    en: It confuses the reader and is slower than a condition
+  correcta: true
+  porque:
+    es: Son para lo que sale mal.
+    en: They are for what goes wrong.
+- texto:
+    es: Porque solo se pueden lanzar las comprobadas
+    en: Because only checked ones can be thrown
+  porque:
+    es: Se lanzan de los dos tipos.
+    en: Both kinds can be thrown.
+- texto:
+    es: Porque el bucle seguiría después del `catch`
+    en: Because the loop would go on after the `catch`
+  porque:
+    es: El `catch` fuera del bucle lo termina.
+    en: A `catch` outside the loop ends it.
+- texto:
+    es: Porque no compila un `throw` dentro de un bucle
+    en: Because a `throw` inside a loop does not compile
+  porque:
+    es: Compila.
+    en: It compiles.
+pistas:
+- es: Funciona, pero ¿qué piensa quien lo lee?
+  en: It works, but what does the reader think?
+explicacion:
+  es: Las excepciones son para lo que sale mal, no para el funcionamiento normal. Usarlas para salir de
+    un bucle confunde a quien lee y es más lento que una condición.
+  en: Exceptions are for what goes wrong, not for normal running. Using them to leave a loop confuses
+    the reader and is slower than a condition.

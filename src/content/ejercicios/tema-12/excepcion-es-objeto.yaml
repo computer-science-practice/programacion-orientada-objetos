@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// SaldoInsuficienteException.java\nclass SaldoInsuficienteException extends Exception {\n  \
+      \  public SaldoInsuficienteException(String mensaje) {\n        super(mensaje);\n    }\n}\n\n//\
+      \ Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n      \
+      \  if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n     \
+      \   }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n\n    public void sacar(int cantidad) throws SaldoInsuficienteException {\n        if (cantidad\
+      \ <= 0) {\n            throw new IllegalArgumentException(\"Cantidad no válida\");\n        }\n\
+      \        if (cantidad > saldo) {\n            throw new SaldoInsuficienteException(\"Faltan \" +\
+      \ (cantidad - saldo));\n        }\n        saldo -= cantidad;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        try {\n            Cuenta\
+      \ c = new Cuenta(-1);\n        } catch (RuntimeException e) {\n            System.out.println(e\
+      \ instanceof IllegalArgumentException);\n        }\n    }\n}\n"
+    en: "// InsufficientFundsException.java\nclass InsufficientFundsException extends Exception {\n  \
+      \  public InsufficientFundsException(String message) {\n        super(message);\n    }\n}\n\n//\
+      \ Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance) {\n\
+      \        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n\n    public void withdraw(int amount) throws InsufficientFundsException\
+      \ {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"Invalid amount\"\
+      );\n        }\n        if (amount > balance) {\n            throw new InsufficientFundsException(\"\
+      Short by \" + (amount - balance));\n        }\n        balance -= amount;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        try {\n            Account\
+      \ c = new Account(-1);\n        } catch (RuntimeException e) {\n            System.out.println(e\
+      \ instanceof IllegalArgumentException);\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`e` es un objeto y admite `instanceof`.'
+    en: '`e` is an object and allows `instanceof`.'
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  porque:
+    es: El tipo de la variable no cambia el objeto.
+    en: The variable's type does not change the object.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  correcta: true
+  porque:
+    es: El objeto es una `IllegalArgumentException`.
+    en: The object is an `IllegalArgumentException`.
+- texto:
+    es: Se detiene con `IllegalArgumentException`
+    en: It stops with `IllegalArgumentException`
+  porque:
+    es: El `catch` la captura.
+    en: The `catch` catches it.
+pistas:
+- es: '`e` es una variable de tipo `RuntimeException`. ¿De qué clase es el objeto?'
+  en: '`e` is a variable of type `RuntimeException`. What class is the object?'
+explicacion:
+  es: 'La excepción es un objeto como cualquier otro: `e` es una variable `RuntimeException` que apunta
+    a una `IllegalArgumentException`, y `instanceof` mira el objeto.'
+  en: 'The exception is an object like any other: `e` is a `RuntimeException` variable pointing to an
+    `IllegalArgumentException`, and `instanceof` looks at the object.'

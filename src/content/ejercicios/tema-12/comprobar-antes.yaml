@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lanzar-excepcion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Equipo.java\nclass Equipo {\n    private int jugadores;\n\n    public int getJugadores() {\n\
+      \        return jugadores;\n    }\n\n    public void sumar() {\n        jugadores++;\n    }\n}\n\
+      \n// Jugador.java\nclass Jugador {\n    public Jugador(String nombre, Equipo e) {\n        e.sumar();\n\
+      \        if (nombre.length() == 0) {\n            throw new IllegalArgumentException(\"Sin nombre\"\
+      );\n        }\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Equipo e = new Equipo();\n        String r = \"\";\n        try {\n         \
+      \   new Jugador(\"Ana\", e);\n            new Jugador(\"\", e);\n        } catch (IllegalArgumentException\
+      \ x) {\n            r = x.getMessage();\n        }\n        System.out.println(r + \" \" + e.getJugadores());\n\
+      \    }\n}\n"
+    en: "// Team.java\nclass Team {\n    private int players;\n\n    public int getPlayers() {\n     \
+      \   return players;\n    }\n\n    public void add() {\n        players++;\n    }\n}\n\n// Player.java\n\
+      class Player {\n    public Player(String name, Team e) {\n        e.add();\n        if (name.length()\
+      \ == 0) {\n            throw new IllegalArgumentException(\"No name\");\n        }\n    }\n}\n\n\
+      // Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Team e\
+      \ = new Team();\n        String r = \"\";\n        try {\n            new Player(\"Ann\", e);\n\
+      \            new Player(\"\", e);\n        } catch (IllegalArgumentException x) {\n            r\
+      \ = x.getMessage();\n        }\n        System.out.println(r + \" \" + e.getPlayers());\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: Escribe `Sin nombre 1`
+    en: Prints `No name 1`
+  porque:
+    es: '`sumar()` va antes de la comprobación.'
+    en: '`add()` comes before the check.'
+- texto:
+    es: Se detiene con `IllegalArgumentException`
+    en: It stops with `IllegalArgumentException`
+  porque:
+    es: El `catch` la captura.
+    en: The `catch` catches it.
+- texto:
+    es: Escribe ` 2`
+    en: Prints ` 2`
+  porque:
+    es: El segundo jugador lanza la excepción.
+    en: The second player throws the exception.
+- texto:
+    es: Escribe `Sin nombre 2`
+    en: Prints `No name 2`
+  correcta: true
+  porque:
+    es: El equipo cuenta un jugador que no existe.
+    en: The team counts a player that does not exist.
+pistas:
+- es: ¿Qué hace el constructor antes de comprobar el nombre?
+  en: What does the constructor do before checking the name?
+explicacion:
+  es: El segundo jugador no llega a existir, pero el constructor ya había cambiado el equipo antes de
+    comprobar el nombre. Por eso las comprobaciones van al principio, antes de cambiar nada.
+  en: The second player never comes to exist, but the constructor had already changed the team before
+    checking the name. That is why checks go at the start, before changing anything.

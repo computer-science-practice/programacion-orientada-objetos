@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        List<String>\
+      \ nombres = new ArrayList<>();\n        nombres.add(\"Ana\");\n        nombres.add(\"Leo\");\n \
+      \       nombres.add(\"Eva\");\n        for (String n : nombres) {\n            if (n.equals(\"Ana\"\
+      )) {\n                nombres.remove(n);\n            }\n        }\n        System.out.println(nombres);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        List<String> names\
+      \ = new ArrayList<>();\n        names.add(\"Ana\");\n        names.add(\"Leo\");\n        names.add(\"\
+      Eva\");\n        for (String x : names) {\n            if (x.equals(\"Ana\")) {\n              \
+      \  names.remove(x);\n            }\n        }\n        System.out.println(names);\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con `UnsupportedOperationException`
+    en: It stops with `UnsupportedOperationException`
+  porque:
+    es: Un `ArrayList` sí deja borrar.
+    en: An `ArrayList` does allow removing.
+- texto:
+    es: Escribe `[Leo, Eva]`
+    en: Prints `[Leo, Eva]`
+  porque:
+    es: El bucle sigue tras borrar y falla.
+    en: The loop goes on after removing and fails.
+- texto:
+    es: Se detiene con `ConcurrentModificationException`
+    en: It stops with `ConcurrentModificationException`
+  correcta: true
+  porque:
+    es: Cambia la lista mientras la recorre.
+    en: It changes the list while going through it.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no lo detecta.
+    en: The compiler does not detect it.
+pistas:
+- es: ¿Se puede cambiar una lista mientras se recorre con un `for`?
+  en: Can a list be changed while it is gone through with a `for`?
+explicacion:
+  es: Borrar de una lista mientras se recorre con un `for` lanza una `ConcurrentModificationException`
+    en la vuelta siguiente. Para borrar al recorrer está el `remove` del iterador.
+  en: Removing from a list while going through it with a `for` throws a `ConcurrentModificationException`
+    on the next round. To remove while going through there is the iterator's `remove`.

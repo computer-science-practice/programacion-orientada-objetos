@@ -1,0 +1,69 @@
+tipo: test
+dificultad: media
+conceptos:
+- lanzar-excepcion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// SaldoInsuficienteException.java\nclass SaldoInsuficienteException extends Exception {\n  \
+      \  public SaldoInsuficienteException(String mensaje) {\n        super(mensaje);\n    }\n}\n\n//\
+      \ Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n      \
+      \  if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n     \
+      \   }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n\n    public void sacar(int cantidad) throws SaldoInsuficienteException {\n        if (cantidad\
+      \ <= 0) {\n            throw new IllegalArgumentException(\"Cantidad no válida\");\n        }\n\
+      \        if (cantidad > saldo) {\n            throw new SaldoInsuficienteException(\"Faltan \" +\
+      \ (cantidad - saldo));\n        }\n        saldo -= cantidad;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Cuenta c = null;\n  \
+      \      String r = \"\";\n        try {\n            c = new Cuenta(-5);\n        } catch (IllegalArgumentException\
+      \ e) {\n            r = e.getMessage();\n        }\n        System.out.println(r + \" \" + (c ==\
+      \ null));\n    }\n}\n"
+    en: "// InsufficientFundsException.java\nclass InsufficientFundsException extends Exception {\n  \
+      \  public InsufficientFundsException(String message) {\n        super(message);\n    }\n}\n\n//\
+      \ Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance) {\n\
+      \        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n\n    public void withdraw(int amount) throws InsufficientFundsException\
+      \ {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"Invalid amount\"\
+      );\n        }\n        if (amount > balance) {\n            throw new InsufficientFundsException(\"\
+      Short by \" + (amount - balance));\n        }\n        balance -= amount;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Account c = null;\n \
+      \       String r = \"\";\n        try {\n            c = new Account(-5);\n        } catch (IllegalArgumentException\
+      \ e) {\n            r = e.getMessage();\n        }\n        System.out.println(r + \" \" + (c ==\
+      \ null));\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Todo es correcto.
+    en: Everything is valid.
+- texto:
+    es: Se detiene con `IllegalArgumentException`
+    en: It stops with `IllegalArgumentException`
+  porque:
+    es: El `catch` la captura.
+    en: The `catch` catches it.
+- texto:
+    es: Escribe `Saldo negativo true`
+    en: Prints `Negative balance true`
+  correcta: true
+  porque:
+    es: '`new` no devuelve nada.'
+    en: '`new` returns nothing.'
+- texto:
+    es: Escribe `Saldo negativo false`
+    en: Prints `Negative balance false`
+  porque:
+    es: El objeto no llega a existir.
+    en: The object never comes to exist.
+pistas:
+- es: Si el constructor lanza una excepción, ¿se crea el objeto?
+  en: If the constructor throws an exception, is the object created?
+explicacion:
+  es: 'Cuando un constructor lanza una excepción, el objeto no llega a existir: `new` no devuelve nada
+    y `c` sigue siendo `null`.'
+  en: 'When a constructor throws an exception, the object never comes to exist: `new` returns nothing
+    and `c` stays `null`.'

@@ -1,0 +1,37 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- propagacion-de-excepciones
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static String r = \"\";\n\n    static int b(String t) {\n     \
+      \   r += \"b1 \";\n        int n = Integer.parseInt(t);\n        r += \"b2 \";\n        return n;\n\
+      \    }\n\n    static int a(String t) {\n        r += \"a1 \";\n        try {\n            return\
+      \ b(t);\n        } catch (NumberFormatException e) {\n            r += \"ca \";\n        }\n   \
+      \     r += \"a3 \";\n        return 0;\n    }\n\n    public static void main(String[] args) {\n\
+      \        try {\n            a(\"x\");\n            r += \"m\";\n        } catch (NumberFormatException\
+      \ e) {\n            r += \"c\";\n        }\n        System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    static String r = \"\";\n\n    static int b(String t) {\n        r +=\
+      \ \"b1 \";\n        int n = Integer.parseInt(t);\n        r += \"b2 \";\n        return n;\n   \
+      \ }\n\n    static int a(String t) {\n        r += \"a1 \";\n        try {\n            return b(t);\n\
+      \        } catch (NumberFormatException e) {\n            r += \"ca \";\n        }\n        r +=\
+      \ \"a3 \";\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        try\
+      \ {\n            a(\"x\");\n            r += \"m\";\n        } catch (NumberFormatException e) {\n\
+      \            r += \"c\";\n        }\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - a1 b1 ca a3 m
+  en:
+  - a1 b1 ca a3 m
+pistas:
+- es: Una vez capturada, ¿sigue subiendo la excepción?
+  en: Once caught, does the exception keep going up?
+explicacion:
+  es: '`b` falla tras `b1` y `a` captura la excepción (`ca`). Ahí termina: `a` sigue como si nada (`a3`)
+    y devuelve 0, y `main` no se entera de nada (`m`).'
+  en: '`b` fails after `b1` and `a` catches the exception (`ca`). It ends there: `a` goes on as if nothing
+    happened (`a3`) and returns 0, and `main` knows nothing of it (`m`).'

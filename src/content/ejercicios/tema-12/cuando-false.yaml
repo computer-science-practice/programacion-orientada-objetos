@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-usar-excepciones
+enunciado:
+  es: El monedero del tema 4 no tiene saldo para un pago, algo que pasa a menudo. ¿Qué conviene hacer?
+  en: The wallet from topic 4 has no balance for a payment, which happens often. What should it do?
+opciones:
+- texto:
+    es: Lanzar una `IllegalStateException`
+    en: Throw an `IllegalStateException`
+  porque:
+    es: Es para errores, no para el uso normal.
+    en: It is for errors, not normal use.
+- texto:
+    es: Lanzar una `NullPointerException`
+    en: Throw a `NullPointerException`
+  porque:
+    es: No hay ningún `null`.
+    en: There is no `null`.
+- texto:
+    es: Devolver `false` y no pagar
+    en: Return `false` and not pay
+  correcta: true
+  porque:
+    es: Forma parte del uso normal.
+    en: It is part of normal use.
+- texto:
+    es: Pagar igualmente y dejar el saldo negativo
+    en: Pay anyway and leave a negative balance
+  porque:
+    es: Dejaría el objeto con datos mal.
+    en: It would leave the object with bad data.
+pistas:
+- es: Quedarse sin saldo, ¿es un error de programación?
+  en: 'Running out of balance: is it a programming error?'
+explicacion:
+  es: No todo lo que sale mal es una excepción. Si es algo que pasa a menudo y forma parte del uso normal,
+    un valor de vuelta como `false` basta.
+  en: Not everything that goes wrong is an exception. If it happens often and is part of normal use, a
+    return value like `false` is enough.

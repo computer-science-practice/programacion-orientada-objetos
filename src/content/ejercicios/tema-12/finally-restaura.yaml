@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- finally
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static boolean ocupado = false;\n\n    static int procesar(String\
+      \ t) {\n        ocupado = true;\n        try {\n            return Integer.parseInt(t);\n      \
+      \  } finally {\n            ocupado = false;\n        }\n    }\n\n    public static void main(String[]\
+      \ args) {\n        try {\n            procesar(\"x\");\n        } catch (NumberFormatException e)\
+      \ {\n            System.out.println(ocupado);\n        }\n    }\n}\n"
+    en: "public class Main {\n    static boolean busy = false;\n\n    static int process(String t) {\n\
+      \        busy = true;\n        try {\n            return Integer.parseInt(t);\n        } finally\
+      \ {\n            busy = false;\n        }\n    }\n\n    public static void main(String[] args) {\n\
+      \        try {\n            process(\"x\");\n        } catch (NumberFormatException e) {\n     \
+      \       System.out.println(busy);\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: El `finally` lo deja como estaba.
+    en: The `finally` leaves it as it was.
+- texto:
+    es: 'No compila: falta un `catch` en `procesar`'
+    en: 'It does not compile: `process` lacks a `catch`'
+  porque:
+    es: Basta con el `finally`.
+    en: The `finally` is enough.
+- texto:
+    es: Se detiene con `NumberFormatException`
+    en: It stops with `NumberFormatException`
+  porque:
+    es: '`main` la captura.'
+    en: '`main` catches it.'
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: El `finally` se ejecuta antes de que la excepción salga.
+    en: The `finally` runs before the exception leaves.
+pistas:
+- es: ¿Qué hace el `finally` cuando el `try` falla?
+  en: What does the `finally` do when the `try` fails?
+explicacion:
+  es: '`procesar` pone `ocupado` a `true` y falla. Antes de que la excepción salga, el `finally` vuelve
+    a ponerlo a `false`. Para eso sirve: dejar las cosas en orden pase lo que pase.'
+  en: '`process` sets `busy` to `true` and fails. Before the exception leaves, the `finally` sets it back
+    to `false`. That is what it is for: leaving things in order whatever happens.'

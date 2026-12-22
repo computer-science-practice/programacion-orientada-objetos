@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion-comprobada
+- propagacion-de-excepciones
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// AgotadoException.java\nclass AgotadoException extends Exception {\n    public AgotadoException(String\
+      \ mensaje) {\n        super(mensaje);\n    }\n}\n\n// Tienda.java\npublic class Tienda {\n    static\
+      \ void vender(int quedan) throws AgotadoException {\n        if (quedan == 0) {\n            throw\
+      \ new AgotadoException(\"Sin existencias\");\n        }\n        System.out.println(\"Vendido\"\
+      );\n    }\n\n    public static void main(String[] args) throws AgotadoException {\n        vender(2);\n\
+      \        vender(0);\n        System.out.println(\"fin\");\n    }\n}\n"
+    en: "// SoldOutException.java\nclass SoldOutException extends Exception {\n    public SoldOutException(String\
+      \ message) {\n        super(message);\n    }\n}\n\n// Shop.java\npublic class Shop {\n    static\
+      \ void sell(int left) throws SoldOutException {\n        if (left == 0) {\n            throw new\
+      \ SoldOutException(\"Out of stock\");\n        }\n        System.out.println(\"Sold\");\n    }\n\
+      \n    public static void main(String[] args) throws SoldOutException {\n        sell(2);\n     \
+      \   sell(0);\n        System.out.println(\"end\");\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Vendido` dos veces
+    en: Prints `Sold` twice
+  porque:
+    es: La segunda vez se lanza antes.
+    en: The second time it throws first.
+- texto:
+    es: Escribe `Vendido` y después se detiene con un error
+    en: Prints `Sold` and then stops with an error
+  correcta: true
+  porque:
+    es: '`main` la declara y la deja subir.'
+    en: '`main` declares it and lets it go up.'
+- texto:
+    es: Escribe `Vendido` y `fin`
+    en: Prints `Sold` and `end`
+  porque:
+    es: '`vender(0)` lanza la excepción.'
+    en: '`sell(0)` throws the exception.'
+- texto:
+    es: 'No compila: `main` no captura la excepción'
+    en: 'It does not compile: `main` does not catch the exception'
+  porque:
+    es: La declara con `throws`.
+    en: It declares it with `throws`.
+pistas:
+- es: Una comprobada se captura o se declara. ¿Qué hace `main`?
+  en: A checked one is caught or declared. What does `main` do?
+explicacion:
+  es: '`main` también es un método, y puede declarar la comprobada con `throws`: compila. Al ejecutar,
+    `vender(0)` la lanza, sube a `main` y de ahí arriba del todo, y el programa se detiene.'
+  en: '`main` is a method too, and it can declare the checked one with `throws`: it compiles. When run,
+    `sell(0)` throws it, it goes up to `main` and from there to the top, and the program stops.'

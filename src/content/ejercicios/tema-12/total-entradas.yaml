@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String[] entradas\
+      \ = {\"3\", \"\", \"-4\"};\n        int total = 0;\n        int fallos = 0;\n        for (String\
+      \ texto : entradas) {\n            try {\n                total += Integer.parseInt(texto);\n  \
+      \          } catch (NumberFormatException e) {\n                fallos++;\n            }\n     \
+      \   }\n        System.out.println(total + \" \" + fallos);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String[] inputs =\
+      \ {\"3\", \"\", \"-4\"};\n        int total = 0;\n        int failures = 0;\n        for (String\
+      \ text : inputs) {\n            try {\n                total += Integer.parseInt(text);\n      \
+      \      } catch (NumberFormatException e) {\n                failures++;\n            }\n       \
+      \ }\n        System.out.println(total + \" \" + failures);\n    }\n}\n"
+respuestas:
+  es:
+  - -1 1
+  en:
+  - -1 1
+pistas:
+- es: Un texto vacío no es un número; `"-4"` sí.
+  en: An empty text is not a number; `"-4"` is.
+explicacion:
+  es: '`"3"` suma 3, `""` lanza la excepción y cuenta un fallo, y `"-4"` resta 4. El `try` está dentro
+    del bucle, así que el bucle sigue tras el fallo: 3 − 4 = −1 y 1 fallo.'
+  en: '`"3"` adds 3, `""` throws the exception and counts a failure, and `"-4"` subtracts 4. The `try`
+    is inside the loop, so the loop goes on after the failure: 3 − 4 = −1 and 1 failure.'

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String r = \"\
+      \";\n        try {\n            r += \"A\";\n            int n = Integer.parseInt(\"5\");\n    \
+      \        r += \"B\";\n        } catch (NumberFormatException e) {\n            r += \"C\";\n   \
+      \     }\n        r += \"D\";\n        System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String r = \"\";\n\
+      \        try {\n            r += \"A\";\n            int n = Integer.parseInt(\"5\");\n        \
+      \    r += \"B\";\n        } catch (NumberFormatException e) {\n            r += \"C\";\n       \
+      \ }\n        r += \"D\";\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - ABD
+  en:
+  - ABD
+pistas:
+- es: '`"5"` sí es un número.'
+  en: '`"5"` is a number.'
+explicacion:
+  es: Si nada falla dentro del `try`, se ejecuta entero y el `catch` se salta.
+  en: If nothing fails inside the `try`, it runs entirely and the `catch` is skipped.

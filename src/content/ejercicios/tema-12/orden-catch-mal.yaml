@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        try {\n     \
+      \       System.out.println(Integer.parseInt(\"doce\"));\n        } catch (RuntimeException e) {\n\
+      \            System.out.println(\"Fallo\");\n        } catch (NumberFormatException e) {\n     \
+      \       System.out.println(\"No es un número\");\n        }\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        try {\n          \
+      \  System.out.println(Integer.parseInt(\"twelve\"));\n        } catch (RuntimeException e) {\n \
+      \           System.out.println(\"Failure\");\n        } catch (NumberFormatException e) {\n    \
+      \        System.out.println(\"Not a number\");\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `} catch (NumberFormatException e) {`
+    en: The line `} catch (NumberFormatException e) {`
+  correcta: true
+  porque:
+    es: El `catch` anterior ya la captura.
+    en: The previous `catch` already catches it.
+- texto:
+    es: 'Ninguna: escribe `Fallo`'
+    en: 'None: it prints `Failure`'
+  porque:
+    es: Uno de los `catch` no podría ejecutarse nunca.
+    en: One of the `catch` blocks could never run.
+- texto:
+    es: La línea `System.out.println(Integer.parseInt("doce"));`
+    en: The line `System.out.println(Integer.parseInt("twelve"));`
+  porque:
+    es: El compilador no sabe qué texto es.
+    en: The compiler does not know what text it is.
+- texto:
+    es: La línea `} catch (RuntimeException e) {`
+    en: The line `} catch (RuntimeException e) {`
+  porque:
+    es: Es un `catch` correcto.
+    en: It is a valid `catch`.
+pistas:
+- es: Se usa el primer `catch` que encaja.
+  en: The first `catch` that fits is used.
+explicacion:
+  es: 'Se usa el primer `catch` que encaja, y `RuntimeException` ya captura las `NumberFormatException`.
+    El segundo `catch` no podría ejecutarse nunca, y eso no compila: las subclases van antes.'
+  en: 'The first `catch` that fits is used, and `RuntimeException` already catches `NumberFormatException`.
+    The second `catch` could never run, and that does not compile: subclasses go first.'

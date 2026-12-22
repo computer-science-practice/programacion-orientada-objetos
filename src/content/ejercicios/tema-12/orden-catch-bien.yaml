@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {7,\
+      \ 9};\n        String[] textos = {\"0\", \"uno\", \"5\"};\n        String r = \"\";\n        for\
+      \ (String t : textos) {\n            try {\n                r += v[Integer.parseInt(t)];\n     \
+      \       } catch (NumberFormatException e) {\n                r += \"N\";\n            } catch (RuntimeException\
+      \ e) {\n                r += \"R\";\n            }\n        }\n        System.out.println(r);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {7, 9};\n\
+      \        String[] texts = {\"0\", \"one\", \"5\"};\n        String r = \"\";\n        for (String\
+      \ t : texts) {\n            try {\n                r += v[Integer.parseInt(t)];\n            } catch\
+      \ (NumberFormatException e) {\n                r += \"N\";\n            } catch (RuntimeException\
+      \ e) {\n                r += \"R\";\n            }\n        }\n        System.out.println(r);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 7NR
+  en:
+  - 7NR
+pistas:
+- es: Con `"5"`, `parseInt` va bien. ¿Qué falla?
+  en: With `"5"`, `parseInt` goes well. What fails?
+explicacion:
+  es: '`"0"` da `v[0]`, 7. `"uno"` no es un número: lo captura el primer `catch`, `N`. `"5"` es un número,
+    pero `v[5]` no existe: `ArrayIndexOutOfBoundsException`, que no encaja en el primero y sí en `RuntimeException`,
+    `R`.'
+  en: '`"0"` gives `v[0]`, 7. `"one"` is not a number: the first `catch` catches it, `N`. `"5"` is a number,
+    but `v[5]` does not exist: `ArrayIndexOutOfBoundsException`, which does not fit the first and does
+    fit `RuntimeException`, `R`.'

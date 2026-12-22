@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-usar-excepciones
+- try-catch
+enunciado:
+  es: ¿Verdadero o falso? Conviene capturar cada excepción en el mismo método donde puede aparecer.
+  en: True or false? It is best to catch every exception in the same method where it can appear.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Puede ese método hacer algo útil con ella?
+  en: Can that method do something useful with it?
+explicacion:
+  es: 'Se captura solo donde se puede hacer algo útil: avisar al usuario, probar otra vez, usar otro valor.
+    Si no, se deja subir hasta quien sepa qué hacer.'
+  en: 'Catch only where something useful can be done: warn the user, try again, use another value. Otherwise,
+    let it go up to whoever knows what to do.'

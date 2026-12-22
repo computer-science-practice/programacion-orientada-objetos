@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- lanzar-excepcion
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Puerta.java\nclass Puerta {\n    private boolean abierta;\n\n    public void abrir() {\n \
+      \       if (abierta) {\n            throw new IllegalStateException(\"Ya abierta\");\n        }\n\
+      \        abierta = true;\n    }\n\n    public void cerrar() {\n        if (!abierta) {\n       \
+      \     throw new IllegalStateException(\"Ya cerrada\");\n        }\n        abierta = false;\n  \
+      \  }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Puerta p = new Puerta();\n        p.abrir();\n        p.cerrar();\n        p.cerrar();\n\
+      \        System.out.println(\"Fin\");\n    }\n}\n"
+    en: "// Door.java\nclass Door {\n    private boolean opened;\n\n    public void open() {\n       \
+      \ if (opened) {\n            throw new IllegalStateException(\"Already open\");\n        }\n   \
+      \     opened = true;\n    }\n\n    public void close() {\n        if (!opened) {\n            throw\
+      \ new IllegalStateException(\"Already closed\");\n        }\n        opened = false;\n    }\n}\n\
+      \n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Door\
+      \ d = new Door();\n        d.open();\n        d.close();\n        d.close();\n        System.out.println(\"\
+      End\");\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con `IllegalStateException`
+    en: It stops with `IllegalStateException`
+  correcta: true
+  porque:
+    es: La puerta ya está cerrada.
+    en: The door is already closed.
+- texto:
+    es: Escribe `Fin`
+    en: Prints `End`
+  porque:
+    es: El segundo `cerrar` lanza la excepción.
+    en: The second `close` throws the exception.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Las no comprobadas no necesitan `throws`.
+    en: Unchecked ones need no `throws`.
+- texto:
+    es: Se detiene con `IllegalArgumentException`
+    en: It stops with `IllegalArgumentException`
+  porque:
+    es: No hay parámetros.
+    en: There are no parameters.
+pistas:
+- es: ¿Cómo está la puerta antes del segundo `cerrar()`?
+  en: What state is the door in before the second `close()`?
+explicacion:
+  es: Se abre y se cierra. El segundo `cerrar()` encuentra la puerta cerrada y lanza una `IllegalStateException`,
+    que nadie captura.
+  en: It is opened and closed. The second `close()` finds the door closed and throws an `IllegalStateException`,
+    which nobody catches.

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion-propia
+- excepcion-comprobada
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// AgotadoException.java\nclass AgotadoException extends RuntimeException {\n    public AgotadoException(String\
+      \ mensaje) {\n        super(mensaje);\n    }\n}\n\n// Principal.java\npublic class Principal {\n\
+      \    static void vender(int quedan) {\n        if (quedan == 0) {\n            throw new AgotadoException(\"\
+      Agotado\");\n        }\n    }\n\n    public static void main(String[] args) {\n        vender(3);\n\
+      \        vender(0);\n        System.out.println(\"Fin\");\n    }\n}\n"
+    en: "// SoldOutException.java\nclass SoldOutException extends RuntimeException {\n    public SoldOutException(String\
+      \ message) {\n        super(message);\n    }\n}\n\n// Main.java\npublic class Main {\n    static\
+      \ void sell(int left) {\n        if (left == 0) {\n            throw new SoldOutException(\"Sold\
+      \ out\");\n        }\n    }\n\n    public static void main(String[] args) {\n        sell(3);\n\
+      \        sell(0);\n        System.out.println(\"End\");\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Fin`
+    en: Prints `End`
+  porque:
+    es: '`vender(0)` lanza la excepción.'
+    en: '`sell(0)` throws the exception.'
+- texto:
+    es: 'No compila: a `vender` le falta `throws`'
+    en: 'It does not compile: `sell` lacks `throws`'
+  porque:
+    es: Es no comprobada.
+    en: It is unchecked.
+- texto:
+    es: Se detiene con `RuntimeException`
+    en: It stops with `RuntimeException`
+  porque:
+    es: El mensaje da la clase del objeto.
+    en: The message gives the object's class.
+- texto:
+    es: Se detiene con `AgotadoException`
+    en: It stops with `SoldOutException`
+  correcta: true
+  porque:
+    es: Nadie la captura.
+    en: Nobody catches it.
+pistas:
+- es: ¿De qué clase hereda `AgotadoException`?
+  en: Which class does `SoldOutException` inherit from?
+explicacion:
+  es: '`AgotadoException` hereda de `RuntimeException`, así que no es comprobada y no hace falta `throws`.
+    `vender(0)` la lanza, nadie la captura y el programa se detiene.'
+  en: '`SoldOutException` inherits from `RuntimeException`, so it is unchecked and no `throws` is needed.
+    `sell(0)` throws it, nobody catches it and the program stops.'

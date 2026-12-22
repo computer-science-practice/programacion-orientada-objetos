@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-usar-excepciones
+enunciado:
+  es: Un método recibe un parámetro que incumple su precondición. ¿Qué conviene?
+  en: A method receives a parameter that breaks its precondition. What should it do?
+opciones:
+- texto:
+    es: Seguir adelante sin decir nada y esperar lo mejor
+    en: Go on without saying anything and hope for the best
+  porque:
+    es: El objeto quedaría con datos mal.
+    en: The object would be left with bad data.
+- texto:
+    es: Capturarla con un `catch` vacío
+    en: Catch it with an empty `catch`
+  porque:
+    es: Esconde el error.
+    en: It hides the error.
+- texto:
+    es: Lanzar una comprobada propia, que obligue a tratarla
+    en: Throw its own checked one, which must be handled
+  porque:
+    es: Obligaría a capturar un error de programación.
+    en: It would force catching a programming error.
+- texto:
+    es: Lanzar una no comprobada, como `IllegalArgumentException`
+    en: Throw an unchecked one, like `IllegalArgumentException`
+  correcta: true
+  porque:
+    es: Es un error de quien llama.
+    en: It is the caller's error.
+pistas:
+- es: ¿De quién es el error?
+  en: Whose error is it?
+explicacion:
+  es: 'Incumplir una precondición es un error de quien llama: se lanza una no comprobada, como `IllegalArgumentException`,
+    con un mensaje que diga qué ha fallado.'
+  en: 'Breaking a precondition is the caller''s error: throw an unchecked one, like `IllegalArgumentException`,
+    with a message saying what failed.'

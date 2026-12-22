@@ -1,0 +1,53 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- try-catch
+- excepcion-propia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// SaldoInsuficienteException.java\nclass SaldoInsuficienteException extends Exception {\n  \
+      \  public SaldoInsuficienteException(String mensaje) {\n        super(mensaje);\n    }\n}\n\n//\
+      \ Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n      \
+      \  if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n     \
+      \   }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n\n    public void sacar(int cantidad) throws SaldoInsuficienteException {\n        if (cantidad\
+      \ <= 0) {\n            throw new IllegalArgumentException(\"Cantidad no válida\");\n        }\n\
+      \        if (cantidad > saldo) {\n            throw new SaldoInsuficienteException(\"Faltan \" +\
+      \ (cantidad - saldo));\n        }\n        saldo -= cantidad;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Cuenta c = new Cuenta(100);\n\
+      \        int[] cantidades = {30, 0, 80, 50};\n        String r = \"\";\n        for (int x : cantidades)\
+      \ {\n            try {\n                c.sacar(x);\n                r += \"S\";\n            }\
+      \ catch (SaldoInsuficienteException e) {\n                r += \"F\";\n            } catch (IllegalArgumentException\
+      \ e) {\n                r += \"I\";\n            }\n        }\n        System.out.println(r + \"\
+      \ \" + c.getSaldo());\n    }\n}\n"
+    en: "// InsufficientFundsException.java\nclass InsufficientFundsException extends Exception {\n  \
+      \  public InsufficientFundsException(String message) {\n        super(message);\n    }\n}\n\n//\
+      \ Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance) {\n\
+      \        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n\n    public void withdraw(int amount) throws InsufficientFundsException\
+      \ {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"Invalid amount\"\
+      );\n        }\n        if (amount > balance) {\n            throw new InsufficientFundsException(\"\
+      Short by \" + (amount - balance));\n        }\n        balance -= amount;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Account c = new Account(100);\n\
+      \        int[] amounts = {30, 0, 80, 50};\n        String r = \"\";\n        for (int x : amounts)\
+      \ {\n            try {\n                c.withdraw(x);\n                r += \"S\";\n          \
+      \  } catch (InsufficientFundsException e) {\n                r += \"F\";\n            } catch (IllegalArgumentException\
+      \ e) {\n                r += \"I\";\n            }\n        }\n        System.out.println(r + \"\
+      \ \" + c.getBalance());\n    }\n}\n"
+respuestas:
+  es:
+  - SIFS 20
+  en:
+  - SIFS 20
+pistas:
+- es: Lleva la cuenta del saldo tras cada vuelta.
+  en: Keep track of the balance after each round.
+explicacion:
+  es: '30: se saca, quedan 70 (`S`). 0: cantidad no válida (`I`). 80: faltan 10, no se saca (`F`). 50:
+    se saca, quedan 20 (`S`).'
+  en: '30: withdrawn, 70 left (`S`). 0: invalid amount (`I`). 80: short by 10, not withdrawn (`F`). 50:
+    withdrawn, 20 left (`S`).'

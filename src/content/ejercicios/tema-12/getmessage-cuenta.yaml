@@ -1,0 +1,47 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lanzar-excepcion
+- try-catch
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// SaldoInsuficienteException.java\nclass SaldoInsuficienteException extends Exception {\n  \
+      \  public SaldoInsuficienteException(String mensaje) {\n        super(mensaje);\n    }\n}\n\n//\
+      \ Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public Cuenta(int saldo) {\n      \
+      \  if (saldo < 0) {\n            throw new IllegalArgumentException(\"Saldo negativo\");\n     \
+      \   }\n        this.saldo = saldo;\n    }\n\n    public int getSaldo() {\n        return saldo;\n\
+      \    }\n\n    public void sacar(int cantidad) throws SaldoInsuficienteException {\n        if (cantidad\
+      \ <= 0) {\n            throw new IllegalArgumentException(\"Cantidad no válida\");\n        }\n\
+      \        if (cantidad > saldo) {\n            throw new SaldoInsuficienteException(\"Faltan \" +\
+      \ (cantidad - saldo));\n        }\n        saldo -= cantidad;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        try {\n            Cuenta\
+      \ c = new Cuenta(-5);\n            System.out.println(c.getSaldo());\n        } catch (IllegalArgumentException\
+      \ e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+    en: "// InsufficientFundsException.java\nclass InsufficientFundsException extends Exception {\n  \
+      \  public InsufficientFundsException(String message) {\n        super(message);\n    }\n}\n\n//\
+      \ Account.java\nclass Account {\n    private int balance;\n\n    public Account(int balance) {\n\
+      \        if (balance < 0) {\n            throw new IllegalArgumentException(\"Negative balance\"\
+      );\n        }\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n       \
+      \ return balance;\n    }\n\n    public void withdraw(int amount) throws InsufficientFundsException\
+      \ {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"Invalid amount\"\
+      );\n        }\n        if (amount > balance) {\n            throw new InsufficientFundsException(\"\
+      Short by \" + (amount - balance));\n        }\n        balance -= amount;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        try {\n            Account\
+      \ c = new Account(-5);\n            System.out.println(c.getBalance());\n        } catch (IllegalArgumentException\
+      \ e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n"
+respuestas:
+  es:
+  - Saldo negativo
+  en:
+  - Negative balance
+pistas:
+- es: El constructor comprueba el saldo.
+  en: The constructor checks the balance.
+explicacion:
+  es: El constructor lanza una `IllegalArgumentException` con el mensaje `Saldo negativo`, el `catch`
+    la captura y `getMessage()` da ese mensaje.
+  en: The constructor throws an `IllegalArgumentException` with the message `Negative balance`, the `catch`
+    catches it and `getMessage()` gives that message.

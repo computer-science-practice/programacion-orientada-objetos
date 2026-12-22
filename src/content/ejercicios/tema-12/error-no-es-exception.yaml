@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion
+- try-catch
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    static int contar(int n) {\n        return contar(n + 1);\n   \
+      \ }\n\n    public static void main(String[] args) {\n        try {\n            System.out.println(contar(0));\n\
+      \        } catch (Exception e) {\n            System.out.println(\"Capturada\");\n        }\n  \
+      \  }\n}\n"
+    en: "public class Main {\n    static int count(int n) {\n        return count(n + 1);\n    }\n\n \
+      \   public static void main(String[] args) {\n        try {\n            System.out.println(count(0));\n\
+      \        } catch (Exception e) {\n            System.out.println(\"Caught\");\n        }\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: Escribe `Capturada`
+    en: Prints `Caught`
+  porque:
+    es: '`catch (Exception e)` no captura los `Error`.'
+    en: '`catch (Exception e)` does not catch `Error`s.'
+- texto:
+    es: Se detiene con `ArrayIndexOutOfBoundsException`
+    en: It stops with `ArrayIndexOutOfBoundsException`
+  porque:
+    es: No hay ningún vector.
+    en: There is no array.
+- texto:
+    es: Se detiene con `StackOverflowError`
+    en: It stops with `StackOverflowError`
+  correcta: true
+  porque:
+    es: No es una `Exception`.
+    en: It is not an `Exception`.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Se puede capturar `Exception`.
+    en: '`Exception` can be caught.'
+pistas:
+- es: '`Error` y `Exception` son dos ramas distintas de `Throwable`.'
+  en: '`Error` and `Exception` are two different branches of `Throwable`.'
+explicacion:
+  es: La recursión sin fin lanza un `StackOverflowError`. `Error` y `Exception` son ramas distintas de
+    `Throwable`, así que `catch (Exception e)` no lo captura y el programa se detiene.
+  en: The endless recursion throws a `StackOverflowError`. `Error` and `Exception` are different branches
+    of `Throwable`, so `catch (Exception e)` does not catch it and the program stops.

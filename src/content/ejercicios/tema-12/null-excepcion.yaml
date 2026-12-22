@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = null;\n\
+      \        System.out.println(s.length());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = null;\n\
+      \        System.out.println(s.length());\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con `IllegalArgumentException`
+    en: It stops with `IllegalArgumentException`
+  porque:
+    es: No hay ningún parámetro mal.
+    en: No parameter is wrong.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador deja enviar mensajes a una variable `String`.
+    en: The compiler allows sending messages to a `String` variable.
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  correcta: true
+  porque:
+    es: Envía un mensaje a `null`.
+    en: It sends a message to `null`.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: '`null` no es un texto vacío.'
+    en: '`null` is not an empty text.'
+pistas:
+- es: ¿A qué objeto se envía `length()`?
+  en: Which object is `length()` sent to?
+explicacion:
+  es: '`s` no apunta a ningún objeto, y enviar un mensaje a `null` lanza una `NullPointerException`.'
+  en: '`s` points to no object, and sending a message to `null` throws a `NullPointerException`.'

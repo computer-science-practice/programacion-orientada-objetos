@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- finally
+- try-catch
+- propagacion-de-excepciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static String r = \"\";\n\n    static void leer(String t) {\n \
+      \       try {\n            r += \"t \";\n            Integer.parseInt(t);\n        } catch (NullPointerException\
+      \ e) {\n            r += \"n \";\n        } finally {\n            r += \"f \";\n        }\n   \
+      \     r += \"d \";\n    }\n\n    public static void main(String[] args) {\n        try {\n     \
+      \       leer(\"x\");\n        } catch (NumberFormatException e) {\n            r += \"m\";\n   \
+      \     }\n        System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    static String r = \"\";\n\n    static void read(String t) {\n      \
+      \  try {\n            r += \"t \";\n            Integer.parseInt(t);\n        } catch (NullPointerException\
+      \ e) {\n            r += \"n \";\n        } finally {\n            r += \"f \";\n        }\n   \
+      \     r += \"d \";\n    }\n\n    public static void main(String[] args) {\n        try {\n     \
+      \       read(\"x\");\n        } catch (NumberFormatException e) {\n            r += \"m\";\n   \
+      \     }\n        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - t f m
+  en:
+  - t f m
+pistas:
+- es: El `catch` de `leer` no encaja. ¿Se ejecuta lo que hay tras el `finally`?
+  en: '`read`''s `catch` does not fit. Does what comes after the `finally` run?'
+explicacion:
+  es: '`parseInt` lanza una `NumberFormatException`, que el `catch` de `leer` no captura. Se ejecuta el
+    `finally` (`f`) y la excepción sigue subiendo, así que `d` no se añade. La captura `main` (`m`).'
+  en: '`parseInt` throws a `NumberFormatException`, which `read`''s `catch` does not catch. The `finally`
+    runs (`f`) and the exception keeps going up, so `d` is not added. `main` catches it (`m`).'

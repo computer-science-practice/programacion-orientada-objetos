@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion-comprobada
+enunciado:
+  es: ¿Qué excepciones son no comprobadas?
+  en: Which exceptions are unchecked?
+opciones:
+- texto:
+    es: Las que escribe el programador
+    en: The ones the programmer writes
+  porque:
+    es: Las propias pueden ser de los dos tipos.
+    en: Your own can be of either kind.
+- texto:
+    es: '`RuntimeException` y sus subclases'
+    en: '`RuntimeException` and its subclasses'
+  correcta: true
+  porque:
+    es: El compilador no exige nada con ellas.
+    en: The compiler demands nothing with them.
+- texto:
+    es: Las que nadie captura
+    en: The ones nobody catches
+  porque:
+    es: Depende de la clase, no de si se capturan.
+    en: It depends on the class, not on whether they are caught.
+- texto:
+    es: Todas las subclases de `Exception`
+    en: All subclasses of `Exception`
+  porque:
+    es: '`IOException` es de `Exception` y es comprobada.'
+    en: '`IOException` is an `Exception` and is checked.'
+pistas:
+- es: '`NullPointerException` y `NumberFormatException` lo son.'
+  en: '`NullPointerException` and `NumberFormatException` are.'
+explicacion:
+  es: 'Las no comprobadas son `RuntimeException` y sus subclases: suelen ser errores de programación y
+    el compilador no exige capturarlas ni declararlas. El resto de `Exception` son comprobadas.'
+  en: 'Unchecked ones are `RuntimeException` and its subclasses: they are usually programming errors and
+    the compiler does not demand catching or declaring them. The rest of `Exception` are checked.'
