@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programa-en-java
+enunciado:
+  es: ¿Dónde empieza a ejecutarse un programa en Java?
+  en: Where does a Java program start running?
+opciones:
+- texto:
+    es: En la primera línea del archivo
+    en: On the first line of the file
+  porque:
+    es: La primera línea suele ser la declaración de la clase.
+    en: The first line is usually the class declaration.
+- texto:
+    es: En un método llamado `inicio`
+    en: In a method called `inicio`
+  porque:
+    es: 'El nombre está fijado: `main`.'
+    en: 'The name is fixed: `main`.'
+- texto:
+    es: En el método `public static void main(String[] args)`
+    en: In the method `public static void main(String[] args)`
+  correcta: true
+  porque:
+    es: Es el punto de entrada.
+    en: It is the entry point.
+- texto:
+    es: En el primer método que aparece en la clase
+    en: In the first method that appears in the class
+  porque:
+    es: El orden de los métodos no importa.
+    en: The order of the methods does not matter.
+pistas:
+- es: Es lo mismo que en C, con más palabras delante.
+  en: It is the same as in C, with more words in front.
+explicacion:
+  es: Como en C, el programa empieza en `main`. En Java va dentro de una clase y se escribe `public static
+    void main(String[] args)`; por ahora es una fórmula fija.
+  en: As in C, the program starts in `main`. In Java it goes inside a class and is written `public static
+    void main(String[] args)`; for now it is a fixed formula.

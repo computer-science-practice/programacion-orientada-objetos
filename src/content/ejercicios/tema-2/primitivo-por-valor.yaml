@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- metodo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static void sumarUno(int x) {\n        x = x + 1;\n    }\n\n  \
+      \  public static void main(String[] args) {\n        int n = 5;\n        sumarUno(n);\n        System.out.println(n);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    static void addOne(int x) {\n        x = x + 1;\n    }\n\n    public\
+      \ static void main(String[] args) {\n        int n = 5;\n        addOne(n);\n        System.out.println(n);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: '¿Qué recibe el método: la variable `n` o su valor?'
+  en: 'What does the method receive: the variable `n` or its value?'
+explicacion:
+  es: 'Los parámetros primitivos se pasan por valor: `x` es una copia de `n`. Cambiar `x` no cambia `n`,
+    que sigue valiendo 5.'
+  en: 'Primitive parameters are passed by value: `x` is a copy of `n`. Changing `x` does not change `n`,
+    which is still 5.'

@@ -13,3 +13,4 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 ## Objetos y clases
 
 1. [Por qué objetos](tema-1/) · [examen](tema-1/examen/)
+2. [De C a Java](tema-2/) · [examen](tema-2/examen/)

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- string
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      casa\";\n        System.out.println(s.charAt(4));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"home\"\
+      ;\n        System.out.println(s.charAt(4));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe la última letra
+    en: Prints the last letter
+  porque:
+    es: La última letra está en la posición 3.
+    en: The last letter is at position 3.
+- texto:
+    es: No compila, por salirse del texto
+    en: It does not compile, as it goes past the text
+  porque:
+    es: El compilador no comprueba las posiciones.
+    en: The compiler does not check positions.
+- texto:
+    es: Escribe un espacio en blanco
+    en: Prints a blank space
+  porque:
+    es: No hay nada después del último carácter.
+    en: There is nothing after the last character.
+- texto:
+    es: 'Se detiene con un error: la última es la 3'
+    en: 'It stops with an error: the last one is 3'
+  correcta: true
+  porque:
+    es: Un texto de 4 caracteres va de la posición 0 a la 3.
+    en: A 4-character text goes from position 0 to 3.
+pistas:
+- es: ¿Cuántos caracteres tiene, y desde qué posición se cuentan?
+  en: How many characters does it have, and from which position are they counted?
+explicacion:
+  es: '`"casa"` tiene 4 caracteres, en las posiciones 0 a 3. `charAt(4)` se sale del texto y detiene el
+    programa con un error.'
+  en: '`"home"` has 4 characters, at positions 0 to 3. `charAt(4)` goes past the end of the text and stops
+    the program with an error.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- maquina-virtual-de-java
+enunciado:
+  es: ¿Qué hace `javac Hola.java`?
+  en: What does `javac Hola.java` do?
+opciones:
+- texto:
+    es: Ejecuta el programa sin generar nada
+    en: It runs the program without generating anything
+  porque:
+    es: Eso lo hace `java`, con el bytecode ya compilado.
+    en: That is done by `java`, with the bytecode already compiled.
+- texto:
+    es: Lo convierte en un programa de C equivalente
+    en: It turns it into an equivalent C program
+  porque:
+    es: Java no pasa por C.
+    en: Java does not go through C.
+- texto:
+    es: Lo traduce a código máquina del procesador
+    en: It translates it into the processor's machine code
+  porque:
+    es: Lo traduce a bytecode, que no depende del procesador.
+    en: It translates it into bytecode, which does not depend on the processor.
+- texto:
+    es: Lo compila a bytecode, en `Hola.class`
+    en: It compiles it to bytecode, in `Hola.class`
+  correcta: true
+  porque:
+    es: Es el compilador de Java.
+    en: It is the Java compiler.
+pistas:
+- es: 'Hay dos órdenes: una compila y otra ejecuta.'
+  en: 'There are two commands: one compiles and the other runs.'
+explicacion:
+  es: '`javac` compila el código fuente a bytecode (`.class`). Después, `java` pone en marcha la máquina
+    virtual, que ejecuta ese bytecode en cualquier sistema.'
+  en: '`javac` compiles the source code to bytecode (`.class`). Then `java` starts the virtual machine,
+    which runs that bytecode on any system.'

@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- vector-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        double[] temperaturas\
+      \ = {28.5, 31.0, 26.0};\n        System.out.println(temperaturas.length);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        double[] temperatures\
+      \ = {28.5, 31.0, 26.0};\n        System.out.println(temperatures.length);\n    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Un vector sabe cuántos elementos tiene.
+  en: An array knows how many elements it has.
+explicacion:
+  es: '`v.length` (sin paréntesis) es el tamaño del vector: aquí, 3 elementos.'
+  en: '`v.length` (without brackets) is the size of the array: here, 3 elements.'

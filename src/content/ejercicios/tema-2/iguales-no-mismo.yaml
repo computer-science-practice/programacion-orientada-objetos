@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- alias
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] a = {1,\
+      \ 2};\n        int[] b = {1, 2};\n        System.out.println(a == b);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n\
+      \        int[] b = {1, 2};\n        System.out.println(a == b);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: En Java, una comparación da un `boolean`.
+    en: In Java, a comparison gives a `boolean`.
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: Son dos vectores distintos, aunque tengan los mismos valores.
+    en: They are two different arrays, even though they have the same values.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Comparar dos referencias con `==` es correcto.
+    en: Comparing two references with `==` is valid.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: '`==` no compara los valores, sino si es el mismo vector.'
+    en: '`==` does not compare the values, but whether it is the same array.'
+pistas:
+- es: ¿Qué compara `==` con dos referencias?
+  en: What does `==` compare with two references?
+explicacion:
+  es: Con referencias, `==` dice si apuntan al mismo objeto. `a` y `b` apuntan a dos vectores distintos
+    que tienen los mismos valores, así que da `false`.
+  en: With references, `==` says whether they point to the same object. `a` and `b` point to two different
+    arrays that have the same values, so it gives `false`.

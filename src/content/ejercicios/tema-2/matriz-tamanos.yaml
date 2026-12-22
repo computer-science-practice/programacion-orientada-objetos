@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- vector-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[][] m = new\
+      \ int[3][4];\n        System.out.println(m.length + \" \" + m[0].length);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[][] m = new int[3][4];\n\
+      \        System.out.println(m.length + \" \" + m[0].length);\n    }\n}\n"
+respuestas:
+  es:
+  - 3 4
+  en:
+  - 3 4
+pistas:
+- es: Una matriz es un vector de filas.
+  en: A matrix is an array of rows.
+explicacion:
+  es: '`m.length` es el número de filas (3) y `m[0].length`, el número de columnas de la primera fila
+    (4).'
+  en: '`m.length` is the number of rows (3) and `m[0].length`, the number of columns in the first row
+    (4).'

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        double d = (int)\
+      \ 7.9 / 2;\n        System.out.println(d);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        double d = (int) 7.9\
+      \ / 2;\n        System.out.println(d);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `3.95`
+    en: Prints `3.95`
+  porque:
+    es: El `(int)` se aplica antes de dividir.
+    en: The `(int)` is applied before dividing.
+- texto:
+    es: Escribe `3.0`
+    en: Prints `3.0`
+  correcta: true
+  porque:
+    es: '`(int) 7.9` es 7; `7 / 2` es 3; guardado como `double`, `3.0`.'
+    en: '`(int) 7.9` is 7; `7 / 2` is 3; stored as a `double`, `3.0`.'
+- texto:
+    es: Escribe `4.0`
+    en: Prints `4.0`
+  porque:
+    es: Ni la conversión ni la división redondean.
+    en: Neither the conversion nor the division rounds.
+- texto:
+    es: Escribe `3.5`
+    en: Prints `3.5`
+  porque:
+    es: Después de la conversión, la división es entre dos `int`.
+    en: After the conversion, the division is between two `int` values.
+pistas:
+- es: '`(int)` afecta solo a lo que tiene justo a su derecha.'
+  en: '`(int)` only affects what is right after it.'
+explicacion:
+  es: 'La conversión va antes que la división: `(int) 7.9` da 7. Luego `7 / 2` es una división entera,
+    3, que se guarda como `double`: `3.0`.'
+  en: 'The conversion goes before the division: `(int) 7.9` gives 7. Then `7 / 2` is an integer division,
+    3, which is stored as a `double`: `3.0`.'

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-primitivo
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int n = 3;\n\
+      \        if (n) {\n            System.out.println(\"hay\");\n        } else {\n            System.out.println(\"\
+      nada\");\n        }\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int n = 3;\n     \
+      \   if (n) {\n            System.out.println(\"some\");\n        } else {\n            System.out.println(\"\
+      none\");\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  correcta: true
+  porque:
+    es: La condición de un `if` tiene que ser `boolean`.
+    en: The condition of an `if` has to be a `boolean`.
+- texto:
+    es: Se detiene con un error al ejecutarse
+    en: It stops with an error when it runs
+  porque:
+    es: El problema se detecta al compilar.
+    en: The problem is found when compiling.
+- texto:
+    es: Escribe `nada`
+    en: Prints `none`
+  porque:
+    es: Un `int` no se toma como falso en Java.
+    en: An `int` is not taken as false in Java.
+- texto:
+    es: Escribe `hay`
+    en: Prints `some`
+  porque:
+    es: Así funcionaría en C, donde un número distinto de 0 es verdadero.
+    en: That is how it would work in C, where a non-zero number is true.
+pistas:
+- es: En Java hay un tipo propio para las condiciones.
+  en: In Java there is a type of its own for conditions.
+explicacion:
+  es: 'En Java las condiciones son `boolean`, y un `int` no se convierte en `boolean`. Hay que escribir
+    la comparación: `if (n != 0)`.'
+  en: 'In Java conditions are `boolean`, and an `int` is not converted to `boolean`. You have to write
+    the comparison: `if (n != 0)`.'

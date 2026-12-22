@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- maquina-virtual-de-java
+enunciado:
+  es: Compilas `Agenda.java` en un Mac y le pasas a un compañero el archivo `Agenda.class`. Tiene Windows
+    y Java instalado. ¿Qué pasa?
+  en: You compile `Agenda.java` on a Mac and give a classmate the file `Agenda.class`. They have Windows
+    and Java installed. What happens?
+opciones:
+- texto:
+    es: Tiene que abrirlo con un editor y copiar el código
+    en: They have to open it in an editor and copy the code
+  porque:
+    es: El `.class` es bytecode, no código fuente.
+    en: The `.class` is bytecode, not source code.
+- texto:
+    es: Lo ejecuta con `java Agenda` sin compilar nada
+    en: They run it with `java Agenda` without compiling anything
+  correcta: true
+  porque:
+    es: La máquina virtual de Windows entiende el mismo bytecode.
+    en: The Windows virtual machine understands the same bytecode.
+- texto:
+    es: Tiene que compilarlo otra vez con `javac` en Windows
+    en: They have to compile it again with `javac` on Windows
+  porque:
+    es: 'No hace falta: el bytecode no depende del sistema.'
+    en: 'That is not needed: bytecode does not depend on the system.'
+- texto:
+    es: 'No puede ejecutarlo: un `.class` solo vale en el sistema donde se compiló'
+    en: 'They cannot run it: a `.class` only works on the system where it was compiled'
+  porque:
+    es: Eso pasa con el código máquina de C, no con el bytecode.
+    en: That happens with C machine code, not with bytecode.
+pistas:
+- es: ¿Quién ejecuta el bytecode?
+  en: Who runs the bytecode?
+explicacion:
+  es: '`javac` produce bytecode, que no es código de un procesador concreto. Cada sistema tiene su máquina
+    virtual de Java, que ejecuta ese mismo bytecode.'
+  en: '`javac` produces bytecode, which is not code for a particular processor. Each system has its own
+    Java virtual machine, which runs that same bytecode.'

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo
+- programa-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(triple(2));\n\
+      \    }\n\n    static int triple(int x) {\n        return 3 * x;\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(triple(2));\n\
+      \    }\n\n    static int triple(int x) {\n        return 3 * x;\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `6`
+    en: Prints `6`
+  correcta: true
+  porque:
+    es: En Java no importa el orden de los métodos dentro de la clase.
+    en: In Java the order of methods within the class does not matter.
+- texto:
+    es: No compila, porque falta un prototipo de `triple`
+    en: It does not compile, because a prototype of `triple` is missing
+  porque:
+    es: Los prototipos no existen en Java.
+    en: Prototypes do not exist in Java.
+- texto:
+    es: No compila, porque `triple` se usa antes de declararla
+    en: It does not compile, because `triple` is used before it is declared
+  porque:
+    es: En Java no hacen falta prototipos.
+    en: In Java prototypes are not needed.
+- texto:
+    es: Escribe `2`
+    en: Prints `2`
+  porque:
+    es: Escribe lo que devuelve `triple(2)`.
+    en: It prints what `triple(2)` returns.
+pistas:
+- es: ¿Hacen falta prototipos en Java?
+  en: Are prototypes needed in Java?
+explicacion:
+  es: 'En Java los métodos van dentro de la clase y se pueden usar en cualquier orden: el compilador lee
+    la clase entera. No hay prototipos.'
+  en: 'In Java methods go inside the class and can be used in any order: the compiler reads the whole
+    class. There are no prototypes.'

@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- string
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      Java\";\n        System.out.println(s.length());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"Java\"\
+      ;\n        System.out.println(s.length());\n    }\n}\n"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: '`length()` cuenta los caracteres.'
+  en: '`length()` counts the characters.'
+explicacion:
+  es: '`length()` devuelve cuántos caracteres tiene el texto: `"Java"` tiene 4.'
+  en: '`length()` returns how many characters the text has: `"Java"` has 4.'

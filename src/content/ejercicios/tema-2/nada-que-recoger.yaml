@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recolector-de-basura
+- alias
+enunciado:
+  es: Después de estas líneas, ¿cuántos de los vectores creados puede liberar el recolector de basura?
+  en: After these lines, how many of the arrays created can the garbage collector free?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] a = new\
+      \ int[5];\n        int[] b = new int[5];\n        int[] c = a;\n        a = b;\n        b = null;\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] a = new int[5];\n\
+      \        int[] b = new int[5];\n        int[] c = a;\n        a = b;\n        b = null;\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: 'Ninguno: los dos siguen teniendo alguna referencia'
+    en: 'None: both still have some reference'
+  correcta: true
+  porque:
+    es: '`c` apunta al primero y `a`, al segundo.'
+    en: '`c` points to the first and `a`, to the second.'
+- texto:
+    es: Uno, el primero, porque `a` ya no apunta a él
+    en: One, the first, because `a` no longer points to it
+  porque:
+    es: '`c` sigue apuntando al primero.'
+    en: '`c` still points to the first.'
+- texto:
+    es: Los dos, porque se han cambiado todas las variables
+    en: Both, because all the variables have changed
+  porque:
+    es: Basta una referencia para que no se libere.
+    en: A single reference is enough for it not to be freed.
+- texto:
+    es: Uno, el segundo, porque `b` vale `null`
+    en: One, the second, because `b` is `null`
+  porque:
+    es: '`a` apunta ahora al segundo.'
+    en: '`a` now points to the second.'
+pistas:
+- es: 'Sigue las flechas: ¿quién apunta a cada vector al final?'
+  en: 'Follow the arrows: who points to each array at the end?'
+explicacion:
+  es: Al final, `c` apunta al primer vector y `a` al segundo; `b` es `null`. Como los dos vectores tienen
+    alguna referencia, el recolector no puede liberar ninguno.
+  en: At the end, `c` points to the first array and `a` to the second; `b` is `null`. Since both arrays
+    have some reference, the collector cannot free either.

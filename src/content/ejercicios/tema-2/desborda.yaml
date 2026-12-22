@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-primitivo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int grande =\
+      \ 2147483647;\n        grande = grande + 1;\n        System.out.println(grande);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int big = 2147483647;\n\
+      \        big = big + 1;\n        System.out.println(big);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `-2147483648`
+    en: Prints `-2147483648`
+  correcta: true
+  porque:
+    es: Se pasa del máximo de un `int` y da la vuelta.
+    en: It goes past an `int`'s maximum and wraps round.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Sumar 1 a un `int` siempre compila.
+    en: Adding 1 to an `int` always compiles.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Java no avisa al desbordar un `int`.
+    en: Java gives no warning when an `int` overflows.
+- texto:
+    es: Escribe `2147483648`
+    en: Prints `2147483648`
+  porque:
+    es: Ese número no cabe en un `int`.
+    en: That number does not fit in an `int`.
+pistas:
+- es: Un `int` tiene un tamaño fijo de 32 bits.
+  en: An `int` has a fixed size of 32 bits.
+explicacion:
+  es: Los tipos primitivos tienen un tamaño fijo. 2147483647 es el mayor `int`; al sumarle 1 se desborda
+    y pasa al menor, -2147483648, sin ningún aviso. Para números más grandes está `long`.
+  en: Primitive types have a fixed size. 2147483647 is the largest `int`; adding 1 overflows it to the
+    smallest, -2147483648, without any warning. For larger numbers there is `long`.

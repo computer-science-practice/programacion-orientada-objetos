@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- sobrecarga
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    static int mitad(int x) {\n        return x / 2;\n    }\n\n   \
+      \ static double mitad(int x) {\n        return x / 2.0;\n    }\n\n    public static void main(String[]\
+      \ args) {\n        System.out.println(mitad(5));\n    }\n}\n"
+    en: "public class Main {\n    static int half(int x) {\n        return x / 2;\n    }\n\n    static\
+      \ double half(int x) {\n        return x / 2.0;\n    }\n\n    public static void main(String[] args)\
+      \ {\n        System.out.println(half(5));\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `static int mitad(int x) {`
+    en: The line `static int half(int x) {`
+  porque:
+    es: El primero es correcto; el problema llega con el segundo.
+    en: The first one is valid; the problem comes with the second.
+- texto:
+    es: La línea `return x / 2.0;`
+    en: The line `return x / 2.0;`
+  porque:
+    es: Devolver un `double` en un método `double` es correcto.
+    en: Returning a `double` in a `double` method is valid.
+- texto:
+    es: La línea `System.out.println(mitad(5));`
+    en: The line `System.out.println(half(5));`
+  porque:
+    es: El error está en la declaración repetida.
+    en: The error is in the repeated declaration.
+- texto:
+    es: La línea `static double mitad(int x) {`
+    en: The line `static double half(int x) {`
+  correcta: true
+  porque:
+    es: Ya hay un método `mitad` con un `int` de parámetro.
+    en: There is already a method `half` with an `int` parameter.
+pistas:
+- es: ¿En qué se distinguen los dos métodos?
+  en: How do the two methods differ?
+explicacion:
+  es: 'Dos métodos con el mismo nombre tienen que tener parámetros distintos. Estos solo cambian el tipo
+    que devuelven, y eso no basta: en `mitad(5)`, Java no sabría cuál elegir.'
+  en: 'Two methods with the same name must have different parameters. These only differ in the type they
+    return, and that is not enough: in `half(5)`, Java would not know which one to choose.'

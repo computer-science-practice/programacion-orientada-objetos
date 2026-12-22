@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- string
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      x\" + 2 * 3 + 1 + 1);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      x\" + 2 * 3 + 1 + 1);\n    }\n}\n"
+respuestas:
+  es:
+  - x611
+  en:
+  - x611
+pistas:
+- es: La multiplicación va antes que el `+`; después, de izquierda a derecha.
+  en: Multiplication goes before `+`; after that, from left to right.
+explicacion:
+  es: 'Primero `2 * 3` = 6. Después, de izquierda a derecha: `"x" + 6` da `"x6"`, `+ 1` da `"x61"` y `+
+    1` da `"x611"`. Una vez que hay un texto, cada `+` concatena.'
+  en: 'First `2 * 3` = 6. Then, from left to right: `"x" + 6` gives `"x6"`, `+ 1` gives `"x61"` and `+
+    1` gives `"x611"`. Once there is a text, each `+` concatenates.'

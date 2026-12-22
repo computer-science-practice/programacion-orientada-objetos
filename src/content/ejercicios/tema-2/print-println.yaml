@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programa-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.print(\"\
+      a\");\n        System.out.println(\"b\");\n        System.out.print(\"c\");\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.print(\"\
+      a\");\n        System.out.println(\"b\");\n        System.out.print(\"c\");\n    }\n}\n"
+opciones:
+- texto:
+    es: '`ab` en una línea y `c` en la siguiente'
+    en: '`ab` on one line and `c` on the next'
+  correcta: true
+  porque:
+    es: '`print` no salta de línea; `println`, sí, al final.'
+    en: '`print` does not move to a new line; `println` does, at the end.'
+- texto:
+    es: '`abc` en una sola línea'
+    en: '`abc` on a single line'
+  porque:
+    es: El `println` salta de línea después de la `b`.
+    en: The `println` moves to a new line after the `b`.
+- texto:
+    es: '`a` en una línea y `bc` en la siguiente'
+    en: '`a` on one line and `bc` on the next'
+  porque:
+    es: El salto va después de lo que escribe `println`, no antes.
+    en: The line break comes after what `println` writes, not before.
+- texto:
+    es: '`a`, `b` y `c`, cada una en su línea'
+    en: '`a`, `b` and `c`, each on its own line'
+  porque:
+    es: Solo `println` salta de línea.
+    en: Only `println` moves to a new line.
+pistas:
+- es: ¿Cuál de los dos añade el salto de línea, y dónde?
+  en: Which of the two adds the line break, and where?
+explicacion:
+  es: '`System.out.print` escribe sin saltar de línea; `System.out.println` escribe y después salta. Así
+    queda `ab`, un salto y `c`.'
+  en: '`System.out.print` writes without a line break; `System.out.println` writes and then breaks the
+    line. So you get `ab`, a line break and `c`.'

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- alias
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] a = {1,\
+      \ 2, 3};\n        int[] b = a;\n        b[0] = 9;\n        System.out.println(a[0]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3};\n\
+      \        int[] b = a;\n        b[0] = 9;\n        System.out.println(a[0]);\n    }\n}\n"
+respuestas:
+  es:
+  - '9'
+  en:
+  - '9'
+pistas:
+- es: ¿Cuántos vectores hay en memoria?
+  en: How many arrays are there in memory?
+explicacion:
+  es: '`b = a` copia la referencia, no el vector: `a` y `b` son dos nombres del mismo vector. Al cambiar
+    `b[0]`, también cambia `a[0]`.'
+  en: '`b = a` copies the reference, not the array: `a` and `b` are two names for the same array. Changing
+    `b[0]` also changes `a[0]`.'

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int n = 2.5;\n\
+      \        System.out.println(n);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int n = 2.5;\n   \
+      \     System.out.println(n);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `2.5`
+    en: Prints `2.5`
+  porque:
+    es: Un `int` no puede guardar decimales.
+    en: An `int` cannot store decimals.
+- texto:
+    es: Escribe `2`
+    en: Prints `2`
+  porque:
+    es: Haría falta escribir `(int) 2.5`.
+    en: You would need to write `(int) 2.5`.
+- texto:
+    es: Escribe `3`
+    en: Prints `3`
+  porque:
+    es: Ni siquiera con conversión se redondea.
+    en: Not even with a conversion is it rounded.
+- texto:
+    es: No compila
+    en: It does not compile
+  correcta: true
+  porque:
+    es: Un `double` no se guarda en un `int` sin una conversión explícita.
+    en: A `double` is not stored in an `int` without an explicit conversion.
+pistas:
+- es: ¿Se pierde algo al pasar de `double` a `int`?
+  en: Is anything lost when going from `double` to `int`?
+explicacion:
+  es: Java solo convierte automáticamente hacia un tipo más amplio (de `int` a `double`). Al revés se
+    perdería información, así que hay que pedirlo con `(int)`; si no, no compila.
+  en: Java only converts automatically to a wider type (from `int` to `double`). The other way round information
+    would be lost, so you have to ask for it with `(int)`; otherwise it does not compile.

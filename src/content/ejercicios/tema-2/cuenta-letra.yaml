@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- string
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String palabra\
+      \ = \"banana\";\n        int veces = 0;\n        for (int i = 0; i < palabra.length(); i++) {\n\
+      \            if (palabra.charAt(i) == 'a') {\n                veces++;\n            }\n        }\n\
+      \        System.out.println(veces);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String word = \"banana\"\
+      ;\n        int times = 0;\n        for (int i = 0; i < word.length(); i++) {\n            if (word.charAt(i)\
+      \ == 'a') {\n                times++;\n            }\n        }\n        System.out.println(times);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: El bucle mira cada carácter, desde la posición 0.
+  en: The loop looks at each character, from position 0.
+explicacion:
+  es: 'El bucle recorre las 6 posiciones de `"banana"` y cuenta las que tienen una `a`: hay 3.'
+  en: 'The loop goes through the 6 positions of `"banana"` and counts those that have an `a`: there are
+    3.'

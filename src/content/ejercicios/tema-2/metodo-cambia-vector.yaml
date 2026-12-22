@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- metodo
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static void doblar(int[] v) {\n        for (int i = 0; i < v.length;\
+      \ i++) {\n            v[i] = v[i] * 2;\n        }\n    }\n\n    public static void main(String[]\
+      \ args) {\n        int[] numeros = {1, 2, 3};\n        doblar(numeros);\n        System.out.println(numeros[2]);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    static void doubleAll(int[] v) {\n        for (int i = 0; i < v.length;\
+      \ i++) {\n            v[i] = v[i] * 2;\n        }\n    }\n\n    public static void main(String[]\
+      \ args) {\n        int[] numbers = {1, 2, 3};\n        doubleAll(numbers);\n        System.out.println(numbers[2]);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: '¿Qué recibe el método: una copia del vector o una referencia?'
+  en: 'What does the method receive: a copy of the array or a reference?'
+explicacion:
+  es: 'El método recibe una copia de la referencia, que apunta al mismo vector. Al cambiar sus elementos,
+    el cambio se ve desde `main`: `numeros[2]` pasa de 3 a 6.'
+  en: 'The method receives a copy of the reference, which points to the same array. When it changes its
+    elements, the change is visible from `main`: `numbers[2]` goes from 3 to 6.'

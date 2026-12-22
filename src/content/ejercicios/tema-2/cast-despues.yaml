@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int n = (int)\
+      \ (7.9 / 2);\n        System.out.println(n);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int n = (int) (7.9\
+      \ / 2);\n        System.out.println(n);\n    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Ahora el paréntesis hace que se divida antes de convertir.
+  en: Now the brackets make it divide before converting.
+explicacion:
+  es: 'Primero `7.9 / 2` con decimales: 3.95. Después `(int)` quita la parte decimal sin redondear: 3.'
+  en: 'First `7.9 / 2` with decimals: 3.95. Then `(int)` drops the decimal part without rounding: 3.'

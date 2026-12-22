@@ -13,3 +13,4 @@ fails. Every program has been compiled and run with Java 21.
 ## Objects and classes
 
 1. [Why objects](tema-1/) · [exam](tema-1/examen/)
+2. [From C to Java](tema-2/) · [exam](tema-2/examen/)

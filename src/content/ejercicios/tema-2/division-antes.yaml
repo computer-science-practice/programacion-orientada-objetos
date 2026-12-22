@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int n = 7;\n\
+      \        double d = n / 2;\n        System.out.println(d);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int n = 7;\n     \
+      \   double d = n / 2;\n        System.out.println(d);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `3.5`
+    en: Prints `3.5`
+  porque:
+    es: La división se hace antes de guardar, y es entera.
+    en: The division is done before storing, and it is integer division.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Guardar un `int` en un `double` es una conversión automática.
+    en: Storing an `int` in a `double` is an automatic conversion.
+- texto:
+    es: Escribe `3`
+    en: Prints `3`
+  porque:
+    es: Un `double` se escribe con su parte decimal.
+    en: A `double` is printed with its decimal part.
+- texto:
+    es: Escribe `3.0`
+    en: Prints `3.0`
+  correcta: true
+  porque:
+    es: La división de dos `int` da 3, que luego se guarda como `double`.
+    en: Dividing two `int` values gives 3, which is then stored as a `double`.
+pistas:
+- es: ¿Qué se calcula primero, la división o la conversión a `double`?
+  en: What is calculated first, the division or the conversion to `double`?
+explicacion:
+  es: Primero se hace `n / 2` con dos enteros, que da `3`. Después ese `3` se convierte solo a `double`,
+    que se escribe `3.0`.
+  en: First `n / 2` is done with two integers, giving `3`. Then that `3` is converted automatically to
+    `double`, which is printed `3.0`.

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        double d = 7\
+      \ / 2.0;\n        System.out.println(d);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        double d = 7 / 2.0;\n\
+      \        System.out.println(d);\n    }\n}\n"
+respuestas:
+  es:
+  - '3.5'
+  en:
+  - '3.5'
+pistas:
+- es: Uno de los dos números ya es `double`.
+  en: One of the two numbers is already a `double`.
+explicacion:
+  es: 'Como `2.0` es `double`, el `7` se convierte a `double` antes de dividir y la división no es entera:
+    `3.5`.'
+  en: 'Since `2.0` is a `double`, the `7` is converted to `double` before dividing and the division is
+    not integer division: `3.5`.'

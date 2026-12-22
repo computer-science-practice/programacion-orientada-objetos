@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- vector-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = new\
+      \ int[3];\n        System.out.println(v[1]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = new int[3];\n\
+      \        System.out.println(v[1]);\n    }\n}\n"
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: ¿Con qué valor empiezan los elementos de un vector nuevo?
+  en: What value do the elements of a new array start with?
+explicacion:
+  es: Al crear un vector con `new`, sus elementos empiezan a `0` (o `0.0`, `false` o `null`, según el
+    tipo), no con basura como en C.
+  en: When an array is created with `new`, its elements start at `0` (or `0.0`, `false` or `null`, depending
+    on the type), not with garbage as in C.

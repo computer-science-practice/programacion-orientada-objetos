@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-en-java
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {1,\
+      \ 2};\n        System.out.println(v);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {1, 2};\n\
+      \        System.out.println(v);\n    }\n}\n"
+opciones:
+- texto:
+    es: Un texto como `[I@1b6d3586`, no los valores
+    en: A text such as `[I@1b6d3586`, not the values
+  correcta: true
+  porque:
+    es: Es una descripción de la referencia, no del contenido.
+    en: It is a description of the reference, not of the contents.
+- texto:
+    es: Escribe `1 2`, separados por un espacio
+    en: Prints `1 2`, separated by a space
+  porque:
+    es: Hay que recorrerlo para escribir sus valores.
+    en: You have to go through it to print its values.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Se puede pasar un vector a `println`, aunque no escriba lo que esperas.
+    en: You can pass an array to `println`, even if it does not print what you expect.
+- texto:
+    es: Escribe `[1, 2]`, con corchetes
+    en: Prints `[1, 2]`, with square brackets
+  porque:
+    es: '`println` no recorre el vector.'
+    en: '`println` does not go through the array.'
+pistas:
+- es: '`v` guarda una referencia.'
+  en: '`v` stores a reference.'
+explicacion:
+  es: Escribir un vector con `println` no muestra sus valores, sino un texto que identifica la referencia
+    (algo como `[I@1b6d3586`). Para ver los valores hay que recorrerlo con un bucle.
+  en: Printing an array with `println` does not show its values, but a text that identifies the reference
+    (something like `[I@1b6d3586`). To see the values you have to go through it with a loop.

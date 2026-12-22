@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- string
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int a = 2;\n\
+      \        int b = 3;\n        System.out.println(\"Suma: \" + (a + b) + a + b);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int a = 2;\n     \
+      \   int b = 3;\n        System.out.println(\"Sum: \" + (a + b) + a + b);\n    }\n}\n"
+respuestas:
+  es:
+  - 'Suma: 523'
+  en:
+  - 'Sum: 523'
+pistas:
+- es: Los paréntesis se hacen antes; lo demás, de izquierda a derecha.
+  en: Brackets are done first; the rest, from left to right.
+explicacion:
+  es: '`(a + b)` se calcula antes y da 5. Después se concatena de izquierda a derecha: `"Suma: 5"`, luego
+    `"Suma: 52"` y `"Suma: 523"`.'
+  en: '`(a + b)` is calculated first and gives 5. Then everything is concatenated from left to right:
+    `"Sum: 5"`, then `"Sum: 52"` and `"Sum: 523"`.'

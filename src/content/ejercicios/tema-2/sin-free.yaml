@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recolector-de-basura
+enunciado:
+  es: En Java, ¿cómo se libera la memoria de un vector que ya no se usa?
+  en: In Java, how is the memory of an array that is no longer used freed?
+opciones:
+- texto:
+    es: No se libera nunca hasta que termina el programa
+    en: It is never freed until the program ends
+  porque:
+    es: El recolector la libera mientras el programa sigue.
+    en: The collector frees it while the program keeps running.
+- texto:
+    es: La libera el recolector de basura cuando nada apunta al vector
+    en: The garbage collector frees it when nothing points to the array
+  correcta: true
+  porque:
+    es: No hay `free` en Java.
+    en: There is no `free` in Java.
+- texto:
+    es: Con `free(v)`, como en C
+    en: With `free(v)`, as in C
+  porque:
+    es: En Java no existe `free`.
+    en: '`free` does not exist in Java.'
+- texto:
+    es: Con `v = 0`, que deja el vector vacío
+    en: With `v = 0`, which empties the array
+  porque:
+    es: Un vector no se puede igualar a un número.
+    en: An array cannot be set to a number.
+pistas:
+- es: ¿Hay alguna orden para liberar memoria en Java?
+  en: Is there any command to free memory in Java?
+explicacion:
+  es: 'En Java no hay `free`: el recolector de basura libera lo que ya no tiene ninguna referencia. Así
+    no se puede liberar algo que todavía se usa.'
+  en: 'In Java there is no `free`: the garbage collector frees whatever no longer has any reference. So
+    you cannot free something that is still in use.'

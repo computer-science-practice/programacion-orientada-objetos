@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- vector-en-java
+- bucle-for-each
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[][] m = new\
+      \ int[2][3];\n        for (int i = 0; i < m.length; i++) {\n            for (int j = 0; j < m[i].length;\
+      \ j++) {\n                m[i][j] = i + j;\n            }\n        }\n        int suma = 0;\n  \
+      \      for (int[] fila : m) {\n            for (int x : fila) {\n                suma += x;\n  \
+      \          }\n        }\n        System.out.println(suma);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[][] m = new int[2][3];\n\
+      \        for (int i = 0; i < m.length; i++) {\n            for (int j = 0; j < m[i].length; j++)\
+      \ {\n                m[i][j] = i + j;\n            }\n        }\n        int sum = 0;\n        for\
+      \ (int[] row : m) {\n            for (int x : row) {\n                sum += x;\n            }\n\
+      \        }\n        System.out.println(sum);\n    }\n}\n"
+respuestas:
+  es:
+  - '9'
+  en:
+  - '9'
+pistas:
+- es: 'Escribe la matriz: la fila 0 es 0, 1, 2.'
+  en: 'Write out the matrix: row 0 is 0, 1, 2.'
+explicacion:
+  es: 'La fila 0 vale 0, 1, 2 y la fila 1, 1, 2, 3. El for-each de fuera recorre las filas (cada una es
+    un `int[]`) y el de dentro, sus valores: 3 + 6 = 9.'
+  en: 'Row 0 is 0, 1, 2 and row 1 is 1, 2, 3. The outer for-each goes through the rows (each one is an
+    `int[]`) and the inner one, their values: 3 + 6 = 9.'

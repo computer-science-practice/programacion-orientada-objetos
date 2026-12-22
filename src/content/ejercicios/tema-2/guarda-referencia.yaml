@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- referencia
+enunciado:
+  es: En `int[] v = new int[5];`, ¿qué guarda la variable `v`?
+  en: In `int[] v = new int[5];`, what does the variable `v` store?
+opciones:
+- texto:
+    es: Los cinco números del vector
+    en: The five numbers of the array
+  porque:
+    es: Los números están en el vector; `v` solo apunta a él.
+    en: The numbers are in the array; `v` only points to it.
+- texto:
+    es: Solo el primer elemento del vector
+    en: Only the first element of the array
+  porque:
+    es: '`v` apunta al vector entero.'
+    en: '`v` points to the whole array.'
+- texto:
+    es: El número 5, que es el tamaño del vector
+    en: The number 5, which is the array's size
+  porque:
+    es: El tamaño lo sabe el vector, con `v.length`.
+    en: The array knows its size, with `v.length`.
+- texto:
+    es: Una referencia al vector, que está en otro sitio
+    en: A reference to the array, which is elsewhere
+  correcta: true
+  porque:
+    es: Como un puntero de C, pero sin aritmética.
+    en: Like a C pointer, but without arithmetic.
+pistas:
+- es: Piensa en los punteros de C.
+  en: Think of C pointers.
+explicacion:
+  es: 'Las variables de vector, de `String` y de cualquier clase guardan una referencia: dónde está el
+    objeto. Es como un puntero, pero sin aritmética de punteros.'
+  en: 'Variables of array type, `String` or any class store a reference: where the object is. It is like
+    a pointer, but without pointer arithmetic.'

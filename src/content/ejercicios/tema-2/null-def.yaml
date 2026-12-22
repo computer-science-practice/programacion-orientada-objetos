@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- 'null'
+enunciado:
+  es: ¿Qué es `null` en Java?
+  en: What is `null` in Java?
+opciones:
+- texto:
+    es: Un vector que se ha creado sin elementos
+    en: An array that has been created with no elements
+  porque:
+    es: Un vector de tamaño 0 existe; `null` no apunta a ninguno.
+    en: An array of size 0 exists; `null` points to none.
+- texto:
+    es: El número 0, en cualquier tipo de variable
+    en: The number 0, in any type of variable
+  porque:
+    es: '`null` solo vale para referencias, no para números.'
+    en: '`null` only works for references, not for numbers.'
+- texto:
+    es: Una referencia que no apunta a ningún objeto
+    en: A reference that points to no object
+  correcta: true
+  porque:
+    es: Es el valor de una variable de referencia sin objeto.
+    en: It is the value of a reference variable with no object.
+- texto:
+    es: Un texto vacío, `""`
+    en: An empty text, `""`
+  porque:
+    es: Un texto vacío es un `String` que existe, con 0 caracteres.
+    en: An empty text is a `String` that exists, with 0 characters.
+pistas:
+- es: Se parece al `NULL` de los punteros de C.
+  en: It is similar to the `NULL` of C pointers.
+explicacion:
+  es: '`null` es el valor de una referencia que no apunta a ningún objeto. Usarla como si apuntara a algo
+    detiene el programa con `NullPointerException`.'
+  en: '`null` is the value of a reference that does not point to any object. Using it as if it pointed
+    to something stops the program with `NullPointerException`.'

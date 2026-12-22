@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sobrecarga
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static int mayor(int a, int b) {\n        if (a > b) {\n      \
+      \      return a;\n        }\n        return b;\n    }\n\n    static int mayor(int a, int b, int\
+      \ c) {\n        return mayor(mayor(a, b), c);\n    }\n\n    public static void main(String[] args)\
+      \ {\n        System.out.println(mayor(3, 8) + mayor(1, 9, 4));\n    }\n}\n"
+    en: "public class Main {\n    static int largest(int a, int b) {\n        if (a > b) {\n         \
+      \   return a;\n        }\n        return b;\n    }\n\n    static int largest(int a, int b, int c)\
+      \ {\n        return largest(largest(a, b), c);\n    }\n\n    public static void main(String[] args)\
+      \ {\n        System.out.println(largest(3, 8) + largest(1, 9, 4));\n    }\n}\n"
+respuestas:
+  es:
+  - '17'
+  en:
+  - '17'
+pistas:
+- es: Cada llamada usa el método que tiene ese número de parámetros.
+  en: Each call uses the method that has that number of parameters.
+explicacion:
+  es: '`mayor(3, 8)` usa el de dos parámetros y da 8; `mayor(1, 9, 4)` usa el de tres, que se apoya en
+    el de dos, y da 9. La suma es 17.'
+  en: '`largest(3, 8)` uses the two-parameter one and gives 8; `largest(1, 9, 4)` uses the three-parameter
+    one, which relies on the two-parameter one, and gives 9. The sum is 17.'

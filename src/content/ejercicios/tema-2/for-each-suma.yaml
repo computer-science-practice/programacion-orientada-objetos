@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- bucle-for-each
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {2,\
+      \ 4, 6};\n        int suma = 0;\n        for (int x : v) {\n            suma += x;\n        }\n\
+      \        System.out.println(suma);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {2, 4, 6};\n\
+      \        int sum = 0;\n        for (int x : v) {\n            sum += x;\n        }\n        System.out.println(sum);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: '`x` toma cada valor del vector, uno tras otro.'
+  en: '`x` takes each value of the array, one after another.'
+explicacion:
+  es: 'El for-each recorre los valores del vector: `x` vale 2, luego 4 y luego 6, y se suman: 12.'
+  en: 'The for-each goes through the values of the array: `x` is 2, then 4 and then 6, and they are added:
+    12.'

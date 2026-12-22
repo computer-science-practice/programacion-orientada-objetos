@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- alias
+- metodo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static void poner(int[] v, int i) {\n        v[i] = i * 10;\n \
+      \   }\n\n    public static void main(String[] args) {\n        int[] a = new int[3];\n        int[]\
+      \ b = a;\n        poner(b, 1);\n        poner(a, 2);\n        System.out.println(a[1] + b[2]);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    static void put(int[] v, int i) {\n        v[i] = i * 10;\n    }\n\n\
+      \    public static void main(String[] args) {\n        int[] a = new int[3];\n        int[] b =\
+      \ a;\n        put(b, 1);\n        put(a, 2);\n        System.out.println(a[1] + b[2]);\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - '30'
+  en:
+  - '30'
+pistas:
+- es: '`a` y `b`, ¿son dos vectores o dos nombres del mismo?'
+  en: Are `a` and `b` two arrays or two names for the same one?
+explicacion:
+  es: '`b = a` hace que los dos apunten al mismo vector. La primera llamada pone 10 en la posición 1 y
+    la segunda, 20 en la 2, sobre ese único vector. `a[1] + b[2]` = 10 + 20 = 30.'
+  en: '`b = a` makes both point to the same array. The first call puts 10 at position 1 and the second,
+    20 at position 2, on that single array. `a[1] + b[2]` = 10 + 20 = 30.'

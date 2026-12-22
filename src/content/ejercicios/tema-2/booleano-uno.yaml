@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-primitivo
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int vueltas =\
+      \ 3;\n        boolean listo = 1;\n        double media = vueltas / 2.0;\n        System.out.println(listo\
+      \ + \" \" + media);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int laps = 3;\n  \
+      \      boolean ready = 1;\n        double average = laps / 2.0;\n        System.out.println(ready\
+      \ + \" \" + average);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `double media = vueltas / 2.0;`
+    en: The line `double average = laps / 2.0;`
+  porque:
+    es: Dividir un `int` entre un `double` da un `double`.
+    en: Dividing an `int` by a `double` gives a `double`.
+- texto:
+    es: La línea `System.out.println(listo + " " + media);`
+    en: The line `System.out.println(ready + " " + average);`
+  porque:
+    es: Concatenar un `boolean` y un `double` con texto es correcto.
+    en: Concatenating a `boolean` and a `double` with text is valid.
+- texto:
+    es: La línea `int vueltas = 3;`
+    en: The line `int laps = 3;`
+  porque:
+    es: Es una declaración correcta.
+    en: It is a valid declaration.
+- texto:
+    es: La línea `boolean listo = 1;`
+    en: The line `boolean ready = 1;`
+  correcta: true
+  porque:
+    es: Un `boolean` solo vale `true` o `false`.
+    en: A `boolean` can only be `true` or `false`.
+pistas:
+- es: En C, `1` servía como verdadero. ¿Y en Java?
+  en: In C, `1` worked as true. And in Java?
+explicacion:
+  es: En Java, `boolean` es un tipo propio que solo admite `true` y `false`; los números no se convierten
+    en `boolean`.
+  en: In Java, `boolean` is a type of its own that only accepts `true` and `false`; numbers are not converted
+    to `boolean`.

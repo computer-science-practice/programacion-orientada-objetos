@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-primitivo
+enunciado:
+  es: ¿Verdadero o falso? En Java, `if (1) { … }` compila, igual que en C.
+  en: True or false? In Java, `if (1) { … }` compiles, as in C.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿De qué tipo tiene que ser una condición?
+  en: What type does a condition have to be?
+explicacion:
+  es: En Java una condición tiene que ser `boolean`. Un número no sirve como condición, así que `if (1)`
+    no compila.
+  en: In Java a condition has to be a `boolean`. A number is not valid as a condition, so `if (1)` does
+    not compile.

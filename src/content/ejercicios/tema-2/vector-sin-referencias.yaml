@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- recolector-de-basura
+enunciado:
+  es: Tras `int[] a = new int[1000];` se ejecuta `a = new int[10];`. ¿Qué pasa con el primer vector?
+  en: After `int[] a = new int[1000];` the statement `a = new int[10];` runs. What happens to the first
+    array?
+opciones:
+- texto:
+    es: Se queda en memoria para siempre, porque no se ha llamado a `free`
+    en: It stays in memory forever, because `free` was not called
+  porque:
+    es: 'En Java no hay `free`: lo libera el recolector.'
+    en: 'There is no `free` in Java: the collector frees it.'
+- texto:
+    es: Se encoge hasta tener 10 elementos
+    en: It shrinks to 10 elements
+  porque:
+    es: Un vector no cambia de tamaño; `a` apunta a otro.
+    en: An array does not change size; `a` points to another one.
+- texto:
+    es: Se copia dentro del nuevo vector
+    en: It is copied into the new array
+  porque:
+    es: Asignar una referencia no copia nada.
+    en: Assigning a reference does not copy anything.
+- texto:
+    es: Ya nada apunta a él, así que el recolector de basura puede liberarlo
+    en: Nothing points to it any more, so the garbage collector can free it
+  correcta: true
+  porque:
+    es: Es lo que hace el recolector.
+    en: That is what the collector does.
+pistas:
+- es: ¿Queda alguna referencia al primer vector?
+  en: Is there any reference left to the first array?
+explicacion:
+  es: Al hacer `a = new int[10]`, `a` apunta a un vector nuevo y nadie apunta ya al de 1000. El recolector
+    de basura libera la memoria de lo que no tiene referencias.
+  en: After `a = new int[10]`, `a` points to a new array and nothing points to the one with 1000 any more.
+    The garbage collector frees the memory of whatever has no references.

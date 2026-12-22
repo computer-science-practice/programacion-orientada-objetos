@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- alias
+- 'null'
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] a = {1,\
+      \ 2};\n        int[] b = a;\n        a = null;\n        System.out.println(b[1]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n\
+      \        int[] b = a;\n        a = null;\n        System.out.println(b[1]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  porque:
+    es: '`a` es `null`, pero se usa `b`.'
+    en: '`a` is `null`, but `b` is used.'
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: Poner `a` a `null` no borra el vector.
+    en: Setting `a` to `null` does not erase the array.
+- texto:
+    es: Escribe `2`
+    en: Prints `2`
+  correcta: true
+  porque:
+    es: '`b` sigue apuntando al vector; solo `a` ha dejado de hacerlo.'
+    en: '`b` still points to the array; only `a` has stopped doing so.'
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  porque:
+    es: '`b[1]` es un `int` del vector, que sigue ahí.'
+    en: '`b[1]` is an `int` of the array, which is still there.'
+pistas:
+- es: '`a = null` cambia la variable `a`, no el vector.'
+  en: '`a = null` changes the variable `a`, not the array.'
+explicacion:
+  es: '`a` y `b` apuntaban al mismo vector. `a = null` solo hace que `a` deje de apuntar a él; `b` sigue
+    apuntando, así que `b[1]` es 2. El vector no se libera porque aún tiene una referencia.'
+  en: '`a` and `b` pointed to the same array. `a = null` only makes `a` stop pointing to it; `b` still
+    points to it, so `b[1]` is 2. The array is not freed because it still has a reference.'

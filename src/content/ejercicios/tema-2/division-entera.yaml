@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-primitivo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int a = 7;\n\
+      \        int b = 2;\n        System.out.println(a / b);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n     \
+      \   int b = 2;\n        System.out.println(a / b);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `4`
+    en: Prints `4`
+  porque:
+    es: 'La división entera no redondea: trunca.'
+    en: 'Integer division does not round: it truncates.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Dividir dos enteros es correcto.
+    en: Dividing two integers is valid.
+- texto:
+    es: Escribe `3`
+    en: Prints `3`
+  correcta: true
+  porque:
+    es: 'Dividir dos `int` da un `int`: se pierde la parte decimal.'
+    en: 'Dividing two `int` values gives an `int`: the decimal part is lost.'
+- texto:
+    es: Escribe `3.5`
+    en: Prints `3.5`
+  porque:
+    es: Saldría con algún `double` en la división.
+    en: That would come out with a `double` in the division.
+pistas:
+- es: Funciona igual que en C.
+  en: It works the same as in C.
+explicacion:
+  es: 'Como en C, la división de dos enteros es entera: `7 / 2` vale `3`. Para obtener `3.5` hace falta
+    que uno de los dos sea `double`.'
+  en: 'As in C, dividing two integers is integer division: `7 / 2` is `3`. To get `3.5` one of them has
+    to be a `double`.'

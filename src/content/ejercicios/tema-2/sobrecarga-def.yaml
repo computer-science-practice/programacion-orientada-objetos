@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sobrecarga
+enunciado:
+  es: ¿Qué es la sobrecarga de métodos?
+  en: What is method overloading?
+opciones:
+- texto:
+    es: Un método con demasiadas líneas de código
+    en: A method with too many lines of code
+  porque:
+    es: No tiene que ver con su longitud.
+    en: It has nothing to do with its length.
+- texto:
+    es: Llamar a un método demasiadas veces seguidas
+    en: Calling a method too many times in a row
+  porque:
+    es: No tiene que ver con cuántas veces se llama.
+    en: It has nothing to do with how many times it is called.
+- texto:
+    es: Tener dos métodos iguales que solo cambian lo que devuelven
+    en: Having two identical methods that only differ in what they return
+  porque:
+    es: 'Eso no compila: el tipo devuelto no basta para distinguirlos.'
+    en: 'That does not compile: the return type is not enough to tell them apart.'
+- texto:
+    es: Tener varios métodos con el mismo nombre y parámetros distintos
+    en: Having several methods with the same name and different parameters
+  correcta: true
+  porque:
+    es: Java elige cuál usar por los argumentos de la llamada.
+    en: Java chooses which one to use from the call's arguments.
+pistas:
+- es: En C no se podía repetir el nombre de una función.
+  en: In C you could not repeat a function's name.
+explicacion:
+  es: Sobrecargar es escribir varios métodos con el mismo nombre y distintos parámetros (en número o en
+    tipo). Java elige el que encaja con los argumentos.
+  en: Overloading is writing several methods with the same name and different parameters (in number or
+    type). Java chooses the one that matches the arguments.

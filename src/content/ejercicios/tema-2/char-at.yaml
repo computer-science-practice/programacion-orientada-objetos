@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- string
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String s = \"\
+      objeto\";\n        System.out.println(s.charAt(1));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String s = \"object\"\
+      ;\n        System.out.println(s.charAt(1));\n    }\n}\n"
+respuestas:
+  es:
+  - b
+  en:
+  - b
+pistas:
+- es: Las posiciones empiezan en 0.
+  en: Positions start at 0.
+explicacion:
+  es: '`charAt(i)` devuelve el carácter de la posición `i`, contando desde 0. En `"objeto"` (`"object"`
+    en inglés), la posición 0 es la `o` y la 1 es la `b`.'
+  en: '`charAt(i)` returns the character at position `i`, counting from 0. In `"object"`, position 0 is
+    the `o` and position 1 is the `b`.'

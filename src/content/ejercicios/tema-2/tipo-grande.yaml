@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tipo-primitivo
+enunciado:
+  es: Un programa tiene que guardar la población del mundo, unos 8 000 millones de personas. ¿Qué tipo
+    primitivo encaja?
+  en: A program has to store the world's population, about 8 billion people. Which primitive type fits?
+opciones:
+- texto:
+    es: '`int`'
+    en: '`int`'
+  porque:
+    es: Su máximo es 2147483647, unos 2 100 millones.
+    en: Its maximum is 2147483647, about 2.1 billion.
+- texto:
+    es: '`long`'
+    en: '`long`'
+  correcta: true
+  porque:
+    es: Tiene 64 bits y llega mucho más allá de 8 000 millones.
+    en: It has 64 bits and goes far beyond 8 billion.
+- texto:
+    es: '`char`'
+    en: '`char`'
+  porque:
+    es: Guarda un carácter, no una cantidad.
+    en: It stores a character, not a quantity.
+- texto:
+    es: '`short`'
+    en: '`short`'
+  porque:
+    es: Solo llega a 32767.
+    en: It only goes up to 32767.
+pistas:
+- es: ¿Hasta dónde llega un `int` de 32 bits?
+  en: How far does a 32-bit `int` go?
+explicacion:
+  es: Cada tipo primitivo tiene un tamaño fijo. Un `int` (32 bits) llega a unos 2 100 millones, así que
+    para 8 000 millones hace falta `long` (64 bits).
+  en: Each primitive type has a fixed size. An `int` (32 bits) goes up to about 2.1 billion, so 8 billion
+    needs a `long` (64 bits).

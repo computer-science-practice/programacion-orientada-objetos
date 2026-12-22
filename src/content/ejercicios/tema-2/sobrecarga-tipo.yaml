@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrecarga
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static void ver(int x) {\n        System.out.print(\"int \");\n\
+      \    }\n\n    static void ver(double x) {\n        System.out.print(\"double\");\n    }\n\n    public\
+      \ static void main(String[] args) {\n        ver(7 / 2);\n        ver(7 / 2.0);\n        System.out.println();\n\
+      \    }\n}\n"
+    en: "public class Main {\n    static void show(int x) {\n        System.out.print(\"int \");\n   \
+      \ }\n\n    static void show(double x) {\n        System.out.print(\"double\");\n    }\n\n    public\
+      \ static void main(String[] args) {\n        show(7 / 2);\n        show(7 / 2.0);\n        System.out.println();\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - int double
+  en:
+  - int double
+pistas:
+- es: ¿De qué tipo es cada división?
+  en: What type is each division?
+explicacion:
+  es: Java elige el método por el tipo de los argumentos. `7 / 2` es `int` y usa `ver(int)`; `7 / 2.0`
+    es `double` y usa `ver(double)`.
+  en: Java chooses the method from the type of the arguments. `7 / 2` is an `int` and uses `show(int)`;
+    `7 / 2.0` is a `double` and uses `show(double)`.

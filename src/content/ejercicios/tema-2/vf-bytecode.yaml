@@ -1,0 +1,30 @@
+tipo: test
+dificultad: media
+conceptos:
+- maquina-virtual-de-java
+enunciado:
+  es: ¿Verdadero o falso? El mismo archivo `.class` se puede ejecutar en Windows, macOS y Linux, sin compilar
+    de nuevo.
+  en: True or false? The same `.class` file can run on Windows, macOS and Linux, without compiling again.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: El bytecode no es código máquina de un procesador concreto.
+  en: Bytecode is not the machine code of a particular processor.
+explicacion:
+  es: El bytecode lo ejecuta la máquina virtual de Java, que existe para cada sistema. Por eso un `.class`
+    funciona en cualquiera que tenga Java instalado.
+  en: Bytecode is run by the Java virtual machine, which exists for each system. That is why a `.class`
+    works on any of them that has Java installed.

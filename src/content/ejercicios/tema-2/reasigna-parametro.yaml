@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static void cambiar(int[] v) {\n        v = new int[2];\n     \
+      \   v[0] = 7;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n\
+      \        cambiar(a);\n        System.out.println(a[0]);\n    }\n}\n"
+    en: "public class Main {\n    static void change(int[] v) {\n        v = new int[2];\n        v[0]\
+      \ = 7;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n     \
+      \   change(a);\n        System.out.println(a[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `7`
+    en: Prints `7`
+  porque:
+    es: El 7 va a un vector nuevo, no al de `a`.
+    en: The 7 goes into a new array, not into `a`'s one.
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  correcta: true
+  porque:
+    es: El método cambia a qué apunta su copia de la referencia, no la de `main`.
+    en: The method changes what its copy of the reference points to, not `main`'s one.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Dar otro valor a un parámetro es correcto.
+    en: Giving a parameter another value is valid.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: '`a` sigue apuntando a su vector `{1, 2}`.'
+    en: '`a` still points to its array `{1, 2}`.'
+pistas:
+- es: Después de `v = new int[2]`, ¿a qué apunta `v`? ¿Y `a`?
+  en: After `v = new int[2]`, what does `v` point to? And `a`?
+explicacion:
+  es: '`v` es una copia de la referencia. `v = new int[2]` hace que la copia apunte a un vector nuevo,
+    y el 7 va ahí. `a` sigue apuntando al vector original, cuyo primer elemento es 1.'
+  en: '`v` is a copy of the reference. `v = new int[2]` makes the copy point to a new array, and the 7
+    goes there. `a` still points to the original array, whose first element is 1.'

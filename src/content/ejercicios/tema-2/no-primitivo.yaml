@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-primitivo
+- string
+enunciado:
+  es: ¿Cuál de estos tipos no es primitivo?
+  en: Which of these types is not primitive?
+opciones:
+- texto:
+    es: '`boolean`'
+    en: '`boolean`'
+  porque:
+    es: Es el tipo primitivo de las condiciones.
+    en: It is the primitive type for conditions.
+- texto:
+    es: '`char`'
+    en: '`char`'
+  porque:
+    es: Es el tipo primitivo de un carácter.
+    en: It is the primitive type of a character.
+- texto:
+    es: '`String`'
+    en: '`String`'
+  correcta: true
+  porque:
+    es: 'Es una clase: sus variables guardan una referencia.'
+    en: 'It is a class: its variables store a reference.'
+- texto:
+    es: '`int`'
+    en: '`int`'
+  porque:
+    es: Es un tipo primitivo de 32 bits.
+    en: It is a 32-bit primitive type.
+pistas:
+- es: Los primitivos se escriben en minúscula.
+  en: Primitive types are written in lower case.
+explicacion:
+  es: 'Los tipos primitivos (`int`, `long`, `double`, `boolean`, `char`…) guardan el valor directamente.
+    `String` es una clase: una variable `String` guarda una referencia al texto.'
+  en: 'Primitive types (`int`, `long`, `double`, `boolean`, `char`…) store the value directly. `String`
+    is a class: a `String` variable stores a reference to the text.'

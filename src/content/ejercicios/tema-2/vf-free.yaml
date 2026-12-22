@@ -1,0 +1,32 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recolector-de-basura
+- referencia
+enunciado:
+  es: ¿Verdadero o falso? En Java, si dos variables apuntan al mismo vector y una de ellas pasa a valer
+    `null`, el vector se libera.
+  en: True or false? In Java, if two variables point to the same array and one of them becomes `null`,
+    the array is freed.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hace falta para que el recolector libere algo?
+  en: What does it take for the collector to free something?
+explicacion:
+  es: El recolector solo libera lo que no tiene ninguna referencia. Si otra variable sigue apuntando al
+    vector, se queda en memoria y se puede seguir usando.
+  en: The collector only frees whatever has no reference at all. If another variable still points to the
+    array, it stays in memory and can still be used.

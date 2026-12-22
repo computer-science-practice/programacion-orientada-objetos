@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- string
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      Total: \" + 3 + 4);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"\
+      Total: \" + 3 + 4);\n    }\n}\n"
+respuestas:
+  es:
+  - 'Total: 34'
+  en:
+  - 'Total: 34'
+pistas:
+- es: El `+` se hace de izquierda a derecha, y lo primero es un texto.
+  en: The `+` is done from left to right, and the first thing is a text.
+explicacion:
+  es: 'Primero se hace `"Total: " + 3`, que da el texto `"Total: 3"`; después se le añade el `4`. Para
+    sumar antes habría que escribir `"Total: " + (3 + 4)`.'
+  en: 'First `"Total: " + 3` is done, giving the text `"Total: 3"`; then the `4` is added to it. To add
+    first you would write `"Total: " + (3 + 4)`.'

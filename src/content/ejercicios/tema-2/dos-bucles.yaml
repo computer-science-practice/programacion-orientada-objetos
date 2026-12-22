@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bucle-for-each
+- vector-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {1,\
+      \ 2, 3};\n        for (int x : v) {\n            x = x * 2;\n        }\n        for (int i = 0;\
+      \ i < v.length; i++) {\n            v[i] = v[i] + 1;\n        }\n        System.out.println(v[0]\
+      \ + v[1] + v[2]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {1, 2, 3};\n\
+      \        for (int x : v) {\n            x = x * 2;\n        }\n        for (int i = 0; i < v.length;\
+      \ i++) {\n            v[i] = v[i] + 1;\n        }\n        System.out.println(v[0] + v[1] + v[2]);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `234`
+    en: Prints `234`
+  porque:
+    es: Son tres `int` sumados, no un texto.
+    en: They are three `int` values added, not a text.
+- texto:
+    es: Escribe `15`
+    en: Prints `15`
+  porque:
+    es: Saldría si el primer bucle doblara los valores.
+    en: That would come out if the first loop doubled the values.
+- texto:
+    es: Escribe `9`
+    en: Prints `9`
+  correcta: true
+  porque:
+    es: 'Solo el segundo bucle cambia el vector: queda {2, 3, 4}.'
+    en: 'Only the second loop changes the array: it ends up as {2, 3, 4}.'
+- texto:
+    es: Escribe `6`
+    en: Prints `6`
+  porque:
+    es: El segundo bucle sí cambia el vector.
+    en: The second loop does change the array.
+pistas:
+- es: ¿Cuál de los dos bucles puede cambiar los elementos?
+  en: Which of the two loops can change the elements?
+explicacion:
+  es: 'El for-each trabaja con copias de los valores y no cambia nada. El bucle con índice suma 1 a cada
+    elemento: {2, 3, 4}, que suman 9. Como los tres son `int`, el `+` suma.'
+  en: 'The for-each works with copies of the values and changes nothing. The index loop adds 1 to each
+    element: {2, 3, 4}, which add up to 9. Since all three are `int`, `+` adds.'

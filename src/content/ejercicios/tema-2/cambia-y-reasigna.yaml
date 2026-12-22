@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    static void f(int[] v) {\n        v[0] = 5;\n        v = new int[1];\n\
+      \        v[0] = 8;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1};\n\
+      \        f(a);\n        System.out.println(a[0]);\n    }\n}\n"
+    en: "public class Main {\n    static void f(int[] v) {\n        v[0] = 5;\n        v = new int[1];\n\
+      \        v[0] = 8;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1};\n\
+      \        f(a);\n        System.out.println(a[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `8`
+    en: Prints `8`
+  porque:
+    es: Cuando se escribe el 8, `v` ya apunta a otro vector.
+    en: When the 8 is written, `v` already points to another array.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Dar otro valor a un parámetro es correcto.
+    en: Giving a parameter another value is valid.
+- texto:
+    es: Escribe `5`
+    en: Prints `5`
+  correcta: true
+  porque:
+    es: El 5 va al vector de `a`; el 8, a uno nuevo.
+    en: The 5 goes into `a`'s array; the 8, into a new one.
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: El primer cambio sí llega al vector de `a`.
+    en: The first change does reach `a`'s array.
+pistas:
+- es: Sigue a qué apunta `v` en cada línea del método.
+  en: Follow what `v` points to on each line of the method.
+explicacion:
+  es: Al principio `v` apunta al vector de `a`, así que `v[0] = 5` lo cambia. Después `v` pasa a apuntar
+    a un vector nuevo y el 8 va ahí. `a` no ha cambiado de vector, y su primer elemento es 5.
+  en: At first `v` points to `a`'s array, so `v[0] = 5` changes it. Then `v` points to a new array and
+    the 8 goes there. `a` has not changed array, and its first element is 5.

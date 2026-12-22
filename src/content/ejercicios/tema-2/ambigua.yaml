@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    static void f(int a, double b) {\n        System.out.println(\"\
+      primero\");\n    }\n\n    static void f(double a, int b) {\n        System.out.println(\"segundo\"\
+      );\n    }\n\n    public static void main(String[] args) {\n        f(1, 2.0);\n        f(1, 2);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    static void f(int a, double b) {\n        System.out.println(\"first\"\
+      );\n    }\n\n    static void f(double a, int b) {\n        System.out.println(\"second\");\n   \
+      \ }\n\n    public static void main(String[] args) {\n        f(1, 2.0);\n        f(1, 2);\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: La línea `f(1, 2.0);`
+    en: The line `f(1, 2.0);`
+  porque:
+    es: 'Solo encaja el primero: el segundo parámetro es `double`.'
+    en: 'Only the first fits: the second argument is a `double`.'
+- texto:
+    es: La línea `static void f(int a, double b) {`
+    en: The line `static void f(int a, double b) {`
+  porque:
+    es: Es un método correcto.
+    en: It is a valid method.
+- texto:
+    es: La línea `f(1, 2);`
+    en: The line `f(1, 2);`
+  correcta: true
+  porque:
+    es: Con dos `int`, los dos métodos encajan igual de bien.
+    en: With two `int` values, both methods fit equally well.
+- texto:
+    es: La línea `static void f(double a, int b) {`
+    en: The line `static void f(double a, int b) {`
+  porque:
+    es: Los parámetros son distintos, así que la sobrecarga es correcta.
+    en: The parameters are different, so the overloading is valid.
+pistas:
+- es: En `f(1, 2)`, ¿cuál de los dos tiene que convertir menos?
+  en: In `f(1, 2)`, which of the two needs fewer conversions?
+explicacion:
+  es: 'Con `f(1, 2)` hay que convertir un `int` a `double` en cualquiera de los dos métodos, y Java no
+    puede decidir cuál es mejor: la llamada es ambigua y no compila. `f(1, 2.0)` solo encaja con el primero.'
+  en: 'With `f(1, 2)` one `int` has to be converted to `double` in either method, and Java cannot decide
+    which is better: the call is ambiguous and does not compile. `f(1, 2.0)` only fits the first.'
