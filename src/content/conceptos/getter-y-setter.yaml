@@ -1,0 +1,13 @@
+nombre: { es: "Consultores y modificadores", en: "Getters and setters" }
+tipo: definicion
+definicion:
+  es: "Un consultor (getter) devuelve un atributo: getSaldo(), o isDisponible() si es boolean. Un modificador (setter) le da un valor nuevo: setNombre(…). Solo se escriben los que hacen falta."
+  en: "A getter returns an attribute: getBalance(), or isAvailable() if it is boolean. A setter gives it a new value: setName(…). Only the ones needed are written."
+ejemplo:
+  es: "Monedero tiene getSaldo pero no setSaldo: el saldo cambia con recargar y pagar."
+  en: "Wallet has getBalance but no setBalance: the balance changes through topUp and pay."
+alias: { es: ["getter", "setter", "get", "set"], en: ["getter", "setter", "accessor", "mutator"] }
+relacionados: [encapsulacion, invariante-de-clase]
+errores:
+  - es: "Escribir un setter que no comprueba nada para un atributo con reglas: rompe el invariante."
+    en: "Writing a setter that checks nothing for an attribute with rules: it breaks the invariant."

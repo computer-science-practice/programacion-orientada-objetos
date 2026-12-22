@@ -1,0 +1,13 @@
+nombre: { es: "Invariante de clase", en: "Class invariant" }
+tipo: regla
+definicion:
+  es: "Una regla sobre los atributos que cumple todo objeto de la clase siempre que se le puede pedir algo. El constructor la establece, cada método público la mantiene y los atributos privados impiden que otros la rompan."
+  en: "A rule about the attributes that every object of the class meets whenever it can be asked something. The constructor establishes it, every public method keeps it and private attributes stop others breaking it."
+ejemplo:
+  es: "El saldo de un Monedero nunca es negativo; las horas de una Hora van de 0 a 23."
+  en: "A Wallet's balance is never negative; a Time's hours go from 0 to 23."
+alias: { es: ["invariante"], en: ["invariant"] }
+relacionados: [encapsulacion, getter-y-setter, { id: fundamentos-programacion-2/invariante-de-la-representacion, nombre: { es: "Invariante de la representación", en: "Representation invariant" } }]
+errores:
+  - es: "Comprobar la regla en los métodos pero no en el constructor: el objeto puede nacer sin cumplirla."
+    en: "Checking the rule in the methods but not in the constructor: the object can be born without meeting it."

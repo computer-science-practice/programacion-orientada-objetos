@@ -1,0 +1,390 @@
+---
+title: 'Topic 4. Encapsulation'
+description: 'How a class protects its data: visibility, private attributes, methods to read and change them, invariants, changing the representation unnoticed, defensive copies and packages.'
+sidebar:
+  label: '4. Encapsulation'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Topic 1 promised that, with objects, only a tool could change whether it is available. With what we
+have seen so far that is not true: anyone can write `s.plays = -5;` and the song believes it. This
+topic explains how to make an object's data change only through its methods.
+
+The example is the wallet on a card used to pay in a school canteen. It is topped up, used to pay, and
+there is a rule that cannot be broken: the balance is never negative.
+
+## The problem
+
+With the attributes within everyone's reach, the balance rule depends on the whole program keeping it:
+
+```java
+public class OpenWallet {
+    int balance;   // in cents
+
+    boolean pay(int cents) {
+        if (cents > balance) {
+            return false;
+        }
+        balance = balance - cents;
+        return true;
+    }
+}
+```
+
+The `pay` method checks the balance, but nothing forces anyone to use it. One line in any other class,
+`w.balance = w.balance - 500;`, leaves the balance negative without going through the check. It is the C
+problem described in topic 1: when a value goes wrong, you have to search the whole program for who
+changed it.
+
+## Visibility
+
+<Explica concepto="visibilidad">
+
+Every attribute, constructor and method can have a word in front that says where it can be used from.
+That is its **visibility**:
+
+| In Java | In UML | Can be used from |
+|---|---|---|
+| `private` | `-` | Only its own class |
+| nothing | `~` | The classes in the same package |
+| `protected` | `#` | The same package and the subclasses (topic 9) |
+| `public` | `+` | Any class |
+
+Classes can only be `public` or have nothing. Using something private from another class does not
+compile:
+
+```java
+Wallet w = new Wallet(1000);
+w.balance = -500;   // does not compile
+```
+
+Visibility is per class, not per object. A method of `Wallet` can read the private `balance` of another
+wallet it receives as a parameter, because the code is inside the `Wallet` class.
+
+</Explica>
+
+## Encapsulating
+
+<Explica concepto="encapsulacion">
+
+**Encapsulating** means making the attributes `private` and leaving public the methods that use them
+correctly. That way the object is the only one that changes its data, and it can check every change:
+
+```java
+public class Wallet {
+    private int balance;   // in cents; never negative
+
+    public Wallet(int initialBalance) {
+        if (initialBalance > 0) {
+            balance = initialBalance;
+        }
+    }
+
+    public int getBalance() {
+        return balance;
+    }
+
+    public void topUp(int cents) {
+        if (cents > 0) {
+            balance = balance + cents;
+        }
+    }
+
+    public boolean pay(int cents) {
+        if (cents <= 0 || cents > balance) {
+            return false;
+        }
+        balance = balance - cents;
+        return true;
+    }
+}
+```
+
+```java
+public class Canteen {
+    public static void main(String[] args) {
+        Wallet w = new Wallet(1000);
+        System.out.println(w.pay(450));
+        System.out.println(w.pay(600));
+        w.topUp(200);
+        System.out.println(w.pay(600));
+        System.out.println(w.getBalance() + " cents left");
+    }
+}
+```
+
+```text
+true
+false
+true
+150 cents left
+```
+
+Now the balance rule is written in a single place. If a negative balance ever appears, the error is in
+`Wallet` and nowhere else.
+
+</Explica>
+
+<Explica concepto="interfaz-publica">
+
+What a class lets others use (its public constructors and methods) is its **public interface**. It is
+what its users need to know, and the only thing they can depend on. The private part is the
+implementation: it can change without telling anyone.
+
+A good public interface talks about the problem, not about how the data is stored: `pay` and `topUp`
+say what is done with a wallet; a `setBalance` method would only say there is a `balance` attribute.
+
+</Explica>
+
+## Reading and changing
+
+<Explica concepto="getter-y-setter">
+
+Methods that only return an attribute are called **getters**, and by custom their name starts with
+`get`: `getBalance()`. If the attribute is a `boolean`, `is` is usually used: `isAvailable()`. Those
+that only give it a new value are **setters**: `setName(…)`.
+
+Not every attribute needs both. Each one is written only if it is needed:
+
+- A getter lets the value be read, which is hardly ever a problem.
+- A setter lets it be changed to any value. If the value has rules, the setter has to check them, and
+  often it is better not to have one and to offer meaningful methods, such as `topUp` and `pay` instead
+  of `setBalance`.
+
+A class with all its attributes private and an unchecked getter and setter for each is just as open as
+with public attributes.
+
+</Explica>
+
+## Rules that always hold
+
+<Explica concepto="invariante-de-clase">
+
+A rule about the attributes that holds for every object of the class, at any moment it can be asked
+something, is a **class invariant**. The wallet's is "the balance is never negative"; a time of day's
+would be "hours go from 0 to 23 and minutes from 0 to 59". It is the same idea as the
+[[fundamentos-programacion-2/invariante-de-la-representacion|representation invariant]] from
+Programming Fundamentals II, but in Java the class can make it hold:
+
+1. **The constructor establishes it.** No object is born without meeting it: the wallet does not
+   accept a negative initial balance.
+2. **Every public method keeps it.** If it held at the start, it holds at the end: `pay` does not allow
+   paying more than there is.
+3. **Nobody else can break it**, because the attributes are private.
+
+While a method runs, the invariant may break for a moment; what counts is that it holds again before
+the method ends.
+
+What to do when a value arrives that would break it is decided case by case. Until topic 12, which
+explains exceptions, there are two ways: do nothing and report it by returning `false`, like `pay`, or
+adjust the value to the nearest valid one.
+
+</Explica>
+
+## Changing the inside unnoticed
+
+<Explica concepto="representacion-oculta">
+
+As nobody outside sees the private attributes, the class can change how it stores its data without any
+other class changing. This class stores a time of day with two attributes:
+
+```java
+public class Time {
+    private int hours;
+    private int minutes;
+
+    public Time(int hours, int minutes) {
+        if (hours >= 0 && hours < 24 && minutes >= 0 && minutes < 60) {
+            this.hours = hours;
+            this.minutes = minutes;
+        }
+    }
+
+    public int getHours() {
+        return hours;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    public void addMinutes(int m) {
+        if (m >= 0) {
+            int total = (hours * 60 + minutes + m) % (24 * 60);
+            hours = total / 60;
+            minutes = total % 60;
+        }
+    }
+}
+```
+
+And this one stores it with just one, the minutes since midnight, which makes adding easier:
+
+```java
+public class Time {
+    private int minutesOfDay;
+
+    public Time(int hours, int minutes) {
+        if (hours >= 0 && hours < 24 && minutes >= 0 && minutes < 60) {
+            minutesOfDay = hours * 60 + minutes;
+        }
+    }
+
+    public int getHours() {
+        return minutesOfDay / 60;
+    }
+
+    public int getMinutes() {
+        return minutesOfDay % 60;
+    }
+
+    public void addMinutes(int m) {
+        if (m >= 0) {
+            minutesOfDay = (minutesOfDay + m) % (24 * 60);
+        }
+    }
+}
+```
+
+Both have the same public interface, and the same program gives the same result with either:
+
+```java
+public class Break {
+    public static void main(String[] args) {
+        Time t = new Time(11, 40);
+        t.addMinutes(35);
+        System.out.println(t.getHours() + " h " + t.getMinutes() + " min");
+    }
+}
+```
+
+```text
+12 h 15 min
+```
+
+`addMinutes` does not accept negative minutes because, in Java as in C, `%` with a negative number
+gives a negative result, and the time would break the invariant.
+
+If `hours` and `minutes` had been public and other classes used them, moving to the second version
+would mean changing all of them. It is the advantage promised in topic 1: the change stays inside the
+class.
+
+</Explica>
+
+## References that escape
+
+<Explica concepto="copia-defensiva">
+
+A private attribute protects the variable, not the object it points to. If a class returns the
+reference to one of its arrays, whoever receives it can change the array from the inside:
+
+```java
+public class Poll {
+    private int[] votes;
+
+    public Poll(int options) {
+        votes = new int[options];
+    }
+
+    public void vote(int option) {
+        if (option >= 0 && option < votes.length) {
+            votes[option]++;
+        }
+    }
+
+    public int[] getVotes() {
+        return votes;
+    }
+}
+```
+
+```java
+public class Cheat {
+    public static void main(String[] args) {
+        Poll p = new Poll(2);
+        p.vote(0);
+        int[] v = p.getVotes();
+        v[1] = 1000;
+        System.out.println(p.getVotes()[1]);
+    }
+}
+```
+
+```text
+1000
+```
+
+Nobody voted a thousand times, but the poll believes it, because `v` and its attribute `votes` are
+[[alias|aliases]]. The solution is a **defensive copy**: returning a copy of the array, which the
+receiver can change without touching the original.
+
+```java
+public int[] getVotes() {
+    return java.util.Arrays.copyOf(votes, votes.length);
+}
+```
+
+The same applies the other way: if the constructor receives an array and stores it as it is, the
+caller keeps an alias and can change it later. The constructor has to copy it too.
+
+With objects that do not change, such as `String`, there is no need: even if the reference is shared,
+nobody can change the text.
+
+</Explica>
+
+## Packages
+
+<Explica concepto="paquete">
+
+The classes of a large program are grouped in **packages**, which are named folders. A file states
+which package it belongs to on its first line, and it has to be in the folder with the same name:
+
+```java
+package canteen;
+
+public class Menu {
+    private String dish;
+
+    public Menu(String dish) {
+        this.dish = dish;
+    }
+}
+```
+
+This class goes in `canteen/Menu.java`. To use a class from another package you write its full name,
+such as `java.util.Arrays`, or import it once at the start of the file with `import java.util.Arrays;`
+and from then on `Arrays` is enough. Classes in the `java.lang` package, such as `String` and `System`,
+can be used without importing anything.
+
+An attribute or method with neither `private` nor `public` can be used from the classes in the same
+package. That is what has happened so far: all the classes of each example were in the same package,
+the one classes without `package` have.
+
+</Explica>
+
+## In the class diagram
+
+Class diagrams put the visibility in front of each attribute and operation, with the symbols from the
+table at the start:
+
+<Diagrama nombre="tema-4/monedero" />
+
+When turning it into Java, each `-` is a `private` and each `+` a `public`. The usual thing is what you
+see here: private attributes and public operations. A private operation is a helper method the class
+uses internally and offers to nobody.
+
+## Practice
+
+1. What invariant does this topic's `Time` class have? Does `new Time(25, 0)` meet it? What value does
+   it have?
+2. Add to `Wallet` a method `transfer(Wallet other, int cents)` that moves money to the other wallet if
+   there is enough balance. Can it use `other.balance` directly?
+3. A `Thermometer` class stores the temperature in degrees Celsius. Write its public methods so that
+   tomorrow it can store it in degrees Fahrenheit without changing any other class.
+4. A class stores in a private attribute the array it receives in the constructor, without copying it.
+   Write a `main` that changes an object of that class without using any of its methods.
+5. For a `Student` class with name, ID number and average mark, decide which attributes need a getter,
+   which a setter and which neither. Explain why.

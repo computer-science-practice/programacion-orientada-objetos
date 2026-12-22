@@ -1,0 +1,12 @@
+nombre: { es: "Interfaz pública", en: "Public interface" }
+tipo: definicion
+definicion:
+  es: "Lo que una clase deja usar desde fuera: sus constructores y métodos públicos. Es de lo único que puede depender quien la usa; lo privado se puede cambiar sin avisar."
+  en: "What a class lets others use: its public constructors and methods. It is the only thing its users can depend on; the private part can change without notice."
+ejemplo:
+  es: "La interfaz pública de Monedero es el constructor, getSaldo, recargar y pagar."
+  en: "Wallet's public interface is the constructor, getBalance, topUp and pay."
+relacionados: [encapsulacion, visibilidad, representacion-oculta]
+errores:
+  - es: "Diseñarla a partir de los atributos (un get y un set por atributo) en lugar de a partir de lo que se hace con el objeto."
+    en: "Designing it from the attributes (a get and a set per attribute) instead of from what is done with the object."

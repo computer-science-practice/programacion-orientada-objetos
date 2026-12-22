@@ -1,0 +1,389 @@
+---
+title: 'Tema 4. Encapsulación'
+description: 'Cómo protege una clase sus datos: visibilidad, atributos privados, métodos para consultar y modificar, invariantes, cambiar la representación sin que se note, copias defensivas y paquetes.'
+sidebar:
+  label: '4. Encapsulación'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El tema 1 prometía que, con objetos, solo una herramienta podría cambiar si está disponible. Con lo
+visto hasta ahora no es verdad: cualquiera puede escribir `c.reproducciones = -5;` y la canción se lo
+cree. Este tema explica cómo se consigue que los datos de un objeto solo cambien a través de sus
+métodos.
+
+El ejemplo es el monedero de una tarjeta para pagar en el comedor de un colegio. Se recarga, se paga
+con él y hay una regla que no se puede romper: el saldo nunca es negativo.
+
+## El problema
+
+Con los atributos al alcance de todos, la regla del saldo depende de que todo el programa la cumpla:
+
+```java
+public class MonederoAbierto {
+    int saldo;   // en céntimos
+
+    boolean pagar(int centimos) {
+        if (centimos > saldo) {
+            return false;
+        }
+        saldo = saldo - centimos;
+        return true;
+    }
+}
+```
+
+El método `pagar` comprueba el saldo, pero nada obliga a usarlo. Una línea en cualquier otra clase,
+`m.saldo = m.saldo - 500;`, deja el saldo en negativo sin pasar por la comprobación. Es el problema de
+C que contaba el tema 1: cuando un dato sale mal, hay que buscar en todo el programa quién lo cambió.
+
+## Visibilidad
+
+<Explica concepto="visibilidad">
+
+Cada atributo, constructor y método puede llevar delante una palabra que dice desde dónde se puede
+usar. Es su **visibilidad**:
+
+| En Java | En UML | Se puede usar desde |
+|---|---|---|
+| `private` | `-` | Solo la propia clase |
+| sin nada | `~` | Las clases del mismo paquete |
+| `protected` | `#` | El mismo paquete y las subclases (tema 9) |
+| `public` | `+` | Cualquier clase |
+
+Las clases solo pueden ser `public` o no llevar nada. Usar algo privado desde otra clase no compila:
+
+```java
+Monedero m = new Monedero(1000);
+m.saldo = -500;   // no compila
+```
+
+La visibilidad es por clase, no por objeto. Un método de `Monedero` puede leer el `saldo` privado de
+otro monedero que reciba como parámetro, porque el código está dentro de la clase `Monedero`.
+
+</Explica>
+
+## Encapsular
+
+<Explica concepto="encapsulacion">
+
+**Encapsular** es poner los atributos como `private` y dejar públicos los métodos que los usan
+correctamente. Así el objeto es el único que cambia sus datos, y puede comprobar cada cambio:
+
+```java
+public class Monedero {
+    private int saldo;   // en céntimos; nunca negativo
+
+    public Monedero(int saldoInicial) {
+        if (saldoInicial > 0) {
+            saldo = saldoInicial;
+        }
+    }
+
+    public int getSaldo() {
+        return saldo;
+    }
+
+    public void recargar(int centimos) {
+        if (centimos > 0) {
+            saldo = saldo + centimos;
+        }
+    }
+
+    public boolean pagar(int centimos) {
+        if (centimos <= 0 || centimos > saldo) {
+            return false;
+        }
+        saldo = saldo - centimos;
+        return true;
+    }
+}
+```
+
+```java
+public class Comedor {
+    public static void main(String[] args) {
+        Monedero m = new Monedero(1000);
+        System.out.println(m.pagar(450));
+        System.out.println(m.pagar(600));
+        m.recargar(200);
+        System.out.println(m.pagar(600));
+        System.out.println("Quedan " + m.getSaldo() + " céntimos");
+    }
+}
+```
+
+```text
+true
+false
+true
+Quedan 150 céntimos
+```
+
+Ahora la regla del saldo está escrita en un solo sitio. Si alguna vez sale un saldo negativo, el error
+está en `Monedero` y en ningún otro lugar.
+
+</Explica>
+
+<Explica concepto="interfaz-publica">
+
+Lo que una clase deja usar desde fuera (sus constructores y métodos públicos) es su **interfaz
+pública**. Es lo que necesita saber quien la usa, y lo único de lo que puede depender. Lo privado es
+la implementación: se puede cambiar sin avisar a nadie.
+
+Una buena interfaz pública habla del problema, no de cómo se guardan los datos: `pagar` y `recargar`
+dicen lo que se hace con un monedero; un método `setSaldo` solo diría que hay un atributo `saldo`.
+
+</Explica>
+
+## Consultar y modificar
+
+<Explica concepto="getter-y-setter">
+
+Los métodos que solo devuelven un atributo se llaman **consultores**, o *getters*, y por costumbre su
+nombre empieza por `get`: `getSaldo()`. Si el atributo es un `boolean`, se suele usar `is`:
+`isDisponible()`. Los que solo le dan un valor nuevo son **modificadores**, o *setters*: `setNombre(…)`.
+
+No todo atributo necesita los dos. Cada uno se escribe solo si hace falta:
+
+- Un consultor deja leer el dato, que casi nunca es un problema.
+- Un modificador deja cambiarlo a cualquier valor. Si el dato tiene reglas, el modificador las tiene
+  que comprobar, y muchas veces es mejor no tenerlo y ofrecer métodos con sentido, como `recargar` y
+  `pagar` en lugar de `setSaldo`.
+
+Una clase con todos sus atributos privados y un *getter* y un *setter* para cada uno, sin comprobar
+nada, está igual de abierta que con los atributos públicos.
+
+</Explica>
+
+## Reglas que siempre se cumplen
+
+<Explica concepto="invariante-de-clase">
+
+Una regla sobre los atributos que se cumple en todo objeto de la clase, en cualquier momento en que se
+le pueda pedir algo, es un **invariante de la clase**. El del monedero es "el saldo nunca es
+negativo"; el de una hora sería "las horas van de 0 a 23 y los minutos de 0 a 59". Es la misma idea del
+[[fundamentos-programacion-2/invariante-de-la-representacion|invariante de la representación]] de
+Fundamentos de la Programación II, pero en Java la clase puede hacer que se cumpla:
+
+1. **El constructor lo establece.** Ningún objeto nace sin cumplirlo: el monedero no acepta un saldo
+   inicial negativo.
+2. **Cada método público lo mantiene.** Si al empezar se cumplía, al acabar también: `pagar` no deja
+   pagar más de lo que hay.
+3. **Nadie más puede romperlo**, porque los atributos son privados.
+
+Mientras se ejecuta un método, el invariante puede romperse un momento; lo que cuenta es que vuelva a
+cumplirse antes de acabar.
+
+Qué hacer cuando llega un dato que lo rompería se decide en cada caso. Hasta el tema 12, que explica
+las excepciones, hay dos maneras: no hacer nada y avisar devolviendo `false`, como `pagar`, o
+ajustar el dato al valor válido más cercano.
+
+</Explica>
+
+## Cambiar por dentro sin que se note
+
+<Explica concepto="representacion-oculta">
+
+Como nadie de fuera ve los atributos privados, la clase puede cambiar cómo guarda sus datos sin que
+cambie ninguna otra. Esta clase guarda una hora del día con dos atributos:
+
+```java
+public class Hora {
+    private int horas;
+    private int minutos;
+
+    public Hora(int horas, int minutos) {
+        if (horas >= 0 && horas < 24 && minutos >= 0 && minutos < 60) {
+            this.horas = horas;
+            this.minutos = minutos;
+        }
+    }
+
+    public int getHoras() {
+        return horas;
+    }
+
+    public int getMinutos() {
+        return minutos;
+    }
+
+    public void sumarMinutos(int m) {
+        if (m >= 0) {
+            int total = (horas * 60 + minutos + m) % (24 * 60);
+            horas = total / 60;
+            minutos = total % 60;
+        }
+    }
+}
+```
+
+Y esta la guarda con uno solo, los minutos desde medianoche, que hace más fácil sumar:
+
+```java
+public class Hora {
+    private int minutosDelDia;
+
+    public Hora(int horas, int minutos) {
+        if (horas >= 0 && horas < 24 && minutos >= 0 && minutos < 60) {
+            minutosDelDia = horas * 60 + minutos;
+        }
+    }
+
+    public int getHoras() {
+        return minutosDelDia / 60;
+    }
+
+    public int getMinutos() {
+        return minutosDelDia % 60;
+    }
+
+    public void sumarMinutos(int m) {
+        if (m >= 0) {
+            minutosDelDia = (minutosDelDia + m) % (24 * 60);
+        }
+    }
+}
+```
+
+Las dos tienen la misma interfaz pública, y el mismo programa da lo mismo con una y con otra:
+
+```java
+public class Recreo {
+    public static void main(String[] args) {
+        Hora h = new Hora(11, 40);
+        h.sumarMinutos(35);
+        System.out.println(h.getHoras() + " h " + h.getMinutos() + " min");
+    }
+}
+```
+
+```text
+12 h 15 min
+```
+
+`sumarMinutos` no acepta minutos negativos porque, en Java como en C, `%` con un número negativo da un
+resultado negativo, y la hora rompería el invariante.
+
+Si `horas` y `minutos` hubieran sido públicos y otras clases los usaran, pasar a la segunda versión
+obligaría a cambiarlas todas. Es la ventaja que se prometía en el tema 1: el cambio se queda dentro de
+la clase.
+
+</Explica>
+
+## Referencias que se escapan
+
+<Explica concepto="copia-defensiva">
+
+Que un atributo sea privado protege la variable, no el objeto al que apunta. Si una clase devuelve la
+referencia a un vector suyo, quien la recibe puede cambiar el vector por dentro:
+
+```java
+public class Encuesta {
+    private int[] votos;
+
+    public Encuesta(int opciones) {
+        votos = new int[opciones];
+    }
+
+    public void votar(int opcion) {
+        if (opcion >= 0 && opcion < votos.length) {
+            votos[opcion]++;
+        }
+    }
+
+    public int[] getVotos() {
+        return votos;
+    }
+}
+```
+
+```java
+public class Trampa {
+    public static void main(String[] args) {
+        Encuesta e = new Encuesta(2);
+        e.votar(0);
+        int[] v = e.getVotos();
+        v[1] = 1000;
+        System.out.println(e.getVotos()[1]);
+    }
+}
+```
+
+```text
+1000
+```
+
+Nadie ha votado mil veces, pero la encuesta lo cree, porque `v` y su atributo `votos` son
+[[alias|alias]]. La solución es una **copia defensiva**: devolver una copia del vector, que quien la
+recibe puede cambiar sin tocar el original.
+
+```java
+public int[] getVotos() {
+    return java.util.Arrays.copyOf(votos, votos.length);
+}
+```
+
+Lo mismo al revés: si el constructor recibe un vector y lo guarda tal cual, quien lo llamó se queda
+con un alias y puede cambiarlo después. El constructor también tiene que copiarlo.
+
+Con los objetos que no cambian, como los `String`, no hace falta: aunque se comparta la referencia,
+nadie puede cambiar el texto.
+
+</Explica>
+
+## Paquetes
+
+<Explica concepto="paquete">
+
+Las clases de un programa grande se agrupan en **paquetes**, que son carpetas con nombre. Un archivo
+dice a qué paquete pertenece en su primera línea, y tiene que estar en la carpeta del mismo nombre:
+
+```java
+package comedor;
+
+public class Menu {
+    private String plato;
+
+    public Menu(String plato) {
+        this.plato = plato;
+    }
+}
+```
+
+Esta clase va en `comedor/Menu.java`. Para usar una clase de otro paquete se escribe su nombre
+completo, como `java.util.Arrays`, o se importa una vez al principio del archivo con
+`import java.util.Arrays;` y desde ahí basta con `Arrays`. Las clases del paquete `java.lang`, como
+`String` y `System`, se pueden usar sin importar nada.
+
+Un atributo o método sin `private` ni `public` se puede usar desde las clases del mismo paquete. Es lo
+que ha pasado hasta ahora: todas las clases de cada ejemplo estaban en el mismo paquete, el que tienen
+las clases sin `package`.
+
+</Explica>
+
+## En el diagrama de clases
+
+Los diagramas de clases llevan la visibilidad delante de cada atributo y operación, con los signos de
+la tabla del principio:
+
+<Diagrama nombre="tema-4/monedero" />
+
+Al pasarlo a Java, cada `-` es un `private` y cada `+`, un `public`. Lo normal es lo que se ve aquí:
+atributos privados y operaciones públicas. Una operación privada es un método auxiliar que la clase usa
+por dentro y no ofrece a nadie.
+
+## Para practicar
+
+1. La clase `Hora` de este tema, ¿qué invariante tiene? ¿Lo cumple `new Hora(25, 0)`? ¿Qué valor
+   tiene?
+2. Añade a `Monedero` un método `traspasar(Monedero otro, int centimos)` que pase dinero al otro
+   monedero si hay saldo. ¿Puede usar `otro.saldo` directamente?
+3. Una clase `Termometro` guarda la temperatura en grados centígrados. Escribe sus métodos públicos de
+   forma que mañana se pueda guardar en grados Fahrenheit sin cambiar ninguna otra clase.
+4. Una clase guarda en un atributo privado el vector que recibe en el constructor, sin copiarlo.
+   Escribe un `main` que cambie un objeto de esa clase sin usar ninguno de sus métodos.
+5. Para una clase `Alumno` con nombre, DNI y nota media, decide qué atributos necesitan consultor, cuáles
+   modificador y cuáles ninguno. Explica por qué.

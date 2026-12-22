@@ -1,0 +1,11 @@
+# El monedero encapsulado: atributo privado y operaciones públicas.
+entidades:
+  monedero:
+    nombre: Monedero|Wallet
+    en: [0, 0]
+    atributos: ['- saldo: int|- balance: int']
+    operaciones:
+      - '+ Monedero(saldoInicial: int)|+ Wallet(initialBalance: int)'
+      - '+ getSaldo(): int|+ getBalance(): int'
+      - '+ recargar(centimos: int)|+ topUp(cents: int)'
+      - '+ pagar(centimos: int): boolean|+ pay(cents: int): boolean'

@@ -1,0 +1,13 @@
+nombre: { es: "Encapsulación", en: "Encapsulation" }
+tipo: definicion
+definicion:
+  es: "Poner los atributos como private y ofrecer métodos públicos que los usan correctamente, para que el objeto sea el único que cambia sus datos."
+  en: "Making the attributes private and offering public methods that use them correctly, so that the object is the only one that changes its data."
+ejemplo:
+  es: "Monedero con private int saldo y los métodos públicos recargar y pagar, que no dejan el saldo en negativo."
+  en: "Wallet with private int balance and the public methods topUp and pay, which never leave the balance negative."
+alias: { es: ["encapsular", "ocultación de información"], en: ["encapsulate", "information hiding"] }
+relacionados: [visibilidad, interfaz-publica, invariante-de-clase, getter-y-setter, { id: fundamentos-programacion-2/tipo-opaco, nombre: { es: "Tipo opaco", en: "Opaque type" } }]
+errores:
+  - es: "Pensar que basta con private si después cada atributo tiene un setter que acepta cualquier valor."
+    en: "Thinking private is enough if every attribute then has a setter that accepts any value."

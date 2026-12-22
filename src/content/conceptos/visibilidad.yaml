@@ -1,0 +1,13 @@
+nombre: { es: "Visibilidad", en: "Visibility" }
+tipo: definicion
+definicion:
+  es: "Desde dónde se puede usar una clase, un atributo o un método: private (solo la propia clase), sin nada (el mismo paquete), protected (paquete y subclases) o public (cualquiera). En UML, -, ~, # y +."
+  en: "Where a class, attribute or method can be used from: private (only its own class), nothing (the same package), protected (package and subclasses) or public (anyone). In UML, -, ~, # and +."
+ejemplo:
+  es: "Con private int saldo;, m.saldo = -500; desde otra clase no compila."
+  en: "With private int balance;, w.balance = -500; from another class does not compile."
+alias: { es: ["modificador de acceso", "private", "public"], en: ["access modifier", "private", "public"] }
+relacionados: [encapsulacion, paquete, interfaz-publica]
+errores:
+  - es: "Creer que private es por objeto: un método de la clase puede usar los atributos privados de otro objeto de la misma clase."
+    en: "Believing private is per object: a method of the class can use the private attributes of another object of the same class."

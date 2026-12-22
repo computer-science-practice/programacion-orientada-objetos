@@ -1,0 +1,9 @@
+nombre: { es: "Cambiar la representación sin que se note", en: "Changing the representation unnoticed" }
+tipo: regla
+definicion:
+  es: "Si los atributos son privados, la clase puede cambiar cómo guarda sus datos sin cambiar su interfaz pública, y ninguna otra clase tiene que cambiar."
+  en: "If the attributes are private, the class can change how it stores its data without changing its public interface, and no other class has to change."
+ejemplo:
+  es: "Hora puede guardar horas y minutos o solo los minutos desde medianoche; getHoras, getMinutos y sumarMinutos siguen igual."
+  en: "Time can store hours and minutes or only the minutes since midnight; getHours, getMinutes and addMinutes stay the same."
+relacionados: [interfaz-publica, encapsulacion, { id: fundamentos-programacion-2/cambiar-la-representacion, nombre: { es: "Cambiar la representación", en: "Changing the representation" } }]

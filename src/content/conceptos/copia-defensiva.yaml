@@ -1,0 +1,14 @@
+nombre: { es: "Copia defensiva", en: "Defensive copy" }
+tipo: metodo
+definicion:
+  es: "Devolver o guardar una copia de un vector u objeto que puede cambiar, en lugar de la referencia, para que nadie de fuera pueda cambiar los datos de la clase a través de un alias."
+  en: "Returning or storing a copy of an array or object that can change, instead of the reference, so that nobody outside can change the class's data through an alias."
+ejemplo:
+  es: "getVotos() devuelve java.util.Arrays.copyOf(votos, votos.length) en lugar de votos."
+  en: "getVotes() returns java.util.Arrays.copyOf(votes, votes.length) instead of votes."
+relacionados: [alias, encapsulacion, string-inmutable, { id: fundamentos-programacion-2/compartir-o-copiar, nombre: { es: "Compartir o copiar", en: "Sharing or copying" } }]
+errores:
+  - es: "Pensar que un atributo private protege el vector al que apunta: protege la variable, no el vector."
+    en: "Thinking a private attribute protects the array it points to: it protects the variable, not the array."
+  - es: "Guardar en el constructor el vector recibido sin copiarlo: quien llamó se queda con un alias."
+    en: "Storing the received array in the constructor without copying it: the caller keeps an alias."

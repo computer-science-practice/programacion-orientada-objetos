@@ -1,0 +1,13 @@
+nombre: { es: "Paquete", en: "Package" }
+tipo: definicion
+definicion:
+  es: "Un grupo de clases con nombre, que se corresponde con una carpeta. Un archivo dice el suyo con package en la primera línea; las clases de otro paquete se usan con su nombre completo o con import."
+  en: "A named group of classes, matching a folder. A file states its own with package on the first line; classes from another package are used with their full name or with import."
+ejemplo:
+  es: "package comedor; en comedor/Menu.java; import java.util.Arrays; para usar Arrays."
+  en: "package canteen; in canteen/Menu.java; import java.util.Arrays; to use Arrays."
+alias: { es: ["package", "import"], en: ["package", "import"] }
+relacionados: [visibilidad]
+errores:
+  - es: "Olvidar que sin private ni public un atributo se puede usar desde todo el paquete."
+    en: "Forgetting that without private or public an attribute can be used from the whole package."
