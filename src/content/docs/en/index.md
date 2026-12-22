@@ -34,6 +34,8 @@ with the syllabus of your own course.
   moment. You choose the topics and the level, and stop whenever you want.
 - **[Final exam](examen-final/)**: ten medium and hard questions from the topics you choose, without
   knowing which topic each one comes from.
+- **[Projects](proyectos/)**: four half-done Java programs, one per part, to download and complete
+  until their tests pass. Each one comes with a solution.
 - **[Resources](recursos/)**: how to install Java, and videos, open notes and tools from elsewhere.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 

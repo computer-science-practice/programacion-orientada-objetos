@@ -18,6 +18,7 @@ Web: https://computer-science-practice.github.io/programacion-orientada-objetos/
 | Ejercicios | Práctica interactiva con pistas y explicación, y un examen por tema. |
 | Práctica rápida | Ejercicios al azar de uno en uno, de los temas y niveles que elijas. |
 | Examen final | Diez preguntas al azar de los temas que elijas. |
+| Proyectos | Cuatro programas de Java a medias para descargar y completar, con sus pruebas y una solución. |
 | Recursos | Cómo instalar Java, y vídeos, apuntes abiertos, herramientas y cursos externos. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
@@ -62,6 +63,7 @@ src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
 src/content/ejercicios/  ← ejercicios (uno por archivo YAML, en una carpeta por tema)
 src/figuras.js           ← figuras de los ejercicios: programas de Java y diagramas UML
+public/proyectos/        ← los ZIP de los proyectos (en/ para los de inglés)
 astro.config.mjs         ← configuración de la asignatura
 ```
 
