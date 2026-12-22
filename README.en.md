@@ -1,0 +1,76 @@
+# Object-Oriented Design and Programming
+
+The Object-Oriented Design and Programming subject of **Computer Science Practice**, a project with study
+material for the Computer Engineering degree: classes and objects, encapsulation, associations,
+collections, inheritance, polymorphism, interfaces, exceptions, unit testing, lambdas and the design of a
+complete application. Programs are in Java 21 and diagrams in UML. The content follows the curricula of
+Spanish universities.
+
+Website: https://computer-science-practice.github.io/programacion-orientada-objetos/en/
+
+## Content
+
+| Section | What it includes |
+|---|---|
+| Lessons | A full explanation of each topic, with original examples. |
+| Concepts | One card per concept: definitions, techniques, methods… |
+| Summary | A condensed version of each topic, for revision. |
+| References | Where the material comes from, with the subject bibliography. |
+
+Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
+time.
+
+## Syllabus
+
+Fifteen topics in four blocks:
+
+**Objects and classes**
+
+1. Why objects
+2. From C to Java
+3. Classes and objects
+4. Encapsulation
+5. What belongs to the class
+
+**Relationships between objects**
+
+6. Associations
+7. Aggregation, composition and association classes
+8. Collections and generics
+
+**Inheritance**
+
+9. Inheritance
+10. Polymorphism
+11. Abstract classes and interfaces
+
+**Robust programs**
+
+12. Exceptions
+13. Unit testing
+14. Lambdas and streams
+15. Designing an application
+
+## Structure
+
+```
+src/content/docs/        ← pages in Spanish
+src/content/docs/en/     ← the same pages in English
+src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+astro.config.mjs         ← subject configuration
+```
+
+The shared configuration, header, footer, UML diagrams and deployment come from the shared
+[toolkit](https://github.com/computer-science-practice/toolkit) repository.
+
+## Deployment
+
+Every change that reaches `main` publishes the site to GitHub Pages automatically.
+
+## Licence
+
+- **Content** (everything in `src/content/`: lessons, concepts, summaries, exercises and
+  exams): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
+  ([legal code](LICENSE-CONTENT)). You may share and adapt it with credit to Computer Science
+  Practice, for non-commercial purposes and under the same licence.
+- **Code** (everything else): [MIT licence](LICENSE).
