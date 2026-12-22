@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- evitar-instanceof
+- polimorfismo
+enunciado:
+  es: Un programa calcula los días de préstamo con `if (h instanceof Electrica) … else if (h instanceof
+    Escalera) … else …`. Al añadir `Remolque` se olvida un caso. ¿Qué diseño evita el problema?
+  en: A program works out loan days with `if (h instanceof Power) … else if (h instanceof Ladder) … else
+    …`. When `Trailer` is added a case is forgotten. Which design avoids the problem?
+opciones:
+- texto:
+    es: Un método `dias()` que cada subclase sobrescribe
+    en: A `days()` method each subclass overrides
+  correcta: true
+  porque:
+    es: Cada clase sabe sus días.
+    en: Each class knows its days.
+- texto:
+    es: Un `switch` con el nombre de la clase
+    en: A `switch` on the class name
+  porque:
+    es: Es otra cadena de preguntas.
+    en: It is another chain of questions.
+- texto:
+    es: Ordenar mejor los `instanceof`
+    en: Ordering the `instanceof`s better
+  porque:
+    es: Seguiría habiendo que añadir casos.
+    en: Cases would still need adding.
+- texto:
+    es: Un mapa estático de clases a días en `main`
+    en: A static map from classes to days in `main`
+  porque:
+    es: Otra lista que mantener aparte.
+    en: Another list to maintain separately.
+pistas:
+- es: ¿Quién tiene la información de los días?
+  en: Who has the information about the days?
+explicacion:
+  es: Si cada clase sabe sus días, una clase nueva solo tiene que sobrescribir `dias()`, y no hay ningún
+    sitio más que cambiar. Es delegar la decisión en la clase que tiene la información.
+  en: If each class knows its days, a new class only has to override `days()`, and there is nowhere else
+    to change. It is delegating the decision to the class that has the information.

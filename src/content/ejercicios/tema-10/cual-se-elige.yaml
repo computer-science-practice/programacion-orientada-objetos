@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga-al-compilar
+- enlace-dinamico
+enunciado:
+  es: ¿Qué frase es correcta?
+  en: Which sentence is correct?
+opciones:
+- texto:
+    es: Las dos, al ejecutar
+    en: Both, when running
+  porque:
+    es: La sobrecarga ya está elegida al compilar.
+    en: Overloading is already chosen when compiling.
+- texto:
+    es: Sobrescribir, al ejecutar; sobrecargar, al compilar
+    en: Overriding, when running; overloading, when compiling
+  correcta: true
+  porque:
+    es: Es la trampa más habitual.
+    en: It is the most common trap.
+- texto:
+    es: Sobrecargar, al ejecutar; sobrescribir, al compilar
+    en: Overloading, when running; overriding, when compiling
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: Las dos, al compilar
+    en: Both, when compiling
+  porque:
+    es: Sin enlace dinámico no habría polimorfismo.
+    en: Without dynamic binding there would be no polymorphism.
+pistas:
+- es: Una se resuelve antes de ejecutar.
+  en: One is resolved before running.
+explicacion:
+  es: El enlace dinámico solo se aplica al objeto que recibe el mensaje. Entre métodos sobrecargados se
+    elige al compilar, mirando el tipo estático de los argumentos.
+  en: Dynamic binding only applies to the object receiving the message. Among overloaded methods the choice
+    is made when compiling, looking at the arguments' static type.

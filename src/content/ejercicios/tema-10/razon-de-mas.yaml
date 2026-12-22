@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- principio-de-sustitucion
+enunciado:
+  es: El contrato de `prestar()` dice "devuelve `false` si la herramienta no se puede prestar". Una subclase
+    devuelve también `false` cuando le toca revisión. ¿Cumple la sustitución?
+  en: The contract of `lend()` says "returns `false` if the tool cannot be lent". A subclass also returns
+    `false` when it needs a service. Does it fulfil substitution?
+opciones:
+- texto:
+    es: Solo si no usa `super.prestar()`
+    en: Only if it does not use `super.lend()`
+  porque:
+    es: Da igual cómo esté hecho.
+    en: How it is done does not matter.
+- texto:
+    es: 'No: una subclase no puede devolver `false`'
+    en: 'No: a subclass cannot return `false`'
+  porque:
+    es: Puede, si el contrato lo permite.
+    en: It can, if the contract allows it.
+- texto:
+    es: 'No: devuelve `false` en más casos'
+    en: 'No: it returns `false` in more cases'
+  porque:
+    es: El contrato no da las razones.
+    en: The contract does not give the reasons.
+- texto:
+    es: 'Sí: quien la usa ya contaba con un `false`'
+    en: 'Yes: users already counted on a `false`'
+  correcta: true
+  porque:
+    es: No exige más ni da menos de lo prometido.
+    en: It neither demands more nor gives less than promised.
+pistas:
+- es: ¿Qué promete el contrato exactamente?
+  en: What exactly does the contract promise?
+explicacion:
+  es: Si el contrato dice "devuelve `false` si no se puede prestar", sin dar las razones, una razón más
+    no lo incumple. Por eso importa cómo se escribe el contrato de la superclase.
+  en: If the contract says "returns `false` if it cannot be lent", without giving the reasons, one more
+    reason does not break it. That is why how the superclass's contract is written matters.

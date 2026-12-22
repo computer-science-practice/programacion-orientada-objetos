@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- instanceof
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Empleado.java\nclass Empleado {\n    private String nombre;\n    private int base;\n\n   \
+      \ public Empleado(String nombre, int base) {\n        this.nombre = nombre;\n        this.base =\
+      \ base;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public int\
+      \ sueldo() {\n        return base;\n    }\n\n    public String ficha() {\n        return nombre\
+      \ + \": \" + sueldo();\n    }\n}\n\n// Comercial.java\nclass Comercial extends Empleado {\n    private\
+      \ int ventas;\n\n    public Comercial(String nombre, int base, int ventas) {\n        super(nombre,\
+      \ base);\n        this.ventas = ventas;\n    }\n\n    public int getVentas() {\n        return ventas;\n\
+      \    }\n\n    @Override\n    public int sueldo() {\n        return super.sueldo() + ventas / 10;\n\
+      \    }\n}\n\n// Becario.java\nclass Becario extends Empleado {\n    public Becario(String nombre)\
+      \ {\n        super(nombre, 600);\n    }\n\n    @Override\n    public String ficha() {\n        return\
+      \ \"Becario \" + super.ficha();\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Object o = new Becario(\"Ana\");\n        Empleado\
+      \ e = (Empleado) o;\n        Empleado f = (Empleado) \"Ana\";\n        System.out.println(e.sueldo());\n\
+      \    }\n}\n"
+    en: "// Employee.java\nclass Employee {\n    private String name;\n    private int base;\n\n    public\
+      \ Employee(String name, int base) {\n        this.name = name;\n        this.base = base;\n    }\n\
+      \n    public String getName() {\n        return name;\n    }\n\n    public int salary() {\n    \
+      \    return base;\n    }\n\n    public String card() {\n        return name + \": \" + salary();\n\
+      \    }\n}\n\n// SalesRep.java\nclass SalesRep extends Employee {\n    private int sales;\n\n   \
+      \ public SalesRep(String name, int base, int sales) {\n        super(name, base);\n        this.sales\
+      \ = sales;\n    }\n\n    public int getSales() {\n        return sales;\n    }\n\n    @Override\n\
+      \    public int salary() {\n        return super.salary() + sales / 10;\n    }\n}\n\n// Intern.java\n\
+      class Intern extends Employee {\n    public Intern(String name) {\n        super(name, 600);\n \
+      \   }\n\n    @Override\n    public String card() {\n        return \"Intern \" + super.card();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Object o = new Intern(\"Ana\");\n        Employee e = (Employee) o;\n        Employee f\
+      \ = (Employee) \"Ana\";\n        System.out.println(e.salary());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `Object o = new Becario("Ana");`
+    en: The line `Object o = new Intern("Ana");`
+  porque:
+    es: '`Object` admite cualquier objeto.'
+    en: '`Object` accepts any object.'
+- texto:
+    es: La línea `System.out.println(e.sueldo());`
+    en: The line `System.out.println(e.salary());`
+  porque:
+    es: '`Empleado` tiene `sueldo`.'
+    en: '`Employee` has `salary`.'
+- texto:
+    es: La línea `Empleado e = (Empleado) o;`
+    en: The line `Employee e = (Employee) o;`
+  porque:
+    es: Un `Object` podría ser un empleado.
+    en: An `Object` could be an employee.
+- texto:
+    es: La línea `Empleado f = (Empleado) "Ana";`
+    en: The line `Employee f = (Employee) "Ana";`
+  correcta: true
+  porque:
+    es: Un `String` nunca puede ser un empleado.
+    en: A `String` can never be an employee.
+pistas:
+- es: ¿Puede un texto ser alguna vez un empleado?
+  en: Can a text ever be an employee?
+explicacion:
+  es: 'Entre clases que no tienen nada que ver, la conversión ni siquiera compila: un `String` nunca puede
+    ser un `Empleado`. Desde `Object` sí compila, porque podría serlo.'
+  en: 'Between unrelated classes, the cast does not even compile: a `String` can never be an `Employee`.
+    From `Object` it compiles, because it could be one.'

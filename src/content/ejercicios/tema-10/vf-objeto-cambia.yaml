@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tipo-estatico-y-dinamico
+enunciado:
+  es: ¿Verdadero o falso? Una conversión como `(Comercial) e` convierte el objeto en un comercial si no
+    lo era.
+  en: True or false? A cast such as `(SalesRep) e` turns the object into a sales rep if it was not one.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Puede un objeto cambiar de clase?
+  en: Can an object change class?
+explicacion:
+  es: Un objeto nunca cambia de clase. La conversión solo pide tratarlo como de la subclase; si no lo
+    es, el programa se detiene con un error.
+  en: An object never changes class. The cast only asks to treat it as the subclass; if it is not one,
+    the program stops with an error.

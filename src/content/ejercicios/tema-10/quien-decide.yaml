@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enlace-dinamico
+enunciado:
+  es: Con `Empleado e = new Comercial(…)`, ¿qué decide qué `sueldo()` se ejecuta en `e.sueldo()`?
+  en: With `Employee e = new SalesRep(…)`, what decides which `salary()` runs in `e.salary()`?
+opciones:
+- texto:
+    es: Siempre se ejecuta el de la superclase
+    en: The superclass's always runs
+  porque:
+    es: Si la subclase lo sobrescribe, se usa el suyo.
+    en: If the subclass overrides it, its own is used.
+- texto:
+    es: El tipo de la variable, al compilar
+    en: The variable's type, when compiling
+  porque:
+    es: El compilador solo comprueba que el mensaje existe.
+    en: The compiler only checks the message exists.
+- texto:
+    es: El orden en que se escribieron las clases
+    en: The order in which the classes were written
+  porque:
+    es: No influye.
+    en: It has no effect.
+- texto:
+    es: La clase del objeto, al ejecutar
+    en: The object's class, when running
+  correcta: true
+  porque:
+    es: Es el enlace dinámico.
+    en: It is dynamic binding.
+pistas:
+- es: El tipo estático decide qué se puede pedir…
+  en: The static type decides what can be asked…
+explicacion:
+  es: 'Es el enlace dinámico: el compilador comprueba que el mensaje existe con el tipo estático, y al
+    ejecutar se elige el método con el tipo dinámico.'
+  en: 'It is dynamic binding: the compiler checks the message exists with the static type, and when running
+    the method is chosen with the dynamic type.'

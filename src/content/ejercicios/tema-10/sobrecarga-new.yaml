@@ -1,0 +1,51 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sobrecarga-al-compilar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Empleado.java\nclass Empleado {\n    private String nombre;\n    private int base;\n\n   \
+      \ public Empleado(String nombre, int base) {\n        this.nombre = nombre;\n        this.base =\
+      \ base;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public int\
+      \ sueldo() {\n        return base;\n    }\n\n    public String ficha() {\n        return nombre\
+      \ + \": \" + sueldo();\n    }\n}\n\n// Comercial.java\nclass Comercial extends Empleado {\n    private\
+      \ int ventas;\n\n    public Comercial(String nombre, int base, int ventas) {\n        super(nombre,\
+      \ base);\n        this.ventas = ventas;\n    }\n\n    public int getVentas() {\n        return ventas;\n\
+      \    }\n\n    @Override\n    public int sueldo() {\n        return super.sueldo() + ventas / 10;\n\
+      \    }\n}\n\n// Becario.java\nclass Becario extends Empleado {\n    public Becario(String nombre)\
+      \ {\n        super(nombre, 600);\n    }\n\n    @Override\n    public String ficha() {\n        return\
+      \ \"Becario \" + super.ficha();\n    }\n}\n\n// Principal.java\npublic class Principal {\n    static\
+      \ String tipo(Empleado e) {\n        return \"empleado\";\n    }\n\n    static String tipo(Comercial\
+      \ c) {\n        return \"comercial\";\n    }\n\n    public static void main(String[] args) {\n \
+      \       System.out.println(tipo(new Comercial(\"Eva\", 1000, 3000)) + \" \" + tipo(new Becario(\"\
+      Ana\")));\n    }\n}\n"
+    en: "// Employee.java\nclass Employee {\n    private String name;\n    private int base;\n\n    public\
+      \ Employee(String name, int base) {\n        this.name = name;\n        this.base = base;\n    }\n\
+      \n    public String getName() {\n        return name;\n    }\n\n    public int salary() {\n    \
+      \    return base;\n    }\n\n    public String card() {\n        return name + \": \" + salary();\n\
+      \    }\n}\n\n// SalesRep.java\nclass SalesRep extends Employee {\n    private int sales;\n\n   \
+      \ public SalesRep(String name, int base, int sales) {\n        super(name, base);\n        this.sales\
+      \ = sales;\n    }\n\n    public int getSales() {\n        return sales;\n    }\n\n    @Override\n\
+      \    public int salary() {\n        return super.salary() + sales / 10;\n    }\n}\n\n// Intern.java\n\
+      class Intern extends Employee {\n    public Intern(String name) {\n        super(name, 600);\n \
+      \   }\n\n    @Override\n    public String card() {\n        return \"Intern \" + super.card();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    static String kind(Employee e) {\n        return\
+      \ \"employee\";\n    }\n\n    static String kind(SalesRep s) {\n        return \"salesRep\";\n \
+      \   }\n\n    public static void main(String[] args) {\n        System.out.println(kind(new SalesRep(\"\
+      Eva\", 1000, 3000)) + \" \" + kind(new Intern(\"Ana\")));\n    }\n}\n"
+respuestas:
+  es:
+  - comercial empleado
+  en:
+  - salesRep employee
+pistas:
+- es: ¿Qué tipo tiene cada expresión `new …`?
+  en: What type does each `new …` expression have?
+explicacion:
+  es: '`new Comercial(…)` tiene tipo estático `Comercial`, así que se elige la segunda. Para un `Becario`
+    no hay versión propia, y vale la de `Empleado`.'
+  en: '`new SalesRep(…)` has static type `SalesRep`, so the second is chosen. For an `Intern` there is
+    no own version, and `Employee`''s applies.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- evitar-instanceof
+enunciado:
+  es: Un método decide la fianza de una herramienta con una cadena de `instanceof`, un caso por subclase.
+    ¿Qué es mejor?
+  en: A method decides a tool's deposit with a chain of `instanceof`, one case per subclass. What is better?
+opciones:
+- texto:
+    es: Hacer todas las herramientas de la misma clase
+    en: Make all the tools the same class
+  porque:
+    es: Se perdería lo que tiene cada una.
+    en: What each has would be lost.
+- texto:
+    es: Un atributo `String tipo` en cada herramienta
+    en: A `String type` attribute in each tool
+  porque:
+    es: Sería otra cadena de preguntas.
+    en: It would be another chain of questions.
+- texto:
+    es: Añadir un `instanceof` más cada vez que haya una subclase nueva
+    en: Add one more `instanceof` each time there is a new subclass
+  porque:
+    es: Es fácil olvidar algún sitio.
+    en: It is easy to forget a place.
+- texto:
+    es: Un método `fianza()` en la superclase que cada subclase sobrescribe
+    en: A `deposit()` method in the superclass that each subclass overrides
+  correcta: true
+  porque:
+    es: La decisión va a la clase que tiene la información.
+    en: The decision goes to the class that has the information.
+pistas:
+- es: ¿Quién sabe cuál es su fianza?
+  en: Who knows what its deposit is?
+explicacion:
+  es: 'Cada clase debería saber su fianza: un método en la superclase que las subclases sobrescriben.
+    Así una clase nueva solo tiene que sobrescribirlo, y nada más cambia.'
+  en: 'Each class should know its deposit: a method in the superclass that subclasses override. That way
+    a new class only has to override it, and nothing else changes.'

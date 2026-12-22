@@ -1,0 +1,31 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga-al-compilar
+enunciado:
+  es: ¿Verdadero o falso? Si una subclase declara un atributo con el mismo nombre que uno de su superclase,
+    una variable de la superclase usa el de la subclase.
+  en: True or false? If a subclass declares an attribute with the same name as one of its superclass,
+    a superclass variable uses the subclass's.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Son polimórficos los atributos?
+  en: Are attributes polymorphic?
+explicacion:
+  es: 'Los atributos se eligen siempre por el tipo estático: una variable de la superclase usa el atributo
+    de la superclase. Solo los métodos sobrescritos se eligen por el objeto.'
+  en: 'Attributes are always chosen by the static type: a superclass variable uses the superclass''s attribute.
+    Only overridden methods are chosen by the object.'

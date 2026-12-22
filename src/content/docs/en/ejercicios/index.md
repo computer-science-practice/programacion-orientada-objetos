@@ -27,3 +27,4 @@ fails. Every program has been compiled and run with Java 21.
 ## Inheritance
 
 9. [Inheritance](tema-9/) · [exam](tema-9/examen/)
+10. [Polymorphism](tema-10/) · [exam](tema-10/examen/)

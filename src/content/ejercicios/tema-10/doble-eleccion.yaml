@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrecarga-al-compilar
+- enlace-dinamico
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// A.java\nclass A {\n    String m(A a) {\n        return \"A.A\";\n    }\n\n    String m(B b)\
+      \ {\n        return \"A.B\";\n    }\n}\n\n// B.java\nclass B extends A {\n    @Override\n    String\
+      \ m(A a) {\n        return \"B.A\";\n    }\n}\n\n// Principal.java\npublic class Principal {\n \
+      \   public static void main(String[] args) {\n        A x = new B();\n        A y = new B();\n \
+      \       System.out.println(x.m(y) + \" \" + x.m(new B()));\n    }\n}\n"
+    en: "// A.java\nclass A {\n    String m(A a) {\n        return \"A.A\";\n    }\n\n    String m(B b)\
+      \ {\n        return \"A.B\";\n    }\n}\n\n// B.java\nclass B extends A {\n    @Override\n    String\
+      \ m(A a) {\n        return \"B.A\";\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        A x = new B();\n        A y = new B();\n        System.out.println(x.m(y)\
+      \ + \" \" + x.m(new B()));\n    }\n}\n"
+respuestas:
+  es:
+  - B.A A.B
+  en:
+  - B.A A.B
+pistas:
+- es: Primero se elige la versión por el tipo del argumento; después, la clase por el objeto.
+  en: First the version is chosen by the argument's type; then the class by the object.
+explicacion:
+  es: 'En `x.m(y)`, `y` es un `A` para el compilador: se elige `m(A)`, y al ejecutar, el objeto `B` usa
+    su versión, `B.A`. En `x.m(new B())` se elige `m(B)`, que `B` no sobrescribe: `A.B`.'
+  en: 'In `x.m(y)`, `y` is an `A` to the compiler: `m(A)` is chosen, and when running, the `B` object
+    uses its version, `B.A`. In `x.m(new B())`, `m(B)` is chosen, which `B` does not override: `A.B`.'

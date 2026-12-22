@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- principio-de-sustitucion
+enunciado:
+  es: ¿Qué subclase de `Cuenta` incumple el principio de sustitución, si `sacar(c)` promete que, cuando
+    devuelve `true`, el saldo ha bajado en `c`?
+  en: Which subclass of `Account` breaks the substitution principle, if `withdraw(a)` promises that, when
+    it returns `true`, the balance has gone down by `a`?
+opciones:
+- texto:
+    es: Una que devuelve `false` si se han hecho tres retiradas
+    en: One that returns `false` after three withdrawals
+  porque:
+    es: Devolver `false` no promete nada sobre el saldo.
+    en: Returning `false` promises nothing about the balance.
+- texto:
+    es: Una que guarda cuántas retiradas se han hecho
+    en: One that keeps count of the withdrawals made
+  porque:
+    es: Añadir datos no rompe el contrato.
+    en: Adding data does not break the contract.
+- texto:
+    es: Una que escribe un aviso al sacar
+    en: One that prints a notice when withdrawing
+  porque:
+    es: El saldo baja lo prometido.
+    en: The balance goes down as promised.
+- texto:
+    es: Una que devuelve `true` y cobra además una comisión
+    en: One that returns `true` and also charges a fee
+  correcta: true
+  porque:
+    es: El saldo baja más de lo prometido.
+    en: The balance goes down more than promised.
+pistas:
+- es: ¿Qué espera quien recibe `true`?
+  en: What does whoever gets `true` expect?
+explicacion:
+  es: Quien recibe `true` cuenta con que el saldo ha bajado justo en `c`. Si baja más, la postcondición
+    es más débil y los programas que usan `Cuenta` se equivocan.
+  en: Whoever gets `true` counts on the balance having gone down by exactly `a`. If it goes down more,
+    the postcondition is weaker and programs using `Account` go wrong.

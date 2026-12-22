@@ -1,0 +1,69 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instanceof
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Empleado.java\nclass Empleado {\n    private String nombre;\n    private int base;\n\n   \
+      \ public Empleado(String nombre, int base) {\n        this.nombre = nombre;\n        this.base =\
+      \ base;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public int\
+      \ sueldo() {\n        return base;\n    }\n\n    public String ficha() {\n        return nombre\
+      \ + \": \" + sueldo();\n    }\n}\n\n// Comercial.java\nclass Comercial extends Empleado {\n    private\
+      \ int ventas;\n\n    public Comercial(String nombre, int base, int ventas) {\n        super(nombre,\
+      \ base);\n        this.ventas = ventas;\n    }\n\n    public int getVentas() {\n        return ventas;\n\
+      \    }\n\n    @Override\n    public int sueldo() {\n        return super.sueldo() + ventas / 10;\n\
+      \    }\n}\n\n// Becario.java\nclass Becario extends Empleado {\n    public Becario(String nombre)\
+      \ {\n        super(nombre, 600);\n    }\n\n    @Override\n    public String ficha() {\n        return\
+      \ \"Becario \" + super.ficha();\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Empleado e = new Becario(\"Ana\");\n        Comercial\
+      \ c = (Comercial) e;\n        System.out.println(c.getVentas());\n    }\n}\n"
+    en: "// Employee.java\nclass Employee {\n    private String name;\n    private int base;\n\n    public\
+      \ Employee(String name, int base) {\n        this.name = name;\n        this.base = base;\n    }\n\
+      \n    public String getName() {\n        return name;\n    }\n\n    public int salary() {\n    \
+      \    return base;\n    }\n\n    public String card() {\n        return name + \": \" + salary();\n\
+      \    }\n}\n\n// SalesRep.java\nclass SalesRep extends Employee {\n    private int sales;\n\n   \
+      \ public SalesRep(String name, int base, int sales) {\n        super(name, base);\n        this.sales\
+      \ = sales;\n    }\n\n    public int getSales() {\n        return sales;\n    }\n\n    @Override\n\
+      \    public int salary() {\n        return super.salary() + sales / 10;\n    }\n}\n\n// Intern.java\n\
+      class Intern extends Employee {\n    public Intern(String name) {\n        super(name, 600);\n \
+      \   }\n\n    @Override\n    public String card() {\n        return \"Intern \" + super.card();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Employee e = new Intern(\"Ana\");\n        SalesRep s = (SalesRep) e;\n        System.out.println(s.getSales());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `600`
+    en: Prints `600`
+  porque:
+    es: No llega a pedir nada.
+    en: It never gets to ask anything.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no sabe qué hay en `e`.
+    en: The compiler does not know what is in `e`.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: Un becario no tiene ventas.
+    en: An intern has no sales.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  correcta: true
+  porque:
+    es: El objeto es un becario, no un comercial.
+    en: The object is an intern, not a sales rep.
+pistas:
+- es: ¿Es el objeto un `Comercial`?
+  en: Is the object a `SalesRep`?
+explicacion:
+  es: Una conversión que no es verdad compila, porque el compilador no sabe qué habrá en la variable,
+    pero al ejecutarse detiene el programa con un error.
+  en: A cast that is not true compiles, because the compiler does not know what will be in the variable,
+    but when it runs it stops the program with an error.

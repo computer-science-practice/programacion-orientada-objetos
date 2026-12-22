@@ -1,0 +1,73 @@
+tipo: test
+dificultad: alta
+conceptos:
+- instanceof
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Empleado.java\nclass Empleado {\n    private String nombre;\n    private int base;\n\n   \
+      \ public Empleado(String nombre, int base) {\n        this.nombre = nombre;\n        this.base =\
+      \ base;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public int\
+      \ sueldo() {\n        return base;\n    }\n\n    public String ficha() {\n        return nombre\
+      \ + \": \" + sueldo();\n    }\n}\n\n// Comercial.java\nclass Comercial extends Empleado {\n    private\
+      \ int ventas;\n\n    public Comercial(String nombre, int base, int ventas) {\n        super(nombre,\
+      \ base);\n        this.ventas = ventas;\n    }\n\n    public int getVentas() {\n        return ventas;\n\
+      \    }\n\n    @Override\n    public int sueldo() {\n        return super.sueldo() + ventas / 10;\n\
+      \    }\n}\n\n// Becario.java\nclass Becario extends Empleado {\n    public Becario(String nombre)\
+      \ {\n        super(nombre, 600);\n    }\n\n    @Override\n    public String ficha() {\n        return\
+      \ \"Becario \" + super.ficha();\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        ArrayList<Empleado> plantilla = new ArrayList<>();\n\
+      \        plantilla.add(new Comercial(\"Eva\", 1000, 3000));\n        plantilla.add(new Becario(\"\
+      Ana\"));\n        for (Empleado e : plantilla) {\n            Comercial c = (Comercial) e;\n   \
+      \         System.out.println(c.getVentas());\n        }\n    }\n}\n"
+    en: "// Employee.java\nclass Employee {\n    private String name;\n    private int base;\n\n    public\
+      \ Employee(String name, int base) {\n        this.name = name;\n        this.base = base;\n    }\n\
+      \n    public String getName() {\n        return name;\n    }\n\n    public int salary() {\n    \
+      \    return base;\n    }\n\n    public String card() {\n        return name + \": \" + salary();\n\
+      \    }\n}\n\n// SalesRep.java\nclass SalesRep extends Employee {\n    private int sales;\n\n   \
+      \ public SalesRep(String name, int base, int sales) {\n        super(name, base);\n        this.sales\
+      \ = sales;\n    }\n\n    public int getSales() {\n        return sales;\n    }\n\n    @Override\n\
+      \    public int salary() {\n        return super.salary() + sales / 10;\n    }\n}\n\n// Intern.java\n\
+      class Intern extends Employee {\n    public Intern(String name) {\n        super(name, 600);\n \
+      \   }\n\n    @Override\n    public String card() {\n        return \"Intern \" + super.card();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       ArrayList<Employee> staff = new ArrayList<>();\n        staff.add(new SalesRep(\"Eva\",\
+      \ 1000, 3000));\n        staff.add(new Intern(\"Ana\"));\n        for (Employee e : staff) {\n \
+      \           SalesRep s = (SalesRep) e;\n            System.out.println(s.getSales());\n        }\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `3000` en una línea y `0` en la siguiente
+    en: Prints `3000` on one line and `0` on the next
+  porque:
+    es: Un becario no se puede tratar como comercial.
+    en: An intern cannot be treated as a sales rep.
+- texto:
+    es: Escribe `3000` y después se detiene con un error
+    en: Prints `3000` and then stops with an error
+  correcta: true
+  porque:
+    es: El segundo no es un comercial.
+    en: The second is not a sales rep.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no sabe qué hay en la lista.
+    en: The compiler does not know what is in the list.
+- texto:
+    es: Escribe solo `3000` y el programa termina sin más
+    en: Prints only `3000` and the program just ends
+  porque:
+    es: El bucle sí llega al becario.
+    en: The loop does reach the intern.
+pistas:
+- es: ¿Qué pasa con el segundo elemento?
+  en: What happens with the second element?
+explicacion:
+  es: Con Eva la conversión es verdad. Con Ana no, y el programa se detiene. Antes de convertir hay que
+    preguntar con `instanceof`.
+  en: With Eva the cast is true. With Ana it is not, and the program stops. Before casting you have to
+    ask with `instanceof`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-estatico-y-dinamico
+enunciado:
+  es: En `Empleado e = new Comercial("Eva", 1000, 3000);`, ¿cuál es el tipo estático de `e`?
+  en: In `Employee e = new SalesRep("Eva", 1000, 3000);`, what is the static type of `e`?
+opciones:
+- texto:
+    es: '`Comercial`'
+    en: '`SalesRep`'
+  porque:
+    es: Ese es el tipo del objeto, el dinámico.
+    en: That is the object's type, the dynamic one.
+- texto:
+    es: No tiene tipo estático
+    en: It has no static type
+  porque:
+    es: Toda variable lo tiene.
+    en: Every variable has one.
+- texto:
+    es: '`Empleado`'
+    en: '`Employee`'
+  correcta: true
+  porque:
+    es: Es el tipo de la variable.
+    en: It is the variable's type.
+- texto:
+    es: '`Object`'
+    en: '`Object`'
+  porque:
+    es: La variable se declara como `Empleado`.
+    en: The variable is declared as `Employee`.
+pistas:
+- es: El que se ve en el código, a la izquierda.
+  en: The one you see in the code, on the left.
+explicacion:
+  es: 'El tipo estático es el de la variable, `Empleado`: se ve en el código y no cambia.'
+  en: 'The static type is the variable''s, `Employee`: it is visible in the code and does not change.'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga-al-compilar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// A.java\nclass A {\n    String n = \"A\";\n\n    String nombre() {\n        return n;\n   \
+      \ }\n}\n\n// B.java\nclass B extends A {\n    String n = \"B\";\n\n    @Override\n    String nombre()\
+      \ {\n        return n;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        A x = new B();\n        System.out.println(x.n + \" \" + x.nombre());\n\
+      \    }\n}\n"
+    en: "// A.java\nclass A {\n    String n = \"A\";\n\n    String name() {\n        return n;\n    }\n\
+      }\n\n// B.java\nclass B extends A {\n    String n = \"B\";\n\n    @Override\n    String name() {\n\
+      \        return n;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        A x = new B();\n        System.out.println(x.n + \" \" + x.name());\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: Escribe `A A`
+    en: Prints `A A`
+  porque:
+    es: El método sí se elige por el objeto.
+    en: The method is chosen by the object.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Se puede repetir un atributo en la subclase.
+    en: An attribute can be repeated in the subclass.
+- texto:
+    es: Escribe `B B`
+    en: Prints `B B`
+  porque:
+    es: Los atributos no son polimórficos.
+    en: Attributes are not polymorphic.
+- texto:
+    es: Escribe `A B`
+    en: Prints `A B`
+  correcta: true
+  porque:
+    es: El atributo se elige por la variable; el método, por el objeto.
+    en: The attribute is chosen by the variable; the method, by the object.
+pistas:
+- es: ¿Son polimórficos los atributos?
+  en: Are attributes polymorphic?
+explicacion:
+  es: '`x.n` se elige con el tipo estático, `A`, y da `A`. `x.nombre()` es un método sobrescrito y se
+    elige con el objeto, un `B`. Por eso los atributos se dejan `private` y se usan con métodos.'
+  en: '`x.n` is chosen with the static type, `A`, and gives `A`. `x.name()` is an overridden method and
+    is chosen with the object, a `B`. That is why attributes are kept `private` and used through methods.'

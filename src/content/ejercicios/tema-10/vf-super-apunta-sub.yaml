@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-estatico-y-dinamico
+enunciado:
+  es: ¿Verdadero o falso? Una variable de tipo `Empleado` puede apuntar a un objeto `Comercial`, si `Comercial`
+    es una subclase de `Empleado`.
+  en: True or false? A variable of type `Employee` can point to a `SalesRep` object, if `SalesRep` is
+    a subclass of `Employee`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Un comercial es un empleado.
+  en: A sales rep is an employee.
+explicacion:
+  es: Como un comercial es un empleado, una variable de la superclase puede apuntar a un objeto de la
+    subclase.
+  en: Since a sales rep is an employee, a superclass variable can point to a subclass object.

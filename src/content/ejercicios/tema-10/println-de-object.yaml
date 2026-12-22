@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- polimorfismo
+- clase-object
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Libro.java\nclass Libro {\n    private String titulo;\n\n    public Libro(String titulo) {\n\
+      \        this.titulo = titulo;\n    }\n\n    @Override\n    public String toString() {\n       \
+      \ return titulo;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Object o = new Libro(\"Momo\");\n        System.out.println(o);\n\
+      \    }\n}\n"
+    en: "// Book.java\nclass Book {\n    private String title;\n\n    public Book(String title) {\n  \
+      \      this.title = title;\n    }\n\n    @Override\n    public String toString() {\n        return\
+      \ title;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        Object o = new Book(\"Momo\");\n        System.out.println(o);\n    }\n}\n"
+respuestas:
+  es:
+  - Momo
+  en:
+  - Momo
+pistas:
+- es: '`println` llama a `toString`. ¿Cuál?'
+  en: '`println` calls `toString`. Which one?'
+explicacion:
+  es: '`println` llama al `toString` del objeto, y el enlace dinámico elige el de `Libro`, aunque la variable
+    sea `Object`.'
+  en: '`println` calls the object''s `toString`, and dynamic binding chooses `Book`''s, even though the
+    variable is `Object`.'

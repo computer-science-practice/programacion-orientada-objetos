@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- polimorfismo
+- enlace-dinamico
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Puesto.java\nclass Puesto {\n    public int diasCasa() {\n        return 0;\n    }\n}\n\n\
+      // Remoto.java\nclass Remoto extends Puesto {\n    @Override\n    public int diasCasa() {\n    \
+      \    return 5;\n    }\n}\n\n// Mixto.java\nclass Mixto extends Puesto {\n    @Override\n    public\
+      \ int diasCasa() {\n        return 3;\n    }\n}\n\n// Principal.java\npublic class Principal {\n\
+      \    public static void main(String[] args) {\n        ArrayList<Puesto> puestos = new ArrayList<>();\n\
+      \        puestos.add(new Mixto());\n        puestos.add(new Puesto());\n        puestos.add(new\
+      \ Remoto());\n        int total = 0;\n        for (Puesto p : puestos) {\n            total += p.diasCasa();\n\
+      \        }\n        System.out.println(total);\n    }\n}\n"
+    en: "// Job.java\nclass Job {\n    public int homeDays() {\n        return 0;\n    }\n}\n\n// Remote.java\n\
+      class Remote extends Job {\n    @Override\n    public int homeDays() {\n        return 5;\n    }\n\
+      }\n\n// Hybrid.java\nclass Hybrid extends Job {\n    @Override\n    public int homeDays() {\n  \
+      \      return 3;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        ArrayList<Job> jobs = new ArrayList<>();\n        jobs.add(new Hybrid());\n \
+      \       jobs.add(new Job());\n        jobs.add(new Remote());\n        int total = 0;\n        for\
+      \ (Job j : jobs) {\n            total += j.homeDays();\n        }\n        System.out.println(total);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: Cada puesto responde con su versión.
+  en: Each job responds with its own version.
+explicacion:
+  es: 'El mismo mensaje da 3, 0 y 5 según el objeto: 8 en total. Para un puesto nuevo bastaría con otra
+    subclase.'
+  en: 'The same message gives 3, 0 and 5 depending on the object: 8 in total. For a new job another subclass
+    would be enough.'

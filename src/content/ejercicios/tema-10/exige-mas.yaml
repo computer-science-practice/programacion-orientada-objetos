@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- principio-de-sustitucion
+enunciado:
+  es: '`devolver()` de `Herramienta` funciona siempre. Una subclase lo sobrescribe para que solo funcione
+    si la herramienta está limpia. ¿Qué rompe?'
+  en: '`giveBack()` of `Tool` always works. A subclass overrides it so that it only works if the tool
+    is clean. What does it break?'
+opciones:
+- texto:
+    es: La encapsulación de `Herramienta`
+    en: '`Tool`''s encapsulation'
+  porque:
+    es: No toca sus atributos.
+    en: It does not touch its attributes.
+- texto:
+    es: 'El principio de sustitución: exige más que la superclase'
+    en: 'The substitution principle: it demands more than the superclass'
+  correcta: true
+  porque:
+    es: Su precondición es más fuerte.
+    en: Its precondition is stronger.
+- texto:
+    es: 'Nada: una subclase puede cambiar lo que quiera'
+    en: 'Nothing: a subclass can change whatever it likes'
+  porque:
+    es: Tiene que seguir sirviendo donde sirve la superclase.
+    en: It must still work wherever the superclass works.
+- texto:
+    es: La sobrecarga de `devolver`
+    en: The overloading of `giveBack`
+  porque:
+    es: No hay sobrecarga.
+    en: There is no overloading.
+pistas:
+- es: Los programas que usan una herramienta cuentan con poder devolverla.
+  en: Programs using a tool count on being able to give it back.
+explicacion:
+  es: 'Al sobrescribir, una subclase no puede exigir más que la superclase: su precondición no puede ser
+    más fuerte. Los programas que cuentan con poder devolver cualquier herramienta fallarían con esta.'
+  en: 'When overriding, a subclass cannot demand more than the superclass: its precondition cannot be
+    stronger. Programs counting on being able to give back any tool would fail with this one.'

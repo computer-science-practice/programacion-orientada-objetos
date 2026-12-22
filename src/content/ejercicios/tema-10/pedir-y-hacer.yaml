@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enlace-dinamico
+- tipo-estatico-y-dinamico
+enunciado:
+  es: 'Completa: el tipo estático decide… y el tipo dinámico decide…'
+  en: 'Complete: the static type decides… and the dynamic type decides…'
+opciones:
+- texto:
+    es: …qué atributos tiene; …qué constructor se usa
+    en: …which attributes it has; …which constructor is used
+  porque:
+    es: No es lo que deciden.
+    en: It is not what they decide.
+- texto:
+    es: …qué se puede pedir; …qué se hace
+    en: …what can be asked; …what is done
+  correcta: true
+  porque:
+    es: El compilador mira el primero; la ejecución, el segundo.
+    en: The compiler looks at the first; execution, at the second.
+- texto:
+    es: …qué se hace; …qué se puede pedir
+    en: …what is done; …what can be asked
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: …el nombre del objeto; …su tamaño
+    en: …the object's name; …its size
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: El compilador solo conoce uno de los dos.
+  en: The compiler only knows one of the two.
+explicacion:
+  es: El tipo estático decide qué mensajes se pueden enviar (lo comprueba el compilador), y el tipo dinámico
+    qué método se ejecuta (al ejecutar).
+  en: The static type decides which messages can be sent (the compiler checks it), and the dynamic type
+    which method runs (when running).

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- sobrecarga-al-compilar
+enunciado:
+  es: Además de la sobrecarga, ¿qué otras cosas se eligen siempre por el tipo estático y no por el objeto?
+  en: Besides overloading, what other things are always chosen by the static type and not by the object?
+opciones:
+- texto:
+    es: '`toString` y `equals`'
+    en: '`toString` and `equals`'
+  porque:
+    es: Son métodos que se sobrescriben.
+    en: They are methods that get overridden.
+- texto:
+    es: Los métodos sobrescritos
+    en: Overridden methods
+  porque:
+    es: Esos se eligen por el objeto.
+    en: Those are chosen by the object.
+- texto:
+    es: Los atributos y los métodos `static`
+    en: Attributes and `static` methods
+  correcta: true
+  porque:
+    es: No son polimórficos.
+    en: They are not polymorphic.
+- texto:
+    es: 'Nada más: solo la sobrecarga'
+    en: 'Nothing else: only overloading'
+  porque:
+    es: Hay dos casos más.
+    en: There are two more cases.
+pistas:
+- es: ¿Qué no se sobrescribe, aunque se repita en la subclase?
+  en: What is not overridden, even if repeated in the subclass?
+explicacion:
+  es: 'Ni los atributos ni los métodos `static` son polimórficos: se eligen por el tipo estático. Por
+    eso los atributos se dejan `private` y se usan a través de métodos.'
+  en: 'Neither attributes nor `static` methods are polymorphic: they are chosen by the static type. That
+    is why attributes are kept `private` and used through methods.'

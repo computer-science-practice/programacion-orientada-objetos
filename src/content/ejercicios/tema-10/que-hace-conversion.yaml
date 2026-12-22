@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instanceof
+enunciado:
+  es: Con `Empleado e`, ¿qué hace `(Comercial) e`?
+  en: With `Employee e`, what does `(SalesRep) e` do?
+opciones:
+- texto:
+    es: Crea un comercial nuevo con los datos del empleado
+    en: Creates a new sales rep with the employee's data
+  porque:
+    es: No crea ningún objeto.
+    en: It creates no object.
+- texto:
+    es: Comprueba si es un comercial y devuelve `true` o `false`
+    en: Checks whether it is a sales rep and returns `true` or `false`
+  porque:
+    es: Eso es `instanceof`.
+    en: That is `instanceof`.
+- texto:
+    es: Trata el objeto como un `Comercial`, si lo es
+    en: Treats the object as a `SalesRep`, if it is one
+  correcta: true
+  porque:
+    es: No crea nada nuevo.
+    en: It creates nothing new.
+- texto:
+    es: Convierte el objeto en un comercial, sea lo que sea
+    en: Turns the object into a sales rep, whatever it is
+  porque:
+    es: Un objeto nunca cambia de clase.
+    en: An object never changes class.
+pistas:
+- es: 'El objeto no cambia: cambia cómo se ve.'
+  en: 'The object does not change: how it is seen does.'
+explicacion:
+  es: Una conversión pide tratar el objeto como de la subclase, para pedirle lo que solo tiene ella. Si
+    el objeto no es de esa clase, se detiene con un error al ejecutar.
+  en: A cast asks to treat the object as the subclass, to ask for what only it has. If the object is not
+    of that class, it stops with an error when running.

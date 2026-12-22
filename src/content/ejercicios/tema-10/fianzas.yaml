@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- evitar-instanceof
+- polimorfismo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Herramienta.java\nclass Herramienta {\n    public int fianza() {\n        return 5;\n    }\n\
+      }\n\n// Electrica.java\nclass Electrica extends Herramienta {\n    @Override\n    public int fianza()\
+      \ {\n        return 20;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        ArrayList<Herramienta> lista = new ArrayList<>();\n      \
+      \  lista.add(new Electrica());\n        lista.add(new Herramienta());\n        lista.add(new Electrica());\n\
+      \        int total = 0;\n        for (Herramienta h : lista) {\n            total += h.fianza();\n\
+      \        }\n        System.out.println(total);\n    }\n}\n"
+    en: "// Tool.java\nclass Tool {\n    public int deposit() {\n        return 5;\n    }\n}\n\n// PowerTool.java\n\
+      class PowerTool extends Tool {\n    @Override\n    public int deposit() {\n        return 20;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       ArrayList<Tool> list = new ArrayList<>();\n        list.add(new PowerTool());\n        list.add(new\
+      \ Tool());\n        list.add(new PowerTool());\n        int total = 0;\n        for (Tool t : list)\
+      \ {\n            total += t.deposit();\n        }\n        System.out.println(total);\n    }\n}\n"
+respuestas:
+  es:
+  - '45'
+  en:
+  - '45'
+pistas:
+- es: Cada herramienta sabe su fianza.
+  en: Each tool knows its deposit.
+explicacion:
+  es: 'Sin ningún `instanceof`: cada objeto responde con su versión de `fianza`. 20 + 5 + 20 = 45.'
+  en: 'Without any `instanceof`: each object responds with its version of `deposit`. 20 + 5 + 20 = 45.'

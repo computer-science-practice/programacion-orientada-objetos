@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- principio-de-sustitucion
+enunciado:
+  es: '`prestar()` de `Herramienta` promete dejarla no disponible cuando devuelve `true`. Una subclase
+    devuelve `true` y la deja disponible. ¿Qué pasa?'
+  en: '`lend()` of `Tool` promises to leave it unavailable when it returns `true`. A subclass returns
+    `true` and leaves it available. What happens?'
+opciones:
+- texto:
+    es: Nada, mientras devuelva un `boolean`
+    en: Nothing, as long as it returns a `boolean`
+  porque:
+    es: El contrato es más que el tipo.
+    en: The contract is more than the type.
+- texto:
+    es: 'Incumple la sustitución: da menos de lo prometido'
+    en: 'It breaks substitution: it gives less than promised'
+  correcta: true
+  porque:
+    es: Su postcondición es más débil.
+    en: Its postcondition is weaker.
+- texto:
+    es: Cumple la sustitución, porque presta más veces
+    en: It fulfils substitution, because it lends more often
+  porque:
+    es: Rompe lo que el programa espera.
+    en: It breaks what the program expects.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no comprueba contratos.
+    en: The compiler does not check contracts.
+pistas:
+- es: ¿Qué espera quien recibe `true`?
+  en: What does whoever gets `true` expect?
+explicacion:
+  es: 'Al sobrescribir, la subclase no puede dar menos: su postcondición no puede ser más débil. Quien
+    recibe `true` cuenta con que la herramienta ya no está disponible.'
+  en: 'When overriding, the subclass cannot give less: its postcondition cannot be weaker. Whoever gets
+    `true` counts on the tool no longer being available.'

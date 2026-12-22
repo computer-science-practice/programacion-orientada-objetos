@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- principio-de-sustitucion
+enunciado:
+  es: ¿Qué dice el principio de sustitución?
+  en: What does the substitution principle say?
+opciones:
+- texto:
+    es: Que una subclase sustituye siempre todos los métodos de la superclase
+    en: That a subclass always replaces all the superclass's methods
+  porque:
+    es: Solo sobrescribe los que cambian.
+    en: It only overrides those that change.
+- texto:
+    es: Que una subclase sirve allí donde sirve su superclase
+    en: That a subclass works wherever its superclass works
+  correcta: true
+  porque:
+    es: Es la promesa en la que descansa el polimorfismo.
+    en: It is the promise polymorphism rests on.
+- texto:
+    es: Que una superclase se puede usar en lugar de cualquier subclase
+    en: That a superclass can be used in place of any subclass
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: Que hay que sustituir `instanceof` por conversiones
+    en: That `instanceof` must be replaced by casts
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: Donde el programa espera una superclase…
+  en: Where the program expects a superclass…
+explicacion:
+  es: 'Allí donde el programa espera la superclase, cualquier subclase tiene que servir: no puede exigir
+    más ni dar menos de lo que promete la superclase.'
+  en: 'Wherever the program expects the superclass, any subclass must work: it cannot demand more or give
+    less than the superclass promises.'

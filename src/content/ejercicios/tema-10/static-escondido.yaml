@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga-al-compilar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// A.java\nclass A {\n    static String quien() {\n        return \"A\";\n    }\n}\n\n// B.java\n\
+      class B extends A {\n    static String quien() {\n        return \"B\";\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        A x = new B();\n\
+      \        System.out.println(x.quien());\n    }\n}\n"
+    en: "// A.java\nclass A {\n    static String who() {\n        return \"A\";\n    }\n}\n\n// B.java\n\
+      class B extends A {\n    static String who() {\n        return \"B\";\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        A x = new B();\n    \
+      \    System.out.println(x.who());\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: El método existe.
+    en: The method exists.
+- texto:
+    es: Escribe `B`
+    en: Prints `B`
+  porque:
+    es: Los métodos `static` no son polimórficos.
+    en: '`static` methods are not polymorphic.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Compila, aunque no se recomienda llamarlo así.
+    en: It compiles, although calling it like this is not recommended.
+- texto:
+    es: Escribe `A`
+    en: Prints `A`
+  correcta: true
+  porque:
+    es: Un método `static` se elige por el tipo de la variable.
+    en: A `static` method is chosen by the variable's type.
+pistas:
+- es: ¿Trabaja un método `static` sobre el objeto?
+  en: Does a `static` method work on the object?
+explicacion:
+  es: 'Un método `static` es de la clase, no del objeto, así que no hay enlace dinámico: se elige con
+    el tipo estático de `x`, `A`. Por eso los métodos de clase se llaman con el nombre de la clase.'
+  en: 'A `static` method belongs to the class, not the object, so there is no dynamic binding: it is chosen
+    with `x`''s static type, `A`. That is why class methods are called with the class name.'

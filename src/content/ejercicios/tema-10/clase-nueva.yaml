@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- polimorfismo
+- evitar-instanceof
+enunciado:
+  es: Con un diseño polimórfico, ¿qué hay que cambiar para añadir un tipo de empleado nuevo, `Directivo`,
+    con su propio sueldo?
+  en: With a polymorphic design, what must change to add a new kind of employee, `Manager`, with its own
+    salary?
+opciones:
+- texto:
+    es: 'Nada: `Directivo` ya funciona sin escribirlo'
+    en: 'Nothing: `Manager` already works without writing it'
+  porque:
+    es: Hay que escribir la clase.
+    en: The class has to be written.
+- texto:
+    es: La clase `Empleado`, para que conozca a `Directivo`
+    en: The `Employee` class, so it knows about `Manager`
+  porque:
+    es: La superclase no conoce a sus subclases.
+    en: The superclass does not know its subclasses.
+- texto:
+    es: Solo escribir la clase `Directivo` con su `sueldo`
+    en: Only write the `Manager` class with its `salary`
+  correcta: true
+  porque:
+    es: Los bucles que usan `Empleado` siguen igual.
+    en: The loops using `Employee` stay the same.
+- texto:
+    es: Cada bucle que recorre empleados, para añadir un caso
+    en: Every loop going through employees, to add a case
+  porque:
+    es: Eso pasa con las cadenas de `instanceof`.
+    en: That happens with `instanceof` chains.
+pistas:
+- es: ¿Quién sabe calcular el sueldo de un directivo?
+  en: Who knows how to calculate a manager's salary?
+explicacion:
+  es: Con polimorfismo, el código que usa `Empleado` funciona con cualquier subclase. Basta con escribir
+    la nueva y sobrescribir lo que cambia.
+  en: With polymorphism, code that uses `Employee` works with any subclass. Writing the new one and overriding
+    what changes is enough.

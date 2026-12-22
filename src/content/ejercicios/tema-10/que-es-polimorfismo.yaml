@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- polimorfismo
+enunciado:
+  es: ¿Qué es el polimorfismo?
+  en: What is polymorphism?
+opciones:
+- texto:
+    es: Que una clase herede de varias a la vez
+    en: That a class inherits from several at once
+  porque:
+    es: En Java solo se hereda de una.
+    en: In Java you only inherit from one.
+- texto:
+    es: Que un mismo mensaje dé resultados según el objeto
+    en: That one message gives results depending on the object
+  correcta: true
+  porque:
+    es: Cada objeto responde como el de su clase.
+    en: Each object responds as its class does.
+- texto:
+    es: Que una clase tenga varios constructores
+    en: That a class has several constructors
+  porque:
+    es: Eso es sobrecargar el constructor.
+    en: That is overloading the constructor.
+- texto:
+    es: Que un objeto pueda cambiar de clase al ejecutar
+    en: That an object can change class when running
+  porque:
+    es: Un objeto nunca cambia de clase.
+    en: An object never changes class.
+pistas:
+- es: Piensa en `ficha()` sobre una lista de empleados.
+  en: Think of `card()` on a list of employees.
+explicacion:
+  es: Polimorfismo es que el mismo mensaje dé resultados distintos según el objeto que lo recibe. Así,
+    una lista de la superclase trata a todos igual, y cada uno responde a su manera.
+  en: Polymorphism is that the same message gives different results depending on the object receiving
+    it. That way, a list of the superclass treats all alike, and each responds in its own way.

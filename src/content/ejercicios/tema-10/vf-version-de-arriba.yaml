@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enlace-dinamico
+enunciado:
+  es: ¿Verdadero o falso? Con `Empleado e = new Comercial(…)`, `e.sueldo()` ejecuta el `sueldo` de `Empleado`,
+    porque la variable es de tipo `Empleado`.
+  en: True or false? With `Employee e = new SalesRep(…)`, `e.salary()` runs `Employee`'s `salary`, because
+    the variable is of type `Employee`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué tipo mira la ejecución?
+  en: Which type does execution look at?
+explicacion:
+  es: 'Se ejecuta el `sueldo` del objeto, un comercial: es el enlace dinámico. El tipo de la variable
+    solo decide si se puede pedir `sueldo`.'
+  en: 'The object''s `salary` runs, a sales rep''s: it is dynamic binding. The variable''s type only decides
+    whether `salary` can be asked for.'

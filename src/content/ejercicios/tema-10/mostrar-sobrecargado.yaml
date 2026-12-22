@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga-al-compilar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "\n\npublic class Principal {\n    static String mostrar(Object o) {\n        return \"objeto\"\
+      ;\n    }\n\n    static String mostrar(Integer n) {\n        return \"entero\";\n    }\n\n    public\
+      \ static void main(String[] args) {\n        Object x = 5;\n        System.out.println(mostrar(x)\
+      \ + \" \" + mostrar(5));\n    }\n}\n"
+    en: "\n\npublic class Main {\n    static String show(Object o) {\n        return \"object\";\n   \
+      \ }\n\n    static String show(Integer n) {\n        return \"integer\";\n    }\n\n    public static\
+      \ void main(String[] args) {\n        Object x = 5;\n        System.out.println(show(x) + \" \"\
+      \ + show(5));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `entero entero`
+    en: Prints `integer integer`
+  porque:
+    es: La sobrecarga no mira el objeto.
+    en: Overloading does not look at the object.
+- texto:
+    es: Escribe `objeto entero`
+    en: Prints `object integer`
+  correcta: true
+  porque:
+    es: Para `x` cuenta su tipo estático, `Object`.
+    en: For `x` its static type, `Object`, counts.
+- texto:
+    es: Escribe `objeto objeto`
+    en: Prints `object object`
+  porque:
+    es: '`5` se convierte en `Integer`, que encaja mejor.'
+    en: '`5` becomes an `Integer`, which fits better.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Las dos llamadas tienen una versión que encaja.
+    en: Both calls have a version that fits.
+pistas:
+- es: ¿Qué tipo estático tiene `x`?
+  en: What static type does `x` have?
+explicacion:
+  es: '`x` apunta a un `Integer`, pero su tipo estático es `Object`, y la sobrecarga se elige con él:
+    `objeto`. Con `5` encaja mejor la versión de `Integer`.'
+  en: '`x` points to an `Integer`, but its static type is `Object`, and the overload is chosen with it:
+    `object`. With `5` the `Integer` version fits better.'

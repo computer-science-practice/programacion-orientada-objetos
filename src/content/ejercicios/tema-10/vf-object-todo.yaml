@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- polimorfismo
+- clase-object
+enunciado:
+  es: ¿Verdadero o falso? Una variable de tipo `Object` puede apuntar a cualquier objeto.
+  en: True or false? A variable of type `Object` can point to any object.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿De qué clase heredan todas?
+  en: Which class do they all inherit from?
+explicacion:
+  es: '`Object` es la superclase de todas, así que una variable `Object` puede apuntar a cualquier objeto.
+    Por eso `equals` recibe un `Object`.'
+  en: '`Object` is the superclass of all, so an `Object` variable can point to any object. That is why
+    `equals` receives an `Object`.'

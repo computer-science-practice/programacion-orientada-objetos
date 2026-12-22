@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-estatico-y-dinamico
+enunciado:
+  es: En `Empleado e = new Comercial("Eva", 1000, 3000);`, ¿cuál es el tipo dinámico de `e`?
+  en: In `Employee e = new SalesRep("Eva", 1000, 3000);`, what is the dynamic type of `e`?
+opciones:
+- texto:
+    es: '`Empleado`'
+    en: '`Employee`'
+  porque:
+    es: Ese es el tipo de la variable, el estático.
+    en: That is the variable's type, the static one.
+- texto:
+    es: '`Comercial`'
+    en: '`SalesRep`'
+  correcta: true
+  porque:
+    es: Es la clase del objeto al que apunta.
+    en: It is the class of the object it points to.
+- texto:
+    es: '`Object`'
+    en: '`Object`'
+  porque:
+    es: El objeto es un `Comercial`.
+    en: The object is a `SalesRep`.
+- texto:
+    es: '`int`'
+    en: '`int`'
+  porque:
+    es: No es un primitivo.
+    en: It is not a primitive.
+pistas:
+- es: El del objeto creado con `new`.
+  en: The one of the object created with `new`.
+explicacion:
+  es: El tipo dinámico es el del objeto al que apunta la variable, `Comercial`. Se decide al ejecutar
+    y puede cambiar si la variable apunta a otro objeto.
+  en: The dynamic type is that of the object the variable points to, `SalesRep`. It is decided when running
+    and can change if the variable points to another object.

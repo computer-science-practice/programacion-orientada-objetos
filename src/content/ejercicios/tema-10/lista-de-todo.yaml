@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- polimorfismo
+- clase-object
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Object>\
+      \ cosas = new ArrayList<>();\n        cosas.add(\"hola\");\n        cosas.add(5);\n        cosas.add(2.5);\n\
+      \        cosas.add(true);\n        System.out.println(cosas);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<Object>\
+      \ things = new ArrayList<>();\n        things.add(\"hello\");\n        things.add(5);\n        things.add(2.5);\n\
+      \        things.add(true);\n        System.out.println(things);\n    }\n}\n"
+respuestas:
+  es:
+  - '[hola, 5, 2.5, true]'
+  en:
+  - '[hello, 5, 2.5, true]'
+pistas:
+- es: Cada elemento se escribe con su propio `toString`.
+  en: Each element is printed with its own `toString`.
+explicacion:
+  es: Una lista de `Object` admite cualquier objeto (los números se guardan como envoltorios). Al escribirla,
+    el enlace dinámico usa el `toString` de cada uno.
+  en: A list of `Object` accepts any object (numbers are stored as wrappers). When printed, dynamic binding
+    uses each one's `toString`.

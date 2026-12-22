@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- polimorfismo
+- equals-y-hashcode
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Object o = new Fecha(1, 1);\n        Fecha f = new Fecha(1, 1);\n        System.out.println(f.equals(o)\
+      \ + \" \" + o.equals(f) + \" \" + o.equals(\"1/1\"));\n    }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Object o = new Date(1, 1);\n        Date d = new Date(1, 1);\n\
+      \        System.out.println(d.equals(o) + \" \" + o.equals(d) + \" \" + o.equals(\"1/1\"));\n  \
+      \  }\n}\n"
+respuestas:
+  es:
+  - true true false
+  en:
+  - true true false
+pistas:
+- es: '`o.equals(…)` usa el `equals` del objeto, que es una fecha.'
+  en: '`o.equals(…)` uses the object''s `equals`, which is a date.'
+explicacion:
+  es: '`f.equals(o)` compara dos fechas iguales. `o.equals(f)` también usa el `equals` de `Fecha`, por
+    el enlace dinámico. Un texto no es una fecha: `instanceof` da `false`.'
+  en: '`d.equals(o)` compares two equal dates. `o.equals(d)` also uses `Date`''s `equals`, through dynamic
+    binding. A text is not a date: `instanceof` gives `false`.'

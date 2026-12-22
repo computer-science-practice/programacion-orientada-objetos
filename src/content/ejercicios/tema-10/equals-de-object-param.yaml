@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- polimorfismo
+- equals-y-hashcode
+enunciado:
+  es: ¿Por qué el parámetro de `equals` es de tipo `Object`?
+  en: Why is the parameter of `equals` of type `Object`?
+opciones:
+- texto:
+    es: Para que solo se pueda comparar con objetos de `Object`
+    en: So that it can only compare with `Object` objects
+  porque:
+    es: Todos los objetos lo son.
+    en: All objects are.
+- texto:
+    es: Porque Java no permite parámetros de otras clases
+    en: Because Java does not allow parameters of other classes
+  porque:
+    es: Sí los permite.
+    en: It does allow them.
+- texto:
+    es: Porque `Object` es más rápido de comparar
+    en: Because `Object` is faster to compare
+  porque:
+    es: No tiene que ver con la velocidad.
+    en: It has nothing to do with speed.
+- texto:
+    es: Para poder comparar con cualquier objeto, sea de la clase que sea
+    en: So it can compare with any object, whatever its class
+  correcta: true
+  porque:
+    es: Una variable `Object` puede apuntar a cualquiera.
+    en: An `Object` variable can point to any of them.
+pistas:
+- es: '`Object` es la superclase de todas.'
+  en: '`Object` is the superclass of all.'
+explicacion:
+  es: Como `Object` es la superclase de todas, un parámetro `Object` acepta cualquier objeto. Dentro,
+    `instanceof` comprueba si es de la clase que se compara.
+  en: Since `Object` is the superclass of all, an `Object` parameter accepts any object. Inside, `instanceof`
+    checks whether it is of the class being compared.

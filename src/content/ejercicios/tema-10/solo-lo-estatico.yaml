@@ -1,0 +1,70 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-estatico-y-dinamico
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Empleado.java\nclass Empleado {\n    private String nombre;\n    private int base;\n\n   \
+      \ public Empleado(String nombre, int base) {\n        this.nombre = nombre;\n        this.base =\
+      \ base;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public int\
+      \ sueldo() {\n        return base;\n    }\n\n    public String ficha() {\n        return nombre\
+      \ + \": \" + sueldo();\n    }\n}\n\n// Comercial.java\nclass Comercial extends Empleado {\n    private\
+      \ int ventas;\n\n    public Comercial(String nombre, int base, int ventas) {\n        super(nombre,\
+      \ base);\n        this.ventas = ventas;\n    }\n\n    public int getVentas() {\n        return ventas;\n\
+      \    }\n\n    @Override\n    public int sueldo() {\n        return super.sueldo() + ventas / 10;\n\
+      \    }\n}\n\n// Becario.java\nclass Becario extends Empleado {\n    public Becario(String nombre)\
+      \ {\n        super(nombre, 600);\n    }\n\n    @Override\n    public String ficha() {\n        return\
+      \ \"Becario \" + super.ficha();\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Empleado e = new Comercial(\"Eva\", 1000, 3000);\n\
+      \        System.out.println(e.getNombre());\n        System.out.println(e.getVentas());\n    }\n\
+      }\n"
+    en: "// Employee.java\nclass Employee {\n    private String name;\n    private int base;\n\n    public\
+      \ Employee(String name, int base) {\n        this.name = name;\n        this.base = base;\n    }\n\
+      \n    public String getName() {\n        return name;\n    }\n\n    public int salary() {\n    \
+      \    return base;\n    }\n\n    public String card() {\n        return name + \": \" + salary();\n\
+      \    }\n}\n\n// SalesRep.java\nclass SalesRep extends Employee {\n    private int sales;\n\n   \
+      \ public SalesRep(String name, int base, int sales) {\n        super(name, base);\n        this.sales\
+      \ = sales;\n    }\n\n    public int getSales() {\n        return sales;\n    }\n\n    @Override\n\
+      \    public int salary() {\n        return super.salary() + sales / 10;\n    }\n}\n\n// Intern.java\n\
+      class Intern extends Employee {\n    public Intern(String name) {\n        super(name, 600);\n \
+      \   }\n\n    @Override\n    public String card() {\n        return \"Intern \" + super.card();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Employee e = new SalesRep(\"Eva\", 1000, 3000);\n        System.out.println(e.getName());\n\
+      \        System.out.println(e.getSales());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(e.getVentas());`
+    en: The line `System.out.println(e.getSales());`
+  correcta: true
+  porque:
+    es: '`Empleado` no tiene `getVentas`.'
+    en: '`Employee` has no `getSales`.'
+- texto:
+    es: La línea `System.out.println(e.getNombre());`
+    en: The line `System.out.println(e.getName());`
+  porque:
+    es: '`getNombre` es de `Empleado`.'
+    en: '`getName` belongs to `Employee`.'
+- texto:
+    es: La línea `Empleado e = new Comercial("Eva", 1000, 3000);`
+    en: The line `Employee e = new SalesRep("Eva", 1000, 3000);`
+  porque:
+    es: Un comercial es un empleado.
+    en: A sales rep is an employee.
+- texto:
+    es: 'Ninguna: el objeto es un comercial'
+    en: 'None: the object is a sales rep'
+  porque:
+    es: El compilador solo ve el tipo de la variable.
+    en: The compiler only sees the variable's type.
+pistas:
+- es: ¿Qué tipo mira el compilador?
+  en: Which type does the compiler look at?
+explicacion:
+  es: El compilador solo conoce el tipo estático, `Empleado`, y solo deja pedir lo que tiene `Empleado`.
+    El objeto sabe dar sus ventas, pero el compilador no puede saber qué habrá en `e`.
+  en: The compiler only knows the static type, `Employee`, and only allows asking for what `Employee`
+    has. The object knows its sales, but the compiler cannot know what will be in `e`.
