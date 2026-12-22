@@ -1,0 +1,14 @@
+nombre: { es: "Composición", en: "Composition" }
+tipo: definicion
+definicion:
+  es: "Una relación entre un todo y sus partes en la que cada parte es de un solo todo y no existe sin él. Rombo lleno; en Java, el todo crea sus partes, no las entrega y, al copiarse, las copia."
+  en: "A relationship between a whole and its parts in which each part belongs to a single whole and does not exist without it. Filled diamond; in Java, the whole creates its parts, does not hand them out and, when copied, copies them."
+ejemplo:
+  es: "Factura y sus líneas: anadirLinea recibe los datos y crea la Linea dentro."
+  en: "Invoice and its lines: addLine receives the data and creates the Line inside."
+relacionados: [agregacion, copiar-un-todo, elegir-la-relacion, { id: diseno-bases-datos/composicion, nombre: { es: "Composición en el diseño conceptual", en: "Composition in conceptual design" } }]
+errores:
+  - es: "Recibir una parte ya creada desde fuera: quien la creó se queda con una referencia y puede cambiarla."
+    en: "Receiving a part already created outside: whoever created it keeps a reference and can change it."
+  - es: "Ofrecer un getter público que devuelva una parte que se puede cambiar."
+    en: "Offering a public getter that returns a part that can be changed."

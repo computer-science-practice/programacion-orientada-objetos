@@ -19,7 +19,7 @@ A condensed version of each topic, for revision.
 ## Relationships between objects
 
 6. [Associations](tema-6/)
-7. Aggregation, composition and association classes
+7. [Aggregation, composition and association classes](tema-7/)
 8. Collections and generics
 
 ## Inheritance

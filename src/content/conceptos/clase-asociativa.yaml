@@ -1,0 +1,12 @@
+nombre: { es: "Clase asociativa", en: "Association class" }
+tipo: definicion
+definicion:
+  es: "Una asociación con atributos propios, que son de la pareja y no de cada extremo. En Java pasa a ser una clase normal que apunta a los dos extremos, y se navega a través de ella."
+  en: "An association with attributes of its own, which belong to the pair and not to either end. In Java it becomes an ordinary class that points to both ends, and you navigate through it."
+ejemplo:
+  es: "Papel, con el personaje, entre Pelicula y Actor: la película guarda sus papeles y cada papel apunta a su actor."
+  en: "Role, with the character, between Film and Actor: the film stores its roles and each role points to its actor."
+relacionados: [asociacion, { id: diseno-bases-datos/entidad-asociativa, nombre: { es: "Entidad asociativa", en: "Associative entity" } }, { id: diseno-bases-datos/una-vez-por-pareja, nombre: { es: "Una vez por pareja", en: "Once per pair" } }]
+errores:
+  - es: "Poner el atributo de la pareja en uno de los extremos: un actor no tiene un personaje, lo tiene en cada película."
+    en: "Putting the pair's attribute in one of the ends: an actor does not have one character, they have one in each film."

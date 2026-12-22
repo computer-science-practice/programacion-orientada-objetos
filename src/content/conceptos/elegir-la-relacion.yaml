@@ -1,0 +1,12 @@
+nombre: { es: "Elegir la relación", en: "Choosing the relationship" }
+tipo: metodo
+definicion:
+  es: "Si no es un todo con sus partes, asociación. Si las partes se comparten o viven sin el todo, agregación. Si cada parte es de un solo todo y desaparece con él, composición. Si la relación tiene datos propios, clase asociativa."
+  en: "If it is not a whole with its parts, association. If the parts are shared or live without the whole, aggregation. If each part belongs to a single whole and disappears with it, composition. If the relationship has data of its own, association class."
+ejemplo:
+  es: "Equipo y jugadores, agregación; baraja y cartas, composición; película, actor y personaje, clase asociativa."
+  en: "Team and players, aggregation; deck and cards, composition; film, actor and character, association class."
+relacionados: [asociacion, agregacion, composicion, clase-asociativa]
+errores:
+  - es: "Dudar mucho entre asociación y agregación: la asociación siempre es correcta y en el código no cambia nada."
+    en: "Agonising over association versus aggregation: association is always correct and nothing changes in the code."

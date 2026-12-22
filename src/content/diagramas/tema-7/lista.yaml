@@ -1,0 +1,13 @@
+# Agregación: una canción puede estar en varias listas y existe sin ellas.
+entidades:
+  lista:
+    nombre: ListaDeReproduccion|Playlist
+    en: [0, 0]
+    atributos: ['- nombre: String|- name: String']
+    operaciones: ['+ anadir(c: Cancion)|+ add(s: Song)', '+ segundos(): int|+ seconds(): int']
+  cancion:
+    nombre: Cancion|Song
+    en: [1, 0]
+    atributos: ['- titulo: String|- title: String', '- segundos: int|- seconds: int']
+relaciones:
+  - { de: lista, a: cancion, m: ['0..*', '0..50'], roles: ['', 'canciones|songs'], tipo: agregacion, flecha: a }

@@ -1,0 +1,387 @@
+---
+title: 'Tema 7. Agregación, composición y clases asociativas'
+description: 'Las relaciones entre un todo y sus partes en Java: agregación, en la que las partes se comparten, y composición, en la que el todo las crea y las protege; copiar un objeto compuesto, y clases asociativas.'
+sidebar:
+  label: '7. Agregación y composición'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+Algunas asociaciones son especiales: unen un todo con sus partes. Una lista de reproducción tiene
+canciones; una factura tiene líneas. Pero no es lo mismo: una canción sigue existiendo aunque se borre
+la lista, y puede estar en varias a la vez; una línea de factura no tiene sentido sin su factura. UML
+distingue los dos casos, y en Java se programan de forma distinta.
+
+Este tema también explica cómo se programa una asociación que tiene datos propios, como el personaje
+que hace un actor en una película.
+
+## Agregación
+
+<Explica concepto="agregacion">
+
+Una **agregación** es una asociación entre un todo y sus partes en la que las partes existen por su
+cuenta: se crean fuera del todo, pueden estar en varios todos a la vez y siguen existiendo cuando el
+todo desaparece. Se dibuja con un rombo vacío en el lado del todo, como la
+[[diseno-bases-datos/agregacion|agregación]] de Diseño de Bases de Datos:
+
+<Diagrama nombre="tema-7/lista" />
+
+En Java se programa igual que una asociación: el todo guarda referencias a partes que le llegan de
+fuera.
+
+```java
+public class Cancion {
+    private String titulo;
+    private int segundos;
+
+    public Cancion(String titulo, int segundos) {
+        this.titulo = titulo;
+        this.segundos = segundos;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public int getSegundos() {
+        return segundos;
+    }
+}
+```
+
+```java
+public class ListaDeReproduccion {
+    public static final int MAX_CANCIONES = 50;
+
+    private String nombre;
+    private Cancion[] canciones = new Cancion[MAX_CANCIONES];
+    private int numCanciones;
+
+    public ListaDeReproduccion(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void anadir(Cancion c) {
+        if (numCanciones < MAX_CANCIONES) {
+            canciones[numCanciones] = c;
+            numCanciones++;
+        }
+    }
+
+    public int segundos() {
+        int total = 0;
+        for (int i = 0; i < numCanciones; i++) {
+            total = total + canciones[i].getSegundos();
+        }
+        return total;
+    }
+}
+```
+
+```java
+public class Listas {
+    public static void main(String[] args) {
+        Cancion mar = new Cancion("Mar de fondo", 215);
+        Cancion faro = new Cancion("El faro", 190);
+        ListaDeReproduccion correr = new ListaDeReproduccion("Para correr");
+        ListaDeReproduccion viaje = new ListaDeReproduccion("De viaje");
+        correr.anadir(mar);
+        correr.anadir(faro);
+        viaje.anadir(mar);
+        System.out.println(correr.segundos() + " y " + viaje.segundos());
+    }
+}
+```
+
+```text
+405 y 215
+```
+
+"Mar de fondo" está en las dos listas: las dos apuntan al mismo objeto. Si se deja de usar la lista
+`correr`, las canciones no se pierden, porque siguen en la biblioteca, en la otra lista o en las
+variables que las apuntan.
+
+En el código, una agregación no se distingue de una asociación. El rombo cuenta algo del problema (que
+es una relación entre un todo y sus partes) más que algo de cómo se programa.
+
+</Explica>
+
+## Composición
+
+<Explica concepto="composicion">
+
+Una **composición** es una relación entre un todo y sus partes en la que las partes pertenecen a un
+solo todo y no tienen sentido sin él: se crean con el todo, o dentro de él, y desaparecen con él. Se
+dibuja con un rombo lleno, como la [[diseno-bases-datos/composicion|composición]] de Diseño de Bases de
+Datos:
+
+<Diagrama nombre="tema-7/factura" />
+
+En una base de datos, el rombo lleno decidía qué pasaba al borrar. En Java decide quién crea las partes
+y quién las puede tocar:
+
+- **El todo crea sus partes.** Nadie le pasa una línea ya hecha: la factura recibe los datos y crea la
+  línea dentro.
+- **El todo no entrega sus partes.** Nadie de fuera recibe una referencia a una línea para cambiarla:
+  la factura ofrece métodos que hacen el cambio ella misma.
+- Así, ninguna parte está en dos todos, y cuando nadie apunta ya al todo, el
+  [[recolector-de-basura|recolector de basura]] libera también sus partes, porque solo el todo las
+  apuntaba.
+
+```java
+class Linea {
+    private String concepto;
+    private int unidades;
+    private int precio;   // por unidad, en céntimos
+
+    Linea(String concepto, int unidades, int precio) {
+        this.concepto = concepto;
+        this.unidades = unidades;
+        this.precio = precio;
+    }
+
+    Linea(Linea otra) {
+        this(otra.concepto, otra.unidades, otra.precio);
+    }
+
+    int importe() {
+        return unidades * precio;
+    }
+
+    void setUnidades(int unidades) {
+        if (unidades > 0) {
+            this.unidades = unidades;
+        }
+    }
+}
+```
+
+`Linea` no es pública y nada en ella lo es: solo la usan las clases de su paquete, que aquí es la
+factura.
+
+```java
+public class Factura {
+    public static final int MAX_LINEAS = 20;
+
+    private String cliente;
+    private Linea[] lineas = new Linea[MAX_LINEAS];
+    private int numLineas;
+
+    public Factura(String cliente) {
+        this.cliente = cliente;
+    }
+
+    public Factura(Factura otra, String cliente) {
+        this.cliente = cliente;
+        for (int i = 0; i < otra.numLineas; i++) {
+            lineas[i] = new Linea(otra.lineas[i]);
+        }
+        numLineas = otra.numLineas;
+    }
+
+    public void anadirLinea(String concepto, int unidades, int precio) {
+        if (numLineas < MAX_LINEAS) {
+            lineas[numLineas] = new Linea(concepto, unidades, precio);
+            numLineas++;
+        }
+    }
+
+    public void cambiarUnidades(int i, int unidades) {
+        if (i >= 0 && i < numLineas) {
+            lineas[i].setUnidades(unidades);
+        }
+    }
+
+    public int total() {
+        int suma = 0;
+        for (int i = 0; i < numLineas; i++) {
+            suma = suma + lineas[i].importe();
+        }
+        return suma;
+    }
+}
+```
+
+</Explica>
+
+## Copiar un objeto compuesto
+
+<Explica concepto="copiar-un-todo">
+
+El segundo constructor de `Factura` crea una factura a partir de otra, para repetir un pedido con otro
+cliente. Fíjate en que no copia el vector de líneas, sino cada línea:
+
+```java
+public class Repetir {
+    public static void main(String[] args) {
+        Factura sol = new Factura("Bar Sol");
+        sol.anadirLinea("Café", 20, 150);
+        sol.anadirLinea("Tostada", 10, 200);
+        Factura luna = new Factura(sol, "Bar Luna");
+        luna.cambiarUnidades(0, 30);
+        System.out.println(sol.total() + " y " + luna.total());
+    }
+}
+```
+
+```text
+5000 y 6500
+```
+
+Si el constructor hubiera hecho `lineas = otra.lineas;`, las dos facturas compartirían el mismo vector
+con las mismas líneas, y cambiar las unidades de la del Bar Luna cambiaría también la del Bar Sol:
+
+<Objetos nombre="tema-7/copia-superficial" pie="Lo que pasaría con lineas = otra.lineas: dos facturas y un solo vector de líneas, así que el cambio a 30 cafés se ve desde las dos. Del vector solo se dibujan las posiciones ocupadas, los textos van dentro de cada objeto y faltan los clientes y los precios." />
+
+Copiar las referencias es una **copia superficial**, y está bien para una agregación: dos listas
+pueden compartir canciones. En una composición hace falta una **copia profunda**: el todo nuevo tiene
+partes nuevas, copiadas una a una. Es lo mismo que la
+[[fundamentos-programacion-2/copia-profunda|copia profunda]] de Fundamentos de la Programación II, con
+la diferencia de que en Java no hay que liberar nada.
+
+Si las partes fueran [[objeto-inmutable|inmutables]], bastaría con un vector nuevo que apuntara a las
+mismas partes, sin copiarlas una a una: nadie podría cambiarlas. Lo que nunca se puede compartir es el
+vector, porque ese sí cambia al añadir líneas.
+
+</Explica>
+
+## Clases asociativas
+
+<Explica concepto="clase-asociativa">
+
+En una película trabajan varios actores, y un actor trabaja en varias películas. Pero hay un dato que
+no es de la película ni del actor, sino de la pareja: el personaje que hace. Es una **clase
+asociativa**, la misma idea que la [[diseno-bases-datos/entidad-asociativa|entidad asociativa]] de
+Diseño de Bases de Datos: una asociación con atributos, que se dibuja como una clase unida a la línea
+con una línea discontinua.
+
+<Diagrama nombre="tema-7/reparto" />
+
+Java no tiene asociaciones con atributos, así que la clase asociativa pasa a ser una clase normal,
+`Papel`, que apunta a los dos extremos. La asociación entre `Pelicula` y `Actor` desaparece: se navega
+a través de los papeles.
+
+```java
+public class Actor {
+    private String nombre;
+
+    public Actor(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+}
+```
+
+```java
+public class Papel {
+    private Actor actor;
+    private String personaje;
+
+    Papel(Actor actor, String personaje) {
+        this.actor = actor;
+        this.personaje = personaje;
+    }
+
+    public Actor getActor() {
+        return actor;
+    }
+
+    public String getPersonaje() {
+        return personaje;
+    }
+}
+```
+
+```java
+public class Pelicula {
+    public static final int MAX_PAPELES = 40;
+
+    private String titulo;
+    private Papel[] papeles = new Papel[MAX_PAPELES];
+    private int numPapeles;
+
+    public Pelicula(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public void anadirPapel(Actor actor, String personaje) {
+        if (numPapeles < MAX_PAPELES) {
+            papeles[numPapeles] = new Papel(actor, personaje);
+            numPapeles++;
+        }
+    }
+
+    public void escribirReparto() {
+        System.out.println(titulo);
+        for (int i = 0; i < numPapeles; i++) {
+            System.out.println("  " + papeles[i].getPersonaje() + ": " + papeles[i].getActor().getNombre());
+        }
+    }
+}
+```
+
+```java
+public class Cine {
+    public static void main(String[] args) {
+        Actor irene = new Actor("Irene Sanz");
+        Actor tomas = new Actor("Tomás Gil");
+        Pelicula p = new Pelicula("La isla de niebla");
+        p.anadirPapel(irene, "La farera");
+        p.anadirPapel(tomas, "El náufrago");
+        p.escribirReparto();
+    }
+}
+```
+
+```text
+La isla de niebla
+  La farera: Irene Sanz
+  El náufrago: Tomás Gil
+```
+
+Aquí `Papel` solo se navega desde la película. Si también hiciera falta saber en qué películas ha
+trabajado un actor, `Papel` guardaría además la película y cada actor tendría su vector de papeles,
+con las mismas precauciones de cualquier [[asociacion-bidireccional|asociación en los dos sentidos]].
+
+Un detalle del diagrama: una clase asociativa admite un solo objeto por cada pareja, porque la
+asociación [[diseno-bases-datos/una-vez-por-pareja|relaciona cada pareja una vez]]. Si un actor puede
+hacer dos personajes en la misma película (dos gemelos, por ejemplo), `Papel` se dibuja como una clase
+normal con dos asociaciones. En Java no cambia nada: ya era una clase normal.
+
+</Explica>
+
+## Cuál elegir
+
+<Explica concepto="elegir-la-relacion">
+
+Ante dos clases relacionadas, estas preguntas ayudan a decidir:
+
+1. **¿Es una relación entre un todo y sus partes?** Si no, es una asociación.
+2. **¿Puede una parte estar en varios todos, o seguir existiendo sin el suyo?** Si sí, es una
+   agregación: el todo guarda referencias que le llegan de fuera.
+3. **¿Pertenece cada parte a un solo todo, y desaparece con él?** Es una composición: el todo crea
+   sus partes, no las entrega y, al copiarse, las copia.
+4. **¿Tiene la relación datos propios?** Es una clase asociativa, que en Java es una clase más.
+
+Ante la duda entre asociación y agregación, la asociación siempre es correcta: el rombo vacío añade
+poco. La composición sí cambia el código, y conviene marcarla siempre que se cumpla.
+
+</Explica>
+
+## Para practicar
+
+1. Un equipo de fútbol tiene jugadores, y un jugador puede cambiar de equipo. Una baraja tiene 40
+   cartas que solo existen en ella. ¿Agregación o composición? Dibuja los dos diagramas.
+2. Escribe un método `quitar(String titulo)` para `ListaDeReproduccion`. ¿Qué le pasa a la canción
+   quitada?
+3. Añade a `Factura` un método que devuelva el concepto de la línea más cara. ¿Por qué no se debe
+   escribir un método `getLinea(int i)` público que devuelva la línea?
+4. ¿Qué escribiría `Repetir` si el constructor de copia hiciera `lineas = otra.lineas; numLineas = otra.numLineas;`?
+5. En una academia, un alumno se apunta a varios cursos y en cada uno tiene una nota. Dibuja el
+   diagrama y escribe las tres clases de Java.

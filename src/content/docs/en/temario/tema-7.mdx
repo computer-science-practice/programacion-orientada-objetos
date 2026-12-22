@@ -1,0 +1,387 @@
+---
+title: 'Topic 7. Aggregation, composition and association classes'
+description: 'Whole-part relationships in Java: aggregation, where parts are shared, and composition, where the whole creates and protects them; copying a composite object, and association classes.'
+sidebar:
+  label: '7. Aggregation and composition'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+Some associations are special: they join a whole with its parts. A playlist has songs; an invoice has
+lines. But they are not the same: a song still exists if the playlist is deleted, and it can be in
+several at once; an invoice line makes no sense without its invoice. UML tells the two cases apart, and
+in Java they are programmed differently.
+
+This topic also explains how to program an association that has data of its own, such as the character
+an actor plays in a film.
+
+## Aggregation
+
+<Explica concepto="agregacion">
+
+An **aggregation** is an association between a whole and its parts in which the parts exist on their
+own: they are created outside the whole, can be in several wholes at once and still exist when the
+whole disappears. It is drawn with a hollow diamond on the whole's side, like the
+[[diseno-bases-datos/agregacion|aggregation]] of Database Design:
+
+<Diagrama nombre="tema-7/lista" />
+
+In Java it is programmed just like an association: the whole stores references to parts that reach it
+from outside.
+
+```java
+public class Song {
+    private String title;
+    private int seconds;
+
+    public Song(String title, int seconds) {
+        this.title = title;
+        this.seconds = seconds;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getSeconds() {
+        return seconds;
+    }
+}
+```
+
+```java
+public class Playlist {
+    public static final int MAX_SONGS = 50;
+
+    private String name;
+    private Song[] songs = new Song[MAX_SONGS];
+    private int numSongs;
+
+    public Playlist(String name) {
+        this.name = name;
+    }
+
+    public void add(Song s) {
+        if (numSongs < MAX_SONGS) {
+            songs[numSongs] = s;
+            numSongs++;
+        }
+    }
+
+    public int seconds() {
+        int total = 0;
+        for (int i = 0; i < numSongs; i++) {
+            total = total + songs[i].getSeconds();
+        }
+        return total;
+    }
+}
+```
+
+```java
+public class Playlists {
+    public static void main(String[] args) {
+        Song undertow = new Song("Undertow", 215);
+        Song lighthouse = new Song("The lighthouse", 190);
+        Playlist running = new Playlist("For running");
+        Playlist trip = new Playlist("On the road");
+        running.add(undertow);
+        running.add(lighthouse);
+        trip.add(undertow);
+        System.out.println(running.seconds() + " and " + trip.seconds());
+    }
+}
+```
+
+```text
+405 and 215
+```
+
+"Undertow" is in both playlists: both point to the same object. If the `running` playlist stops being
+used, the songs are not lost, because they are still in the library, in the other playlist or in the
+variables pointing to them.
+
+In the code, an aggregation cannot be told apart from an association. The diamond says something about
+the problem (that it is a relationship between a whole and its parts) rather than about how it is
+programmed.
+
+</Explica>
+
+## Composition
+
+<Explica concepto="composicion">
+
+A **composition** is a relationship between a whole and its parts in which the parts belong to a single
+whole and make no sense without it: they are created with the whole, or inside it, and disappear with
+it. It is drawn with a filled diamond, like the [[diseno-bases-datos/composicion|composition]] of
+Database Design:
+
+<Diagrama nombre="tema-7/factura" />
+
+In a database, the filled diamond decided what happened on deletion. In Java it decides who creates the
+parts and who can touch them:
+
+- **The whole creates its parts.** Nobody hands it a ready-made line: the invoice receives the data and
+  creates the line inside.
+- **The whole does not hand out its parts.** Nobody outside receives a reference to a line to change
+  it: the invoice offers methods that make the change themselves.
+- That way, no part is in two wholes, and when nothing points to the whole any more, the
+  [[recolector-de-basura|garbage collector]] frees its parts as well, because only the whole pointed
+  to them.
+
+```java
+class Line {
+    private String item;
+    private int units;
+    private int price;   // per unit, in cents
+
+    Line(String item, int units, int price) {
+        this.item = item;
+        this.units = units;
+        this.price = price;
+    }
+
+    Line(Line other) {
+        this(other.item, other.units, other.price);
+    }
+
+    int amount() {
+        return units * price;
+    }
+
+    void setUnits(int units) {
+        if (units > 0) {
+            this.units = units;
+        }
+    }
+}
+```
+
+`Line` is not public and nothing in it is: only the classes of its package use it, which here is the
+invoice.
+
+```java
+public class Invoice {
+    public static final int MAX_LINES = 20;
+
+    private String customer;
+    private Line[] lines = new Line[MAX_LINES];
+    private int numLines;
+
+    public Invoice(String customer) {
+        this.customer = customer;
+    }
+
+    public Invoice(Invoice other, String customer) {
+        this.customer = customer;
+        for (int i = 0; i < other.numLines; i++) {
+            lines[i] = new Line(other.lines[i]);
+        }
+        numLines = other.numLines;
+    }
+
+    public void addLine(String item, int units, int price) {
+        if (numLines < MAX_LINES) {
+            lines[numLines] = new Line(item, units, price);
+            numLines++;
+        }
+    }
+
+    public void changeUnits(int i, int units) {
+        if (i >= 0 && i < numLines) {
+            lines[i].setUnits(units);
+        }
+    }
+
+    public int total() {
+        int sum = 0;
+        for (int i = 0; i < numLines; i++) {
+            sum = sum + lines[i].amount();
+        }
+        return sum;
+    }
+}
+```
+
+</Explica>
+
+## Copying a composite object
+
+<Explica concepto="copiar-un-todo">
+
+`Invoice`'s second constructor creates an invoice from another, to repeat an order for another
+customer. Notice that it does not copy the array of lines, but each line:
+
+```java
+public class Repeat {
+    public static void main(String[] args) {
+        Invoice sun = new Invoice("Sun Bar");
+        sun.addLine("Coffee", 20, 150);
+        sun.addLine("Toast", 10, 200);
+        Invoice moon = new Invoice(sun, "Moon Bar");
+        moon.changeUnits(0, 30);
+        System.out.println(sun.total() + " and " + moon.total());
+    }
+}
+```
+
+```text
+5000 and 6500
+```
+
+If the constructor had done `lines = other.lines;`, both invoices would share the same array with the
+same lines, and changing the units on Moon Bar's would also change Sun Bar's:
+
+<Objetos nombre="tema-7/copia-superficial" pie="What would happen with lines = other.lines: two invoices and a single array of lines, so the change to 30 coffees shows from both. Only the occupied positions of the array are drawn, the texts go inside each object and the customers and prices are left out." />
+
+Copying the references is a **shallow copy**, and it is fine for an aggregation: two playlists can
+share songs. A composition needs a **deep copy**: the new whole has new parts, copied one by one. It is
+the same as the [[fundamentos-programacion-2/copia-profunda|deep copy]] of Programming Fundamentals II,
+except that in Java nothing has to be freed.
+
+If the parts were [[objeto-inmutable|immutable]], a new array pointing to the same parts would be
+enough, without copying them one by one: nobody could change them. What can never be shared is the
+array, because that does change when lines are added.
+
+</Explica>
+
+## Association classes
+
+<Explica concepto="clase-asociativa">
+
+Several actors work in a film, and an actor works in several films. But there is a piece of data that
+belongs neither to the film nor to the actor, but to the pair: the character they play. It is an
+**association class**, the same idea as the [[diseno-bases-datos/entidad-asociativa|associative
+entity]] of Database Design: an association with attributes, drawn as a class joined to the line with a
+dashed line.
+
+<Diagrama nombre="tema-7/reparto" />
+
+Java has no associations with attributes, so the association class becomes an ordinary class, `Role`,
+which points to both ends. The association between `Film` and `Actor` disappears: you navigate through
+the roles.
+
+```java
+public class Actor {
+    private String name;
+
+    public Actor(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+```
+
+```java
+public class Role {
+    private Actor actor;
+    private String character;
+
+    Role(Actor actor, String character) {
+        this.actor = actor;
+        this.character = character;
+    }
+
+    public Actor getActor() {
+        return actor;
+    }
+
+    public String getCharacter() {
+        return character;
+    }
+}
+```
+
+```java
+public class Film {
+    public static final int MAX_ROLES = 40;
+
+    private String title;
+    private Role[] roles = new Role[MAX_ROLES];
+    private int numRoles;
+
+    public Film(String title) {
+        this.title = title;
+    }
+
+    public void addRole(Actor actor, String character) {
+        if (numRoles < MAX_ROLES) {
+            roles[numRoles] = new Role(actor, character);
+            numRoles++;
+        }
+    }
+
+    public void writeCast() {
+        System.out.println(title);
+        for (int i = 0; i < numRoles; i++) {
+            System.out.println("  " + roles[i].getCharacter() + ": " + roles[i].getActor().getName());
+        }
+    }
+}
+```
+
+```java
+public class Cinema {
+    public static void main(String[] args) {
+        Actor irene = new Actor("Irene Sanz");
+        Actor tomas = new Actor("Tomás Gil");
+        Film f = new Film("Island of Fog");
+        f.addRole(irene, "The lighthouse keeper");
+        f.addRole(tomas, "The castaway");
+        f.writeCast();
+    }
+}
+```
+
+```text
+Island of Fog
+  The lighthouse keeper: Irene Sanz
+  The castaway: Tomás Gil
+```
+
+Here `Role` is only navigated from the film. If it were also necessary to know which films an actor has
+worked in, `Role` would also store the film and each actor would have an array of roles, with the same
+care as any [[asociacion-bidireccional|two-way association]].
+
+One detail of the diagram: an association class allows a single object per pair, because the
+association [[diseno-bases-datos/una-vez-por-pareja|relates each pair once]]. If an actor can play two
+characters in the same film (twins, for example), `Role` is drawn as an ordinary class with two
+associations. Nothing changes in Java: it was already an ordinary class.
+
+</Explica>
+
+## Which one to choose
+
+<Explica concepto="elegir-la-relacion">
+
+Faced with two related classes, these questions help decide:
+
+1. **Is it a relationship between a whole and its parts?** If not, it is an association.
+2. **Can a part be in several wholes, or go on existing without its own?** If so, it is an
+   aggregation: the whole stores references that reach it from outside.
+3. **Does each part belong to a single whole, and disappear with it?** It is a composition: the whole
+   creates its parts, does not hand them out and, when copied, copies them.
+4. **Does the relationship have data of its own?** It is an association class, which in Java is one
+   more class.
+
+When in doubt between association and aggregation, association is always correct: the hollow diamond
+adds little. Composition does change the code, and it is worth marking whenever it holds.
+
+</Explica>
+
+## Practice
+
+1. A football team has players, and a player can change team. A deck has 40 cards that only exist in
+   it. Aggregation or composition? Draw both diagrams.
+2. Write a method `remove(String title)` for `Playlist`. What happens to the removed song?
+3. Add to `Invoice` a method that returns the item of the most expensive line. Why should you not write
+   a public method `getLine(int i)` that returns the line?
+4. What would `Repeat` write if the copy constructor did `lines = other.lines; numLines = other.numLines;`?
+5. In a language school, a student signs up for several courses and has a mark in each. Draw the
+   diagram and write the three Java classes.

@@ -1,0 +1,9 @@
+nombre: { es: "Agregación", en: "Aggregation" }
+tipo: definicion
+definicion:
+  es: "Una asociación entre un todo y sus partes en la que las partes existen por su cuenta: se crean fuera, pueden estar en varios todos y sobreviven al todo. Rombo vacío en el lado del todo; en Java, como una asociación."
+  en: "An association between a whole and its parts in which the parts exist on their own: they are created outside, can be in several wholes and outlive the whole. Hollow diamond on the whole's side; in Java, like an association."
+ejemplo:
+  es: "Una lista de reproducción y sus canciones: la misma canción está en varias listas."
+  en: "A playlist and its songs: the same song is in several playlists."
+relacionados: [composicion, asociacion, elegir-la-relacion, { id: diseno-bases-datos/agregacion, nombre: { es: "Agregación en el diseño conceptual", en: "Aggregation in conceptual design" } }]

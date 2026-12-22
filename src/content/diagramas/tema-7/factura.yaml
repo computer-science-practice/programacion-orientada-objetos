@@ -1,0 +1,13 @@
+# Composición: cada línea es de una sola factura y no existe sin ella.
+entidades:
+  factura:
+    nombre: Factura|Invoice
+    en: [0, 0]
+    atributos: ['- cliente: String|- customer: String']
+    operaciones: ['+ anadirLinea(concepto: String, unidades: int, precio: int)|+ addLine(item: String, units: int, price: int)', '+ cambiarUnidades(i: int, unidades: int)|+ changeUnits(i: int, units: int)', '+ total(): int']
+  linea:
+    nombre: Linea|Line
+    en: [0, 1]
+    atributos: ['- concepto: String|- item: String', '- unidades: int|- units: int', '- precio: int|- price: int']
+relaciones:
+  - { de: factura, a: linea, m: ['1', '0..20'], roles: ['', 'lineas|lines'], tipo: composicion, flecha: a }

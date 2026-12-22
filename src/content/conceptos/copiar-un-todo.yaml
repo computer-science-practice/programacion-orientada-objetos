@@ -1,0 +1,13 @@
+nombre: { es: "Copiar un objeto compuesto", en: "Copying a composite object" }
+tipo: regla
+definicion:
+  es: "Copiar solo las referencias a las partes es una copia superficial, y vale para una agregación. En una composición hace falta una copia profunda: partes nuevas, copiadas una a una."
+  en: "Copying only the references to the parts is a shallow copy, and it is fine for an aggregation. A composition needs a deep copy: new parts, copied one by one."
+ejemplo:
+  es: "El constructor Factura(Factura otra, String cliente) hace lineas[i] = new Linea(otra.lineas[i]) para cada línea."
+  en: "The constructor Invoice(Invoice other, String customer) does lines[i] = new Line(other.lines[i]) for each line."
+alias: { es: ["copia profunda", "copia superficial", "constructor de copia"], en: ["deep copy", "shallow copy", "copy constructor"] }
+relacionados: [composicion, alias, objeto-inmutable, { id: fundamentos-programacion-2/copia-profunda, nombre: { es: "Copia profunda", en: "Deep copy" } }]
+errores:
+  - es: "Copiar el vector de partes con lineas = otra.lineas: las dos copias comparten las mismas partes."
+    en: "Copying the array of parts with lines = other.lines: both copies share the same parts."

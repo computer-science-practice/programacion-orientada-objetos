@@ -1,0 +1,16 @@
+# Clase asociativa: el personaje es de la pareja película-actor.
+entidades:
+  pelicula:
+    nombre: Pelicula|Film
+    en: [0, 0]
+    atributos: ['- titulo: String|- title: String']
+  actor:
+    nombre: Actor
+    en: [2, 0]
+    atributos: ['- nombre: String|- name: String']
+  papel:
+    nombre: Papel|Role
+    en: [1, 1]
+    atributos: ['- personaje: String|- character: String']
+relaciones:
+  - { de: pelicula, a: actor, m: ['0..*', '1..*'], asociativa: papel }
