@@ -33,4 +33,4 @@ A condensed version of each topic, for revision.
 12. [Exceptions](tema-12/)
 13. [Unit testing](tema-13/)
 14. [Lambdas and streams](tema-14/)
-15. Designing an application
+15. [Designing an application](tema-15/)

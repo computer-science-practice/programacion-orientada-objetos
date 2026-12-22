@@ -1,0 +1,10 @@
+nombre: { es: "Asignar responsabilidades", en: "Assigning responsibilities" }
+tipo: regla
+definicion:
+  es: "Cada cosa que hacer o saber es una responsabilidad, y se da a la clase que tiene la información para cumplirla. Lo que necesita a varias clases lo coordina una que las conoce a todas."
+  en: "Each thing to do or know is a responsibility, and it is given to the class that has the information to fulfil it. What needs several classes is coordinated by one that knows them all."
+ejemplo:
+  es: "La herramienta sabe si se puede prestar; el vecino, si puede pedir otra; el barrio coordina el préstamo."
+  en: "The tool knows whether it can be lent; the neighbour, whether it can ask for another; the neighbourhood coordinates the loan."
+alias: { es: ["experto en información"], en: ["information expert"] }
+relacionados: [delegacion, cohesion-y-acoplamiento, de-requisitos-a-clases]

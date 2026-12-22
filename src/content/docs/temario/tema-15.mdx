@@ -1,0 +1,424 @@
+---
+title: 'Tema 15. Diseñar una aplicación'
+description: 'La aplicación de préstamos entera, del enunciado al código: de los requisitos a las clases, a quién dar cada responsabilidad, cohesión y acoplamiento, modelo, vista y controlador, depender de interfaces, los principios SOLID y refactorizar.'
+sidebar:
+  label: '15. Diseñar una aplicación'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El tema 1 empezó con unos vecinos que querían una aplicación para prestarse herramientas, y con una
+versión en C que costaba cambiar. Desde entonces han salido sus piezas por separado: las herramientas y
+su herencia, las excepciones de un préstamo rechazado, las pruebas. Este último tema la diseña entera,
+de principio a fin, y por el camino reúne las ideas que hacen que un diseño aguante los cambios.
+
+## Del enunciado a las clases
+
+<Explica concepto="de-requisitos-a-clases">
+
+Todo empieza con una descripción de lo que se quiere, escrita por quien va a usar la aplicación:
+
+> Los vecinos de un barrio se prestan herramientas. Cada herramienta tiene un nombre y es eléctrica o
+> manual; las eléctricas tienen una potencia y necesitan una revisión cada diez préstamos. Un vecino
+> puede tener como mucho dos herramientas prestadas a la vez. La aplicación tiene que prestar y
+> devolver herramientas, y decir cuáles están libres.
+
+Un primer paso sencillo es subrayar los **sustantivos**, que son candidatos a clases o atributos, y los
+**verbos**, que son candidatos a métodos. Después, cada candidato se decide:
+
+| Sustantivo | Decisión |
+|---|---|
+| vecino | Una clase: tiene datos (nombre, lo que tiene prestado) y reglas (como mucho dos). |
+| barrio | Una clase que reúne a vecinos y herramientas y coordina los préstamos. |
+| herramienta | Una clase abstracta: nunca hay una herramienta "a secas". |
+| eléctrica, manual | Subclases de herramienta. |
+| nombre, potencia | Atributos. |
+| revisión | No es una clase: es comportamiento de la herramienta eléctrica. |
+| préstamo | Por ahora, la asociación entre un vecino y una herramienta. Si hubiera que guardar la fecha, sería una [[clase-asociativa\|clase asociativa]]. |
+| aplicación | No es parte del problema: es el programa entero. |
+
+Y los verbos, prestar, devolver y decir cuáles están libres, son los métodos que faltan. La pregunta
+es en qué clase va cada uno.
+
+</Explica>
+
+## Quién hace cada cosa
+
+<Explica concepto="asignar-responsabilidades">
+
+Cada cosa que hay que hacer o saber es una **responsabilidad**, y diseñar es, sobre todo, decidir qué
+clase tiene cada una. La regla más útil es dársela a la clase que tiene la información para cumplirla:
+
+- Saber si una herramienta se puede prestar, y prestarla, es de `Herramienta`, que guarda si está
+  disponible y, si es eléctrica, cuántos préstamos lleva.
+- Saber si un vecino puede pedir otra herramienta es de `Vecino`, que sabe cuántas tiene.
+- Prestar una herramienta a un vecino necesita a los dos, y lo coordina `Barrio`, que conoce a todos.
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Vecino {
+    public static final int MAX_PRESTAMOS = 2;
+
+    private String nombre;
+    private List<Herramienta> prestadas = new ArrayList<>();
+
+    public Vecino(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public List<Herramienta> getPrestadas() {
+        return new ArrayList<>(prestadas);
+    }
+
+    public boolean puedePedir() {
+        return prestadas.size() < MAX_PRESTAMOS;
+    }
+
+    void recibir(Herramienta h) {
+        prestadas.add(h);
+    }
+
+    void entregar(Herramienta h) {
+        prestadas.remove(h);
+    }
+}
+```
+
+```java
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Barrio {
+    private Map<String, Herramienta> herramientas = new TreeMap<>();
+    private Map<String, Vecino> vecinos = new HashMap<>();
+
+    public void anadir(Herramienta h) {
+        herramientas.put(h.getNombre(), h);
+    }
+
+    public void anadir(Vecino v) {
+        vecinos.put(v.getNombre(), v);
+    }
+
+    public void prestar(String herramienta, String vecino) throws PrestamoRechazadoException {
+        Herramienta h = buscarHerramienta(herramienta);
+        Vecino v = buscarVecino(vecino);
+        if (!v.puedePedir()) {
+            throw new PrestamoRechazadoException(vecino + " ya tiene " + Vecino.MAX_PRESTAMOS + " herramientas");
+        }
+        if (!h.prestar()) {
+            throw new PrestamoRechazadoException(herramienta + " no se puede prestar");
+        }
+        v.recibir(h);
+    }
+
+    public void devolver(String herramienta, String vecino) throws PrestamoRechazadoException {
+        Herramienta h = buscarHerramienta(herramienta);
+        Vecino v = buscarVecino(vecino);
+        if (!v.getPrestadas().contains(h)) {
+            throw new PrestamoRechazadoException(vecino + " no tiene " + herramienta);
+        }
+        v.entregar(h);
+        h.devolver();
+    }
+
+    public List<String> libres() {
+        return herramientas.values().stream()
+                .filter(Herramienta::isDisponible)
+                .map(Herramienta::getNombre)
+                .toList();
+    }
+
+    private Herramienta buscarHerramienta(String nombre) throws PrestamoRechazadoException {
+        Herramienta h = herramientas.get(nombre);
+        if (h == null) {
+            throw new PrestamoRechazadoException("No hay ninguna herramienta llamada " + nombre);
+        }
+        return h;
+    }
+
+    private Vecino buscarVecino(String nombre) throws PrestamoRechazadoException {
+        Vecino v = vecinos.get(nombre);
+        if (v == null) {
+            throw new PrestamoRechazadoException("No hay ningún vecino llamado " + nombre);
+        }
+        return v;
+    }
+}
+```
+
+`Barrio` no decide si la herramienta se puede prestar: se lo pregunta a ella, y el
+[[polimorfismo|polimorfismo]] hace que una eléctrica que necesita revisión diga que no. El orden de las
+comprobaciones importa: primero se mira lo que no cambia nada, `puedePedir`, y solo después se presta
+la herramienta, para no dejarla prestada a un vecino que no la va a recibir. Las herramientas
+se guardan en un `TreeMap` por nombre, así que `libres()` sale ya ordenada. `recibir` y `entregar` no son
+públicos: solo `Barrio`, en el mismo paquete, puede cambiar lo que tiene un vecino, y así las dos partes
+del préstamo siempre están de acuerdo.
+
+</Explica>
+
+## Cohesión y acoplamiento
+
+<Explica concepto="cohesion-y-acoplamiento">
+
+Dos medidas ayudan a juzgar un diseño:
+
+- La **cohesión** dice si lo que hay dentro de una clase va junto. Una clase cohesionada tiene una sola
+  responsabilidad clara: `Vecino` guarda a un vecino y sus préstamos, y no escribe nada en pantalla ni
+  lee del teclado. Se busca **mucha cohesión**.
+- El **acoplamiento** dice cuánto depende una clase de los detalles de otras. Si `Barrio` cambiara
+  directamente la lista de un vecino, cualquier cambio en cómo la guarda `Vecino` obligaría a cambiar
+  `Barrio`. Como solo usa sus métodos, puede cambiar sin que `Barrio` se entere. Se busca **poco
+  acoplamiento**.
+
+Las dos van juntas: clases pequeñas con una sola responsabilidad, que se hablan solo a través de su
+[[interfaz-publica|interfaz pública]]. Es la [[encapsulacion|encapsulación]] del tema 4 aplicada a todo
+un programa.
+
+</Explica>
+
+## Modelo, vista y controlador
+
+<Explica concepto="modelo-vista-controlador">
+
+Falta la parte que habla con el usuario. La tentación es meter `println` dentro de `Barrio`, pero eso
+mezclaría dos responsabilidades y haría `Barrio` difícil de probar. La organización más extendida separa
+la aplicación en tres partes:
+
+- El **modelo**: las clases del problema (`Herramienta`, `Vecino`, `Barrio`). Guardan los datos y
+  cumplen las reglas, y no saben nada de pantallas ni teclados.
+- La **vista**: enseña las cosas al usuario. No decide nada.
+- El **controlador**: recibe lo que pide el usuario, se lo encarga al modelo y le pasa a la vista lo que
+  hay que enseñar.
+
+Hay muchas variantes de esta idea; en la de este tema, la vista y el modelo no se conocen, y todo pasa
+por el controlador.
+
+La vista se define con una interfaz, y la de consola la implementa:
+
+```java
+import java.util.List;
+
+public interface Vista {
+    void mostrar(String mensaje);
+
+    void mostrarLista(String titulo, List<String> elementos);
+}
+```
+
+```java
+import java.util.List;
+
+public class VistaConsola implements Vista {
+    @Override
+    public void mostrar(String mensaje) {
+        System.out.println(mensaje);
+    }
+
+    @Override
+    public void mostrarLista(String titulo, List<String> elementos) {
+        System.out.println(titulo + ": " + String.join(", ", elementos));
+    }
+}
+```
+
+`String.join(", ", elementos)` junta los textos de la lista separándolos con una coma. El controlador
+recibe órdenes como `"prestar Taladro Ana"`; `split(" ")` parte el texto por los espacios y da un
+vector con los trozos:
+
+```java
+public class Controlador {
+    private Barrio barrio;
+    private Vista vista;
+
+    public Controlador(Barrio barrio, Vista vista) {
+        this.barrio = barrio;
+        this.vista = vista;
+    }
+
+    public void ejecutar(String orden) {
+        String[] partes = orden.split(" ");
+        try {
+            if (partes[0].equals("libres")) {
+                vista.mostrarLista("Libres", barrio.libres());
+            } else if (partes[0].equals("prestar") && partes.length == 3) {
+                barrio.prestar(partes[1], partes[2]);
+                vista.mostrar("Prestado");
+            } else if (partes[0].equals("devolver") && partes.length == 3) {
+                barrio.devolver(partes[1], partes[2]);
+                vista.mostrar("Devuelto");
+            } else {
+                vista.mostrar("No entiendo: " + orden);
+            }
+        } catch (PrestamoRechazadoException e) {
+            vista.mostrar(e.getMessage());
+        }
+    }
+}
+```
+
+Y `main` solo monta las piezas. Aquí las órdenes van en un vector; en la aplicación de verdad se leerían
+del teclado, una por línea, y nada más cambiaría.
+
+```java
+public class App {
+    public static void main(String[] args) {
+        Barrio barrio = new Barrio();
+        barrio.anadir(new HerramientaElectrica("Taladro", 750));
+        barrio.anadir(new HerramientaManual("Martillo"));
+        barrio.anadir(new HerramientaManual("Pala"));
+        barrio.anadir(new Vecino("Ana"));
+        barrio.anadir(new Vecino("Luis"));
+
+        Controlador controlador = new Controlador(barrio, new VistaConsola());
+        String[] ordenes = {
+            "prestar Taladro Ana", "prestar Taladro Luis", "prestar Pala Ana",
+            "prestar Martillo Ana", "libres", "devolver Taladro Ana", "libres", "regalar Pala"
+        };
+        for (String orden : ordenes) {
+            controlador.ejecutar(orden);
+        }
+    }
+}
+```
+
+```text
+Prestado
+Taladro no se puede prestar
+Prestado
+Ana ya tiene 2 herramientas
+Libres: Martillo
+Devuelto
+Libres: Martillo, Taladro
+No entiendo: regalar Pala
+```
+
+La ventaja se ve al cambiar: una versión con ventanas o una página web solo necesita otra vista, y el
+modelo y sus reglas no se tocan. Todo el diseño, en UML:
+
+<Diagrama nombre="tema-15/aplicacion" pie="El controlador usa el modelo (Barrio, Vecino, Herramienta) y una vista, que es una interfaz. No se dibujan VistaConsola ni las subclases de Herramienta." />
+
+</Explica>
+
+## Depender de interfaces
+
+<Explica concepto="depender-de-interfaces">
+
+`Controlador` recibe la vista en el constructor, y la recibe como `Vista`, la interfaz, no como
+`VistaConsola`. No sabe ni le importa cómo se enseñan los mensajes. Eso permite probarlo con una vista
+falsa, que guarda los mensajes en una lista en lugar de escribirlos:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class VistaDePrueba implements Vista {
+    List<String> mensajes = new ArrayList<>();
+
+    @Override
+    public void mostrar(String mensaje) {
+        mensajes.add(mensaje);
+    }
+
+    @Override
+    public void mostrarLista(String titulo, List<String> elementos) {
+        mensajes.add(titulo + ": " + elementos);
+    }
+}
+
+public class ControladorTest {
+    private VistaDePrueba vista;
+    private Controlador controlador;
+
+    @BeforeEach
+    void preparar() {
+        Barrio barrio = new Barrio();
+        barrio.anadir(new HerramientaManual("Pala"));
+        barrio.anadir(new Vecino("Ana"));
+        barrio.anadir(new Vecino("Luis"));
+        vista = new VistaDePrueba();
+        controlador = new Controlador(barrio, vista);
+    }
+
+    @Test
+    void unaHerramientaPrestadaNoSePrestaOtraVez() {
+        controlador.ejecutar("prestar Pala Ana");
+        controlador.ejecutar("prestar Pala Luis");
+        assertEquals("Pala no se puede prestar", vista.mensajes.get(1));
+    }
+
+    @Test
+    void unaOrdenDesconocidaSeAvisa() {
+        controlador.ejecutar("regalar Pala");
+        assertEquals("No entiendo: regalar Pala", vista.mensajes.get(0));
+    }
+}
+```
+
+Es una idea general: las clases **dependen de interfaces, no de clases concretas**, y reciben desde fuera
+los objetos que usan. Ya salió con `List` y `Map` en el tema 11, y aquí permite cambiar la vista, o
+sustituirla en las pruebas, sin tocar `Controlador`.
+
+</Explica>
+
+## Principios de diseño
+
+<Explica concepto="principios-solid">
+
+Las ideas de esta asignatura se suelen resumir en cinco principios, conocidos por sus iniciales en
+inglés, **SOLID**:
+
+| Principio | Qué dice | Dónde ha salido |
+|---|---|---|
+| (S) Responsabilidad única | Cada clase tiene un solo motivo para cambiar. | Modelo, vista y controlador, en este tema. |
+| (O) Abierto y cerrado | Se puede añadir comportamiento sin cambiar lo que ya funciona. | Una subclase nueva sin tocar el bucle polimórfico, tema 10. |
+| (L) Sustitución | Una subclase sirve donde se espera su superclase. | El [[principio-de-sustitucion\|principio de sustitución]], tema 10. |
+| (I) Interfaces pequeñas | Mejor varias interfaces pequeñas que una grande que obliga a escribir métodos que no se usan. | `Prestable` y `Comparable` por separado, tema 11. |
+| (D) Depender de abstracciones | Se depende de interfaces, no de clases concretas. | `Vista`, en este tema. |
+
+No son leyes, sino pautas: un programa pequeño no necesita una interfaz para cada clase. Sirven para
+reconocer por qué un diseño cuesta de cambiar y por dónde mejorarlo.
+
+</Explica>
+
+## Cambiar el diseño sin miedo
+
+<Explica concepto="refactorizar">
+
+Ningún diseño sale bien a la primera, y los requisitos cambian. **Refactorizar** es cambiar la
+estructura del código sin cambiar lo que hace, para que el siguiente cambio sea más fácil. Algunas
+refactorizaciones habituales:
+
+- Poner un nombre mejor a una variable, un método o una clase.
+- Sacar un trozo de un método largo a un método propio con un nombre que explique qué hace.
+- Mover un método a la clase que tiene los datos que usa.
+- Cambiar una cadena de `instanceof` por un método sobrescrito, como en el tema 10.
+
+Se hace en pasos pequeños, y después de cada uno se ejecutan las [[prueba-unitaria|pruebas]]: si siguen
+pasando, lo que hace el programa no ha cambiado. Sin pruebas, refactorizar es arriesgarse a romper algo
+sin darse cuenta.
+
+</Explica>
+
+## Para practicar
+
+1. Añade la orden `"tiene Ana"`, que enseña las herramientas que tiene un vecino. ¿Qué clases cambian?
+2. Se quiere guardar la fecha de cada préstamo. ¿Cómo cambia el diseño? Dibuja el nuevo diagrama.
+3. Escribe una prueba de `Barrio` que compruebe que un vecino no puede pedir una tercera herramienta.
+4. Escribe otra vista de consola que enseñe las listas con un elemento por línea. ¿Qué otras clases
+   hay que tocar para usarla?
+5. ¿Por qué `recibir` y `entregar` de `Vecino` no son públicos? ¿Qué podría pasar si lo fueran?

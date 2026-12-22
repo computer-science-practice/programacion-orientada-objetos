@@ -1,0 +1,13 @@
+nombre: { es: "Modelo, vista y controlador", en: "Model, view and controller" }
+tipo: definicion
+definicion:
+  es: "Separar una aplicación en el modelo (las clases del problema, sin entrada ni salida), la vista (enseña las cosas, no decide nada) y el controlador (recibe lo que pide el usuario, se lo encarga al modelo y le pasa a la vista el resultado)."
+  en: "Splitting an application into the model (the classes of the problem, without input or output), the view (shows things, decides nothing) and the controller (receives what the user asks for, hands it to the model and passes the result to the view)."
+ejemplo:
+  es: "Barrio es el modelo, VistaConsola la vista y Controlador traduce \"prestar Taladro Ana\" en una llamada a barrio.prestar."
+  en: "Neighbourhood is the model, ConsoleView the view and Controller turns \"lend Drill Ana\" into a call to neighbourhood.lend."
+alias: { es: ["MVC"], en: ["MVC"] }
+relacionados: [depender-de-interfaces, codigo-facil-de-probar, cohesion-y-acoplamiento]
+errores:
+  - es: "Escribir en pantalla desde las clases del modelo: mezcla responsabilidades y las hace difíciles de probar."
+    en: "Printing on screen from the model classes: it mixes responsibilities and makes them hard to test."

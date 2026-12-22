@@ -1,0 +1,9 @@
+nombre: { es: "Del enunciado a las clases", en: "From the description to the classes" }
+tipo: metodo
+definicion:
+  es: "Subrayar en la descripción los sustantivos (candidatos a clases o atributos) y los verbos (candidatos a métodos), y decidir cada uno: clase, atributo, comportamiento de otra clase, asociación, o nada."
+  en: "Underline in the description the nouns (candidates for classes or attributes) and the verbs (candidates for methods), and decide each one: class, attribute, behaviour of another class, association, or nothing."
+ejemplo:
+  es: "\"Vecino\" es una clase, \"nombre\" un atributo, \"revisión\" comportamiento de la herramienta eléctrica y \"aplicación\" no es parte del problema."
+  en: "\"Neighbour\" is a class, \"name\" an attribute, \"service\" behaviour of the power tool and \"application\" is not part of the problem."
+relacionados: [asignar-responsabilidades, de-uml-a-java]

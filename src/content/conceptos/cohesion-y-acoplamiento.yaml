@@ -1,0 +1,9 @@
+nombre: { es: "Cohesión y acoplamiento", en: "Cohesion and coupling" }
+tipo: regla
+definicion:
+  es: "Cohesión: si lo que hay dentro de una clase va junto (una sola responsabilidad); se busca mucha. Acoplamiento: cuánto depende una clase de los detalles de otras; se busca poco, hablando solo a través de la interfaz pública."
+  en: "Cohesion: whether what is inside a class belongs together (a single responsibility); you want a lot. Coupling: how much a class depends on the details of others; you want little, talking only through the public interface."
+ejemplo:
+  es: "Vecino no escribe en pantalla (cohesión), y Barrio usa sus métodos en lugar de cambiar su lista (poco acoplamiento)."
+  en: "Neighbour does not print on screen (cohesion), and Neighbourhood uses its methods instead of changing its list (low coupling)."
+relacionados: [encapsulacion, interfaz-publica, asignar-responsabilidades]

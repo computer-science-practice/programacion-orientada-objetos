@@ -1,0 +1,10 @@
+nombre: { es: "Principios SOLID", en: "SOLID principles" }
+tipo: regla
+definicion:
+  es: "Cinco pautas de diseño: responsabilidad única, abierto a añadir y cerrado a cambiar, sustitución, interfaces pequeñas y depender de abstracciones. No son leyes: ayudan a ver por qué un diseño cuesta de cambiar."
+  en: "Five design guidelines: single responsibility, open to additions and closed to changes, substitution, small interfaces and depending on abstractions. They are not laws: they help to see why a design is hard to change."
+ejemplo:
+  es: "Añadir una subclase de Herramienta sin tocar el bucle que escribe las fichas cumple el principio abierto y cerrado."
+  en: "Adding a subclass of Tool without touching the loop that prints the cards follows the open-closed principle."
+alias: { es: ["SOLID"], en: ["SOLID"] }
+relacionados: [principio-de-sustitucion, depender-de-interfaces, cohesion-y-acoplamiento]

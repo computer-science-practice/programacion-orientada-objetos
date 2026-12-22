@@ -1,0 +1,10 @@
+nombre: { es: "Depender de interfaces", en: "Depending on interfaces" }
+tipo: regla
+definicion:
+  es: "Una clase depende de interfaces, no de clases concretas, y recibe desde fuera (por ejemplo, en el constructor) los objetos que usa. Así se pueden cambiar o sustituir en las pruebas sin tocarla."
+  en: "A class depends on interfaces, not on concrete classes, and receives from outside (for example, in the constructor) the objects it uses. That way they can be changed or replaced in tests without touching it."
+ejemplo:
+  es: "Controlador recibe una Vista; en las pruebas se le da una VistaDePrueba que guarda los mensajes en una lista."
+  en: "Controller receives a View; in tests it is given a TestView that keeps the messages in a list."
+alias: { es: ["inversión de dependencias", "inyección de dependencias"], en: ["dependency inversion", "dependency injection"] }
+relacionados: [interfaz-como-tipo, modelo-vista-controlador, prueba-unitaria]

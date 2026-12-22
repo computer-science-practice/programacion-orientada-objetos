@@ -33,4 +33,4 @@ Versión condensada de cada tema, pensada para repasar.
 12. [Excepciones](tema-12/)
 13. [Pruebas unitarias](tema-13/)
 14. [Lambdas y streams](tema-14/)
-15. Diseñar una aplicación
+15. [Diseñar una aplicación](tema-15/)

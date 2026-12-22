@@ -1,0 +1,13 @@
+nombre: { es: "Refactorizar", en: "Refactoring" }
+tipo: metodo
+definicion:
+  es: "Cambiar la estructura del código sin cambiar lo que hace, en pasos pequeños y ejecutando las pruebas después de cada uno, para que el siguiente cambio sea más fácil."
+  en: "Changing the structure of the code without changing what it does, in small steps and running the tests after each one, so that the next change is easier."
+ejemplo:
+  es: "Cambiar una cadena de instanceof por un método sobrescrito, o sacar un trozo de un método largo a un método con nombre."
+  en: "Replacing a chain of instanceof with an overridden method, or taking a piece of a long method out into a named method."
+alias: { es: ["refactorización"], en: ["refactor"] }
+relacionados: [prueba-unitaria, evitar-instanceof]
+errores:
+  - es: "Refactorizar sin pruebas: se puede romper algo sin darse cuenta."
+    en: "Refactoring without tests: something can break without anyone noticing."

@@ -1,0 +1,30 @@
+# La aplicación de préstamos: el controlador, la vista y el modelo.
+entidades:
+  vista:
+    nombre: Vista|View
+    en: [0, 0]
+    estereotipo: interface
+    operaciones: ['+ mostrar(mensaje: String)|+ show(message: String)']
+  controlador:
+    nombre: Controlador|Controller
+    en: [1, 0]
+    operaciones: ['+ ejecutar(orden: String)|+ run(command: String)']
+  vecino:
+    nombre: Vecino|Neighbour
+    en: [0, 1]
+    operaciones: ['+ puedePedir(): boolean|+ canBorrow(): boolean']
+  barrio:
+    nombre: Barrio|Neighbourhood
+    en: [1, 1]
+    operaciones: ['+ prestar(h: String, v: String)|+ lend(t: String, n: String)', '+ libres(): List<String>|+ free(): List<String>']
+  herramienta:
+    nombre: Herramienta|Tool
+    en: [1, 2]
+    abstracta: true
+    operaciones: ['+ prestar(): boolean|+ lend(): boolean']
+relaciones:
+  - { de: controlador, a: vista, m: ['0..*', '1'], flecha: a }
+  - { de: controlador, a: barrio, m: ['0..*', '1'], flecha: a }
+  - { de: barrio, a: vecino, m: ['1', '0..*'], flecha: a }
+  - { de: barrio, a: herramienta, m: ['1', '0..*'], flecha: a }
+  - { de: vecino, a: herramienta, m: ['0..1', '0..2'], roles: ['', 'prestadas|borrowed'], flecha: a, codo: v }

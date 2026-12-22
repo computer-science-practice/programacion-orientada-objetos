@@ -1,0 +1,425 @@
+---
+title: 'Topic 15. Designing an application'
+description: 'The whole lending application, from the description to the code: from requirements to classes, who gets each responsibility, cohesion and coupling, model, view and controller, depending on interfaces, the SOLID principles and refactoring.'
+sidebar:
+  label: '15. Designing an application'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Topic 1 started with some neighbours who wanted an application to lend each other tools, and with a C
+version that was hard to change. Since then its pieces have come up one by one: the tools and their
+inheritance, the exceptions of a refused loan, the tests. This last topic designs it whole, from start to
+finish, and along the way brings together the ideas that make a design stand up to change.
+
+## From the description to the classes
+
+<Explica concepto="de-requisitos-a-clases">
+
+Everything starts with a description of what is wanted, written by whoever is going to use the
+application:
+
+> The neighbours of a neighbourhood lend each other tools. Each tool has a name and is a power tool or a
+> hand tool; power tools have a power rating and need a service every ten loans. A neighbour can have at
+> most two tools borrowed at a time. The application has to lend and return tools, and say which ones are
+> free.
+
+A simple first step is to underline the **nouns**, which are candidates for classes or attributes, and
+the **verbs**, which are candidates for methods. Then each candidate is decided:
+
+| Noun | Decision |
+|---|---|
+| neighbour | A class: it has data (name, what it has borrowed) and rules (at most two). |
+| neighbourhood | A class that brings neighbours and tools together and coordinates the loans. |
+| tool | An abstract class: there is never a "plain" tool. |
+| power tool, hand tool | Subclasses of tool. |
+| name, power | Attributes. |
+| service | Not a class: it is behaviour of the power tool. |
+| loan | For now, the association between a neighbour and a tool. If the date had to be kept, it would be an [[clase-asociativa\|association class]]. |
+| application | Not part of the problem: it is the whole program. |
+
+And the verbs, lend, return and say which ones are free, are the missing methods. The question is which
+class each one goes in.
+
+</Explica>
+
+## Who does each thing
+
+<Explica concepto="asignar-responsabilidades">
+
+Each thing that has to be done or known is a **responsibility**, and designing is, above all, deciding
+which class has each one. The most useful rule is to give it to the class that has the information to
+fulfil it:
+
+- Knowing whether a tool can be lent, and lending it, belongs to `Tool`, which keeps whether it is
+  available and, if it is a power tool, how many loans it has had.
+- Knowing whether a neighbour can ask for another tool belongs to `Neighbour`, which knows how many it
+  has.
+- Lending a tool to a neighbour needs both, and `Neighbourhood`, which knows everyone, coordinates it.
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Neighbour {
+    public static final int MAX_LOANS = 2;
+
+    private String name;
+    private List<Tool> borrowed = new ArrayList<>();
+
+    public Neighbour(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Tool> getBorrowed() {
+        return new ArrayList<>(borrowed);
+    }
+
+    public boolean canBorrow() {
+        return borrowed.size() < MAX_LOANS;
+    }
+
+    void receive(Tool t) {
+        borrowed.add(t);
+    }
+
+    void handOver(Tool t) {
+        borrowed.remove(t);
+    }
+}
+```
+
+```java
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Neighbourhood {
+    private Map<String, Tool> tools = new TreeMap<>();
+    private Map<String, Neighbour> neighbours = new HashMap<>();
+
+    public void add(Tool t) {
+        tools.put(t.getName(), t);
+    }
+
+    public void add(Neighbour n) {
+        neighbours.put(n.getName(), n);
+    }
+
+    public void lend(String tool, String neighbour) throws LoanRefusedException {
+        Tool t = findTool(tool);
+        Neighbour n = findNeighbour(neighbour);
+        if (!n.canBorrow()) {
+            throw new LoanRefusedException(neighbour + " already has " + Neighbour.MAX_LOANS + " tools");
+        }
+        if (!t.lend()) {
+            throw new LoanRefusedException(tool + " cannot be lent");
+        }
+        n.receive(t);
+    }
+
+    public void giveBack(String tool, String neighbour) throws LoanRefusedException {
+        Tool t = findTool(tool);
+        Neighbour n = findNeighbour(neighbour);
+        if (!n.getBorrowed().contains(t)) {
+            throw new LoanRefusedException(neighbour + " does not have " + tool);
+        }
+        n.handOver(t);
+        t.giveBack();
+    }
+
+    public List<String> free() {
+        return tools.values().stream()
+                .filter(Tool::isAvailable)
+                .map(Tool::getName)
+                .toList();
+    }
+
+    private Tool findTool(String name) throws LoanRefusedException {
+        Tool t = tools.get(name);
+        if (t == null) {
+            throw new LoanRefusedException("There is no tool called " + name);
+        }
+        return t;
+    }
+
+    private Neighbour findNeighbour(String name) throws LoanRefusedException {
+        Neighbour n = neighbours.get(name);
+        if (n == null) {
+            throw new LoanRefusedException("There is no neighbour called " + name);
+        }
+        return n;
+    }
+}
+```
+
+`Neighbourhood` does not decide whether the tool can be lent: it asks the tool, and
+[[polimorfismo|polymorphism]] makes a power tool that needs a service say no. The order of the checks
+matters: first what changes nothing, `canBorrow`, and only then is the tool lent, so as not to leave it
+lent to a neighbour who will not receive it. The tools are kept in a `TreeMap` by name, so `free()`
+already comes out sorted. `receive` and `handOver` are not public: only `Neighbourhood`, in the same
+package, can change what a neighbour has, and so both sides of the loan always agree.
+
+</Explica>
+
+## Cohesion and coupling
+
+<Explica concepto="cohesion-y-acoplamiento">
+
+Two measures help to judge a design:
+
+- **Cohesion** says whether what is inside a class belongs together. A cohesive class has a single clear
+  responsibility: `Neighbour` keeps a neighbour and their loans, and neither prints anything on screen
+  nor reads from the keyboard. **High cohesion** is what you want.
+- **Coupling** says how much a class depends on the details of others. If `Neighbourhood` changed a
+  neighbour's list directly, any change in how `Neighbour` keeps it would force `Neighbourhood` to
+  change. Since it only uses its methods, it can change without `Neighbourhood` noticing. **Low
+  coupling** is what you want.
+
+Both go together: small classes with a single responsibility, which talk to each other only through
+their [[interfaz-publica|public interface]]. It is the [[encapsulacion|encapsulation]] of topic 4 applied
+to a whole program.
+
+</Explica>
+
+## Model, view and controller
+
+<Explica concepto="modelo-vista-controlador">
+
+The part that talks to the user is missing. The temptation is to put `println` inside `Neighbourhood`,
+but that would mix two responsibilities and make `Neighbourhood` hard to test. The most widespread
+organisation splits the application into three parts:
+
+- The **model**: the classes of the problem (`Tool`, `Neighbour`, `Neighbourhood`). They keep the data
+  and follow the rules, and know nothing about screens or keyboards.
+- The **view**: shows things to the user. It decides nothing.
+- The **controller**: receives what the user asks for, hands it to the model and passes the view what
+  has to be shown.
+
+There are many variants of this idea; in the one in this topic, the view and the model do not know each
+other, and everything goes through the controller.
+
+The view is defined with an interface, and the console one implements it:
+
+```java
+import java.util.List;
+
+public interface View {
+    void show(String message);
+
+    void showList(String title, List<String> items);
+}
+```
+
+```java
+import java.util.List;
+
+public class ConsoleView implements View {
+    @Override
+    public void show(String message) {
+        System.out.println(message);
+    }
+
+    @Override
+    public void showList(String title, List<String> items) {
+        System.out.println(title + ": " + String.join(", ", items));
+    }
+}
+```
+
+`String.join(", ", items)` joins the strings of the list, separating them with a comma. The controller
+receives commands such as `"lend Drill Ana"`; `split(" ")` cuts the string at the spaces and gives an
+array with the pieces:
+
+```java
+public class Controller {
+    private Neighbourhood neighbourhood;
+    private View view;
+
+    public Controller(Neighbourhood neighbourhood, View view) {
+        this.neighbourhood = neighbourhood;
+        this.view = view;
+    }
+
+    public void run(String command) {
+        String[] parts = command.split(" ");
+        try {
+            if (parts[0].equals("free")) {
+                view.showList("Free", neighbourhood.free());
+            } else if (parts[0].equals("lend") && parts.length == 3) {
+                neighbourhood.lend(parts[1], parts[2]);
+                view.show("Lent");
+            } else if (parts[0].equals("return") && parts.length == 3) {
+                neighbourhood.giveBack(parts[1], parts[2]);
+                view.show("Returned");
+            } else {
+                view.show("Unknown command: " + command);
+            }
+        } catch (LoanRefusedException e) {
+            view.show(e.getMessage());
+        }
+    }
+}
+```
+
+And `main` only puts the pieces together. Here the commands are in an array; in the real application they
+would be read from the keyboard, one per line, and nothing else would change.
+
+```java
+public class App {
+    public static void main(String[] args) {
+        Neighbourhood neighbourhood = new Neighbourhood();
+        neighbourhood.add(new PowerTool("Drill", 750));
+        neighbourhood.add(new HandTool("Hammer"));
+        neighbourhood.add(new HandTool("Shovel"));
+        neighbourhood.add(new Neighbour("Ana"));
+        neighbourhood.add(new Neighbour("Luis"));
+
+        Controller controller = new Controller(neighbourhood, new ConsoleView());
+        String[] commands = {
+            "lend Drill Ana", "lend Drill Luis", "lend Shovel Ana",
+            "lend Hammer Ana", "free", "return Drill Ana", "free", "give Shovel"
+        };
+        for (String command : commands) {
+            controller.run(command);
+        }
+    }
+}
+```
+
+```text
+Lent
+Drill cannot be lent
+Lent
+Ana already has 2 tools
+Free: Hammer
+Returned
+Free: Drill, Hammer
+Unknown command: give Shovel
+```
+
+The advantage shows when things change: a version with windows or a web page only needs another view,
+and the model and its rules are not touched. The whole design, in UML:
+
+<Diagrama nombre="tema-15/aplicacion" pie="The controller uses the model (Neighbourhood, Neighbour, Tool) and a view, which is an interface. ConsoleView and the subclasses of Tool are not drawn." />
+
+</Explica>
+
+## Depending on interfaces
+
+<Explica concepto="depender-de-interfaces">
+
+`Controller` receives the view in the constructor, and receives it as `View`, the interface, not as
+`ConsoleView`. It neither knows nor cares how the messages are shown. That allows it to be tested with a
+fake view, which keeps the messages in a list instead of printing them:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class TestView implements View {
+    List<String> messages = new ArrayList<>();
+
+    @Override
+    public void show(String message) {
+        messages.add(message);
+    }
+
+    @Override
+    public void showList(String title, List<String> items) {
+        messages.add(title + ": " + items);
+    }
+}
+
+public class ControllerTest {
+    private TestView view;
+    private Controller controller;
+
+    @BeforeEach
+    void setUp() {
+        Neighbourhood neighbourhood = new Neighbourhood();
+        neighbourhood.add(new HandTool("Shovel"));
+        neighbourhood.add(new Neighbour("Ana"));
+        neighbourhood.add(new Neighbour("Luis"));
+        view = new TestView();
+        controller = new Controller(neighbourhood, view);
+    }
+
+    @Test
+    void aLentToolIsNotLentAgain() {
+        controller.run("lend Shovel Ana");
+        controller.run("lend Shovel Luis");
+        assertEquals("Shovel cannot be lent", view.messages.get(1));
+    }
+
+    @Test
+    void anUnknownCommandIsReported() {
+        controller.run("give Shovel");
+        assertEquals("Unknown command: give Shovel", view.messages.get(0));
+    }
+}
+```
+
+It is a general idea: classes **depend on interfaces, not on concrete classes**, and receive from outside
+the objects they use. It already came up with `List` and `Map` in topic 11, and here it allows the view to
+be changed, or replaced in the tests, without touching `Controller`.
+
+</Explica>
+
+## Design principles
+
+<Explica concepto="principios-solid">
+
+The ideas of this subject are often summed up in five principles, known by their initials, **SOLID**:
+
+| Principle | What it says | Where it has come up |
+|---|---|---|
+| (S) Single responsibility | Each class has a single reason to change. | Model, view and controller, in this topic. |
+| (O) Open and closed | Behaviour can be added without changing what already works. | A new subclass without touching the polymorphic loop, topic 10. |
+| (L) Substitution | A subclass works wherever its superclass is expected. | The [[principio-de-sustitucion\|substitution principle]], topic 10. |
+| (I) Small interfaces | Several small interfaces are better than a large one that forces you to write methods that are not used. | `Lendable` and `Comparable` separately, topic 11. |
+| (D) Depending on abstractions | You depend on interfaces, not on concrete classes. | `View`, in this topic. |
+
+They are not laws, but guidelines: a small program does not need an interface for each class. They help
+to recognise why a design is hard to change and where to improve it.
+
+</Explica>
+
+## Changing the design without fear
+
+<Explica concepto="refactorizar">
+
+No design comes out right the first time, and requirements change. **Refactoring** is changing the
+structure of the code without changing what it does, so that the next change is easier. Some common
+refactorings:
+
+- Giving a better name to a variable, a method or a class.
+- Taking a piece of a long method out into a method of its own, with a name that explains what it does.
+- Moving a method to the class that has the data it uses.
+- Replacing a chain of `instanceof` with an overridden method, as in topic 10.
+
+It is done in small steps, and after each one the [[prueba-unitaria|tests]] are run: if they still pass,
+what the program does has not changed. Without tests, refactoring means risking breaking something
+without noticing.
+
+</Explica>
+
+## Practice
+
+1. Add the command `"has Ana"`, which shows the tools a neighbour has. Which classes change?
+2. The date of each loan has to be kept. How does the design change? Draw the new diagram.
+3. Write a test of `Neighbourhood` that checks that a neighbour cannot ask for a third tool.
+4. Write another console view that shows lists with one item per line. Which other classes have to be
+   touched to use it?
+5. Why are `receive` and `handOver` of `Neighbour` not public? What could happen if they were?

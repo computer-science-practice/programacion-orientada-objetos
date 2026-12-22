@@ -33,4 +33,4 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 12. [Excepciones](tema-12/)
 13. [Pruebas unitarias](tema-13/)
 14. [Lambdas y streams](tema-14/)
-15. Diseñar una aplicación
+15. [Diseñar una aplicación](tema-15/)
