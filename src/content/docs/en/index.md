@@ -38,26 +38,26 @@ order.
 ### Objects and classes
 
 1. [Why objects](temario/tema-1/) · [summary](resumen/tema-1/)
-2. From C to Java
-3. Classes and objects
-4. Encapsulation
-5. What belongs to the class
+2. [From C to Java](temario/tema-2/) · [summary](resumen/tema-2/)
+3. [Classes and objects](temario/tema-3/) · [summary](resumen/tema-3/)
+4. [Encapsulation](temario/tema-4/) · [summary](resumen/tema-4/)
+5. [What belongs to the class](temario/tema-5/) · [summary](resumen/tema-5/)
 
 ### Relationships between objects
 
-6. Associations
-7. Aggregation, composition and association classes
-8. Collections and generics
+6. [Associations](temario/tema-6/) · [summary](resumen/tema-6/)
+7. [Aggregation, composition and association classes](temario/tema-7/) · [summary](resumen/tema-7/)
+8. [Collections and generics](temario/tema-8/) · [summary](resumen/tema-8/)
 
 ### Inheritance
 
-9. Inheritance
-10. Polymorphism
-11. Abstract classes and interfaces
+9. [Inheritance](temario/tema-9/) · [summary](resumen/tema-9/)
+10. [Polymorphism](temario/tema-10/) · [summary](resumen/tema-10/)
+11. [Abstract classes and interfaces](temario/tema-11/) · [summary](resumen/tema-11/)
 
 ### Robust programs
 
-12. Exceptions
-13. Unit testing
-14. Lambdas and streams
-15. Designing an application
+12. [Exceptions](temario/tema-12/) · [summary](resumen/tema-12/)
+13. [Unit testing](temario/tema-13/) · [summary](resumen/tema-13/)
+14. [Lambdas and streams](temario/tema-14/) · [summary](resumen/tema-14/)
+15. [Designing an application](temario/tema-15/) · [summary](resumen/tema-15/)

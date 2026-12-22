@@ -38,26 +38,26 @@ orden.
 ### Objetos y clases
 
 1. [Por qué objetos](temario/tema-1/) · [resumen](resumen/tema-1/)
-2. De C a Java
-3. Clases y objetos
-4. Encapsulación
-5. Lo que pertenece a la clase
+2. [De C a Java](temario/tema-2/) · [resumen](resumen/tema-2/)
+3. [Clases y objetos](temario/tema-3/) · [resumen](resumen/tema-3/)
+4. [Encapsulación](temario/tema-4/) · [resumen](resumen/tema-4/)
+5. [Lo que pertenece a la clase](temario/tema-5/) · [resumen](resumen/tema-5/)
 
 ### Relaciones entre objetos
 
-6. Asociaciones
-7. Agregación, composición y clases asociativas
-8. Colecciones y genéricos
+6. [Asociaciones](temario/tema-6/) · [resumen](resumen/tema-6/)
+7. [Agregación, composición y clases asociativas](temario/tema-7/) · [resumen](resumen/tema-7/)
+8. [Colecciones y genéricos](temario/tema-8/) · [resumen](resumen/tema-8/)
 
 ### Herencia
 
-9. Herencia
-10. Polimorfismo
-11. Clases abstractas e interfaces
+9. [Herencia](temario/tema-9/) · [resumen](resumen/tema-9/)
+10. [Polimorfismo](temario/tema-10/) · [resumen](resumen/tema-10/)
+11. [Clases abstractas e interfaces](temario/tema-11/) · [resumen](resumen/tema-11/)
 
 ### Programas sólidos
 
-12. Excepciones
-13. Pruebas unitarias
-14. Lambdas y streams
-15. Diseñar una aplicación
+12. [Excepciones](temario/tema-12/) · [resumen](resumen/tema-12/)
+13. [Pruebas unitarias](temario/tema-13/) · [resumen](resumen/tema-13/)
+14. [Lambdas y streams](temario/tema-14/) · [resumen](resumen/tema-14/)
+15. [Diseñar una aplicación](temario/tema-15/) · [resumen](resumen/tema-15/)
