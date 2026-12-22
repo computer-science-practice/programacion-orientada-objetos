@@ -1,0 +1,70 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-abstracta
+- interfaz
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Cuota.java\nabstract class Cuota implements Pagable {\n    protected int meses;\n\
+      }\n\n// Anual.java\nclass Anual extends Cuota {\n    public int getMeses() {\n        return meses;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        System.out.println(new Factura(5).aviso());\n    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Fee.java\nabstract class Fee implements Payable {\n    protected int months;\n}\n\n// Yearly.java\n\
+      class Yearly extends Fee {\n    public int getMeses() {\n        return months;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Invoice(5).notice());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `class Anual extends Cuota {`
+    en: The line `class Yearly extends Fee {`
+  correcta: true
+  porque:
+    es: Nadie ha escrito `importe()` todavía.
+    en: Nobody has written `amount()` yet.
+- texto:
+    es: La línea `System.out.println(new Factura(5).aviso());`
+    en: The line `System.out.println(new Invoice(5).notice());`
+  porque:
+    es: '`Factura` está completa.'
+    en: '`Invoice` is complete.'
+- texto:
+    es: La línea `public int getMeses() {`
+    en: The line `public int getMeses() {`
+  porque:
+    es: Es un método propio correcto.
+    en: It is a valid own method.
+- texto:
+    es: La línea `abstract class Cuota implements Pagable {`
+    en: The line `abstract class Fee implements Payable {`
+  porque:
+    es: Una clase abstracta puede dejarlo sin escribir.
+    en: An abstract class can leave it unwritten.
+pistas:
+- es: ¿Qué método sigue sin código al llegar a `Anual`?
+  en: Which method is still without code on reaching `Yearly`?
+explicacion:
+  es: '`Cuota` es abstracta y puede dejar `importe` sin escribir, pero `Anual` no es abstracta: tiene
+    que escribirlo, y no lo hace.'
+  en: '`Fee` is abstract and can leave `amount` unwritten, but `Yearly` is not abstract: it must write
+    it, and it does not.'

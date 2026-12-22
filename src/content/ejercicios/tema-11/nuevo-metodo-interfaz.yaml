@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-default
+- interfaz
+enunciado:
+  es: Diez clases implementan `Prestable`. Se le añade un método `int diasMaximos();` sin código. ¿Qué
+    pasa?
+  en: Ten classes implement `Lendable`. A method `int maxDays();` without code is added to it. What happens?
+opciones:
+- texto:
+    es: Compilan, pero fallan al ejecutar
+    en: They compile, but fail when running
+  porque:
+    es: Lo detecta el compilador.
+    en: The compiler detects it.
+- texto:
+    es: Solo deja de compilar la interfaz
+    en: Only the interface stops compiling
+  porque:
+    es: La interfaz está bien.
+    en: The interface is fine.
+- texto:
+    es: No compila ninguna; con `default`, todas
+    en: None compiles; with `default`, all do
+  correcta: true
+  porque:
+    es: Para eso sirven los métodos por defecto.
+    en: That is what default methods are for.
+- texto:
+    es: 'Todas compilan: Java le da 0'
+    en: 'All compile: Java gives it 0'
+  porque:
+    es: Un método abstracto no tiene valor por defecto.
+    en: An abstract method has no default value.
+pistas:
+- es: ¿Qué obliga a las clases a escribir un método nuevo?
+  en: What forces classes to write a new method?
+explicacion:
+  es: Un método sin código obliga a todas las clases que implementan la interfaz a escribirlo. Un método
+    `default` sirve justo para añadir un método a una interfaz que ya usan muchas clases sin obligarlas
+    a cambiar.
+  en: A method without code forces every implementing class to write it. A `default` method is exactly
+    for adding a method to an interface many classes already use without forcing them to change.

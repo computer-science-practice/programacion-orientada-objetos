@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-default
+- enlace-dinamico
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Pagable p = new Multa(40, true);\n        p = new Factura(80);\n        System.out.println(p.aviso());\n\
+      \    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Payable\
+      \ p = new Fine(40, true);\n        p = new Invoice(80);\n        System.out.println(p.notice());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: 'Escribe `Multa: 80` y después `Pagar 80`'
+    en: 'Prints `Fine: 80` and then `Pay 80`'
+  porque:
+    es: Solo hay un `println`.
+    en: There is only one `println`.
+- texto:
+    es: 'Escribe `Multa: 80`'
+    en: 'Prints `Fine: 80`'
+  porque:
+    es: La variable ya no apunta a la multa.
+    en: The variable no longer points to the fine.
+- texto:
+    es: Escribe `Pagar 80`
+    en: Prints `Pay 80`
+  correcta: true
+  porque:
+    es: El objeto final es una factura, que usa el `aviso` por defecto.
+    en: The final object is an invoice, which uses the default `notice`.
+- texto:
+    es: Escribe `Pagar 40`
+    en: Prints `Pay 40`
+  porque:
+    es: El importe es el de la factura.
+    en: The amount is the invoice's.
+pistas:
+- es: ¿A qué objeto apunta `p` al final?
+  en: What object does `p` point to at the end?
+explicacion:
+  es: '`p` acaba apuntando a una factura. La factura no sobrescribe `aviso`, así que usa el `default`,
+    que llama al `importe` de la factura: 80.'
+  en: '`p` ends up pointing to an invoice. The invoice does not override `notice`, so it uses the `default`,
+    which calls the invoice''s `amount`: 80.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comparable
+enunciado:
+  es: Si `a.compareTo(b)` devuelve un número negativo, ¿qué significa?
+  en: If `a.compareTo(b)` returns a negative number, what does it mean?
+opciones:
+- texto:
+    es: Que `a` va después que `b`
+    en: That `a` goes after `b`
+  porque:
+    es: Eso sería positivo.
+    en: That would be positive.
+- texto:
+    es: Que `a` va antes que `b`
+    en: That `a` goes before `b`
+  correcta: true
+  porque:
+    es: 'Negativo: antes; cero: mismo sitio; positivo: después.'
+    en: 'Negative: before; zero: same place; positive: after.'
+- texto:
+    es: Que ha habido un error
+    en: That there has been an error
+  porque:
+    es: Es una respuesta normal.
+    en: It is a normal answer.
+- texto:
+    es: Que son iguales
+    en: That they are equal
+  porque:
+    es: Eso sería cero.
+    en: That would be zero.
+pistas:
+- es: El signo dice el orden.
+  en: The sign says the order.
+explicacion:
+  es: '`a.compareTo(b)` devuelve un negativo si `a` va antes, cero si van en el mismo sitio y un positivo
+    si `a` va después.'
+  en: '`a.compareTo(b)` returns a negative if `a` goes first, zero if they go in the same place and a
+    positive if `a` goes after.'

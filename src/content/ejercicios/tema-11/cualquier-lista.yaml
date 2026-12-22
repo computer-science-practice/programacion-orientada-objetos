@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- interfaz-como-tipo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "\n\npublic class Principal {\n    static int contarLargas(List<String> palabras) {\n        int\
+      \ largas = 0;\n        for (String p : palabras) {\n            if (p.length() > 4) {\n        \
+      \        largas++;\n            }\n        }\n        return largas;\n    }\n\n    public static\
+      \ void main(String[] args) {\n        List<String> a = new ArrayList<>();\n        a.add(\"sol\"\
+      );\n        a.add(\"ventana\");\n        List<String> b = new LinkedList<>();\n        b.add(\"\
+      Barcelona\");\n        b.add(\"Granada\");\n        System.out.println(contarLargas(a) + \" \" +\
+      \ contarLargas(b));\n    }\n}\n"
+    en: "\n\npublic class Main {\n    static int countLong(List<String> words) {\n        int longOnes\
+      \ = 0;\n        for (String w : words) {\n            if (w.length() > 4) {\n                longOnes++;\n\
+      \            }\n        }\n        return longOnes;\n    }\n\n    public static void main(String[]\
+      \ args) {\n        List<String> a = new ArrayList<>();\n        a.add(\"sol\");\n        a.add(\"\
+      ventana\");\n        List<String> b = new LinkedList<>();\n        b.add(\"Barcelona\");\n     \
+      \   b.add(\"Granada\");\n        System.out.println(countLong(a) + \" \" + countLong(b));\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - 1 2
+  en:
+  - 1 2
+pistas:
+- es: El método acepta cualquier clase que implemente `List`.
+  en: The method accepts any class implementing `List`.
+explicacion:
+  es: '`contarLargas` recibe una `List`, así que sirve con un `ArrayList` y con un `LinkedList`. En `a`
+    hay 1 palabra de más de 4 letras y en `b`, 2.'
+  en: '`countLong` receives a `List`, so it works with an `ArrayList` and a `LinkedList`. In `a` there
+    is 1 word longer than 4 letters and in `b`, 2.'

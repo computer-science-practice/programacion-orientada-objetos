@@ -1,0 +1,67 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Pagable p = new Factura(50);\n        Pagable q = new Pagable();\n        System.out.println(p.importe());\n\
+      \    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Payable\
+      \ p = new Invoice(50);\n        Payable q = new Payable();\n        System.out.println(p.amount());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(p.importe());`
+    en: The line `System.out.println(p.amount());`
+  porque:
+    es: '`importe` es de la interfaz.'
+    en: '`amount` belongs to the interface.'
+- texto:
+    es: La línea `int importe();`
+    en: The line `int amount();`
+  porque:
+    es: Es un método de interfaz correcto.
+    en: It is a valid interface method.
+- texto:
+    es: La línea `Pagable q = new Pagable();`
+    en: The line `Payable q = new Payable();`
+  correcta: true
+  porque:
+    es: No se crean objetos de una interfaz.
+    en: No objects of an interface are created.
+- texto:
+    es: La línea `Pagable p = new Factura(50);`
+    en: The line `Payable p = new Invoice(50);`
+  porque:
+    es: Una interfaz es un tipo.
+    en: An interface is a type.
+pistas:
+- es: ¿Tiene constructor una interfaz?
+  en: Does an interface have a constructor?
+explicacion:
+  es: Una interfaz no tiene constructor y no se pueden crear objetos suyos con `new`. Sí sirve como tipo
+    de una variable.
+  en: An interface has no constructor and no objects of it can be created with `new`. It does work as
+    a variable's type.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Cómo se declara que `Factura` cumple la interfaz `Pagable`?
+  en: How do you declare that `Invoice` fulfils the interface `Payable`?
+opciones:
+- texto:
+    es: '`class Factura extends Pagable`'
+    en: '`class Invoice extends Payable`'
+  porque:
+    es: '`extends` es para heredar de una clase.'
+    en: '`extends` is for inheriting from a class.'
+- texto:
+    es: '`class Factura implements Pagable`'
+    en: '`class Invoice implements Payable`'
+  correcta: true
+  porque:
+    es: Con `implements`.
+    en: With `implements`.
+- texto:
+    es: '`class Pagable implements Factura`'
+    en: '`class Payable implements Invoice`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`interface Factura implements Pagable`'
+    en: '`interface Invoice implements Payable`'
+  porque:
+    es: '`Factura` es una clase.'
+    en: '`Invoice` is a class.'
+pistas:
+- es: La palabra significa "implementa".
+  en: The word means "implements".
+explicacion:
+  es: Una clase implementa una interfaz con `implements`, y queda obligada a escribir todos sus métodos.
+  en: A class implements an interface with `implements`, and is obliged to write all its methods.

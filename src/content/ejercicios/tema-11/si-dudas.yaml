@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- abstracta-o-interfaz
+enunciado:
+  es: Si dudas entre una clase abstracta y una interfaz, ¿por cuál conviene empezar?
+  en: If you are unsure between an abstract class and an interface, which should you start with?
+opciones:
+- texto:
+    es: 'Por ninguna: mejor repetir el código'
+    en: 'With neither: better to repeat the code'
+  porque:
+    es: Repetir el código es justo lo que se quiere evitar.
+    en: Repeating code is exactly what you want to avoid.
+- texto:
+    es: Por las dos a la vez, siempre
+    en: With both at once, always
+  porque:
+    es: A veces se usan las dos, pero no siempre.
+    en: Sometimes both are used, but not always.
+- texto:
+    es: Por la clase abstracta, que siempre es más útil
+    en: With the abstract class, which is always more useful
+  porque:
+    es: Gasta la única herencia de la clase.
+    en: It uses up the class's only inheritance.
+- texto:
+    es: Por la interfaz, que obliga a menos
+    en: With the interface, which forces less
+  correcta: true
+  porque:
+    es: Una clase puede implementar varias.
+    en: A class can implement several.
+pistas:
+- es: ¿De cuántas clases se puede heredar? ¿Cuántas interfaces se pueden implementar?
+  en: How many classes can you inherit from? How many interfaces can you implement?
+explicacion:
+  es: Una clase solo hereda de una superclase, pero puede implementar varias interfaces. Ante la duda,
+    la interfaz obliga a menos.
+  en: A class only inherits from one superclass, but can implement several interfaces. When in doubt,
+    the interface forces less.

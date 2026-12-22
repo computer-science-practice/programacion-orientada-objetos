@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+enunciado:
+  es: En `interface Pagable { int importe(); }`, ¿cómo es `importe` sin escribirlo?
+  en: In `interface Payable { int amount(); }`, what is `amount` without writing it?
+opciones:
+- texto:
+    es: '`protected` y `final`'
+    en: '`protected` and `final`'
+  porque:
+    es: '`final` impediría escribirlo.'
+    en: '`final` would prevent writing it.'
+- texto:
+    es: '`public` y `abstract`'
+    en: '`public` and `abstract`'
+  correcta: true
+  porque:
+    es: Así son los métodos de una interfaz.
+    en: That is what interface methods are.
+- texto:
+    es: De paquete y con código vacío
+    en: Package-level and with empty code
+  porque:
+    es: No tiene código y es público.
+    en: It has no code and is public.
+- texto:
+    es: '`private` y `static`'
+    en: '`private` and `static`'
+  porque:
+    es: Así nadie podría escribirlo ni usarlo.
+    en: That way nobody could write or use it.
+pistas:
+- es: Todos tienen que poder usarlo, y cada clase escribirlo.
+  en: Everyone must be able to use it, and each class write it.
+explicacion:
+  es: 'Los métodos de una interfaz son `public` y `abstract` sin escribirlo: todos pueden enviarlos, y
+    cada clase que la implementa los escribe.'
+  en: 'Interface methods are `public` and `abstract` without writing it: everyone can send them, and each
+    implementing class writes them.'

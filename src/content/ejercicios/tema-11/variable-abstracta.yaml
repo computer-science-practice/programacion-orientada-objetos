@@ -1,0 +1,43 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- clase-abstracta
+- polimorfismo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Envio.java\nabstract class Envio {\n    private String destino;\n\n    public Envio(String\
+      \ destino) {\n        this.destino = destino;\n    }\n\n    public String getDestino() {\n     \
+      \   return destino;\n    }\n\n    public abstract int coste();\n\n    public String resumen() {\n\
+      \        return destino + \": \" + coste();\n    }\n}\n\n// Normal.java\nclass Normal extends Envio\
+      \ {\n    private int kilos;\n\n    public Normal(String destino, int kilos) {\n        super(destino);\n\
+      \        this.kilos = kilos;\n    }\n\n    @Override\n    public int coste() {\n        return 3\
+      \ + kilos;\n    }\n}\n\n// Urgente.java\nclass Urgente extends Envio {\n    public Urgente(String\
+      \ destino) {\n        super(destino);\n    }\n\n    @Override\n    public int coste() {\n      \
+      \  return 12;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Envio e = new Urgente(\"Soria\");\n        System.out.println(e.coste());\n \
+      \   }\n}\n"
+    en: "// Shipment.java\nabstract class Shipment {\n    private String destination;\n\n    public Shipment(String\
+      \ destination) {\n        this.destination = destination;\n    }\n\n    public String getDestination()\
+      \ {\n        return destination;\n    }\n\n    public abstract int cost();\n\n    public String\
+      \ summary() {\n        return destination + \": \" + cost();\n    }\n}\n\n// Standard.java\nclass\
+      \ Standard extends Shipment {\n    private int kilos;\n\n    public Standard(String destination,\
+      \ int kilos) {\n        super(destination);\n        this.kilos = kilos;\n    }\n\n    @Override\n\
+      \    public int cost() {\n        return 3 + kilos;\n    }\n}\n\n// Express.java\nclass Express\
+      \ extends Shipment {\n    public Express(String destination) {\n        super(destination);\n  \
+      \  }\n\n    @Override\n    public int cost() {\n        return 12;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        Shipment s = new Express(\"\
+      Soria\");\n        System.out.println(s.cost());\n    }\n}\n"
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: El polimorfismo funciona igual con una superclase abstracta.
+  en: Polymorphism works the same with an abstract superclass.
+explicacion:
+  es: La variable es de la clase abstracta y el objeto, un `Urgente`. Se ejecuta su `coste`, 12.
+  en: The variable is of the abstract class and the object an `Express`. Its `cost` runs, 12.

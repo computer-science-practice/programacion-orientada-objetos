@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparable
+- conjunto
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Caja.java\nclass Caja {\n    private int litros;\n\n    public Caja(int litros) {\n      \
+      \  this.litros = litros;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        TreeSet<Caja> cajas = new TreeSet<>();\n        cajas.add(new\
+      \ Caja(3));\n        System.out.println(cajas.size());\n    }\n}\n"
+    en: "// Box.java\nclass Box {\n    private int litres;\n\n    public Box(int litres) {\n        this.litres\
+      \ = litres;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        TreeSet<Box> boxes = new TreeSet<>();\n        boxes.add(new Box(3));\n     \
+      \   System.out.println(boxes.size());\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila, porque `Caja` no es `Comparable`
+    en: It does not compile, because `Box` is not `Comparable`
+  porque:
+    es: 'Compila: el error sale al ejecutar.'
+    en: 'It compiles: the error appears when running.'
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: El primer `add` ya intenta comparar.
+    en: The first `add` already tries to compare.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  correcta: true
+  porque:
+    es: El `TreeSet` no sabe ordenar cajas.
+    en: The `TreeSet` does not know how to sort boxes.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: No llega a escribir nada.
+    en: It never prints anything.
+pistas:
+- es: ¿Qué necesita un `TreeSet` de sus elementos?
+  en: What does a `TreeSet` need from its elements?
+explicacion:
+  es: Un `TreeSet` ordena sus elementos con su orden natural. Si no son `Comparable`, compila, pero el
+    programa se detiene al añadir el primero.
+  en: A `TreeSet` sorts its elements by their natural order. If they are not `Comparable`, it compiles,
+    but the program stops when the first is added.

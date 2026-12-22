@@ -1,0 +1,49 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clase-abstracta
+- metodo-abstracto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Envio.java\nabstract class Envio {\n    private String destino;\n\n    public Envio(String\
+      \ destino) {\n        this.destino = destino;\n    }\n\n    public String getDestino() {\n     \
+      \   return destino;\n    }\n\n    public abstract int coste();\n\n    public String resumen() {\n\
+      \        return destino + \": \" + coste();\n    }\n}\n\n// Normal.java\nclass Normal extends Envio\
+      \ {\n    private int kilos;\n\n    public Normal(String destino, int kilos) {\n        super(destino);\n\
+      \        this.kilos = kilos;\n    }\n\n    @Override\n    public int coste() {\n        return 3\
+      \ + kilos;\n    }\n}\n\n// Urgente.java\nclass Urgente extends Envio {\n    public Urgente(String\
+      \ destino) {\n        super(destino);\n    }\n\n    @Override\n    public int coste() {\n      \
+      \  return 12;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        List<Envio> envios = new ArrayList<>();\n        envios.add(new Normal(\"Lugo\"\
+      , 4));\n        envios.add(new Urgente(\"Soria\"));\n        envios.add(new Normal(\"Vigo\", 5));\n\
+      \        int total = 0;\n        for (Envio e : envios) {\n            total += e.coste();\n   \
+      \     }\n        System.out.println(total);\n    }\n}\n"
+    en: "// Shipment.java\nabstract class Shipment {\n    private String destination;\n\n    public Shipment(String\
+      \ destination) {\n        this.destination = destination;\n    }\n\n    public String getDestination()\
+      \ {\n        return destination;\n    }\n\n    public abstract int cost();\n\n    public String\
+      \ summary() {\n        return destination + \": \" + cost();\n    }\n}\n\n// Standard.java\nclass\
+      \ Standard extends Shipment {\n    private int kilos;\n\n    public Standard(String destination,\
+      \ int kilos) {\n        super(destination);\n        this.kilos = kilos;\n    }\n\n    @Override\n\
+      \    public int cost() {\n        return 3 + kilos;\n    }\n}\n\n// Express.java\nclass Express\
+      \ extends Shipment {\n    public Express(String destination) {\n        super(destination);\n  \
+      \  }\n\n    @Override\n    public int cost() {\n        return 12;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        List<Shipment> shipments =\
+      \ new ArrayList<>();\n        shipments.add(new Standard(\"Lugo\", 4));\n        shipments.add(new\
+      \ Express(\"Soria\"));\n        shipments.add(new Standard(\"Vigo\", 5));\n        int total = 0;\n\
+      \        for (Shipment s : shipments) {\n            total += s.cost();\n        }\n        System.out.println(total);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '27'
+  en:
+  - '27'
+pistas:
+- es: Nunca hay un objeto que sea solo `Envio`.
+  en: There is never an object that is just an `Shipment`.
+explicacion:
+  es: 'Cada envío usa su `coste`: 7 + 12 + 8 = 27. El método abstracto obliga a que todos lo tengan.'
+  en: 'Each shipment uses its `cost`: 7 + 12 + 8 = 27. The abstract method forces all of them to have
+    it.'

@@ -1,0 +1,66 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-abstracta
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Envio.java\nabstract class Envio {\n    private String destino;\n\n    public Envio(String\
+      \ destino) {\n        this.destino = destino;\n    }\n\n    public String getDestino() {\n     \
+      \   return destino;\n    }\n\n    public abstract int coste();\n\n    public String resumen() {\n\
+      \        return destino + \": \" + coste();\n    }\n}\n\n// Normal.java\nclass Normal extends Envio\
+      \ {\n    private int kilos;\n\n    public Normal(String destino, int kilos) {\n        super(destino);\n\
+      \        this.kilos = kilos;\n    }\n\n    @Override\n    public int coste() {\n        return 3\
+      \ + kilos;\n    }\n}\n\n// Urgente.java\nclass Urgente extends Envio {\n    public Urgente(String\
+      \ destino) {\n        super(destino);\n    }\n\n    @Override\n    public int coste() {\n      \
+      \  return 12;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Envio e = new Urgente(\"Soria\");\n        Envio f = new Envio(\"Lugo\");\n \
+      \       System.out.println(e.coste());\n    }\n}\n"
+    en: "// Shipment.java\nabstract class Shipment {\n    private String destination;\n\n    public Shipment(String\
+      \ destination) {\n        this.destination = destination;\n    }\n\n    public String getDestination()\
+      \ {\n        return destination;\n    }\n\n    public abstract int cost();\n\n    public String\
+      \ summary() {\n        return destination + \": \" + cost();\n    }\n}\n\n// Standard.java\nclass\
+      \ Standard extends Shipment {\n    private int kilos;\n\n    public Standard(String destination,\
+      \ int kilos) {\n        super(destination);\n        this.kilos = kilos;\n    }\n\n    @Override\n\
+      \    public int cost() {\n        return 3 + kilos;\n    }\n}\n\n// Express.java\nclass Express\
+      \ extends Shipment {\n    public Express(String destination) {\n        super(destination);\n  \
+      \  }\n\n    @Override\n    public int cost() {\n        return 12;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        Shipment s = new Express(\"\
+      Soria\");\n        Shipment t = new Shipment(\"Lugo\");\n        System.out.println(s.cost());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(e.coste());`
+    en: The line `System.out.println(s.cost());`
+  porque:
+    es: '`Envio` declara `coste`.'
+    en: '`Shipment` declares `cost`.'
+- texto:
+    es: La línea `Envio f = new Envio("Lugo");`
+    en: The line `Shipment t = new Shipment("Lugo");`
+  correcta: true
+  porque:
+    es: '`Envio` es abstracta: no se crean objetos suyos.'
+    en: '`Shipment` is abstract: no objects of it are created.'
+- texto:
+    es: La línea `Envio e = new Urgente("Soria");`
+    en: The line `Shipment s = new Express("Soria");`
+  porque:
+    es: Una variable de una clase abstracta puede apuntar a una subclase.
+    en: A variable of an abstract class can point to a subclass.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Una de ellas crea un objeto que no puede existir.
+    en: One of them creates an object that cannot exist.
+pistas:
+- es: ¿Se pueden crear objetos de una clase `abstract`?
+  en: Can objects of an `abstract` class be created?
+explicacion:
+  es: Una clase abstracta existe para que otras hereden de ella, y no se pueden crear objetos suyos. Las
+    variables de su tipo sí pueden apuntar a objetos de sus subclases.
+  en: An abstract class exists for others to inherit from, and no objects of it can be created. Variables
+    of its type can point to objects of its subclasses.

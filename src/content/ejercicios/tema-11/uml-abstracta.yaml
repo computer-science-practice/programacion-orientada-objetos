@@ -1,0 +1,78 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-abstracta
+- metodo-abstracto
+enunciado:
+  es: En este diagrama, ¿qué significa `{abstract}` junto a `Envio` y a `coste()`?
+  en: In this diagram, what does `{abstract}` next to `Shipment` and `cost()` mean?
+figura:
+  diagrama:
+    entidades:
+      envio:
+        nombre: Envio|Shipment
+        en:
+        - 0
+        - 0
+        abstracta: true
+        atributos:
+        - '- destino: String|- destination: String'
+        operaciones:
+        - texto: '+ coste(): int|+ cost(): int'
+          abstracto: true
+        - '+ resumen(): String|+ summary(): String'
+      normal:
+        nombre: Normal|Standard
+        en:
+        - 0
+        - 1
+        atributos:
+        - '- kilos: int'
+        operaciones:
+        - '+ coste(): int|+ cost(): int'
+      urgente:
+        nombre: Urgente|Express
+        en:
+        - 1
+        - 1
+        operaciones:
+        - '+ coste(): int|+ cost(): int'
+    jerarquias:
+    - general: envio
+      especificas:
+      - normal
+      - urgente
+opciones:
+- texto:
+    es: Que están sin terminar y hay que borrarlos
+    en: That they are unfinished and must be deleted
+  porque:
+    es: Es una marca de UML con significado.
+    en: It is a UML mark with meaning.
+- texto:
+    es: Que la clase y `coste()` son abstractos
+    en: That the class and `cost()` are abstract
+  correcta: true
+  porque:
+    es: En cursiva, o con `{abstract}`.
+    en: In italics, or with `{abstract}`.
+- texto:
+    es: Que la clase y el método son privados
+    en: That the class and method are private
+  porque:
+    es: Eso sería `-`.
+    en: That would be `-`.
+- texto:
+    es: Que son `static`
+    en: That they are `static`
+  porque:
+    es: Lo `static` se subraya.
+    en: What is `static` is underlined.
+pistas:
+- es: Fíjate también en qué clases vuelven a escribir `coste()`.
+  en: Also look at which classes write `cost()` again.
+explicacion:
+  es: En UML, una clase abstracta y sus métodos abstractos van en cursiva o con `{abstract}`. Cada subclase
+    escribe su `coste()`.
+  en: In UML, an abstract class and its abstract methods go in italics or with `{abstract}`. Each subclass
+    writes its `cost()`.

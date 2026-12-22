@@ -1,0 +1,43 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- comparator
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno implements Comparable<Alumno> {\n    private String nombre;\n  \
+      \  private int nota;\n\n    public Alumno(String nombre, int nota) {\n        this.nombre = nombre;\n\
+      \        this.nota = nota;\n    }\n\n    public String getNombre() {\n        return nombre;\n \
+      \   }\n\n    public int getNota() {\n        return nota;\n    }\n\n    @Override\n    public int\
+      \ compareTo(Alumno otro) {\n        return nota - otro.nota;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// PorNombre.java\nclass PorNombre implements\
+      \ Comparator<Alumno> {\n    @Override\n    public int compare(Alumno a, Alumno b) {\n        return\
+      \ a.getNombre().compareTo(b.getNombre());\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Alumno> alumnos = new ArrayList<>();\n\
+      \        alumnos.add(new Alumno(\"Leo\", 6));\n        alumnos.add(new Alumno(\"Eva\", 9));\n  \
+      \      alumnos.add(new Alumno(\"Ana\", 4));\n        alumnos.sort(new PorNombre());\n        System.out.println(alumnos);\n\
+      \    }\n}\n"
+    en: "// Student.java\nclass Student implements Comparable<Student> {\n    private String name;\n \
+      \   private int mark;\n\n    public Student(String name, int mark) {\n        this.name = name;\n\
+      \        this.mark = mark;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      \n    public int getMark() {\n        return mark;\n    }\n\n    @Override\n    public int compareTo(Student\
+      \ other) {\n        return mark - other.mark;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return name;\n    }\n}\n\n// ByName.java\nclass ByName implements Comparator<Student>\
+      \ {\n    @Override\n    public int compare(Student a, Student b) {\n        return a.getName().compareTo(b.getName());\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       List<Student> students = new ArrayList<>();\n        students.add(new Student(\"Leo\", 6));\n\
+      \        students.add(new Student(\"Eva\", 9));\n        students.add(new Student(\"Ana\", 4));\n\
+      \        students.sort(new ByName());\n        System.out.println(students);\n    }\n}\n"
+respuestas:
+  es:
+  - '[Ana, Eva, Leo]'
+  en:
+  - '[Ana, Eva, Leo]'
+pistas:
+- es: Se ordena con el comparador, no con `compareTo`.
+  en: It is sorted with the comparator, not with `compareTo`.
+explicacion:
+  es: '`sort` recibe un `PorNombre`, que compara los nombres. El orden natural, por nota, no se usa.'
+  en: '`sort` receives a `ByName`, which compares names. The natural order, by mark, is not used.'

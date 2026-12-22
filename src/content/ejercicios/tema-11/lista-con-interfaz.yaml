@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz-como-tipo
+enunciado:
+  es: ¿Por qué se suele escribir `List<String> tareas = new ArrayList<>();` y no `ArrayList<String> tareas
+    = …`?
+  en: Why is `List<String> tasks = new ArrayList<>();` usually written rather than `ArrayList<String>
+    tasks = …`?
+opciones:
+- texto:
+    es: Porque `List` es más rápida que `ArrayList`
+    en: Because `List` is faster than `ArrayList`
+  porque:
+    es: '`List` es una interfaz: el objeto sigue siendo un `ArrayList`.'
+    en: '`List` is an interface: the object is still an `ArrayList`.'
+- texto:
+    es: Porque `List` admite tipos primitivos
+    en: Because `List` accepts primitive types
+  porque:
+    es: Tampoco los admite.
+    en: It does not accept them either.
+- texto:
+    es: Para que cambiar a otra lista solo toque la línea del `new`
+    en: So that changing to another list only touches the `new` line
+  correcta: true
+  porque:
+    es: El resto del programa solo usa lo que dice `List`.
+    en: The rest of the program only uses what `List` says.
+- texto:
+    es: Porque `ArrayList` no se puede usar como tipo de variable
+    en: Because `ArrayList` cannot be used as a variable type
+  porque:
+    es: Sí se puede.
+    en: It can.
+pistas:
+- es: '`List` es una interfaz que `ArrayList` implementa.'
+  en: '`List` is an interface that `ArrayList` implements.'
+explicacion:
+  es: Declarando con la interfaz, el programa solo usa lo que dice `List`, y pasar a otra clase, como
+    `LinkedList`, solo cambia el `new`.
+  en: By declaring with the interface, the program only uses what `List` says, and switching to another
+    class, such as `LinkedList`, only changes the `new`.

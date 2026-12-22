@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparable
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Envio.java\nabstract class Envio {\n    private String destino;\n\n    public Envio(String\
+      \ destino) {\n        this.destino = destino;\n    }\n\n    public String getDestino() {\n     \
+      \   return destino;\n    }\n\n    public abstract int coste();\n\n    public String resumen() {\n\
+      \        return destino + \": \" + coste();\n    }\n}\n\n// Normal.java\nclass Normal extends Envio\
+      \ {\n    private int kilos;\n\n    public Normal(String destino, int kilos) {\n        super(destino);\n\
+      \        this.kilos = kilos;\n    }\n\n    @Override\n    public int coste() {\n        return 3\
+      \ + kilos;\n    }\n}\n\n// Urgente.java\nclass Urgente extends Envio {\n    public Urgente(String\
+      \ destino) {\n        super(destino);\n    }\n\n    @Override\n    public int coste() {\n      \
+      \  return 12;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        List<Envio> envios = new ArrayList<>();\n        envios.add(new Urgente(\"Soria\"\
+      ));\n        Collections.sort(envios);\n        System.out.println(envios.size());\n    }\n}\n"
+    en: "// Shipment.java\nabstract class Shipment {\n    private String destination;\n\n    public Shipment(String\
+      \ destination) {\n        this.destination = destination;\n    }\n\n    public String getDestination()\
+      \ {\n        return destination;\n    }\n\n    public abstract int cost();\n\n    public String\
+      \ summary() {\n        return destination + \": \" + cost();\n    }\n}\n\n// Standard.java\nclass\
+      \ Standard extends Shipment {\n    private int kilos;\n\n    public Standard(String destination,\
+      \ int kilos) {\n        super(destination);\n        this.kilos = kilos;\n    }\n\n    @Override\n\
+      \    public int cost() {\n        return 3 + kilos;\n    }\n}\n\n// Express.java\nclass Express\
+      \ extends Shipment {\n    public Express(String destination) {\n        super(destination);\n  \
+      \  }\n\n    @Override\n    public int cost() {\n        return 12;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        List<Shipment> shipments =\
+      \ new ArrayList<>();\n        shipments.add(new Express(\"Soria\"));\n        Collections.sort(shipments);\n\
+      \        System.out.println(shipments.size());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `Collections.sort(envios);`
+    en: The line `Collections.sort(shipments);`
+  correcta: true
+  porque:
+    es: '`Envio` no es `Comparable`.'
+    en: '`Shipment` is not `Comparable`.'
+- texto:
+    es: La línea `System.out.println(envios.size());`
+    en: The line `System.out.println(shipments.size());`
+  porque:
+    es: '`size` es de `List`.'
+    en: '`size` belongs to `List`.'
+- texto:
+    es: La línea `envios.add(new Urgente("Soria"));`
+    en: The line `shipments.add(new Express("Soria"));`
+  porque:
+    es: Un urgente es un envío.
+    en: An express is a shipment.
+- texto:
+    es: La línea `List<Envio> envios = new ArrayList<>();`
+    en: The line `List<Shipment> shipments = new ArrayList<>();`
+  porque:
+    es: '`ArrayList` implementa `List`.'
+    en: '`ArrayList` implements `List`.'
+pistas:
+- es: ¿Sabe Java qué envío va antes?
+  en: Does Java know which shipment goes first?
+explicacion:
+  es: '`Collections.sort(lista)` necesita que los elementos tengan orden natural. `Envio` no implementa
+    `Comparable`, así que no compila.'
+  en: '`Collections.sort(list)` needs the elements to have a natural order. `Shipment` does not implement
+    `Comparable`, so it does not compile.'

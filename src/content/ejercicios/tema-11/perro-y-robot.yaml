@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- abstracta-o-interfaz
+enunciado:
+  es: Un programa tiene perros y robots, que no comparten nada salvo que los dos pueden saludar. ¿Qué
+    usarías?
+  en: A program has dogs and robots, which share nothing except that both can greet. What would you use?
+opciones:
+- texto:
+    es: Una clase `Saludo` con un atributo de cada tipo
+    en: A `Greeting` class with an attribute of each type
+  porque:
+    es: No dice que los dos saludan.
+    en: It does not say both greet.
+- texto:
+    es: Una interfaz `Saluda` que implementen los dos
+    en: An interface `Greeter` that both implement
+  correcta: true
+  porque:
+    es: Es una capacidad, no una familia.
+    en: It is a capability, not a family.
+- texto:
+    es: Una clase abstracta `SerQueSaluda` de la que hereden
+    en: An abstract class `GreetingBeing` they inherit from
+  porque:
+    es: No tienen nada más en común.
+    en: They have nothing else in common.
+- texto:
+    es: Que `Robot` herede de `Perro`
+    en: That `Robot` inherit from `Dog`
+  porque:
+    es: Un robot no es un perro.
+    en: A robot is not a dog.
+pistas:
+- es: ¿Es lo que son o algo que pueden hacer?
+  en: Is it what they are or something they can do?
+explicacion:
+  es: Una interfaz es una capacidad que pueden tener clases sin nada más en común. Una clase abstracta
+    es la superclase de una familia.
+  en: An interface is a capability that classes with nothing else in common can have. An abstract class
+    is the superclass of a family.

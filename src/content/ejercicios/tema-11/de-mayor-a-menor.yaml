@@ -1,0 +1,38 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- comparable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador implements Comparable<Jugador> {\n    private String nombre;\n\
+      \    private int puntos;\n\n    public Jugador(String nombre, int puntos) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n    }\n\n    @Override\n    public int compareTo(Jugador\
+      \ otro) {\n        return otro.puntos - puntos;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        List<Jugador> jugadores = new ArrayList<>();\n    \
+      \    jugadores.add(new Jugador(\"Ana\", 10));\n        jugadores.add(new Jugador(\"Eva\", 30));\n\
+      \        jugadores.add(new Jugador(\"Leo\", 20));\n        Collections.sort(jugadores);\n      \
+      \  System.out.println(jugadores);\n    }\n}\n"
+    en: "// Player.java\nclass Player implements Comparable<Player> {\n    private String name;\n    private\
+      \ int points;\n\n    public Player(String name, int points) {\n        this.name = name;\n     \
+      \   this.points = points;\n    }\n\n    @Override\n    public int compareTo(Player other) {\n  \
+      \      return other.points - points;\n    }\n\n    @Override\n    public String toString() {\n \
+      \       return name;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        List<Player> players = new ArrayList<>();\n        players.add(new Player(\"\
+      Ana\", 10));\n        players.add(new Player(\"Eva\", 30));\n        players.add(new Player(\"Leo\"\
+      , 20));\n        Collections.sort(players);\n        System.out.println(players);\n    }\n}\n"
+respuestas:
+  es:
+  - '[Eva, Leo, Ana]'
+  en:
+  - '[Eva, Leo, Ana]'
+pistas:
+- es: '`otro.puntos - puntos`: ¿cuándo es negativo?'
+  en: '`other.points - points`: when is it negative?'
+explicacion:
+  es: 'Al restar al revés, el que tiene más puntos da negativo y va antes: el orden es de mayor a menor.'
+  en: 'Subtracting the other way round, the one with more points gives a negative and goes first: the
+    order is from highest to lowest.'

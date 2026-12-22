@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comparable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        List<String>\
+      \ palabras = new ArrayList<>();\n        palabras.add(\"beta\");\n        palabras.add(\"alfa\"\
+      );\n        palabras.add(\"Zeta\");\n        Collections.sort(palabras);\n        System.out.println(palabras);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        List<String> words\
+      \ = new ArrayList<>();\n        words.add(\"beta\");\n        words.add(\"alfa\");\n        words.add(\"\
+      Zeta\");\n        Collections.sort(words);\n        System.out.println(words);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `[Zeta, alfa, beta]`
+    en: Prints `[Zeta, alfa, beta]`
+  correcta: true
+  porque:
+    es: Las mayúsculas van antes que las minúsculas.
+    en: Capitals go before lower case.
+- texto:
+    es: Escribe `[beta, alfa, Zeta]`
+    en: Prints `[beta, alfa, Zeta]`
+  porque:
+    es: La lista sí se ordena.
+    en: The list is sorted.
+- texto:
+    es: Escribe `[alfa, beta, Zeta]`
+    en: Prints `[alfa, beta, Zeta]`
+  porque:
+    es: '`compareTo` no ignora las mayúsculas.'
+    en: '`compareTo` does not ignore capitals.'
+- texto:
+    es: Escribe `[Zeta, beta, alfa]`
+    en: Prints `[Zeta, beta, alfa]`
+  porque:
+    es: Las minúsculas se ordenan entre sí.
+    en: Lower-case words are sorted among themselves.
+pistas:
+- es: ¿Va `Z` antes o después que `a`?
+  en: Does `Z` go before or after `a`?
+explicacion:
+  es: 'El `compareTo` de `String` compara los códigos de las letras, y todas las mayúsculas van antes
+    que las minúsculas: `Zeta` va antes que `alfa`.'
+  en: '`String`''s `compareTo` compares the letters'' codes, and all capitals go before lower case: `Zeta`
+    goes before `alfa`.'

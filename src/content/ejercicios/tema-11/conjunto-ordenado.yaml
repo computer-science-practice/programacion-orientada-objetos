@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- comparable
+- conjunto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno implements Comparable<Alumno> {\n    private String nombre;\n  \
+      \  private int nota;\n\n    public Alumno(String nombre, int nota) {\n        this.nombre = nombre;\n\
+      \        this.nota = nota;\n    }\n\n    public String getNombre() {\n        return nombre;\n \
+      \   }\n\n    public int getNota() {\n        return nota;\n    }\n\n    @Override\n    public int\
+      \ compareTo(Alumno otro) {\n        return nota - otro.nota;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        TreeSet<Alumno> grupo = new TreeSet<>();\n\
+      \        grupo.add(new Alumno(\"Eva\", 9));\n        grupo.add(new Alumno(\"Ana\", 4));\n      \
+      \  grupo.add(new Alumno(\"Leo\", 6));\n        System.out.println(grupo);\n    }\n}\n"
+    en: "// Student.java\nclass Student implements Comparable<Student> {\n    private String name;\n \
+      \   private int mark;\n\n    public Student(String name, int mark) {\n        this.name = name;\n\
+      \        this.mark = mark;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      \n    public int getMark() {\n        return mark;\n    }\n\n    @Override\n    public int compareTo(Student\
+      \ other) {\n        return mark - other.mark;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        TreeSet<Student> group = new TreeSet<>();\n        group.add(new\
+      \ Student(\"Eva\", 9));\n        group.add(new Student(\"Ana\", 4));\n        group.add(new Student(\"\
+      Leo\", 6));\n        System.out.println(group);\n    }\n}\n"
+respuestas:
+  es:
+  - '[Ana, Leo, Eva]'
+  en:
+  - '[Ana, Leo, Eva]'
+pistas:
+- es: Un `TreeSet` usa el orden natural de sus elementos.
+  en: A `TreeSet` uses its elements' natural order.
+explicacion:
+  es: 'El `TreeSet` ordena con el `compareTo` de `Alumno`, por nota: 4, 6 y 9.'
+  en: 'The `TreeSet` sorts with `Student`''s `compareTo`, by mark: 4, 6 and 9.'

@@ -1,0 +1,47 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- comparator
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno implements Comparable<Alumno> {\n    private String nombre;\n  \
+      \  private int nota;\n\n    public Alumno(String nombre, int nota) {\n        this.nombre = nombre;\n\
+      \        this.nota = nota;\n    }\n\n    public String getNombre() {\n        return nombre;\n \
+      \   }\n\n    public int getNota() {\n        return nota;\n    }\n\n    @Override\n    public int\
+      \ compareTo(Alumno otro) {\n        return nota - otro.nota;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// PorNotaYNombre.java\nclass PorNotaYNombre\
+      \ implements Comparator<Alumno> {\n    @Override\n    public int compare(Alumno a, Alumno b) {\n\
+      \        int d = b.getNota() - a.getNota();\n        if (d != 0) {\n            return d;\n    \
+      \    }\n        return a.getNombre().compareTo(b.getNombre());\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        List<Alumno> alumnos\
+      \ = new ArrayList<>();\n        alumnos.add(new Alumno(\"Leo\", 7));\n        alumnos.add(new Alumno(\"\
+      Ana\", 5));\n        alumnos.add(new Alumno(\"Eva\", 7));\n        alumnos.sort(new PorNotaYNombre());\n\
+      \        System.out.println(alumnos);\n    }\n}\n"
+    en: "// Student.java\nclass Student implements Comparable<Student> {\n    private String name;\n \
+      \   private int mark;\n\n    public Student(String name, int mark) {\n        this.name = name;\n\
+      \        this.mark = mark;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      \n    public int getMark() {\n        return mark;\n    }\n\n    @Override\n    public int compareTo(Student\
+      \ other) {\n        return mark - other.mark;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return name;\n    }\n}\n\n// ByMarkAndName.java\nclass ByMarkAndName implements Comparator<Student>\
+      \ {\n    @Override\n    public int compare(Student a, Student b) {\n        int d = b.getMark()\
+      \ - a.getMark();\n        if (d != 0) {\n            return d;\n        }\n        return a.getName().compareTo(b.getName());\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       List<Student> students = new ArrayList<>();\n        students.add(new Student(\"Leo\", 7));\n\
+      \        students.add(new Student(\"Ana\", 5));\n        students.add(new Student(\"Eva\", 7));\n\
+      \        students.sort(new ByMarkAndName());\n        System.out.println(students);\n    }\n}\n"
+respuestas:
+  es:
+  - '[Eva, Leo, Ana]'
+  en:
+  - '[Eva, Leo, Ana]'
+pistas:
+- es: Primero por nota, de mayor a menor; si empatan, por nombre.
+  en: First by mark, highest first; if tied, by name.
+explicacion:
+  es: El comparador ordena de mayor a menor nota. Eva y Leo empatan con 7 y se ordenan por nombre; Ana,
+    con 5, va la última.
+  en: The comparator sorts from highest to lowest mark. Eva and Leo tie on 7 and are sorted by name; Ana,
+    with 5, goes last.

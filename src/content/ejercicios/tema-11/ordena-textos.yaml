@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- comparable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        List<String>\
+      \ nombres = new ArrayList<>();\n        nombres.add(\"Leo\");\n        nombres.add(\"Ana\");\n \
+      \       nombres.add(\"Eva\");\n        Collections.sort(nombres);\n        System.out.println(nombres);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        List<String> names\
+      \ = new ArrayList<>();\n        names.add(\"Leo\");\n        names.add(\"Ana\");\n        names.add(\"\
+      Eva\");\n        Collections.sort(names);\n        System.out.println(names);\n    }\n}\n"
+respuestas:
+  es:
+  - '[Ana, Eva, Leo]'
+  en:
+  - '[Ana, Eva, Leo]'
+pistas:
+- es: '`String` ya es `Comparable`.'
+  en: '`String` is already `Comparable`.'
+explicacion:
+  es: '`Collections.sort` ordena una lista de textos por su orden natural, el del `compareTo` de `String`:
+    alfabético.'
+  en: '`Collections.sort` sorts a list of texts by their natural order, that of `String`''s `compareTo`:
+    alphabetical.'

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Verdadero o falso? Una clase puede implementar varias interfaces a la vez.
+  en: True or false? A class can implement several interfaces at once.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Es igual que con `extends`?
+  en: Is it the same as with `extends`?
+explicacion:
+  es: Una clase solo hereda de una superclase, pero puede implementar todas las interfaces que quiera,
+    separadas por comas.
+  en: A class only inherits from one superclass, but can implement as many interfaces as it likes, separated
+    by commas.

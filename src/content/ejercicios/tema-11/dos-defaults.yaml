@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-default
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Volador.java\ninterface Volador {\n    default String mover() {\n        return \"vuela\"\
+      ;\n    }\n}\n\n// Nadador.java\ninterface Nadador {\n    default String mover() {\n        return\
+      \ \"nada\";\n    }\n}\n\n// Pato.java\nclass Pato implements Volador, Nadador {\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Pato().mover());\n    }\n}\n"
+    en: "// Flyer.java\ninterface Flyer {\n    default String move() {\n        return \"flies\";\n  \
+      \  }\n}\n\n// Swimmer.java\ninterface Swimmer {\n    default String move() {\n        return \"\
+      swims\";\n    }\n}\n\n// Duck.java\nclass Duck implements Flyer, Swimmer {\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Duck().move());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `default String mover() {` (la de `Volador`)
+    en: The line `default String move() {` (the one in `Flyer`)
+  porque:
+    es: Cada interfaz por separado es correcta.
+    en: Each interface on its own is valid.
+- texto:
+    es: La línea `class Pato implements Volador, Nadador {`
+    en: The line `class Duck implements Flyer, Swimmer {`
+  correcta: true
+  porque:
+    es: Recibe dos `mover` por defecto y no sabe cuál elegir.
+    en: It receives two default `move` methods and does not know which to choose.
+- texto:
+    es: 'Ninguna: Java elige la primera interfaz'
+    en: 'None: Java chooses the first interface'
+  porque:
+    es: Java no elige por el orden.
+    en: Java does not choose by order.
+- texto:
+    es: La línea `interface Nadador {`
+    en: The line `interface Swimmer {`
+  porque:
+    es: Una interfaz con un `default` es correcta.
+    en: An interface with a `default` is valid.
+pistas:
+- es: ¿Qué `mover` tendría un pato?
+  en: Which `move` would a duck have?
+explicacion:
+  es: Si una clase implementa dos interfaces que dan un método `default` con la misma cabecera, no compila
+    hasta que la clase escribe el suyo.
+  en: If a class implements two interfaces giving a `default` method with the same header, it does not
+    compile until the class writes its own.

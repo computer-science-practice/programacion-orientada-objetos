@@ -1,0 +1,73 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Qué indica este diagrama?
+  en: What does this diagram indicate?
+figura:
+  diagrama:
+    entidades:
+      pagable:
+        nombre: Pagable|Payable
+        en:
+        - 0
+        - 0
+        estereotipo: interface
+        operaciones:
+        - '+ importe(): int|+ amount(): int'
+      factura:
+        nombre: Factura|Invoice
+        en:
+        - 0
+        - 1
+        atributos:
+        - '- total: int'
+      multa:
+        nombre: Multa|Fine
+        en:
+        - 1
+        - 1
+        atributos:
+        - '- base: int'
+        - '- tarde: boolean|- late: boolean'
+    jerarquias:
+    - general: pagable
+      especificas:
+      - factura
+      - multa
+      realizacion: true
+opciones:
+- texto:
+    es: Que `Factura` y `Multa` implementan la interfaz `Pagable`
+    en: That `Invoice` and `Fine` implement the interface `Payable`
+  correcta: true
+  porque:
+    es: 'Línea discontinua con triángulo: realización.'
+    en: 'Dashed line with triangle: realisation.'
+- texto:
+    es: Que `Pagable` usa `Factura` y `Multa`
+    en: That `Payable` uses `Invoice` and `Fine`
+  porque:
+    es: Una dependencia no tiene triángulo.
+    en: A dependency has no triangle.
+- texto:
+    es: Que `Factura` y `Multa` heredan de la clase `Pagable`
+    en: That `Invoice` and `Fine` inherit from the class `Payable`
+  porque:
+    es: La herencia es con línea continua.
+    en: Inheritance has a solid line.
+- texto:
+    es: Que `Pagable` es abstracta y tiene dos atributos
+    en: That `Payable` is abstract and has two attributes
+  porque:
+    es: Es una interfaz, sin atributos.
+    en: It is an interface, without attributes.
+pistas:
+- es: Mira el estereotipo y el tipo de línea.
+  en: Look at the stereotype and the line type.
+explicacion:
+  es: 'Una interfaz se dibuja con `<<interface>>` sobre el nombre, y las clases que la implementan se
+    unen a ella con una realización: línea discontinua con el triángulo vacío.'
+  en: 'An interface is drawn with `<<interface>>` above the name, and implementing classes are joined
+    to it with a realisation: a dashed line with the empty triangle.'

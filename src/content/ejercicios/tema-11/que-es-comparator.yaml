@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comparator
+enunciado:
+  es: ¿Para qué sirve un `Comparator`?
+  en: What is a `Comparator` for?
+opciones:
+- texto:
+    es: Para comparar números primitivos
+    en: To compare primitive numbers
+  porque:
+    es: Para eso basta `<`.
+    en: '`<` is enough for that.'
+- texto:
+    es: Para comprobar si dos objetos son el mismo
+    en: To check whether two objects are the same
+  porque:
+    es: Eso es `==` o `equals`.
+    en: That is `==` or `equals`.
+- texto:
+    es: Para que una clase tenga orden natural
+    en: To give a class a natural order
+  porque:
+    es: Eso es `Comparable`.
+    en: That is `Comparable`.
+- texto:
+    es: Para ordenar objetos de otra forma, sin tocar su clase
+    en: To sort objects another way, without touching their class
+  correcta: true
+  porque:
+    es: Es una clase aparte con un método `compare`.
+    en: It is a separate class with a `compare` method.
+pistas:
+- es: Un libro solo tiene un `compareTo`…
+  en: A book only has one `compareTo`…
+explicacion:
+  es: Una clase solo tiene un orden natural. Para ordenar de otra forma se escribe una clase aparte que
+    implementa `Comparator`, con un `compare(a, b)`, y se pasa un objeto suyo a quien ordena.
+  en: A class only has one natural order. To sort another way you write a separate class implementing
+    `Comparator`, with a `compare(a, b)`, and pass an object of it to whoever sorts.

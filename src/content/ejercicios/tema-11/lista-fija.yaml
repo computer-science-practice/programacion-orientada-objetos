@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- interfaz-como-tipo
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        List<String>\
+      \ colores = List.of(\"rojo\", \"azul\");\n        colores.add(\"verde\");\n        System.out.println(colores);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        List<String> colours\
+      \ = List.of(\"red\", \"blue\");\n        colours.add(\"green\");\n        System.out.println(colours);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `[rojo, azul, verde]`
+    en: Prints `[red, blue, green]`
+  porque:
+    es: La lista no admite cambios.
+    en: The list does not accept changes.
+- texto:
+    es: Escribe `[rojo, azul]`
+    en: Prints `[red, blue]`
+  porque:
+    es: 'El `add` no se ignora: falla.'
+    en: 'The `add` is not ignored: it fails.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  correcta: true
+  porque:
+    es: '`List.of` crea una lista que no se puede cambiar.'
+    en: '`List.of` creates a list that cannot be changed.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador solo ve una `List`, que tiene `add`.
+    en: The compiler only sees a `List`, which has `add`.
+pistas:
+- es: ¿Se puede cambiar una lista hecha con `List.of`?
+  en: Can a list made with `List.of` be changed?
+explicacion:
+  es: '`List.of` crea una lista que no se puede cambiar. Su tipo es `List`, así que el compilador deja
+    escribir `add`, pero al ejecutarlo el programa se detiene con un error.'
+  en: '`List.of` creates a list that cannot be changed. Its type is `List`, so the compiler lets you write
+    `add`, but when it runs the program stops with an error.'

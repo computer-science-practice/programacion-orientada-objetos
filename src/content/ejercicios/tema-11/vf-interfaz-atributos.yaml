@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz
+- abstracta-o-interfaz
+enunciado:
+  es: ¿Verdadero o falso? Una interfaz puede tener atributos que cambian, como una clase abstracta.
+  en: True or false? An interface can have attributes that change, like an abstract class.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué es un atributo declarado en una interfaz?
+  en: What is an attribute declared in an interface?
+explicacion:
+  es: 'Una interfaz no tiene atributos que cambien: lo que declare es una constante. Por eso un método
+    `default` solo puede usar los otros métodos y las constantes.'
+  en: 'An interface has no attributes that change: what it declares is a constant. That is why a `default`
+    method can only use the other methods and the constants.'

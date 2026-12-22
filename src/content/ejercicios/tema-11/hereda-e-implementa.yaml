@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- interfaz
+- herencia
+enunciado:
+  es: ¿Cuál de estas cabeceras es correcta?
+  en: Which of these headers is correct?
+opciones:
+- texto:
+    es: '`class Taladro implements Prestable, Usable extends Herramienta`'
+    en: '`class Drill implements Lendable, Usable extends Tool`'
+  porque:
+    es: '`extends` va antes.'
+    en: '`extends` goes first.'
+- texto:
+    es: '`class Taladro extends Herramienta, Maquina`'
+    en: '`class Drill extends Tool, Machine`'
+  porque:
+    es: Solo se hereda de una clase.
+    en: You only inherit from one class.
+- texto:
+    es: '`class Taladro extends Herramienta implements Prestable, Usable`'
+    en: '`class Drill extends Tool implements Lendable, Usable`'
+  correcta: true
+  porque:
+    es: Primero `extends`, después las interfaces.
+    en: First `extends`, then the interfaces.
+- texto:
+    es: '`class Taladro extends Herramienta, Prestable`'
+    en: '`class Drill extends Tool, Lendable`'
+  porque:
+    es: Una interfaz se implementa, no se hereda.
+    en: An interface is implemented, not inherited.
+pistas:
+- es: Una superclase y varias interfaces.
+  en: One superclass and several interfaces.
+explicacion:
+  es: 'Una clase puede heredar de una superclase y además implementar varias interfaces, separadas por
+    comas: `class A extends B implements C, D`.'
+  en: 'A class can inherit from one superclass and also implement several interfaces, separated by commas:
+    `class A extends B implements C, D`.'

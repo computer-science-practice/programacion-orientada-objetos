@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- interfaz-como-tipo
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        Map<String, Integer>\
+      \ edades = new TreeMap<>();\n        edades.put(\"Sara\", 19);\n        edades.put(\"Leo\", 31);\n\
+      \        edades.put(\"Ana\", 20);\n        System.out.println(edades);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        Map<String, Integer>\
+      \ ages = new TreeMap<>();\n        ages.put(\"Sara\", 19);\n        ages.put(\"Leo\", 31);\n   \
+      \     ages.put(\"Ana\", 20);\n        System.out.println(ages);\n    }\n}\n"
+respuestas:
+  es:
+  - '{Ana=20, Leo=31, Sara=19}'
+  en:
+  - '{Ana=20, Leo=31, Sara=19}'
+pistas:
+- es: La variable es `Map`, pero el objeto es un `TreeMap`.
+  en: The variable is `Map`, but the object is a `TreeMap`.
+explicacion:
+  es: '`Map` es una interfaz y el objeto es un `TreeMap`, que ordena por la clave. Declarar con la interfaz
+    no cambia lo que hace el objeto.'
+  en: '`Map` is an interface and the object is a `TreeMap`, which sorts by key. Declaring with the interface
+    does not change what the object does.'

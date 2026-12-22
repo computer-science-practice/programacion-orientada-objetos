@@ -1,0 +1,63 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comparable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno implements Comparable<Alumno> {\n    private String nombre;\n  \
+      \  private int nota;\n\n    public Alumno(String nombre, int nota) {\n        this.nombre = nombre;\n\
+      \        this.nota = nota;\n    }\n\n    public String getNombre() {\n        return nombre;\n \
+      \   }\n\n    public int getNota() {\n        return nota;\n    }\n\n    @Override\n    public int\
+      \ compareTo(Alumno otro) {\n        return nota - otro.nota;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Alumno> alumnos = new ArrayList<>();\n\
+      \        alumnos.add(new Alumno(\"Eva\", 5));\n        alumnos.add(new Alumno(\"Leo\", 8));\n  \
+      \      alumnos.add(new Alumno(\"Ana\", 5));\n        Collections.sort(alumnos);\n        System.out.println(alumnos);\n\
+      \    }\n}\n"
+    en: "// Student.java\nclass Student implements Comparable<Student> {\n    private String name;\n \
+      \   private int mark;\n\n    public Student(String name, int mark) {\n        this.name = name;\n\
+      \        this.mark = mark;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      \n    public int getMark() {\n        return mark;\n    }\n\n    @Override\n    public int compareTo(Student\
+      \ other) {\n        return mark - other.mark;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        List<Student> students = new ArrayList<>();\n        students.add(new\
+      \ Student(\"Eva\", 5));\n        students.add(new Student(\"Leo\", 8));\n        students.add(new\
+      \ Student(\"Ana\", 5));\n        Collections.sort(students);\n        System.out.println(students);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `[Ana, Eva, Leo]`
+    en: Prints `[Ana, Eva, Leo]`
+  porque:
+    es: El orden natural no mira el nombre.
+    en: The natural order does not look at the name.
+- texto:
+    es: Escribe `[Eva, Ana, Leo]`
+    en: Prints `[Eva, Ana, Leo]`
+  correcta: true
+  porque:
+    es: Con la misma nota, conservan el orden que tenían.
+    en: With the same mark, they keep the order they had.
+- texto:
+    es: Escribe `[Ana]`
+    en: Prints `[Ana]`
+  porque:
+    es: Una lista no quita los "iguales".
+    en: A list does not remove "equal" ones.
+- texto:
+    es: Escribe `[Leo, Eva, Ana]`
+    en: Prints `[Leo, Eva, Ana]`
+  porque:
+    es: Es de menor a mayor nota.
+    en: It is from lowest to highest mark.
+pistas:
+- es: '`compareTo` da 0 entre Eva y Ana. ¿Qué hace `sort` con ellas?'
+  en: '`compareTo` gives 0 between Eva and Ana. What does `sort` do with them?'
+explicacion:
+  es: El orden natural compara solo la nota. Eva y Ana empatan, y `Collections.sort` deja los empates
+    en el orden que tenían. A diferencia de un `TreeSet`, una lista no quita a ninguna.
+  en: The natural order compares only the mark. Eva and Ana tie, and `Collections.sort` leaves ties in
+    the order they had. Unlike a `TreeSet`, a list removes none of them.

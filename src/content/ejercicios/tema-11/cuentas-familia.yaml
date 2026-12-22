@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- abstracta-o-interfaz
+- clase-abstracta
+enunciado:
+  es: Una cuenta corriente y una de ahorro tienen saldo, titular y el mismo código para ingresar, pero
+    calculan distinto los intereses. ¿Qué usarías?
+  en: A current account and a savings account have balance, holder and the same code to deposit, but calculate
+    interest differently. What would you use?
+opciones:
+- texto:
+    es: Una clase abstracta `Cuenta` con un método abstracto `intereses()`
+    en: An abstract class `Account` with an abstract method `interest()`
+  correcta: true
+  porque:
+    es: Comparten atributos y código.
+    en: They share attributes and code.
+- texto:
+    es: Una interfaz `Cuenta` con los atributos `saldo` y `titular`
+    en: An interface `Account` with the attributes `balance` and `holder`
+  porque:
+    es: Una interfaz no tiene atributos.
+    en: An interface has no attributes.
+- texto:
+    es: Dos clases sin relación, con el código repetido
+    en: Two unrelated classes, with the code repeated
+  porque:
+    es: Habría que cambiarlo en dos sitios.
+    en: It would have to be changed in two places.
+- texto:
+    es: Una interfaz para cada cuenta
+    en: An interface for each account
+  porque:
+    es: No comparte el código.
+    en: It does not share the code.
+pistas:
+- es: 'Comparten atributos y código: ¿familia o capacidad?'
+  en: 'They share attributes and code: family or capability?'
+explicacion:
+  es: 'Si las clases "son un" mismo tipo y comparten atributos y código, conviene una clase abstracta:
+    lo común se escribe una vez y cada subclase escribe lo que cambia.'
+  en: 'If the classes "are a" same type and share attributes and code, an abstract class fits: what is
+    common is written once and each subclass writes what changes.'

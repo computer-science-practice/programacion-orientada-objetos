@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- comparator
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Descendente.java\nclass Descendente implements Comparator<Integer> {\n    @Override\n    public\
+      \ int compare(Integer a, Integer b) {\n        return b - a;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        List<Integer> nums =\
+      \ new ArrayList<>();\n        nums.add(5);\n        nums.add(1);\n        nums.add(9);\n       \
+      \ nums.sort(new Descendente());\n        System.out.println(nums);\n    }\n}\n"
+    en: "// Descending.java\nclass Descending implements Comparator<Integer> {\n    @Override\n    public\
+      \ int compare(Integer a, Integer b) {\n        return b - a;\n    }\n}\n\n// Main.java\npublic class\
+      \ Main {\n    public static void main(String[] args) {\n        List<Integer> nums = new ArrayList<>();\n\
+      \        nums.add(5);\n        nums.add(1);\n        nums.add(9);\n        nums.sort(new Descending());\n\
+      \        System.out.println(nums);\n    }\n}\n"
+respuestas:
+  es:
+  - '[9, 5, 1]'
+  en:
+  - '[9, 5, 1]'
+pistas:
+- es: '`b - a` es negativo cuando `a` es mayor.'
+  en: '`b - a` is negative when `a` is larger.'
+explicacion:
+  es: Al restar al revés, el mayor da negativo y va antes. Un comparador sirve también para dar a los
+    números otro orden que el natural.
+  en: Subtracting the other way round, the larger gives a negative and goes first. A comparator also gives
+    numbers an order other than the natural one.

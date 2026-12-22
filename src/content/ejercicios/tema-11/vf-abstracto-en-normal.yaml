@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-abstracto
+enunciado:
+  es: ¿Verdadero o falso? Una clase que no es abstracta puede tener un método abstracto.
+  en: True or false? A class that is not abstract can have an abstract method.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasaría al crear un objeto suyo y llamar a ese método?
+  en: What would happen on creating an object of it and calling that method?
+explicacion:
+  es: 'Una clase con algún método abstracto tiene que ser abstracta: si no, se podrían crear objetos con
+    un método sin código.'
+  en: 'A class with some abstract method must be abstract: otherwise objects with a method without code
+    could be created.'

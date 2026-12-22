@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- interfaz
+- constante
+enunciado:
+  es: Una interfaz declara `int MAXIMO = 3;`. ¿Qué es `MAXIMO`?
+  en: An interface declares `int MAXIMUM = 3;`. What is `MAXIMUM`?
+opciones:
+- texto:
+    es: 'Un error: una interfaz no puede declarar nada así'
+    en: 'An error: an interface cannot declare anything like that'
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: 'Una constante: `public static final` sin escribirlo'
+    en: 'A constant: `public static final` without writing it'
+  correcta: true
+  porque:
+    es: Una interfaz no tiene atributos que cambien.
+    en: An interface has no attributes that change.
+- texto:
+    es: Un atributo de cada objeto que implemente la interfaz
+    en: An attribute of each object implementing the interface
+  porque:
+    es: Una interfaz no tiene atributos de objeto.
+    en: An interface has no object attributes.
+- texto:
+    es: Una variable que cada clase puede cambiar
+    en: A variable each class can change
+  porque:
+    es: Es `final`.
+    en: It is `final`.
+pistas:
+- es: ¿Puede una interfaz tener datos que cambian?
+  en: Can an interface have data that changes?
+explicacion:
+  es: 'Si una interfaz declara algún atributo, es una constante: `public static final`, también sin escribirlo.'
+  en: 'If an interface declares an attribute, it is a constant: `public static final`, also without writing
+    it.'

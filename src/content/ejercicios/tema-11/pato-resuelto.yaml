@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- metodo-default
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Volador.java\ninterface Volador {\n    default String mover() {\n        return \"vuela\"\
+      ;\n    }\n}\n\n// Nadador.java\ninterface Nadador {\n    default String mover() {\n        return\
+      \ \"nada\";\n    }\n}\n\n// Pato.java\nclass Pato implements Volador, Nadador {\n    @Override\n\
+      \    public String mover() {\n        return \"anda\";\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Volador v = new Pato();\n \
+      \       System.out.println(v.mover());\n    }\n}\n"
+    en: "// Flyer.java\ninterface Flyer {\n    default String move() {\n        return \"flies\";\n  \
+      \  }\n}\n\n// Swimmer.java\ninterface Swimmer {\n    default String move() {\n        return \"\
+      swims\";\n    }\n}\n\n// Duck.java\nclass Duck implements Flyer, Swimmer {\n    @Override\n    public\
+      \ String move() {\n        return \"walks\";\n    }\n}\n\n// Main.java\npublic class Main {\n  \
+      \  public static void main(String[] args) {\n        Flyer f = new Duck();\n        System.out.println(f.move());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - anda
+  en:
+  - walks
+pistas:
+- es: La clase escribe su propio `mover`.
+  en: The class writes its own `move`.
+explicacion:
+  es: El pato escribe su `mover`, que resuelve el choque entre los dos `default`. Aunque la variable sea
+    `Volador`, el enlace dinámico usa el del pato.
+  en: The duck writes its own `move`, which resolves the clash between the two `default`s. Even though
+    the variable is `Flyer`, dynamic binding uses the duck's.

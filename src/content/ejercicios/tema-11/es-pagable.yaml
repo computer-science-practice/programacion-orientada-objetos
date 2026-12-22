@@ -1,0 +1,45 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- interfaz-como-tipo
+- instanceof
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Object o = new Multa(10, false);\n        boolean a = o instanceof Pagable;\n     \
+      \   o = \"multa\";\n        System.out.println(a + \" \" + (o instanceof Pagable));\n    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Object\
+      \ o = new Fine(10, false);\n        boolean a = o instanceof Payable;\n        o = \"multa\";\n\
+      \        System.out.println(a + \" \" + (o instanceof Payable));\n    }\n}\n"
+respuestas:
+  es:
+  - true false
+  en:
+  - true false
+pistas:
+- es: '`instanceof` también funciona con interfaces.'
+  en: '`instanceof` also works with interfaces.'
+explicacion:
+  es: 'Una multa implementa `Pagable`, así que `instanceof` da `true`. Un texto no la implementa: `false`.'
+  en: 'A fine implements `Payable`, so `instanceof` gives `true`. A text does not implement it: `false`.'

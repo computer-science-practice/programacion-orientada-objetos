@@ -1,0 +1,69 @@
+tipo: test
+dificultad: media
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Donacion.java\nclass Donacion implements Pagable {\n    private int euros;\n\n \
+      \   public int getEuros() {\n        return euros;\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        System.out.println(new Factura(3).importe());\n\
+      \    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Donation.java\nclass Donation implements Payable {\n    private int euros;\n\n    public int\
+      \ getEuros() {\n        return euros;\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        System.out.println(new Invoice(3).amount());\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: La línea `public int getEuros() {`
+    en: The line `public int getEuros() {`
+  porque:
+    es: Es un método propio correcto.
+    en: It is a valid own method.
+- texto:
+    es: La línea `class Donacion implements Pagable {`
+    en: The line `class Donation implements Payable {`
+  correcta: true
+  porque:
+    es: Le falta `importe()`.
+    en: It is missing `amount()`.
+- texto:
+    es: La línea `private int euros;`
+    en: The line `private int euros;`
+  porque:
+    es: Es un atributo correcto.
+    en: It is a valid attribute.
+- texto:
+    es: La línea `System.out.println(new Factura(3).importe());`
+    en: The line `System.out.println(new Invoice(3).amount());`
+  porque:
+    es: '`Factura` sí escribe `importe`.'
+    en: '`Invoice` does write `amount`.'
+pistas:
+- es: ¿Qué obliga a escribir `implements`?
+  en: What does `implements` oblige you to write?
+explicacion:
+  es: Quien implementa una interfaz tiene que escribir todos sus métodos sin código. `aviso` tiene código
+    por defecto, pero `importe` no, y `Donacion` no lo escribe.
+  en: Whoever implements an interface must write all its methods without code. `notice` has default code,
+    but `amount` does not, and `Donation` does not write it.

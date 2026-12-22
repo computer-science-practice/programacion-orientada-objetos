@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-abstracta
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Vehiculo.java\nabstract class Vehiculo {\n    public Vehiculo() {\n        System.out.print(\"\
+      vehiculo \");\n    }\n}\n\n// Bici.java\nclass Bici extends Vehiculo {\n    public Bici() {\n  \
+      \      System.out.println(\"bici\");\n    }\n}\n\n// Principal.java\npublic class Principal {\n\
+      \    public static void main(String[] args) {\n        new Bici();\n    }\n}\n"
+    en: "// Vehicle.java\nabstract class Vehicle {\n    public Vehicle() {\n        System.out.print(\"\
+      vehicle \");\n    }\n}\n\n// Bike.java\nclass Bike extends Vehicle {\n    public Bike() {\n    \
+      \    System.out.println(\"bike\");\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        new Bike();\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `bici vehiculo`
+    en: Prints `bike vehicle`
+  porque:
+    es: Primero se construye la parte de arriba.
+    en: The upper part is built first.
+- texto:
+    es: 'No compila: una clase abstracta no puede tener constructor'
+    en: 'It does not compile: an abstract class cannot have a constructor'
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Escribe `vehiculo bici`
+    en: Prints `vehicle bike`
+  correcta: true
+  porque:
+    es: Una clase abstracta tiene constructor, que llaman sus subclases.
+    en: An abstract class has a constructor, which its subclasses call.
+- texto:
+    es: Escribe `bici`
+    en: Prints `bike`
+  porque:
+    es: El de `Vehiculo` también se ejecuta.
+    en: '`Vehicle`''s also runs.'
+pistas:
+- es: No se crean objetos `Vehiculo`, pero ¿se ejecuta su constructor?
+  en: No `Vehicle` objects are created, but does its constructor run?
+explicacion:
+  es: Una clase abstracta tiene constructor, que se ejecuta al construir la parte heredada de cada subclase.
+    Por eso sale primero `vehiculo`.
+  en: An abstract class has a constructor, which runs when building each subclass's inherited part. That
+    is why `vehicle` comes out first.

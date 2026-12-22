@@ -1,0 +1,53 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clase-abstracta
+- interfaz
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Cuota.java\nabstract class Cuota implements Pagable {\n    protected int meses;\n\
+      \n    public Cuota(int meses) {\n        this.meses = meses;\n    }\n}\n\n// Mensual.java\nclass\
+      \ Mensual extends Cuota {\n    public Mensual(int meses) {\n        super(meses);\n    }\n\n   \
+      \ @Override\n    public int importe() {\n        return meses * 12;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Pagable c = new\
+      \ Mensual(3);\n        System.out.println(c.aviso());\n    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Fee.java\nabstract class Fee implements Payable {\n    protected int months;\n\n    public\
+      \ Fee(int months) {\n        this.months = months;\n    }\n}\n\n// Monthly.java\nclass Monthly extends\
+      \ Fee {\n    public Monthly(int months) {\n        super(months);\n    }\n\n    @Override\n    public\
+      \ int amount() {\n        return months * 12;\n    }\n}\n\n// Main.java\npublic class Main {\n \
+      \   public static void main(String[] args) {\n        Payable f = new Monthly(3);\n        System.out.println(f.notice());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - Pagar 36
+  en:
+  - Pay 36
+pistas:
+- es: Una clase abstracta puede dejar sin escribir los métodos de la interfaz.
+  en: An abstract class can leave the interface's methods unwritten.
+explicacion:
+  es: '`Cuota` implementa `Pagable` pero no escribe `importe`: puede, porque es abstracta. `Mensual` lo
+    escribe, 3 × 12 = 36, y hereda el `aviso` por defecto.'
+  en: '`Fee` implements `Payable` but does not write `amount`: it can, because it is abstract. `Monthly`
+    writes it, 3 × 12 = 36, and inherits the default `notice`.'

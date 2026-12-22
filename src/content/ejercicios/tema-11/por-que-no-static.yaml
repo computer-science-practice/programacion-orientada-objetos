@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-abstracto
+enunciado:
+  es: ¿Por qué un método abstracto no puede ser `final`?
+  en: Why can an abstract method not be `final`?
+opciones:
+- texto:
+    es: 'Sí puede: `final abstract` es correcto'
+    en: 'It can: `final abstract` is valid'
+  porque:
+    es: No compila.
+    en: It does not compile.
+- texto:
+    es: Porque `final` solo vale para atributos
+    en: Because `final` only applies to attributes
+  porque:
+    es: También vale para métodos y clases.
+    en: It also applies to methods and classes.
+- texto:
+    es: Porque un método abstracto siempre es `static`
+    en: Because an abstract method is always `static`
+  porque:
+    es: Tampoco puede ser `static`.
+    en: It cannot be `static` either.
+- texto:
+    es: Porque así ninguna subclase podría escribirlo
+    en: Because then no subclass could write it
+  correcta: true
+  porque:
+    es: Las dos palabras se contradicen.
+    en: The two words contradict each other.
+pistas:
+- es: ¿Qué prohíbe `final` en un método?
+  en: What does `final` forbid on a method?
+explicacion:
+  es: Un método abstracto existe para que lo escriba una subclase. `private`, `static` y `final` lo impiden,
+    así que ninguno vale con `abstract`.
+  en: An abstract method exists for a subclass to write it. `private`, `static` and `final` prevent that,
+    so none works with `abstract`.

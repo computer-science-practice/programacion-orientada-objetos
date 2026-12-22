@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Qué es una interfaz?
+  en: What is an interface?
+opciones:
+- texto:
+    es: La pantalla con la que el usuario usa el programa
+    en: The screen through which the user uses the program
+  porque:
+    es: No en este sentido.
+    en: Not in this sense.
+- texto:
+    es: Una lista de mensajes que cumplen varias clases
+    en: A list of messages several classes fulfil
+  correcta: true
+  porque:
+    es: Es algo que "se puede hacer" con ellas.
+    en: It is something that "can be done" with them.
+- texto:
+    es: Una clase abstracta con atributos y constructor
+    en: An abstract class with attributes and a constructor
+  porque:
+    es: Una interfaz no tiene ni atributos ni constructor.
+    en: An interface has neither attributes nor a constructor.
+- texto:
+    es: Una clase que solo tiene métodos `private`
+    en: A class with only `private` methods
+  porque:
+    es: Sus métodos son públicos.
+    en: Its methods are public.
+pistas:
+- es: Piensa en "se puede prestar".
+  en: Think of "can be lent".
+explicacion:
+  es: Una interfaz es una lista de mensajes sin código ni atributos. Las clases que la implementan quedan
+    obligadas a escribir sus métodos.
+  en: An interface is a list of messages without code or attributes. The classes implementing it are obliged
+    to write its methods.

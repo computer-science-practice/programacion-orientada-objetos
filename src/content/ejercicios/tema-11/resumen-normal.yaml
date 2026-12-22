@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- metodo-abstracto
+- enlace-dinamico
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Envio.java\nabstract class Envio {\n    private String destino;\n\n    public Envio(String\
+      \ destino) {\n        this.destino = destino;\n    }\n\n    public String getDestino() {\n     \
+      \   return destino;\n    }\n\n    public abstract int coste();\n\n    public String resumen() {\n\
+      \        return destino + \": \" + coste();\n    }\n}\n\n// Normal.java\nclass Normal extends Envio\
+      \ {\n    private int kilos;\n\n    public Normal(String destino, int kilos) {\n        super(destino);\n\
+      \        this.kilos = kilos;\n    }\n\n    @Override\n    public int coste() {\n        return 3\
+      \ + kilos;\n    }\n}\n\n// Urgente.java\nclass Urgente extends Envio {\n    public Urgente(String\
+      \ destino) {\n        super(destino);\n    }\n\n    @Override\n    public int coste() {\n      \
+      \  return 12;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Normal(\"Lugo\", 4).resumen());\n    }\n}\n"
+    en: "// Shipment.java\nabstract class Shipment {\n    private String destination;\n\n    public Shipment(String\
+      \ destination) {\n        this.destination = destination;\n    }\n\n    public String getDestination()\
+      \ {\n        return destination;\n    }\n\n    public abstract int cost();\n\n    public String\
+      \ summary() {\n        return destination + \": \" + cost();\n    }\n}\n\n// Standard.java\nclass\
+      \ Standard extends Shipment {\n    private int kilos;\n\n    public Standard(String destination,\
+      \ int kilos) {\n        super(destination);\n        this.kilos = kilos;\n    }\n\n    @Override\n\
+      \    public int cost() {\n        return 3 + kilos;\n    }\n}\n\n// Express.java\nclass Express\
+      \ extends Shipment {\n    public Express(String destination) {\n        super(destination);\n  \
+      \  }\n\n    @Override\n    public int cost() {\n        return 12;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        System.out.println(new Standard(\"\
+      Lugo\", 4).summary());\n    }\n}\n"
+respuestas:
+  es:
+  - 'Lugo: 7'
+  en:
+  - 'Lugo: 7'
+pistas:
+- es: '`resumen` llama a `coste()`, que es abstracto en `Envio`. ¿Cuál se ejecuta?'
+  en: '`summary` calls `cost()`, which is abstract in `Shipment`. Which one runs?'
+explicacion:
+  es: '`resumen` es un método normal que llama a uno abstracto. El objeto es un `Normal`, y su `coste`
+    da 3 + 4 = 7.'
+  en: '`summary` is an ordinary method calling an abstract one. The object is a `Standard`, and its `cost`
+    gives 3 + 4 = 7.'

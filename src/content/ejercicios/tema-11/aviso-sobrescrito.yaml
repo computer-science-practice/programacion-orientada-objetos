@@ -1,0 +1,49 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- metodo-default
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        List<Pagable> pagos = new ArrayList<>();\n        pagos.add(new Factura(50));\n   \
+      \     pagos.add(new Multa(15, false));\n        String linea = \"\";\n        for (Pagable p : pagos)\
+      \ {\n            linea += p.aviso() + \" | \";\n        }\n        System.out.println(linea);\n\
+      \    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        List<Payable>\
+      \ payments = new ArrayList<>();\n        payments.add(new Invoice(50));\n        payments.add(new\
+      \ Fine(15, false));\n        String line = \"\";\n        for (Payable p : payments) {\n       \
+      \     line += p.notice() + \" | \";\n        }\n        System.out.println(line);\n    }\n}\n"
+respuestas:
+  es:
+  - 'Pagar 50 | Multa: 15 |'
+  en:
+  - 'Pay 50 | Fine: 15 |'
+pistas:
+- es: '`Multa` sobrescribe el método `default`.'
+  en: '`Fine` overrides the `default` method.'
+explicacion:
+  es: La factura usa el `aviso` por defecto. La multa lo sobrescribe con el suyo, y como no se pagó tarde,
+    su importe es 15.
+  en: The invoice uses the default `notice`. The fine overrides it with its own, and since it was not
+    paid late, its amount is 15.

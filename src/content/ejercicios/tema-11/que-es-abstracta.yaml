@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-abstracta
+enunciado:
+  es: ¿Qué es una clase abstracta?
+  en: What is an abstract class?
+opciones:
+- texto:
+    es: Una clase que no tiene atributos
+    en: A class with no attributes
+  porque:
+    es: Puede tenerlos.
+    en: It can have them.
+- texto:
+    es: Una clase que no se puede heredar
+    en: A class that cannot be inherited from
+  porque:
+    es: Eso es una clase `final`.
+    en: That is a `final` class.
+- texto:
+    es: Una clase sin objetos propios, para heredar
+    en: A class with no objects, to inherit from
+  correcta: true
+  porque:
+    es: Se marca con `abstract`.
+    en: It is marked with `abstract`.
+- texto:
+    es: Una clase sin ningún método escrito
+    en: A class with no written methods
+  porque:
+    es: Puede tener métodos con código.
+    en: It can have methods with code.
+pistas:
+- es: Piensa en una herramienta "a secas".
+  en: Think of a tool "on its own".
+explicacion:
+  es: 'Una clase abstracta no se puede instanciar: existe para que otras hereden de ella. Puede tener
+    atributos, constructor y métodos con código.'
+  en: 'An abstract class cannot be instantiated: it exists for others to inherit from. It can have attributes,
+    a constructor and methods with code.'

@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- metodo-abstracto
+- enlace-dinamico
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Entrada.java\nabstract class Entrada {\n    protected abstract int extra();\n\n    public\
+      \ int precio() {\n        return 10 + extra();\n    }\n}\n\n// General.java\nclass General extends\
+      \ Entrada {\n    @Override\n    protected int extra() {\n        return 3;\n    }\n}\n\n// Reducida.java\n\
+      class Reducida extends Entrada {\n    @Override\n    protected int extra() {\n        return -5;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        List<Entrada> entradas = new ArrayList<>();\n        entradas.add(new General());\n\
+      \        entradas.add(new Reducida());\n        entradas.add(new General());\n        int total\
+      \ = 0;\n        for (Entrada e : entradas) {\n            total += e.precio();\n        }\n    \
+      \    System.out.println(total);\n    }\n}\n"
+    en: "// Ticket.java\nabstract class Ticket {\n    protected abstract int extra();\n\n    public int\
+      \ price() {\n        return 10 + extra();\n    }\n}\n\n// Standard.java\nclass Standard extends\
+      \ Ticket {\n    @Override\n    protected int extra() {\n        return 3;\n    }\n}\n\n// Reduced.java\n\
+      class Reduced extends Ticket {\n    @Override\n    protected int extra() {\n        return -5;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       List<Ticket> tickets = new ArrayList<>();\n        tickets.add(new Standard());\n      \
+      \  tickets.add(new Reduced());\n        tickets.add(new Standard());\n        int total = 0;\n \
+      \       for (Ticket t : tickets) {\n            total += t.price();\n        }\n        System.out.println(total);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '31'
+  en:
+  - '31'
+pistas:
+- es: '`precio` es igual para todas; `extra`, de cada una.'
+  en: '`price` is the same for all; `extra`, each one''s own.'
+explicacion:
+  es: '`precio` está escrito una vez en la clase abstracta y llama a `extra`, que cada subclase escribe:
+    13 + 5 + 13 = 31.'
+  en: '`price` is written once in the abstract class and calls `extra`, which each subclass writes: 13
+    + 5 + 13 = 31.'

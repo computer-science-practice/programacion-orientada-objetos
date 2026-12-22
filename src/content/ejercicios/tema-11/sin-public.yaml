@@ -1,0 +1,69 @@
+tipo: test
+dificultad: media
+conceptos:
+- interfaz
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Pagable.java\ninterface Pagable {\n    int importe();\n\n    default String aviso() {\n  \
+      \      return \"Pagar \" + importe();\n    }\n}\n\n// Factura.java\nclass Factura implements Pagable\
+      \ {\n    private int total;\n\n    public Factura(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int importe() {\n        return total;\n    }\n}\n\n// Multa.java\n\
+      class Multa implements Pagable {\n    private int base;\n    private boolean tarde;\n\n    public\
+      \ Multa(int base, boolean tarde) {\n        this.base = base;\n        this.tarde = tarde;\n   \
+      \ }\n\n    public boolean isTarde() {\n        return tarde;\n    }\n\n    @Override\n    public\
+      \ int importe() {\n        if (tarde) {\n            return base * 2;\n        }\n        return\
+      \ base;\n    }\n\n    @Override\n    public String aviso() {\n        return \"Multa: \" + importe();\n\
+      \    }\n}\n\n// Recibo.java\nclass Recibo implements Pagable {\n    private int euros;\n\n    public\
+      \ Recibo(int euros) {\n        this.euros = euros;\n    }\n\n    int importe() {\n        return\
+      \ euros;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Recibo(9).aviso());\n    }\n}\n"
+    en: "// Payable.java\ninterface Payable {\n    int amount();\n\n    default String notice() {\n  \
+      \      return \"Pay \" + amount();\n    }\n}\n\n// Invoice.java\nclass Invoice implements Payable\
+      \ {\n    private int total;\n\n    public Invoice(int total) {\n        this.total = total;\n  \
+      \  }\n\n    @Override\n    public int amount() {\n        return total;\n    }\n}\n\n// Fine.java\n\
+      class Fine implements Payable {\n    private int base;\n    private boolean late;\n\n    public\
+      \ Fine(int base, boolean late) {\n        this.base = base;\n        this.late = late;\n    }\n\n\
+      \    public boolean isLate() {\n        return late;\n    }\n\n    @Override\n    public int amount()\
+      \ {\n        if (late) {\n            return base * 2;\n        }\n        return base;\n    }\n\
+      \n    @Override\n    public String notice() {\n        return \"Fine: \" + amount();\n    }\n}\n\
+      \n// Receipt.java\nclass Receipt implements Payable {\n    private int euros;\n\n    public Receipt(int\
+      \ euros) {\n        this.euros = euros;\n    }\n\n    int amount() {\n        return euros;\n  \
+      \  }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n   \
+      \     System.out.println(new Receipt(9).notice());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `return euros;`
+    en: The line `return euros;`
+  porque:
+    es: Devuelve un `int`.
+    en: It returns an `int`.
+- texto:
+    es: La línea `System.out.println(new Recibo(9).aviso());`
+    en: The line `System.out.println(new Receipt(9).notice());`
+  porque:
+    es: '`aviso` es `default`.'
+    en: '`notice` is `default`.'
+- texto:
+    es: La línea `class Recibo implements Pagable {`
+    en: The line `class Receipt implements Payable {`
+  porque:
+    es: Implementar `Pagable` es correcto.
+    en: Implementing `Payable` is valid.
+- texto:
+    es: La línea `int importe() {`
+    en: The line `int amount() {`
+  correcta: true
+  porque:
+    es: 'En la interfaz es público: no puede ser menos visible.'
+    en: 'It is public in the interface: it cannot be less visible.'
+pistas:
+- es: ¿Qué visibilidad tienen los métodos de una interfaz?
+  en: What visibility do interface methods have?
+explicacion:
+  es: 'Un error muy común: los métodos de una interfaz son públicos, y escribirlos sin `public` los hace
+    menos visibles, así que no compila.'
+  en: 'A very common mistake: interface methods are public, and writing them without `public` makes them
+    less visible, so it does not compile.'

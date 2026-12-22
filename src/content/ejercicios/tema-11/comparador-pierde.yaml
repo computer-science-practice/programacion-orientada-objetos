@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comparator
+- conjunto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno implements Comparable<Alumno> {\n    private String nombre;\n  \
+      \  private int nota;\n\n    public Alumno(String nombre, int nota) {\n        this.nombre = nombre;\n\
+      \        this.nota = nota;\n    }\n\n    public String getNombre() {\n        return nombre;\n \
+      \   }\n\n    public int getNota() {\n        return nota;\n    }\n\n    @Override\n    public int\
+      \ compareTo(Alumno otro) {\n        return nota - otro.nota;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// PorNombre.java\nclass PorNombre implements\
+      \ Comparator<Alumno> {\n    @Override\n    public int compare(Alumno a, Alumno b) {\n        return\
+      \ a.getNombre().compareTo(b.getNombre());\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        TreeSet<Alumno> grupo = new TreeSet<>(new\
+      \ PorNombre());\n        grupo.add(new Alumno(\"Ana\", 4));\n        grupo.add(new Alumno(\"Leo\"\
+      , 6));\n        grupo.add(new Alumno(\"Ana\", 9));\n        System.out.println(grupo.size() + \"\
+      \ \" + grupo.iterator().next().getNota());\n    }\n}\n"
+    en: "// Student.java\nclass Student implements Comparable<Student> {\n    private String name;\n \
+      \   private int mark;\n\n    public Student(String name, int mark) {\n        this.name = name;\n\
+      \        this.mark = mark;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      \n    public int getMark() {\n        return mark;\n    }\n\n    @Override\n    public int compareTo(Student\
+      \ other) {\n        return mark - other.mark;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return name;\n    }\n}\n\n// ByName.java\nclass ByName implements Comparator<Student>\
+      \ {\n    @Override\n    public int compare(Student a, Student b) {\n        return a.getName().compareTo(b.getName());\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       TreeSet<Student> group = new TreeSet<>(new ByName());\n        group.add(new Student(\"\
+      Ana\", 4));\n        group.add(new Student(\"Leo\", 6));\n        group.add(new Student(\"Ana\"\
+      , 9));\n        System.out.println(group.size() + \" \" + group.iterator().next().getMark());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `2 9`
+    en: Prints `2 9`
+  porque:
+    es: Se queda la primera que entró.
+    en: The first one in stays.
+- texto:
+    es: Escribe `2 4`
+    en: Prints `2 4`
+  correcta: true
+  porque:
+    es: Las dos Anas son "iguales" para el comparador.
+    en: The two Anas are "equal" to the comparator.
+- texto:
+    es: Escribe `3 4`
+    en: Prints `3 4`
+  porque:
+    es: El conjunto no guarda dos iguales.
+    en: The set does not store two equal ones.
+- texto:
+    es: Escribe `3 9`
+    en: Prints `3 9`
+  porque:
+    es: Solo hay dos nombres distintos.
+    en: There are only two different names.
+pistas:
+- es: ¿Qué da `compare` entre las dos Anas?
+  en: What does `compare` give between the two Anas?
+explicacion:
+  es: 'Con un comparador, un `TreeSet` considera iguales los elementos que dan 0. Las dos alumnas se llaman
+    Ana, así que la segunda no entra: quedan 2, y la primera es la Ana del 4.'
+  en: 'With a comparator, a `TreeSet` considers elements giving 0 to be equal. Both students are called
+    Ana, so the second does not go in: 2 remain, and the first is the Ana with 4.'

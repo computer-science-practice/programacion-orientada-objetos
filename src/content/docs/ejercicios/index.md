@@ -28,3 +28,4 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 
 9. [Herencia](tema-9/) · [examen](tema-9/examen/)
 10. [Polimorfismo](tema-10/) · [examen](tema-10/examen/)
+11. [Clases abstractas e interfaces](tema-11/) · [examen](tema-11/examen/)

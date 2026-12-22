@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-abstracto
+enunciado:
+  es: ¿Cómo se declara un método abstracto `coste` que devuelve un `int`?
+  en: How is an abstract method `cost` returning an `int` declared?
+opciones:
+- texto:
+    es: '`public abstract int coste();`'
+    en: '`public abstract int cost();`'
+  correcta: true
+  porque:
+    es: Cabecera y punto y coma, sin cuerpo.
+    en: Header and semicolon, no body.
+- texto:
+    es: '`public abstract int coste() { }`'
+    en: '`public abstract int cost() { }`'
+  porque:
+    es: Un método abstracto no tiene cuerpo.
+    en: An abstract method has no body.
+- texto:
+    es: '`abstract public coste(): int;`'
+    en: '`abstract public cost(): int;`'
+  porque:
+    es: Mezcla Java con UML.
+    en: It mixes Java and UML.
+- texto:
+    es: '`public int coste() = 0;`'
+    en: '`public int cost() = 0;`'
+  porque:
+    es: Así no es en Java.
+    en: That is not how it is in Java.
+pistas:
+- es: Sin llaves.
+  en: No braces.
+explicacion:
+  es: Un método abstracto solo lleva la cabecera, con `abstract` y un punto y coma en lugar del cuerpo.
+    Cada subclase escribe el suyo.
+  en: An abstract method only has the header, with `abstract` and a semicolon instead of the body. Each
+    subclass writes its own.

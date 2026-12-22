@@ -1,0 +1,76 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz
+- abstracta-o-interfaz
+enunciado:
+  es: ¿Cómo empieza en Java la clase `Taladro` de este diagrama?
+  en: How does the `Drill` class of this diagram start in Java?
+figura:
+  diagrama:
+    entidades:
+      prestable:
+        nombre: Prestable|Lendable
+        en:
+        - 1
+        - 0
+        estereotipo: interface
+        operaciones:
+        - '+ prestar(): boolean|+ lend(): boolean'
+      herramienta:
+        nombre: Herramienta|Tool
+        en:
+        - 0
+        - 0
+        abstracta: true
+        atributos:
+        - '- nombre: String|- name: String'
+      taladro:
+        nombre: Taladro|Drill
+        en:
+        - 0
+        - 1
+        atributos:
+        - '- vatios: int|- watts: int'
+    jerarquias:
+    - general: herramienta
+      especificas:
+      - taladro
+    - general: prestable
+      especificas:
+      - taladro
+      realizacion: true
+opciones:
+- texto:
+    es: '`class Taladro extends Herramienta implements Prestable`'
+    en: '`class Drill extends Tool implements Lendable`'
+  correcta: true
+  porque:
+    es: Hereda de una clase e implementa una interfaz.
+    en: It inherits from a class and implements an interface.
+- texto:
+    es: '`abstract class Taladro implements Prestable`'
+    en: '`abstract class Drill implements Lendable`'
+  porque:
+    es: No es abstracta, y le falta la superclase.
+    en: It is not abstract, and it lacks the superclass.
+- texto:
+    es: '`class Taladro implements Herramienta, Prestable`'
+    en: '`class Drill implements Tool, Lendable`'
+  porque:
+    es: '`Herramienta` es una clase.'
+    en: '`Tool` is a class.'
+- texto:
+    es: '`class Taladro extends Herramienta, Prestable`'
+    en: '`class Drill extends Tool, Lendable`'
+  porque:
+    es: Una interfaz se implementa.
+    en: An interface is implemented.
+pistas:
+- es: 'Línea continua o discontinua: ¿qué es cada una?'
+  en: 'Solid or dashed line: what is each?'
+explicacion:
+  es: La línea continua con triángulo es herencia (`extends`) y la discontinua, realización (`implements`).
+    `Taladro` hace las dos cosas.
+  en: The solid line with a triangle is inheritance (`extends`) and the dashed one, realisation (`implements`).
+    `Drill` does both.

@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-abstracto
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Figura.java\nabstract class Figura {\n    private abstract int area();\n}\n\n// Cuadro.java\n\
+      class Cuadro extends Figura {\n    private int lado = 3;\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        System.out.println(\"hola\");\n    }\n\
+      }\n"
+    en: "// Shape.java\nabstract class Shape {\n    private abstract int area();\n}\n\n// Square.java\n\
+      class Square extends Shape {\n    private int side = 3;\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        System.out.println(\"hello\");\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `private abstract int area();`
+    en: The line `private abstract int area();`
+  correcta: true
+  porque:
+    es: Lo privado no se puede escribir en una subclase.
+    en: What is private cannot be written in a subclass.
+- texto:
+    es: La línea `private int lado = 3;`
+    en: The line `private int side = 3;`
+  porque:
+    es: Es un atributo correcto.
+    en: It is a valid attribute.
+- texto:
+    es: La línea `abstract class Figura {`
+    en: The line `abstract class Shape {`
+  porque:
+    es: Una clase abstracta es correcta.
+    en: An abstract class is valid.
+- texto:
+    es: La línea `System.out.println("hola");`
+    en: The line `System.out.println("hello");`
+  porque:
+    es: Es una línea normal.
+    en: It is an ordinary line.
+pistas:
+- es: ¿Quién tiene que escribir un método abstracto?
+  en: Who must write an abstract method?
+explicacion:
+  es: Un método abstracto no puede ser `private`, `static` ni `final`, porque los tres impiden que una
+    subclase lo escriba.
+  en: An abstract method cannot be `private`, `static` or `final`, because all three prevent a subclass
+    from writing it.
