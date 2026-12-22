@@ -15,10 +15,13 @@ Website: https://computer-science-practice.github.io/programacion-orientada-obje
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, techniques, methods… |
 | Summary | A condensed version of each topic, for revision. |
+| Exercises | Interactive practice with hints and explanations, and one exam per topic. |
+| Quick practice | Random exercises one at a time, from the topics and levels you choose. |
+| Final exam | Ten random questions from the topics you choose. |
+| Resources | How to install Java, and videos, open notes, external tools and courses. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
-time.
+Everything is in Spanish and English. Spanish is the reference version.
 
 ## Syllabus
 
@@ -26,30 +29,30 @@ Fifteen topics in four blocks:
 
 **Objects and classes**
 
-1. Why objects
-2. From C to Java
-3. Classes and objects
-4. Encapsulation
-5. What belongs to the class
+1. [Why objects](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-1/)
+2. [From C to Java](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-2/)
+3. [Classes and objects](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-3/)
+4. [Encapsulation](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-4/)
+5. [What belongs to the class](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-5/)
 
 **Relationships between objects**
 
-6. Associations
-7. Aggregation, composition and association classes
-8. Collections and generics
+6. [Associations](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-6/)
+7. [Aggregation, composition and association classes](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-7/)
+8. [Collections and generics](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-8/)
 
 **Inheritance**
 
-9. Inheritance
-10. Polymorphism
-11. Abstract classes and interfaces
+9. [Inheritance](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-9/)
+10. [Polymorphism](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-10/)
+11. [Abstract classes and interfaces](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-11/)
 
 **Robust programs**
 
-12. Exceptions
-13. Unit testing
-14. Lambdas and streams
-15. Designing an application
+12. [Exceptions](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-12/)
+13. [Unit testing](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-13/)
+14. [Lambdas and streams](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-14/)
+15. [Designing an application](https://computer-science-practice.github.io/programacion-orientada-objetos/en/temario/tema-15/)
 
 ## Structure
 
@@ -57,6 +60,8 @@ Fifteen topics in four blocks:
 src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+src/content/ejercicios/  ← exercises (one YAML file each, in a folder per topic)
+src/figuras.js           ← exercise figures: Java programs and UML diagrams
 astro.config.mjs         ← subject configuration
 ```
 

@@ -15,10 +15,13 @@ Web: https://computer-science-practice.github.io/programacion-orientada-objetos/
 | Temario | Explicación completa de cada tema, con ejemplos propios. |
 | Conceptos | Una ficha por concepto: definiciones, técnicas, métodos… |
 | Resumen | Versión condensada de cada tema, para repasar. |
+| Ejercicios | Práctica interactiva con pistas y explicación, y un examen por tema. |
+| Práctica rápida | Ejercicios al azar de uno en uno, de los temas y niveles que elijas. |
+| Examen final | Diez preguntas al azar de los temas que elijas. |
+| Recursos | Cómo instalar Java, y vídeos, apuntes abiertos, herramientas y cursos externos. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
-Todo está en español y en inglés. El español es la versión de referencia. Los temas se publican uno a
-uno.
+Todo está en español y en inglés. El español es la versión de referencia.
 
 ## Temario
 
@@ -26,30 +29,30 @@ Quince temas en cuatro bloques:
 
 **Objetos y clases**
 
-1. Por qué objetos
-2. De C a Java
-3. Clases y objetos
-4. Encapsulación
-5. Lo que pertenece a la clase
+1. [Por qué objetos](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-1/)
+2. [De C a Java](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-2/)
+3. [Clases y objetos](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-3/)
+4. [Encapsulación](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-4/)
+5. [Lo que pertenece a la clase](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-5/)
 
 **Relaciones entre objetos**
 
-6. Asociaciones
-7. Agregación, composición y clases asociativas
-8. Colecciones y genéricos
+6. [Asociaciones](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-6/)
+7. [Agregación, composición y clases asociativas](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-7/)
+8. [Colecciones y genéricos](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-8/)
 
 **Herencia**
 
-9. Herencia
-10. Polimorfismo
-11. Clases abstractas e interfaces
+9. [Herencia](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-9/)
+10. [Polimorfismo](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-10/)
+11. [Clases abstractas e interfaces](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-11/)
 
 **Programas sólidos**
 
-12. Excepciones
-13. Pruebas unitarias
-14. Lambdas y streams
-15. Diseñar una aplicación
+12. [Excepciones](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-12/)
+13. [Pruebas unitarias](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-13/)
+14. [Lambdas y streams](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-14/)
+15. [Diseñar una aplicación](https://computer-science-practice.github.io/programacion-orientada-objetos/temario/tema-15/)
 
 ## Estructura
 
@@ -57,6 +60,8 @@ Quince temas en cuatro bloques:
 src/content/docs/        ← páginas en español
 src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
+src/content/ejercicios/  ← ejercicios (uno por archivo YAML, en una carpeta por tema)
+src/figuras.js           ← figuras de los ejercicios: programas de Java y diagramas UML
 astro.config.mjs         ← configuración de la asignatura
 ```
 
