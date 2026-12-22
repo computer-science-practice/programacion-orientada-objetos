@@ -30,7 +30,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 ## Robust programs
 
-12. Exceptions
+12. [Exceptions](tema-12/)
 13. Unit testing
 14. Lambdas and streams
 15. Designing an application

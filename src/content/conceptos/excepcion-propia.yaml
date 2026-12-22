@@ -1,0 +1,9 @@
+nombre: { es: "Excepción propia", en: "Custom exception" }
+tipo: metodo
+definicion:
+  es: "Una clase que hereda de Exception (comprobada) o de RuntimeException (no comprobada), con un constructor que pasa el mensaje a la superclase. Se escribe cuando ninguna de la biblioteca describe bien el problema."
+  en: "A class that inherits from Exception (checked) or RuntimeException (unchecked), with a constructor that passes the message to the superclass. It is written when none in the library describes the problem well."
+ejemplo:
+  es: "class PrestamoRechazadoException extends Exception { PrestamoRechazadoException(String mensaje) { super(mensaje); } }"
+  en: "class LoanRefusedException extends Exception { LoanRefusedException(String message) { super(message); } }"
+relacionados: [excepcion-comprobada, herencia, cuando-usar-excepciones]

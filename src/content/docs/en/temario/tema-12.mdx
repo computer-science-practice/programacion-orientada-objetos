@@ -1,0 +1,358 @@
+---
+title: 'Topic 12. Exceptions'
+description: 'What happens when something goes wrong at run time: exceptions and how they go up the call stack, try and catch, finally, throwing with throw, checked and unchecked exceptions, your own exceptions and when to use them.'
+sidebar:
+  label: '12. Exceptions'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Until now, when a method received a value it could not accept, it had two ways out: do nothing and
+return `false`, like the wallet's `pay` in topic 4, or carry on and hope nothing happened. Topic 6 left
+two gaps of that kind: a pet whose owner is `null`, and a sixth pet that claims to belong to Ana when Ana
+can only have five. And along the way several errors have come up that stop the program:
+`NullPointerException`, `ClassCastException`… This topic explains what they are and how to make them
+work for you.
+
+## What an exception is
+
+<Explica concepto="excepcion">
+
+An **exception** is an object Java creates when something goes wrong at run time, and which interrupts
+what was being done. For example, `Integer.parseInt` turns a string into a number, and if the string is
+not a number, it throws a `NumberFormatException`:
+
+```java
+public class Sum {
+    static int read(String text) {
+        return Integer.parseInt(text);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(read("12") + read("7"));
+        System.out.println(read("twelve"));
+        System.out.println("end");
+    }
+}
+```
+
+The program prints the sum and stops at the second line of `main`, without printing `end` (the lines
+from inside Java have been cut):
+
+```text
+19
+Exception in thread "main" java.lang.NumberFormatException: For input string: "twelve"
+	at java.base/java.lang.Integer.parseInt(…)
+	at Sum.read(Sum.java:3)
+	at Sum.main(Sum.java:8)
+```
+
+The message gives the exception's class, an explanation and where the program was: `parseInt` failed
+inside `read`, at line 3, which was called from `main`, at line 8. It is the first thing to read when a
+program stops.
+
+The errors of earlier topics were exceptions too: `NullPointerException` (sending a message to `null`),
+`ClassCastException` (a false cast), `UnsupportedOperationException` (changing a list that cannot be
+changed) and `ConcurrentModificationException` (changing a list while going through it). Another very
+common one is `ArrayIndexOutOfBoundsException`, when using a position that does not exist in an array.
+
+</Explica>
+
+<Explica concepto="propagacion-de-excepciones">
+
+In the example, the exception is born in `parseInt`, but it does not stay there: `parseInt` ends
+without returning anything, and the exception passes to `read`, which ends too, and from there to
+`main`. It goes up the [[fundamentos-programacion/pila-de-llamadas|call stack]], closing each method,
+until one of them catches it. If it reaches the top without anyone catching it, the program stops with
+the message above. This is the exception's **propagation**.
+
+</Explica>
+
+## Catching: try and catch
+
+<Explica concepto="try-catch">
+
+A `try` block encloses the code that may fail, and a `catch` says what to do if it fails with an
+exception of a certain class:
+
+```java
+public class Total {
+    public static void main(String[] args) {
+        String[] entries = {"12", "twelve", "7"};
+        int total = 0;
+        for (String text : entries) {
+            try {
+                total += Integer.parseInt(text);
+            } catch (NumberFormatException e) {
+                System.out.println("Not a number: " + text);
+            }
+        }
+        System.out.println("Total: " + total);
+    }
+}
+```
+
+```text
+Not a number: twelve
+Total: 19
+```
+
+If nothing fails inside the `try`, the `catch` does not run. If something fails, the rest of the `try`
+is skipped, the `catch` runs and the program carries on after it, as if nothing had happened. `e` is the
+exception object: `e.getMessage()` gives its explanation.
+
+Some details:
+
+- A `catch` catches its exception class and all its subclasses. `catch (RuntimeException e)` also
+  catches a `NumberFormatException`.
+- There can be several `catch` blocks in a row, and the first one that fits is used. That is why
+  subclasses go first: a `catch` that could never run because an earlier one already catches the same
+  does not compile.
+- A single `catch` can catch several classes at once: `catch (NumberFormatException | NullPointerException e)`.
+- A `catch` that does nothing, `catch (Exception e) { }`, hides the error: the program carries on with
+  wrong data and nobody notices. It is one of the worst mistakes possible.
+
+</Explica>
+
+## Whatever happens: finally
+
+<Explica concepto="finally">
+
+After the `catch` blocks there can be a `finally` block, which always runs: if the `try` ends well, if it
+fails and a `catch` catches it, and also if it fails and the exception keeps going up, or if the `try`
+does a `return`.
+
+```java
+public class Counter {
+    static int count(String text) {
+        System.out.println("Start");
+        try {
+            return Integer.parseInt(text);
+        } finally {
+            System.out.println("End");
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            count("5");
+            count("five");
+        } catch (NumberFormatException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+```
+
+```text
+Start
+End
+Start
+End
+Error: For input string: "five"
+```
+
+A `try` can have `catch`, `finally` or both, but at least one. `finally` is for leaving things in order
+whatever has happened: closing a file, releasing something that had been reserved, putting a flag back as
+it was.
+
+</Explica>
+
+## Throwing an exception
+
+<Explica concepto="lanzar-excepcion">
+
+A method can also throw an exception: it creates the object with `new` and throws it with `throw`. It is
+what `Pet` was missing in topic 6 to check its [[fundamentos-programacion-2/precondicion|precondition]]:
+
+```java
+public Pet(String name, Owner owner) {
+    if (owner == null) {
+        throw new IllegalArgumentException("A pet needs an owner");
+    }
+    if (owner.getNumPets() == Owner.MAX_PETS) {
+        throw new IllegalArgumentException(owner.getName() + " already has " + Owner.MAX_PETS + " pets");
+    }
+    this.name = name;
+    this.owner = owner;
+    owner.addPet(this);
+}
+```
+
+`throw` ends the method at that moment, like a `return`, and the exception starts going up. If it is a
+constructor, the object never comes to exist: `new` returns nothing, and whoever asked for it does not
+get a half-made pet. The checks go at the beginning, before changing anything.
+
+```java
+public class Clinic {
+    public static void main(String[] args) {
+        Owner ana = new Owner("Ana", "600 111 222");
+        String[] names = {"Luna", "Coco", "Kira", "Toby", "Nala", "Max"};
+        for (String n : names) {
+            try {
+                new Pet(n, ana);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        System.out.println(ana.getNumPets());
+    }
+}
+```
+
+```text
+Ana already has 5 pets
+5
+```
+
+The Java library already has exceptions for the most common cases, and it is better to use them instead
+of inventing others:
+
+| Exception | When to throw it |
+|---|---|
+| `IllegalArgumentException` | A parameter does not have a valid value. |
+| `IllegalStateException` | The object is not in a condition to do what is asked, even though the parameters are fine. |
+| `NullPointerException` | `null` arrives where it is not allowed. Using `IllegalArgumentException` is also common, as in `Pet`. |
+| `UnsupportedOperationException` | The object does not do that operation, like the `add` of `List.of`. |
+
+</Explica>
+
+## Checked and unchecked
+
+<Explica concepto="excepcion-comprobada">
+
+All exceptions are subclasses of `Throwable`, and they split into two branches:
+
+<Diagrama nombre="tema-12/jerarquia" pie="Part of Java's exception hierarchy. RuntimeException and its subclasses are unchecked, and NumberFormatException is a kind of IllegalArgumentException." />
+
+- `Error` are serious failures of the virtual machine, such as running out of memory or an endless
+  recursion (`StackOverflowError`). A program does not usually catch them.
+- `Exception` are the problems a program can deal with.
+
+Among the `Exception` classes there is a distinction few languages have:
+
+- **Unchecked** ones are `RuntimeException` and its subclasses. They are usually programming errors,
+  and the compiler demands nothing: all the ones in this topic so far were unchecked.
+- **Checked** ones are the rest, such as `IOException`, which warns of a problem reading or writing a
+  file. They are problems that can happen even if the program is well written, and the compiler forces
+  you to take them into account: the method that can throw one has to catch it or warn in its header
+  with **`throws`** that it lets it go up.
+
+```java
+static void pause() throws InterruptedException {
+    Thread.sleep(1000);
+}
+```
+
+`Thread.sleep` stops the program for a second and can throw the checked `InterruptedException`. `pause`
+does not catch it, so it says so with `throws`, and then whoever calls `pause` has to catch it or
+declare it. Without the `throws`, it does not compile:
+
+```java
+static void pause() {   // does not compile
+    Thread.sleep(1000);
+}
+```
+
+</Explica>
+
+## Your own exceptions
+
+<Explica concepto="excepcion-propia">
+
+When no exception in the library describes the problem well, you write a new class that inherits from
+`Exception`, if it is to be checked, or from `RuntimeException`, if not. A constructor that passes the
+message to the superclass is enough:
+
+```java
+public class LoanRefusedException extends Exception {
+    public LoanRefusedException(String message) {
+        super(message);
+    }
+}
+```
+
+By convention, the name ends in `Exception`. Since it is a class, it can have attributes and methods to
+give more information about what happened.
+
+In the lending app, a tool that cannot be lent is not a programming error: it happens often and whoever
+asks for the loan has to be ready for it. That is why it is checked:
+
+```java
+public class Loans {
+    public static void lend(Tool t) throws LoanRefusedException {
+        if (!t.lend()) {
+            throw new LoanRefusedException(t.getName() + " cannot be lent");
+        }
+    }
+}
+```
+
+```java
+public class Neighbours {
+    public static void main(String[] args) {
+        Tool hammer = new HandTool("Hammer");
+        try {
+            Loans.lend(hammer);
+            System.out.println("Lent");
+            Loans.lend(hammer);
+            System.out.println("Lent again");
+        } catch (LoanRefusedException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+```text
+Lent
+Hammer cannot be lent
+```
+
+And if someone forgets to take it into account, the compiler reminds them:
+
+```java
+static void lendShovel() {   // does not compile
+    Loans.lend(new HandTool("Shovel"));
+}
+```
+
+</Explica>
+
+## When to use exceptions
+
+<Explica concepto="cuando-usar-excepciones">
+
+Not everything that goes wrong is an exception. Some guidelines:
+
+- **If a precondition is broken**, it is the caller's mistake: throw an unchecked one, such as
+  `IllegalArgumentException`, with a message that says what failed. That is the case of the pet without
+  an owner.
+- **If it is something that happens often and is part of normal use**, a return value is enough. The
+  wallet of topic 4 returns `false` if there is no balance, and that is fine: running out of balance is
+  normal.
+- **If it is a problem outside the program that the caller has to deal with**, such as a file that does
+  not exist or a refused loan, a checked one makes sure it is not forgotten.
+- **Only catch where you can do something useful**: warn the user, try again, use another value. If
+  not, let it go up.
+- **Do not use exceptions for normal operation**, such as leaving a loop: they confuse whoever reads the
+  code and are slower than a condition.
+
+Java also has [[fundamentos-programacion-2/assert|`assert`]], but it is turned off unless the program is
+run with `java -ea`. It is for internal checks while developing; the preconditions of public methods are
+checked with exceptions, which always work.
+
+</Explica>
+
+## Practice
+
+1. What does `Total` print if the entries are `{"3", "", "-4"}`?
+2. In `Counter`, what is printed if `main` only calls `count("five")` and has no `try`?
+3. Make the constructor of `Time` from topic 4 throw an exception if the hours or minutes are not valid.
+   Which one from the table would you use?
+4. Does a method that throws a `LoanRefusedException` compile without `throws` in its header? And if
+   `LoanRefusedException` inherited from `RuntimeException`?
+5. A method `find(String name)` looks for a tool in the inventory. Should it throw an exception if it does
+   not find it, or return `null`? Think about how it will be used.

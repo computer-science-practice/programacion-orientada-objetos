@@ -1,0 +1,13 @@
+nombre: { es: "Lanzar una excepción", en: "Throwing an exception" }
+tipo: definicion
+definicion:
+  es: "throw new Clase(\"mensaje\") termina el método y lanza la excepción. Si es un constructor, el objeto no llega a crearse. Las comprobaciones van al principio, antes de cambiar nada."
+  en: "throw new Class(\"message\") ends the method and throws the exception. If it is a constructor, the object is never created. The checks go at the beginning, before changing anything."
+ejemplo:
+  es: "if (dueno == null) { throw new IllegalArgumentException(\"Una mascota necesita dueño\"); }"
+  en: "if (owner == null) { throw new IllegalArgumentException(\"A pet needs an owner\"); }"
+alias: { es: ["throw", "IllegalArgumentException", "IllegalStateException"], en: ["throw", "IllegalArgumentException", "IllegalStateException"] }
+relacionados: [excepcion, cuando-usar-excepciones, { id: fundamentos-programacion-2/precondicion, nombre: { es: "Precondición", en: "Precondition" } }]
+errores:
+  - es: "Comprobar después de cambiar los atributos: si se lanza, el objeto queda a medias."
+    en: "Checking after changing the attributes: if it throws, the object is left half-changed."

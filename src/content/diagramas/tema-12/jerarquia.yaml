@@ -1,0 +1,14 @@
+# Una parte de la jerarquía de excepciones de Java.
+entidades:
+  throwable: { nombre: Throwable, en: [0, 0] }
+  error: { nombre: Error, en: [0, 1] }
+  exception: { nombre: Exception, en: [1, 1] }
+  io: { nombre: IOException, en: [0, 2] }
+  runtime: { nombre: RuntimeException, en: [1, 2] }
+  argumento: { nombre: IllegalArgumentException, en: [1, 3] }
+  formato: { nombre: NumberFormatException, en: [1, 4] }
+jerarquias:
+  - { general: throwable, especificas: [error, exception] }
+  - { general: exception, especificas: [io, runtime] }
+  - { general: runtime, especificas: [argumento] }
+  - { general: argumento, especificas: [formato] }

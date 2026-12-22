@@ -1,0 +1,13 @@
+nombre: { es: "Excepción", en: "Exception" }
+tipo: definicion
+definicion:
+  es: "Un objeto que Java crea cuando algo sale mal al ejecutar y que interrumpe lo que se estaba haciendo. Si nadie la captura, el programa se detiene y escribe su clase, su mensaje y la pila de llamadas."
+  en: "An object Java creates when something goes wrong at run time, and which interrupts what was being done. If nobody catches it, the program stops and prints its class, its message and the call stack."
+ejemplo:
+  es: "Integer.parseInt(\"doce\") lanza una NumberFormatException; enviar un mensaje a null, una NullPointerException."
+  en: "Integer.parseInt(\"twelve\") throws a NumberFormatException; sending a message to null, a NullPointerException."
+alias: { es: ["NumberFormatException", "ArrayIndexOutOfBoundsException", "traza"], en: ["NumberFormatException", "ArrayIndexOutOfBoundsException", "stack trace"] }
+relacionados: [propagacion-de-excepciones, try-catch, lanzar-excepcion]
+errores:
+  - es: "Leer solo la primera línea del mensaje: las líneas at dicen en qué método y en qué línea falló."
+    en: "Reading only the first line of the message: the at lines say in which method and line it failed."

@@ -1,0 +1,10 @@
+nombre: { es: "Propagación de excepciones", en: "Exception propagation" }
+tipo: regla
+definicion:
+  es: "Una excepción sin capturar termina el método donde nace y pasa al que lo llamó, y así sube por la pila de llamadas hasta que alguno la captura. Si llega arriba del todo, el programa se detiene."
+  en: "An uncaught exception ends the method where it is born and passes to the one that called it, and so goes up the call stack until one catches it. If it reaches the top, the program stops."
+ejemplo:
+  es: "parseInt falla dentro de leer, que la deja subir a main, que tampoco la captura: el programa se detiene."
+  en: "parseInt fails inside read, which lets it go up to main, which does not catch it either: the program stops."
+alias: { es: ["propagación"], en: ["propagation"] }
+relacionados: [excepcion, try-catch, { id: fundamentos-programacion/pila-de-llamadas, nombre: { es: "Pila de llamadas", en: "Call stack" } }]

@@ -1,0 +1,12 @@
+nombre: { es: "Cuándo usar excepciones", en: "When to use exceptions" }
+tipo: metodo
+definicion:
+  es: "Una precondición incumplida, con una no comprobada como IllegalArgumentException; lo que pasa a menudo en el uso normal, con un valor de vuelta; un problema ajeno que quien llama debe tratar, con una comprobada. Se captura solo donde se puede hacer algo útil."
+  en: "A broken precondition, with an unchecked one such as IllegalArgumentException; what happens often in normal use, with a return value; an outside problem the caller must deal with, with a checked one. Only catch where something useful can be done."
+ejemplo:
+  es: "La mascota sin dueño lanza IllegalArgumentException; el monedero sin saldo devuelve false; un préstamo rechazado lanza una comprobada."
+  en: "The pet without an owner throws IllegalArgumentException; the wallet without balance returns false; a refused loan throws a checked one."
+relacionados: [lanzar-excepcion, excepcion-comprobada, { id: fundamentos-programacion-2/assert, nombre: { es: "assert", en: "assert" } }]
+errores:
+  - es: "Usar excepciones para el funcionamiento normal, como salir de un bucle."
+    en: "Using exceptions for normal operation, such as leaving a loop."

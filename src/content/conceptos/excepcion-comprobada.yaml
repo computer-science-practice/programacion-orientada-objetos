@@ -1,0 +1,13 @@
+nombre: { es: "Excepción comprobada", en: "Checked exception" }
+tipo: regla
+definicion:
+  es: "Las subclases de Exception que no son RuntimeException son comprobadas: el método que puede lanzar una tiene que capturarla o declararla con throws en su cabecera. Las de RuntimeException no son comprobadas, y Error son fallos graves que no se suelen capturar."
+  en: "Subclasses of Exception that are not RuntimeException are checked: the method that can throw one has to catch it or declare it with throws in its header. RuntimeException ones are unchecked, and Error are serious failures that are not usually caught."
+ejemplo:
+  es: "static void esperar() throws InterruptedException { Thread.sleep(1000); }; sin el throws, no compila."
+  en: "static void pause() throws InterruptedException { Thread.sleep(1000); }; without the throws, it does not compile."
+alias: { es: ["throws", "no comprobada", "RuntimeException", "IOException", "Throwable"], en: ["throws", "unchecked", "RuntimeException", "IOException", "Throwable"] }
+relacionados: [excepcion, excepcion-propia, cuando-usar-excepciones]
+errores:
+  - es: "Confundir throw (lanzar, dentro del método) con throws (avisar, en la cabecera)."
+    en: "Confusing throw (throwing, inside the method) with throws (warning, in the header)."

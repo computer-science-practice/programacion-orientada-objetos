@@ -1,0 +1,9 @@
+nombre: { es: "finally", en: "finally" }
+tipo: definicion
+definicion:
+  es: "Bloque detrás de un try (y sus catch) que se ejecuta siempre: si todo va bien, si se captura una excepción, si la excepción sigue subiendo y si el try hace return."
+  en: "A block after a try (and its catch blocks) that always runs: if everything goes well, if an exception is caught, if the exception keeps going up and if the try does a return."
+ejemplo:
+  es: "try { return Integer.parseInt(texto); } finally { System.out.println(\"Termina\"); } escribe Termina también cuando el texto no es un número."
+  en: "try { return Integer.parseInt(text); } finally { System.out.println(\"End\"); } prints End also when the text is not a number."
+relacionados: [try-catch]

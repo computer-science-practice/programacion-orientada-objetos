@@ -1,0 +1,15 @@
+nombre: { es: "try y catch", en: "try and catch" }
+tipo: definicion
+definicion:
+  es: "try encierra el código que puede fallar; si falla, se salta el resto del try y se ejecuta el primer catch cuya clase encaja con la excepción (o una superclase suya). Después, el programa sigue."
+  en: "try encloses the code that may fail; if it fails, the rest of the try is skipped and the first catch whose class fits the exception (or a superclass of it) runs. Then the program carries on."
+ejemplo:
+  es: "try { total += Integer.parseInt(texto); } catch (NumberFormatException e) { System.out.println(\"No es un número: \" + texto); }"
+  en: "try { total += Integer.parseInt(text); } catch (NumberFormatException e) { System.out.println(\"Not a number: \" + text); }"
+alias: { es: ["capturar", "getMessage"], en: ["catching", "getMessage"] }
+relacionados: [excepcion, finally, propagacion-de-excepciones]
+errores:
+  - es: "Poner el catch de una superclase antes que el de una subclase: el segundo no compila."
+    en: "Putting a superclass's catch before a subclass's: the second does not compile."
+  - es: "Un catch vacío, que esconde el error y deja seguir al programa con datos mal."
+    en: "An empty catch, which hides the error and lets the program carry on with wrong data."

@@ -30,7 +30,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 ## Programas sólidos
 
-12. Excepciones
+12. [Excepciones](tema-12/)
 13. Pruebas unitarias
 14. Lambdas y streams
 15. Diseñar una aplicación

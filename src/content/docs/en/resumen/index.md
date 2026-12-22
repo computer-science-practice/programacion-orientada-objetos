@@ -30,7 +30,7 @@ A condensed version of each topic, for revision.
 
 ## Robust programs
 
-12. Exceptions
+12. [Exceptions](tema-12/)
 13. Unit testing
 14. Lambdas and streams
 15. Designing an application
