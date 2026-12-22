@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constante
+enunciado:
+  es: ¿Cómo se escribe, por convención, una constante con el máximo de reservas por socio?
+  en: By convention, how is a constant with the maximum number of bookings per member written?
+opciones:
+- texto:
+    es: '`final int maxReservas = 3;`'
+    en: '`final int maxBookings = 3;`'
+  porque:
+    es: Sin `static` habría una por objeto, y el nombre no sigue la convención.
+    en: Without `static` there would be one per object, and the name does not follow the convention.
+- texto:
+    es: '`static int MAX_RESERVAS = 3;`'
+    en: '`static int MAX_BOOKINGS = 3;`'
+  porque:
+    es: Sin `final` se podría cambiar.
+    en: Without `final` it could be changed.
+- texto:
+    es: '`static final int MAX_RESERVAS = 3;`'
+    en: '`static final int MAX_BOOKINGS = 3;`'
+  correcta: true
+  porque:
+    es: '`static final` y el nombre en mayúsculas con guiones bajos.'
+    en: '`static final` and the name in capitals with underscores.'
+- texto:
+    es: '`const int MAX_RESERVAS = 3;`'
+    en: '`const int MAX_BOOKINGS = 3;`'
+  porque:
+    es: '`const` es de C; en Java se usa `final`.'
+    en: '`const` is C; Java uses `final`.'
+pistas:
+- es: Una constante es de la clase y no cambia.
+  en: A constant belongs to the class and does not change.
+explicacion:
+  es: 'Una constante es `static final`: una sola para toda la clase y con un valor que no cambia. Se escribe
+    en mayúsculas, con guiones bajos entre palabras.'
+  en: 'A constant is `static final`: a single one for the whole class, with a value that does not change.
+    It is written in capitals, with underscores between words.'

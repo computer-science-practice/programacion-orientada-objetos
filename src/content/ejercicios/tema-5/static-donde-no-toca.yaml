@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- atributo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno {\n    static String nombre;\n\n    Alumno(String n) {\n       \
+      \ nombre = n;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Alumno a = new Alumno(\"Ana\");\n        Alumno b = new Alumno(\"Luis\");\n \
+      \       System.out.println(a.nombre + \" \" + b.nombre);\n    }\n}\n"
+    en: "// Student.java\nclass Student {\n    static String name;\n\n    Student(String n) {\n      \
+      \  name = n;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Student a = new Student(\"Ana\");\n        Student b = new Student(\"Luis\");\n\
+      \        System.out.println(a.name + \" \" + b.name);\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Compila, aunque el diseño esté mal.
+    en: It compiles, even though the design is wrong.
+- texto:
+    es: Escribe `Ana Ana`
+    en: Prints `Ana Ana`
+  porque:
+    es: El segundo constructor cambia el único nombre.
+    en: The second constructor changes the only name.
+- texto:
+    es: Escribe `Ana Luis`
+    en: Prints `Ana Luis`
+  porque:
+    es: Saldría si cada alumno tuviera su nombre, sin `static`.
+    en: That would come out if each student had their own name, without `static`.
+- texto:
+    es: Escribe `Luis Luis`
+    en: Prints `Luis Luis`
+  correcta: true
+  porque:
+    es: '`nombre` es `static`: hay uno solo, y el último lo pisa.'
+    en: '`name` is `static`: there is a single one, and the last one overwrites it.'
+pistas:
+- es: ¿Cuántos atributos `nombre` hay?
+  en: How many `name` attributes are there?
+explicacion:
+  es: Con `static`, `nombre` es uno solo, compartido. El segundo alumno lo cambia a `Luis` para los dos.
+    Poner `static` a un dato de cada objeto es un error típico.
+  en: With `static`, `name` is a single shared one. The second student changes it to `Luis` for both.
+    Putting `static` on each object's own data is a typical mistake.

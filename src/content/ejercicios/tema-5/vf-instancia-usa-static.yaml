@@ -1,0 +1,30 @@
+tipo: test
+dificultad: media
+conceptos:
+- atributo-de-clase
+- metodo-de-instancia
+enunciado:
+  es: ¿Verdadero o falso? Un método de instancia puede usar los atributos `static` de su clase.
+  en: True or false? An instance method can use its class's `static` attributes.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: El objeto pertenece a la clase.
+  en: The object belongs to the class.
+explicacion:
+  es: 'Un método de instancia puede usar los atributos de su objeto y también los `static`, que son de
+    toda la clase. Al revés no: un método `static` no puede usar los de instancia.'
+  en: 'An instance method can use its object''s attributes and also the `static` ones, which belong to
+    the whole class. Not the other way round: a `static` method cannot use instance attributes.'

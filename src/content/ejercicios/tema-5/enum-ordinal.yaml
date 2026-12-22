@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        System.out.println(Nivel.ALTO.ordinal());\n\
+      \    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        System.out.println(Level.HIGH.ordinal());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Las posiciones empiezan en 0.
+  en: Positions start at 0.
+explicacion:
+  es: '`ordinal()` da la posición del valor en la enumeración, desde 0: `BAJO` es 0, `MEDIO` 1 y `ALTO`
+    2.'
+  en: '`ordinal()` gives the value''s position in the enumeration, from 0: `LOW` is 0, `MEDIUM` 1 and
+    `HIGH` 2.'

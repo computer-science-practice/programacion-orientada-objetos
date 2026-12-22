@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- cabecera-de-main
+- metodo-de-clase
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    int veces = 3;\n    static int maximo = 5;\n\n    public static\
+      \ void main(String[] args) {\n        System.out.println(maximo);\n        System.out.println(veces);\n\
+      \    }\n}\n"
+    en: "public class Principal {\n    int times = 3;\n    static int maximo = 5;\n\n    public static\
+      \ void main(String[] args) {\n        System.out.println(maximo);\n        System.out.println(times);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(veces);`
+    en: The line `System.out.println(times);`
+  correcta: true
+  porque:
+    es: '`veces` es de instancia, y `main` es `static`.'
+    en: '`times` is an instance attribute, and `main` is `static`.'
+- texto:
+    es: La línea `System.out.println(maximo);`
+    en: The line `System.out.println(maximo);`
+  porque:
+    es: '`maximo` es `static`: `main` puede usarlo.'
+    en: '`maximo` is `static`: `main` can use it.'
+- texto:
+    es: La línea `int veces = 3;`
+    en: The line `int times = 3;`
+  porque:
+    es: Un atributo puede empezar con un valor.
+    en: An attribute can start with a value.
+- texto:
+    es: La línea `public static void main(String[] args) {`
+    en: The line `public static void main(String[] args) {`
+  porque:
+    es: Es la cabecera de siempre.
+    en: It is the usual header.
+pistas:
+- es: '`main` es `static`: ¿qué objeto tiene a mano?'
+  en: '`main` is `static`: which object does it have to hand?'
+explicacion:
+  es: '`main` es un método de clase, así que no puede usar atributos de instancia: no hay ningún objeto
+    `Principal`. Es un error típico. Habría que hacer `veces` `static` o crear un objeto.'
+  en: '`main` is a class method, so it cannot use instance attributes: there is no `Main` object. It is
+    a typical mistake. You would have to make `times` `static` or create an object.'

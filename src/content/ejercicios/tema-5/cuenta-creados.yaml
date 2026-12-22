@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- atributo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Ticket.java\nclass Ticket {\n    static int creados;\n\n    Ticket() {\n        creados++;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        new Ticket();\n        new Ticket();\n        new Ticket();\n        System.out.println(Ticket.creados);\n\
+      \    }\n}\n"
+    en: "// Ticket.java\nclass Ticket {\n    static int created;\n\n    Ticket() {\n        created++;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       new Ticket();\n        new Ticket();\n        new Ticket();\n        System.out.println(Ticket.created);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: '¿Cuántos atributos `creados` hay: uno por ticket o uno para todos?'
+  en: 'How many `created` attributes are there: one per ticket or one for all?'
+explicacion:
+  es: '`creados` es `static`: hay uno solo para toda la clase. Cada constructor le suma 1, así que tras
+    crear tres tickets vale 3.'
+  en: '`created` is `static`: there is a single one for the whole class. Each constructor adds 1 to it,
+    so after creating three tickets it is 3.'

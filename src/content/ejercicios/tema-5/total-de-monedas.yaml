@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- enumeracion-con-atributos
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Moneda.java\nenum Moneda {\n    CENTIMO(1), DIEZ(10), EURO(100);\n\n    private final int\
+      \ centimos;\n\n    Moneda(int centimos) {\n        this.centimos = centimos;\n    }\n\n    public\
+      \ int getCentimos() {\n        return centimos;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        int suma = 0;\n        for (Moneda m\
+      \ : Moneda.values()) {\n            suma += m.getCentimos();\n        }\n        System.out.println(suma);\n\
+      \    }\n}\n"
+    en: "// Coin.java\nenum Coin {\n    CENT(1), TEN(10), EURO(100);\n\n    private final int cents;\n\
+      \n    Coin(int cents) {\n        this.cents = cents;\n    }\n\n    public int getCents() {\n   \
+      \     return cents;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        int sum = 0;\n        for (Coin m : Coin.values()) {\n            sum += m.getCents();\n\
+      \        }\n        System.out.println(sum);\n    }\n}\n"
+respuestas:
+  es:
+  - '111'
+  en:
+  - '111'
+pistas:
+- es: Recorre todos los valores y suma su atributo.
+  en: Go through all the values and add up their attribute.
+explicacion:
+  es: '`values()` da los tres valores, cada uno con su atributo: 1 + 10 + 100 = 111.'
+  en: '`values()` gives the three values, each with its attribute: 1 + 10 + 100 = 111.'

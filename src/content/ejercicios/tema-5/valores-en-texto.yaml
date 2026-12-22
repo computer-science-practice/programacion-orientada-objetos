@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        System.out.println(java.util.Arrays.toString(Nivel.values()));\n\
+      \    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        System.out.println(java.util.Arrays.toString(Level.values()));\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '[BAJO, MEDIO, ALTO]'
+  en:
+  - '[LOW, MEDIUM, HIGH]'
+pistas:
+- es: '`Arrays.toString` escribe un vector entre corchetes.'
+  en: '`Arrays.toString` writes an array between square brackets.'
+explicacion:
+  es: '`values()` devuelve el vector de valores y `Arrays.toString` lo convierte en un texto con cada
+    elemento separado por comas, entre corchetes.'
+  en: '`values()` returns the array of values and `Arrays.toString` turns it into a text with each element
+    separated by commas, between square brackets.'

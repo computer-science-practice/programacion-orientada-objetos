@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodo-de-clase
+- this
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Contador.java\nclass Contador {\n    int cuenta;\n    static int reinicios;\n\n    void sumar()\
+      \ {\n        this.cuenta++;\n    }\n\n    static void reiniciar() {\n        reinicios++;\n    \
+      \    this.cuenta = 0;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Contador c = new Contador();\n        c.sumar();\n       \
+      \ Contador.reiniciar();\n    }\n}\n"
+    en: "// Counter.java\nclass Counter {\n    int count;\n    static int reinicios;\n\n    void add()\
+      \ {\n        this.count++;\n    }\n\n    static void reset() {\n        reinicios++;\n        this.count\
+      \ = 0;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        Counter c = new Counter();\n        c.add();\n        Counter.reset();\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `this.cuenta++;`
+    en: The line `this.count++;`
+  porque:
+    es: '`sumar` es de instancia: tiene `this`.'
+    en: '`add` is an instance method: it has `this`.'
+- texto:
+    es: La línea `this.cuenta = 0;`
+    en: The line `this.count = 0;`
+  correcta: true
+  porque:
+    es: En un método `static` no hay `this`.
+    en: There is no `this` in a `static` method.
+- texto:
+    es: La línea `Contador.reiniciar();`
+    en: The line `Counter.reset();`
+  porque:
+    es: Se llama al método de clase con el nombre de la clase.
+    en: The class method is called with the class name.
+- texto:
+    es: La línea `reinicios++;`
+    en: The line `reinicios++;`
+  porque:
+    es: '`reinicios` es `static`.'
+    en: '`reinicios` is `static`.'
+pistas:
+- es: ¿Sobre qué objeto trabaja `reiniciar`?
+  en: Which object does `reset` work on?
+explicacion:
+  es: '`reiniciar` es `static`: no trabaja sobre ningún objeto, así que no tiene `this` ni puede usar
+    `cuenta`. Para reiniciar un contador concreto haría falta un método de instancia.'
+  en: '`reset` is `static`: it does not work on any object, so it has no `this` and cannot use `count`.
+    To reset a particular counter you would need an instance method.'

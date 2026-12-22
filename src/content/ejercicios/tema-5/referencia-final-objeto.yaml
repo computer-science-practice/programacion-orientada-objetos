@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- final
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Hucha.java\nclass Hucha {\n    int euros;\n\n    void meter(int n) {\n        euros += n;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        final Hucha h = new Hucha();\n        h.meter(3);\n        h.euros = 10;\n        h\
+      \ = new Hucha();\n    }\n}\n"
+    en: "// PiggyBank.java\nclass PiggyBank {\n    int euros;\n\n    void put(int n) {\n        euros\
+      \ += n;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        final PiggyBank h = new PiggyBank();\n        h.put(3);\n        h.euros = 10;\n  \
+      \      h = new PiggyBank();\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `h.euros = 10;`
+    en: The line `h.euros = 10;`
+  porque:
+    es: El atributo no es `final`; solo lo es la variable `h`.
+    en: The attribute is not `final`; only the variable `h` is.
+- texto:
+    es: La línea `h.meter(3);`
+    en: The line `h.put(3);`
+  porque:
+    es: Cambiar el objeto está permitido.
+    en: Changing the object is allowed.
+- texto:
+    es: La línea `h = new Hucha();`
+    en: The line `h = new PiggyBank();`
+  correcta: true
+  porque:
+    es: '`h` es `final`: no puede apuntar a otra hucha.'
+    en: '`h` is `final`: it cannot point to another piggy bank.'
+- texto:
+    es: La línea `final Hucha h = new Hucha();`
+    en: The line `final PiggyBank h = new PiggyBank();`
+  porque:
+    es: Es el primer y único valor de `h`.
+    en: It is `h`'s first and only value.
+pistas:
+- es: '¿Qué es `final` aquí: la variable o el objeto?'
+  en: 'What is `final` here: the variable or the object?'
+explicacion:
+  es: '`final` en una referencia fija a qué objeto apunta, pero no impide cambiar el objeto. Las dos primeras
+    líneas cambian la hucha; la última intenta cambiar la referencia.'
+  en: '`final` on a reference fixes which object it points to, but does not stop the object from changing.
+    The first two lines change the piggy bank; the last one tries to change the reference.'

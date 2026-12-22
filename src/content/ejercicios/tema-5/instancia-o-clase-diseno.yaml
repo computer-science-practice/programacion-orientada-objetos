@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- atributo-de-clase
+enunciado:
+  es: En una clase `Socio` de un gimnasio, ¿qué atributo debería ser `static`?
+  en: In a gym's `Member` class, which attribute should be `static`?
+opciones:
+- texto:
+    es: La fecha de alta del socio
+    en: The member's joining date
+  porque:
+    es: Cambia de un socio a otro.
+    en: It varies from member to member.
+- texto:
+    es: La cuota mensual, si es la misma para todos los socios
+    en: The monthly fee, if it is the same for every member
+  correcta: true
+  porque:
+    es: Es un dato de la clase, no de cada socio.
+    en: It is data of the class, not of each member.
+- texto:
+    es: Las clases a las que se ha apuntado el socio
+    en: The classes the member has signed up for
+  porque:
+    es: Son de cada socio.
+    en: They belong to each member.
+- texto:
+    es: El nombre del socio
+    en: The member's name
+  porque:
+    es: Cada socio tiene el suyo.
+    en: Each member has their own.
+pistas:
+- es: ¿Qué dato es igual para todos los socios?
+  en: Which piece of data is the same for all members?
+explicacion:
+  es: Un atributo `static` es para un dato compartido por todos los objetos. Lo que cambia de un socio
+    a otro (nombre, fecha, clases) es de instancia. Olvidar `static` en lo compartido, o ponerlo en lo
+    de cada objeto, es un error típico.
+  en: A `static` attribute is for data shared by all objects. What varies from member to member (name,
+    date, classes) is instance data. Forgetting `static` on what is shared, or putting it on each object's
+    own data, is a typical mistake.

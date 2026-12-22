@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        for (Nivel n : Nivel.values()) {\n  \
+      \          System.out.print(n + \" \");\n        }\n        System.out.println();\n    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        for (Level n : Level.values()) {\n      \
+      \      System.out.print(n + \" \");\n        }\n        System.out.println();\n    }\n}\n"
+respuestas:
+  es:
+  - BAJO MEDIO ALTO
+  en:
+  - LOW MEDIUM HIGH
+pistas:
+- es: '`values()` devuelve todos los valores, en orden.'
+  en: '`values()` returns all the values, in order.'
+explicacion:
+  es: '`Nivel.values()` es un vector con todos los valores de la enumeración, en el orden en que se declararon.
+    El for-each los escribe uno tras otro.'
+  en: '`Level.values()` is an array with all the enumeration''s values, in the order they were declared.
+    The for-each prints them one after another.'

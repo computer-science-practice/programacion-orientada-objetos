@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cabecera-de-main
+enunciado:
+  es: Un programa empieza con `System.out.println(args.length + " " + args[1]);`. ¿Qué escribe al ejecutarlo
+    con `java Notas 7 9 5`?
+  en: A program starts with `System.out.println(args.length + " " + args[1]);`. What does it print when
+    run with `java Notas 7 9 5`?
+opciones:
+- texto:
+    es: '`4 7`'
+    en: '`4 7`'
+  porque:
+    es: El nombre del programa no entra en `args`.
+    en: The program's name is not in `args`.
+- texto:
+    es: '`21 9`'
+    en: '`21 9`'
+  porque:
+    es: '`args.length` cuenta palabras, no las suma.'
+    en: '`args.length` counts words; it does not add them.'
+- texto:
+    es: '`3 7`'
+    en: '`3 7`'
+  porque:
+    es: La posición 1 es la segunda palabra.
+    en: Position 1 is the second word.
+- texto:
+    es: '`3 9`'
+    en: '`3 9`'
+  correcta: true
+  porque:
+    es: Hay tres palabras detrás del nombre, y la de la posición 1 es `"9"`.
+    en: There are three words after the name, and the one at position 1 is `"9"`.
+pistas:
+- es: '`args` es un vector con lo escrito detrás del nombre del programa.'
+  en: '`args` is an array with what is written after the program''s name.'
+explicacion:
+  es: 'Con `java Notas 7 9 5`, `args` vale `{"7", "9", "5"}`: tiene 3 elementos y `args[1]` es `"9"`.
+    Son textos, no números.'
+  en: 'With `java Notas 7 9 5`, `args` is `{"7", "9", "5"}`: it has 3 elements and `args[1]` is `"9"`.
+    They are texts, not numbers.'

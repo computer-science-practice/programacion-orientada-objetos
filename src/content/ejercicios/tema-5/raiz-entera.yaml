@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- metodo-de-clase
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int r = (int)\
+      \ Math.sqrt(10);\n        System.out.println(r);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int r = (int) Math.sqrt(10);\n\
+      \        System.out.println(r);\n    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: La raíz de 10 es 3,16… ¿Qué hace `(int)`?
+  en: The square root of 10 is 3.16… What does `(int)` do?
+explicacion:
+  es: '`Math.sqrt(10)` devuelve un `double` (3,162…) y `(int)` le quita la parte decimal sin redondear:
+    3.'
+  en: '`Math.sqrt(10)` returns a `double` (3.162…) and `(int)` drops the decimal part without rounding:
+    3.'

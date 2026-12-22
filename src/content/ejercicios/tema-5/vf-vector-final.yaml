@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- final
+enunciado:
+  es: ¿Verdadero o falso? Si un vector es `final`, sus elementos no se pueden cambiar.
+  en: True or false? If an array is `final`, its elements cannot be changed.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: '¿Qué fija `final` en una referencia: la referencia o el objeto?'
+  en: 'What does `final` fix in a reference: the reference or the object?'
+explicacion:
+  es: 'En una referencia, `final` fija la referencia: la variable apuntará siempre al mismo vector. Pero
+    los elementos de ese vector sí se pueden cambiar.'
+  en: 'On a reference, `final` fixes the reference: the variable will always point to the same array.
+    But that array''s elements can still be changed.'

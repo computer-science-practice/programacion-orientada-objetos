@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- constante
+enunciado:
+  es: ¿Cómo se escribe en Java el atributo de este diagrama?
+  en: How is this diagram's attribute written in Java?
+figura:
+  diagrama:
+    entidades:
+      prestamo:
+        nombre: Prestamo|Loan
+        en:
+        - 0
+        - 0
+        atributos:
+        - texto: '+ LIMITE: int = 4 {readOnly}|+ LIMIT: int = 4 {readOnly}'
+          estatico: true
+        - '- dias: int|- days: int'
+opciones:
+- texto:
+    es: '`public static final int LIMITE = 4;`'
+    en: '`public static final int LIMIT = 4;`'
+  correcta: true
+  porque:
+    es: Subrayado es `static`, `{readOnly}` es `final` y `+` es `public`.
+    en: Underlined is `static`, `{readOnly}` is `final` and `+` is `public`.
+- texto:
+    es: '`public final int LIMITE = 4;`'
+    en: '`public final int LIMIT = 4;`'
+  porque:
+    es: 'Falta `static`: está subrayado.'
+    en: '`static` is missing: it is underlined.'
+- texto:
+    es: '`private static final int LIMITE = 4;`'
+    en: '`private static final int LIMIT = 4;`'
+  porque:
+    es: 'Lleva `+`: es público.'
+    en: 'It has `+`: it is public.'
+- texto:
+    es: '`public static int LIMITE = 4;`'
+    en: '`public static int LIMIT = 4;`'
+  porque:
+    es: 'Falta `final`: lleva `{readOnly}`.'
+    en: '`final` is missing: it has `{readOnly}`.'
+pistas:
+- es: 'Fíjate en tres cosas: el símbolo, el subrayado y `{readOnly}`.'
+  en: 'Look at three things: the symbol, the underlining and `{readOnly}`.'
+explicacion:
+  es: Una constante pública se dibuja con `+`, subrayada (`static`) y con `{readOnly}` (`final`). En Java
+    es `public static final`.
+  en: A public constant is drawn with `+`, underlined (`static`) and with `{readOnly}` (`final`). In Java
+    it is `public static final`.

@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO;\n\n    public Nivel siguiente() {\n     \
+      \   Nivel[] todos = values();\n        return todos[(ordinal() + 1) % todos.length];\n    }\n}\n\
+      \n// Principal.java\npublic class Principal {\n    public static void main(String[] args) {\n  \
+      \      System.out.println(Nivel.ALTO.siguiente());\n    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH;\n\n    public Level next() {\n        Level[]\
+      \ all = values();\n        return all[(ordinal() + 1) % all.length];\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        System.out.println(Level.HIGH.next());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - BAJO
+  en:
+  - LOW
+pistas:
+- es: Después del último se vuelve al primero.
+  en: After the last one it goes back to the first.
+explicacion:
+  es: '`ALTO` tiene ordinal 2. (2 + 1) % 3 = 0, así que `siguiente()` devuelve el valor de la posición
+    0: `BAJO` (`LOW`). Una enumeración puede tener métodos como una clase.'
+  en: '`HIGH` has ordinal 2. (2 + 1) % 3 = 0, so `next()` returns the value at position 0: `LOW`. An enumeration
+    can have methods like a class.'

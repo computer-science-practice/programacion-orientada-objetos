@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cabecera-de-main
+enunciado:
+  es: ¿Por qué `main` es `static`?
+  en: Why is `main` `static`?
+opciones:
+- texto:
+    es: Porque cuando empieza el programa todavía no hay ningún objeto
+    en: Because when the program starts there are no objects yet
+  correcta: true
+  porque:
+    es: La máquina virtual la llama sin crear objetos.
+    en: The virtual machine calls it without creating objects.
+- texto:
+    es: Porque es privada y solo la ve la propia clase
+    en: Because it is private and only its own class sees it
+  porque:
+    es: Es `public`, para que la llame la máquina virtual.
+    en: It is `public`, so the virtual machine can call it.
+- texto:
+    es: Porque así ninguna otra clase puede cambiar su código
+    en: Because that way no other class can change its code
+  porque:
+    es: Eso sería `final`.
+    en: That would be `final`.
+- texto:
+    es: Porque devuelve un número al terminar el programa
+    en: Because it returns a number when the program ends
+  porque:
+    es: 'Es `void`: no devuelve nada.'
+    en: 'It is `void`: it returns nothing.'
+pistas:
+- es: ¿Qué objetos existen justo al arrancar?
+  en: Which objects exist right at the start?
+explicacion:
+  es: '`main` es `static` porque se llama antes de que exista ningún objeto: pertenece a la clase. Es
+    `public` para que la llame la máquina virtual y `void` porque no devuelve nada.'
+  en: '`main` is `static` because it is called before any object exists: it belongs to the class. It is
+    `public` so the virtual machine can call it, and `void` because it returns nothing.'

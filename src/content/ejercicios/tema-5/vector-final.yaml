@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- final
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        final int[] v\
+      \ = {1, 2};\n        v[0] = 9;\n        System.out.println(v[0]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        final int[] v = {1,\
+      \ 2};\n        v[0] = 9;\n        System.out.println(v[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `9`
+    en: Prints `9`
+  correcta: true
+  porque:
+    es: '`final` fija la referencia, no los elementos.'
+    en: '`final` fixes the reference, not the elements.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: La posición 0 existe.
+    en: Position 0 exists.
+- texto:
+    es: No compila, porque `v` es `final`
+    en: It does not compile, because `v` is `final`
+  porque:
+    es: Cambiar un elemento no cambia a qué apunta `v`.
+    en: Changing an element does not change what `v` points to.
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: El elemento sí cambia.
+    en: The element does change.
+pistas:
+- es: ¿Qué no puede cambiar en una referencia `final`?
+  en: What cannot change in a `final` reference?
+explicacion:
+  es: En una referencia, `final` impide que la variable apunte a otro vector, pero los elementos del vector
+    se pueden cambiar.
+  en: On a reference, `final` stops the variable from pointing to another array, but the array's elements
+    can be changed.

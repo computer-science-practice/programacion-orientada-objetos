@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Cómo se comprueba si una variable `n` de tipo `Nivel` vale `ALTO`?
+  en: How do you check whether a variable `n` of type `Level` is `HIGH`?
+opciones:
+- texto:
+    es: '`n == Nivel.ALTO`'
+    en: '`n == Level.HIGH`'
+  correcta: true
+  porque:
+    es: Cada valor existe una sola vez, así que se comparan con `==`.
+    en: Each value exists only once, so they are compared with `==`.
+- texto:
+    es: '`n == 2`'
+    en: '`n == 2`'
+  porque:
+    es: Un valor de una enumeración no es un número.
+    en: An enumeration value is not a number.
+- texto:
+    es: '`n == "ALTO"`'
+    en: '`n == "HIGH"`'
+  porque:
+    es: Un `Nivel` no es un texto.
+    en: A `Level` is not a text.
+- texto:
+    es: '`n = Nivel.ALTO`'
+    en: '`n = Level.HIGH`'
+  porque:
+    es: Eso es una asignación.
+    en: That is an assignment.
+pistas:
+- es: ¿Cuántos objetos `ALTO` hay en todo el programa?
+  en: How many `HIGH` objects are there in the whole program?
+explicacion:
+  es: Cada valor de una enumeración existe una sola vez, así que se comparan con `==`. No se mezclan con
+    números ni con textos, como pasaba en C.
+  en: Each enumeration value exists only once, so they are compared with `==`. They do not mix with numbers
+    or texts, as happened in C.

@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- objeto-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Punto.java\nclass Punto {\n    private final int x;\n    private final int y;\n\n    public\
+      \ Punto(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public Punto mover(int\
+      \ dx, int dy) {\n        return new Punto(x + dx, y + dy);\n    }\n\n    public String toString()\
+      \ {\n        return \"(\" + x + \", \" + y + \")\";\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Punto p = new Punto(1, 1);\n\
+      \        Punto q = p;\n        p = p.mover(2, 3);\n        System.out.println(p + \" \" + q);\n\
+      \    }\n}\n"
+    en: "// Point.java\nclass Point {\n    private final int x;\n    private final int y;\n\n    public\
+      \ Point(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public Point move(int\
+      \ dx, int dy) {\n        return new Point(x + dx, y + dy);\n    }\n\n    public String toString()\
+      \ {\n        return \"(\" + x + \", \" + y + \")\";\n    }\n}\n\n// Main.java\npublic class Main\
+      \ {\n    public static void main(String[] args) {\n        Point p = new Point(1, 1);\n        Point\
+      \ q = p;\n        p = p.move(2, 3);\n        System.out.println(p + \" \" + q);\n    }\n}\n"
+respuestas:
+  es:
+  - (3, 4) (1, 1)
+  en:
+  - (3, 4) (1, 1)
+pistas:
+- es: '`p = p.mover(…)` hace que `p` apunte al punto nuevo. ¿Y `q`?'
+  en: '`p = p.move(…)` makes `p` point to the new point. What about `q`?'
+explicacion:
+  es: '`mover` crea un punto nuevo en (3, 4) y `p` pasa a apuntar a él. `q` sigue apuntando al original,
+    que no ha cambiado porque es inmutable.'
+  en: '`move` creates a new point at (3, 4) and `p` now points to it. `q` still points to the original,
+    which has not changed because it is immutable.'

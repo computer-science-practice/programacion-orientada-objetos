@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- metodo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(Math.max(3,\
+      \ 7) + Math.abs(-4));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Math.max(3,\
+      \ 7) + Math.abs(-4));\n    }\n}\n"
+respuestas:
+  es:
+  - '11'
+  en:
+  - '11'
+pistas:
+- es: '`max` da el mayor; `abs`, el valor sin signo.'
+  en: '`max` gives the larger; `abs`, the value without its sign.'
+explicacion:
+  es: '`Math.max(3, 7)` vale 7 y `Math.abs(-4)` vale 4: suman 11. Son métodos `static` de `Math`, que
+    se usan sin crear objetos.'
+  en: '`Math.max(3, 7)` is 7 and `Math.abs(-4)` is 4: they add up to 11. They are `static` methods of
+    `Math`, used without creating objects.'

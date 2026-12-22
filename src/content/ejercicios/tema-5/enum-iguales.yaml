@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Nivel a = Nivel.BAJO;\n        Nivel\
+      \ b = Nivel.values()[0];\n        System.out.println((a == b) + \" \" + a.equals(b) + \" \" + (a\
+      \ == Nivel.ALTO));\n    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        Level a = Level.LOW;\n        Level b = Level.values()[0];\n\
+      \        System.out.println((a == b) + \" \" + a.equals(b) + \" \" + (a == Level.HIGH));\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: Escribe `true true false`
+    en: Prints `true true false`
+  correcta: true
+  porque:
+    es: '`values()[0]` es el mismo `BAJO`, que existe una sola vez.'
+    en: '`values()[0]` is the same `LOW`, which exists only once.'
+- texto:
+    es: Escribe `true false false`
+    en: Prints `true false false`
+  porque:
+    es: '`equals` también ve que son el mismo valor.'
+    en: '`equals` also sees they are the same value.'
+- texto:
+    es: Escribe `false true false`
+    en: Prints `false true false`
+  porque:
+    es: 'No hay dos `BAJO`: `==` da `true`.'
+    en: 'There are not two `LOW` values: `==` gives `true`.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Comparar enumeraciones con `==` y con `equals` compila.
+    en: Comparing enumerations with `==` and with `equals` compiles.
+pistas:
+- es: ¿Cuántos objetos `BAJO` hay?
+  en: How many `LOW` objects are there?
+explicacion:
+  es: 'Cada valor de una enumeración existe una sola vez, así que `values()[0]` es el mismo objeto que
+    `Nivel.BAJO`: `==` y `equals` dan `true`. Con enumeraciones se usa `==`.'
+  en: 'Each enumeration value exists only once, so `values()[0]` is the same object as `Level.LOW`: `==`
+    and `equals` give `true`. With enumerations you use `==`.'

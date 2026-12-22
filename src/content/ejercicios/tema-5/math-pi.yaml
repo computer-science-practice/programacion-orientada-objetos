@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constante
+- metodo-de-clase
+enunciado:
+  es: ¿Qué es `Math.PI`?
+  en: What is `Math.PI`?
+opciones:
+- texto:
+    es: Una constante `static final` de la clase `Math`
+    en: A `static final` constant of the class `Math`
+  correcta: true
+  porque:
+    es: Por eso se escribe en mayúsculas y sin crear objetos.
+    en: That is why it is written in capitals and without creating objects.
+- texto:
+    es: Un atributo de instancia de cada número
+    en: An instance attribute of every number
+  porque:
+    es: Los números primitivos no tienen atributos.
+    en: Primitive numbers have no attributes.
+- texto:
+    es: Un método que calcula π cada vez
+    en: A method that calculates π each time
+  porque:
+    es: 'No lleva paréntesis: es un atributo.'
+    en: 'It has no brackets: it is an attribute.'
+- texto:
+    es: Una variable que hay que inicializar antes de usar
+    en: A variable that must be initialised before use
+  porque:
+    es: Ya tiene su valor.
+    en: It already has its value.
+pistas:
+- es: Mayúsculas, sin paréntesis y con el nombre de la clase delante.
+  en: Capitals, no brackets and the class name in front.
+explicacion:
+  es: '`Math.PI` es una constante: un atributo `static final` de `Math`, escrito en mayúsculas y usado
+    con el nombre de la clase.'
+  en: '`Math.PI` is a constant: a `static final` attribute of `Math`, written in capitals and used with
+    the class name.'

@@ -1,0 +1,37 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- enumeracion-con-atributos
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Luz.java\nenum Luz {\n    VERDE(30), AMBAR(5), ROJO(35);\n\n    private final int segundos;\n\
+      \n    Luz(int segundos) {\n        this.segundos = segundos;\n    }\n\n    public int getSegundos()\
+      \ {\n        return segundos;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        int ciclo = 0;\n        Luz menor = Luz.VERDE;\n  \
+      \      for (Luz l : Luz.values()) {\n            ciclo += l.getSegundos();\n            if (l.getSegundos()\
+      \ < menor.getSegundos()) {\n                menor = l;\n            }\n        }\n        System.out.println(ciclo\
+      \ + \" \" + menor);\n    }\n}\n"
+    en: "// Light.java\nenum Light {\n    GREEN(30), AMBER(5), RED(35);\n\n    private final int seconds;\n\
+      \n    Light(int seconds) {\n        this.seconds = seconds;\n    }\n\n    public int getSeconds()\
+      \ {\n        return seconds;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        int cycle = 0;\n        Light shortest = Light.GREEN;\n       \
+      \ for (Light l : Light.values()) {\n            cycle += l.getSeconds();\n            if (l.getSeconds()\
+      \ < shortest.getSeconds()) {\n                shortest = l;\n            }\n        }\n        System.out.println(cycle\
+      \ + \" \" + shortest);\n    }\n}\n"
+respuestas:
+  es:
+  - 70 AMBAR
+  en:
+  - 70 AMBER
+pistas:
+- es: Suma todos los segundos y busca el valor con menos.
+  en: Add up all the seconds and find the value with the fewest.
+explicacion:
+  es: El ciclo suma 30 + 5 + 35 = 70. El valor con menos segundos es `AMBAR` (`AMBER`), que se escribe
+    con su nombre.
+  en: The cycle adds 30 + 5 + 35 = 70. The value with the fewest seconds is `AMBER`, which is printed
+    with its name.

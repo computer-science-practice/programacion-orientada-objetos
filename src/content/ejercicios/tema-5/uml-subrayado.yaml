@@ -1,0 +1,58 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo-de-clase
+- metodo-de-clase
+enunciado:
+  es: En este diagrama, ¿qué indica que `siguiente` y `creados()` estén subrayados?
+  en: In this diagram, what does it mean that `next` and `created()` are underlined?
+figura:
+  diagrama:
+    entidades:
+      turno:
+        nombre: Turno|Turn
+        en:
+        - 0
+        - 0
+        atributos:
+        - texto: '- siguiente: int|- next: int'
+          estatico: true
+        - '- numero: int|- number: int'
+        operaciones:
+        - + Turno()|+ Turn()
+        - texto: '+ creados(): int|+ created(): int'
+          estatico: true
+opciones:
+- texto:
+    es: Que son privados y no se ven fuera de la clase
+    en: That they are private and not visible outside the class
+  porque:
+    es: Lo privado se marca con `-`.
+    en: Private is marked with `-`.
+- texto:
+    es: Que están a medio diseñar y faltan por terminar
+    en: That they are half designed and still unfinished
+  porque:
+    es: UML no marca eso.
+    en: UML does not mark that.
+- texto:
+    es: Que son constantes que no cambian nunca
+    en: That they are constants that never change
+  porque:
+    es: Una constante es `static` y además `{readOnly}`.
+    en: A constant is `static` and also `{readOnly}`.
+- texto:
+    es: 'Que son `static`: pertenecen a la clase'
+    en: 'That they are `static`: they belong to the class'
+  correcta: true
+  porque:
+    es: En UML, lo subrayado es de clase.
+    en: In UML, what is underlined belongs to the class.
+pistas:
+- es: Solo dos líneas están subrayadas. ¿Qué tienen en común?
+  en: Only two lines are underlined. What do they have in common?
+explicacion:
+  es: 'En un diagrama de clases, los atributos y operaciones `static` se subrayan: son de la clase, no
+    de cada objeto.'
+  en: 'In a class diagram, `static` attributes and operations are underlined: they belong to the class,
+    not to each object.'

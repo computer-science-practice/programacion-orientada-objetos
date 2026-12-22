@@ -41,7 +41,7 @@ orden.
 2. [De C a Java](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
 3. [Clases y objetos](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
 4. [Encapsulación](temario/tema-4/) · [resumen](resumen/tema-4/) · [ejercicios](ejercicios/tema-4/) · [examen](ejercicios/tema-4/examen/)
-5. [Lo que pertenece a la clase](temario/tema-5/) · [resumen](resumen/tema-5/)
+5. [Lo que pertenece a la clase](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
 
 ### Relaciones entre objetos
 

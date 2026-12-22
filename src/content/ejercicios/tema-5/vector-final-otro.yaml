@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- final
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        final int[] v\
+      \ = {1, 2};\n        v[1] = 5;\n        v = new int[3];\n        System.out.println(v.length);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        final int[] v = {1,\
+      \ 2};\n        v[1] = 5;\n        v = new int[3];\n        System.out.println(v.length);\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(v.length);`
+    en: The line `System.out.println(v.length);`
+  porque:
+    es: Leer el tamaño es correcto.
+    en: Reading the size is valid.
+- texto:
+    es: La línea `final int[] v = {1, 2};`
+    en: The line `final int[] v = {1, 2};`
+  porque:
+    es: Es su primer y único valor.
+    en: It is its first and only value.
+- texto:
+    es: La línea `v = new int[3];`
+    en: The line `v = new int[3];`
+  correcta: true
+  porque:
+    es: '`v` es `final`: no puede apuntar a otro vector.'
+    en: '`v` is `final`: it cannot point to another array.'
+- texto:
+    es: La línea `v[1] = 5;`
+    en: The line `v[1] = 5;`
+  porque:
+    es: Cambiar un elemento está permitido.
+    en: Changing an element is allowed.
+pistas:
+- es: '¿Qué cambia en cada línea: un elemento o la referencia?'
+  en: 'What changes on each line: an element or the reference?'
+explicacion:
+  es: '`final` en una referencia impide darle otra referencia, como `new int[3]`. Cambiar los elementos
+    del vector sí está permitido.'
+  en: '`final` on a reference forbids giving it another reference, such as `new int[3]`. Changing the
+    array''s elements is allowed.'

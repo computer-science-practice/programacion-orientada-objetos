@@ -1,0 +1,29 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Verdadero o falso? Una variable de tipo enumeración solo puede valer uno de los valores declarados.
+  en: True or false? A variable of an enumeration type can only hold one of the declared values.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Es una referencia?
+  en: Is it a reference?
+explicacion:
+  es: 'Una variable de tipo enumeración puede valer uno de sus valores o `null`, porque es una referencia.
+    Nada más: ni números ni textos.'
+  en: 'A variable of an enumeration type can hold one of its values or `null`, because it is a reference.
+    Nothing else: neither numbers nor texts.'

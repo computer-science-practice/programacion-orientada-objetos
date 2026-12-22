@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Ruta.java\nclass Ruta {\n    Nivel\
+      \ dificultad;\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Ruta r = new Ruta();\n        System.out.println(r.dificultad);\n    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Route.java\nclass Route {\n    Level\
+      \ difficulty;\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        Route r = new Route();\n        System.out.println(r.difficulty);\n    }\n}\n"
+respuestas:
+  es:
+  - 'null'
+  en:
+  - 'null'
+pistas:
+- es: Una variable de una enumeración es una referencia.
+  en: A variable of an enumeration type is a reference.
+explicacion:
+  es: Una variable de tipo enumeración puede valer uno de sus valores o `null`. Como atributo de un objeto
+    nuevo, empieza a `null`.
+  en: A variable of an enumeration type can hold one of its values or `null`. As an attribute of a new
+    object, it starts at `null`.

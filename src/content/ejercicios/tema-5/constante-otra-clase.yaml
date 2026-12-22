@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- constante
+- atributo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Config.java\nclass Config {\n    static final double IVA = 0.21;\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        double precio =\
+      \ 100;\n        System.out.println(precio * (1 + Config.IVA));\n    }\n}\n"
+    en: "// Settings.java\nclass Settings {\n    static final double VAT = 0.21;\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        double price = 100;\n\
+      \        System.out.println(price * (1 + Settings.VAT));\n    }\n}\n"
+respuestas:
+  es:
+  - '121.0'
+  en:
+  - '121.0'
+pistas:
+- es: La constante es de la clase `Config`.
+  en: The constant belongs to the class `Settings`.
+explicacion:
+  es: '`Config.IVA` es una constante `static final` de otra clase, que se usa con su nombre. 100 × 1,21
+    = 121.0, un `double`.'
+  en: '`Settings.VAT` is a `static final` constant of another class, used with its name. 100 × 1.21 =
+    121.0, a `double`.'

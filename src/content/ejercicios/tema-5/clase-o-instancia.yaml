@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo-de-clase
+enunciado:
+  es: ¿Qué diferencia hay entre un atributo de clase y uno de instancia?
+  en: What is the difference between a class attribute and an instance attribute?
+opciones:
+- texto:
+    es: El de clase es privado y el de instancia es siempre público
+    en: The class attribute is private and the instance one is always public
+  porque:
+    es: La visibilidad no tiene que ver con `static`.
+    en: Visibility has nothing to do with `static`.
+- texto:
+    es: El de clase recibe su valor una vez y ya no puede cambiar nunca
+    en: The class attribute receives its value once and can never change
+  porque:
+    es: Eso sería `final`, no `static`.
+    en: That would be `final`, not `static`.
+- texto:
+    es: 'Ninguna: son dos nombres distintos para la misma cosa en Java'
+    en: 'None: they are two different names for the same thing in Java'
+  porque:
+    es: Son cosas distintas.
+    en: They are different things.
+- texto:
+    es: El de clase es uno solo para todos; el de instancia, uno por objeto
+    en: The class one is single for all; the instance one, one per object
+  correcta: true
+  porque:
+    es: El de clase lleva `static`.
+    en: The class attribute has `static`.
+pistas:
+- es: Piensa en un contador de cuántos objetos se han creado.
+  en: Think of a counter of how many objects have been created.
+explicacion:
+  es: 'Un atributo `static` pertenece a la clase: hay uno solo, compartido. Los demás son de instancia:
+    cada objeto tiene el suyo.'
+  en: 'A `static` attribute belongs to the class: there is a single one, shared. The others are instance
+    attributes: each object has its own.'

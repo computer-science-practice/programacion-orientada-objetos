@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- metodo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(Math.pow(2,\
+      \ 3));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Math.pow(2,\
+      \ 3));\n    }\n}\n"
+respuestas:
+  es:
+  - '8.0'
+  en:
+  - '8.0'
+pistas:
+- es: '`pow(a, b)` es `a` elevado a `b`.'
+  en: '`pow(a, b)` is `a` to the power of `b`.'
+explicacion:
+  es: '`Math.pow(2, 3)` es 2³ = 8, y como devuelve un `double` se escribe `8.0`.'
+  en: '`Math.pow(2, 3)` is 2³ = 8, and since it returns a `double` it is printed `8.0`.'

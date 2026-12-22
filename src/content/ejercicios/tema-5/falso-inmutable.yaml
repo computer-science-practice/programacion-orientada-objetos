@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-inmutable
+- copia-defensiva
+enunciado:
+  es: Una clase `Horario` tiene `private final int[] horas;`, ningún modificador y un consultor que devuelve
+    `horas`. ¿Es inmutable?
+  en: A `Timetable` class has `private final int[] hours;`, no setters, and a getter that returns `hours`.
+    Is it immutable?
+opciones:
+- texto:
+    es: 'Sí: no tiene modificadores'
+    en: 'Yes: it has no setters'
+  porque:
+    es: El consultor deja salir el vector.
+    en: The getter lets the array out.
+- texto:
+    es: No, porque los vectores no pueden ser atributos
+    en: No, because arrays cannot be attributes
+  porque:
+    es: Pueden serlo.
+    en: They can.
+- texto:
+    es: 'No: quien reciba el vector puede cambiar sus elementos'
+    en: 'No: whoever receives the array can change its elements'
+  correcta: true
+  porque:
+    es: '`final` fija la referencia, no el vector.'
+    en: '`final` fixes the reference, not the array.'
+- texto:
+    es: 'Sí: el atributo es `private final`'
+    en: 'Yes: the attribute is `private final`'
+  porque:
+    es: El vector al que apunta sigue pudiendo cambiar.
+    en: The array it points to can still change.
+pistas:
+- es: ¿Qué puede hacer quien reciba lo que devuelve el consultor?
+  en: What can whoever receives what the getter returns do?
+explicacion:
+  es: '`private final` no basta con un vector: el consultor deja salir la referencia y los elementos se
+    pueden cambiar. Para que sea inmutable, tiene que copiar el vector al guardarlo y al devolverlo.'
+  en: '`private final` is not enough with an array: the getter lets the reference out and the elements
+    can be changed. For it to be immutable, it has to copy the array when storing and returning it.'

@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- atributo-de-clase
+- vector-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Pieza.java\nclass Pieza {\n    static int creadas;\n    int id;\n\n    Pieza() {\n       \
+      \ creadas++;\n        id = creadas;\n    }\n}\n\n// Principal.java\npublic class Principal {\n \
+      \   public static void main(String[] args) {\n        Pieza[] piezas = new Pieza[4];\n        for\
+      \ (int i = 0; i < piezas.length; i++) {\n            piezas[i] = new Pieza();\n        }\n     \
+      \   System.out.println(Pieza.creadas + \" \" + piezas[2].id);\n    }\n}\n"
+    en: "// Piece.java\nclass Piece {\n    static int created;\n    int id;\n\n    Piece() {\n       \
+      \ created++;\n        id = created;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Piece[] pieces = new Piece[4];\n        for (int i = 0; i\
+      \ < pieces.length; i++) {\n            pieces[i] = new Piece();\n        }\n        System.out.println(Piece.created\
+      \ + \" \" + pieces[2].id);\n    }\n}\n"
+respuestas:
+  es:
+  - 4 3
+  en:
+  - 4 3
+pistas:
+- es: La pieza de la posición 2 es la tercera que se crea.
+  en: The piece at position 2 is the third one created.
+explicacion:
+  es: 'Se crean cuatro piezas, así que `creadas` vale 4. Cada pieza copia el contador justo después de
+    sumarle 1: la de la posición 2, la tercera, tiene `id` 3.'
+  en: 'Four pieces are created, so `created` is 4. Each piece copies the counter right after adding 1
+    to it: the one at position 2, the third, has `id` 3.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- objeto-inmutable
+- copia-defensiva
+enunciado:
+  es: ¿Por qué un objeto inmutable se puede guardar o devolver sin hacer una copia defensiva?
+  en: Why can an immutable object be stored or returned without making a defensive copy?
+opciones:
+- texto:
+    es: Porque los objetos inmutables no son referencias
+    en: Because immutable objects are not references
+  porque:
+    es: Sí lo son.
+    en: They are.
+- texto:
+    es: Porque nadie puede cambiarlo, aunque tenga una referencia
+    en: Because nobody can change it, even if they have a reference
+  correcta: true
+  porque:
+    es: Compartirlo no tiene riesgo.
+    en: Sharing it carries no risk.
+- texto:
+    es: Porque Java copia solo los objetos inmutables
+    en: Because Java copies immutable objects automatically
+  porque:
+    es: 'No se copia nada: se comparte la referencia.'
+    en: 'Nothing is copied: the reference is shared.'
+- texto:
+    es: Porque son siempre `static`
+    en: Because they are always `static`
+  porque:
+    es: '`static` no tiene que ver con cambiar o no.'
+    en: '`static` has nothing to do with changing or not.'
+pistas:
+- es: ¿Qué protege una copia defensiva?
+  en: What does a defensive copy protect against?
+explicacion:
+  es: La copia defensiva evita que otro cambie un objeto que la clase guarda. Si el objeto es inmutable,
+    como `String` o el `Punto` de este tema, nadie puede cambiarlo y se puede compartir tal cual.
+  en: A defensive copy stops someone else from changing an object the class stores. If the object is immutable,
+    such as `String` or this topic's `Point`, nobody can change it and it can be shared as it is.

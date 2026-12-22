@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- constante
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Reserva.java\nclass Reserva {\n    static final int MAX_PLAZAS = 8;\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        int pedidas = 2;\n\
+      \        int quedan = Reserva.MAX_PLAZAS - pedidas;\n        System.out.println(quedan);\n    }\n\
+      }\n"
+    en: "// Booking.java\nclass Booking {\n    static final int MAX_SEATS = 8;\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        int requested = 2;\n     \
+      \   int left = Booking.MAX_SEATS - requested;\n        System.out.println(left);\n    }\n}\n"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: Una constante se usa con el nombre de la clase.
+  en: A constant is used with the class name.
+explicacion:
+  es: '`MAX_PLAZAS` es una constante de la clase `Reserva`, con valor 8. Se usa como `Reserva.MAX_PLAZAS`:
+    8 - 2 = 6.'
+  en: '`MAX_SEATS` is a constant of the class `Booking`, with value 8. It is used as `Booking.MAX_SEATS`:
+    8 - 2 = 6.'

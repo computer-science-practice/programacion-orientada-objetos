@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- enumeracion
+enunciado:
+  es: 'Un programa guarda el estado de un pedido como un `int`: 0 pendiente, 1 enviado y 2 entregado.
+    ¿Qué gana pasándolo a una enumeración?'
+  en: 'A program stores an order''s status as an `int`: 0 pending, 1 sent and 2 delivered. What does it
+    gain by switching to an enumeration?'
+opciones:
+- texto:
+    es: Que el programa vaya más rápido al comparar estados
+    en: That the program runs faster when comparing statuses
+  porque:
+    es: No es el motivo.
+    en: That is not the reason.
+- texto:
+    es: Que solo se puedan usar esos tres valores, con nombre propio
+    en: That only those three values can be used, with their own names
+  correcta: true
+  porque:
+    es: Con un `int` cabría un 7 sin sentido.
+    en: With an `int` a meaningless 7 would fit.
+- texto:
+    es: 'Nada: es exactamente lo mismo con otro nombre'
+    en: 'Nothing: it is exactly the same with another name'
+  porque:
+    es: La enumeración impide valores que no existen.
+    en: The enumeration rules out values that do not exist.
+- texto:
+    es: Que el estado se pueda sumar y restar con otros números
+    en: That the status can be added to and subtracted from other numbers
+  porque:
+    es: Justo deja de mezclarse con números.
+    en: It precisely stops mixing with numbers.
+pistas:
+- es: ¿Qué pasa si alguien guarda un 7 en el `int`?
+  en: What happens if someone stores a 7 in the `int`?
+explicacion:
+  es: Con una enumeración (`PENDIENTE`, `ENVIADO`, `ENTREGADO`) solo existen esos valores, con nombres
+    que se leen solos, y no se mezclan con números ni textos. Guardar así un estado con `int` o `String`
+    es un error típico.
+  en: With an enumeration (`PENDING`, `SENT`, `DELIVERED`) only those values exist, with names that read
+    on their own, and they do not mix with numbers or texts. Storing a status like this with `int` or
+    `String` is a typical mistake.

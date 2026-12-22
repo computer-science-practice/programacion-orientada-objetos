@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Nivel n = Nivel.MEDIO;\n        switch\
+      \ (n) {\n            case BAJO:\n                System.out.println(\"Ligera\");\n             \
+      \   break;\n            case MEDIO:\n                System.out.println(\"Normal\");\n         \
+      \       break;\n            default:\n                System.out.println(\"Intensa\");\n       \
+      \ }\n    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        Level n = Level.MEDIUM;\n        switch (n)\
+      \ {\n            case LOW:\n                System.out.println(\"Light\");\n                break;\n\
+      \            case MEDIUM:\n                System.out.println(\"Normal\");\n                break;\n\
+      \            default:\n                System.out.println(\"Intense\");\n        }\n    }\n}\n"
+respuestas:
+  es:
+  - Normal
+  en:
+  - Normal
+pistas:
+- es: En el `case` basta con el nombre del valor.
+  en: In the `case` the value's name is enough.
+explicacion:
+  es: El `switch` busca el `case` del valor de `n`, `MEDIO`, escribe `Normal` y el `break` lo termina.
+  en: The `switch` looks for the `case` matching `n`'s value, `MEDIUM`, prints `Normal` and the `break`
+    ends it.

@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    static Nivel masAlto(Nivel a, Nivel b) {\n        if (a.ordinal() > b.ordinal()) {\n  \
+      \          return a;\n        }\n        return b;\n    }\n\n    public static void main(String[]\
+      \ args) {\n        System.out.println(masAlto(Nivel.ALTO, Nivel.MEDIO));\n    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    static Level higher(Level a, Level b) {\n        if (a.ordinal() > b.ordinal()) {\n       \
+      \     return a;\n        }\n        return b;\n    }\n\n    public static void main(String[] args)\
+      \ {\n        System.out.println(higher(Level.HIGH, Level.MEDIUM));\n    }\n}\n"
+respuestas:
+  es:
+  - ALTO
+  en:
+  - HIGH
+pistas:
+- es: '`ordinal()` da la posición de cada valor.'
+  en: '`ordinal()` gives each value''s position.'
+explicacion:
+  es: '`ALTO` tiene ordinal 2 y `MEDIO`, 1. Como 2 > 1, se devuelve `ALTO` (`HIGH`), que se escribe con
+    su nombre.'
+  en: '`HIGH` has ordinal 2 and `MEDIUM`, 1. Since 2 > 1, `HIGH` is returned, and it is printed with its
+    name.'

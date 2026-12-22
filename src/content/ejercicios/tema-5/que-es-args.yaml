@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cabecera-de-main
+enunciado:
+  es: Si se ejecuta `java Agenda alta Lucia`, ¿qué vale `args` en `main`?
+  en: If you run `java Agenda add Lucia`, what is `args` in `main`?
+opciones:
+- texto:
+    es: El vector `{"Agenda", "alta", "Lucia"}`
+    en: The array `{"Agenda", "add", "Lucia"}`
+  porque:
+    es: El nombre del programa no entra.
+    en: The program's name is not included.
+- texto:
+    es: El vector `{"alta", "Lucia"}`
+    en: The array `{"add", "Lucia"}`
+  correcta: true
+  porque:
+    es: Son las palabras escritas detrás del nombre del programa.
+    en: They are the words written after the program's name.
+- texto:
+    es: Un vector vacío, porque `args` no se usa
+    en: An empty array, because `args` is not used
+  porque:
+    es: Se llena aunque no se use.
+    en: It is filled even if it is not used.
+- texto:
+    es: El texto `"alta Lucia"`
+    en: The text `"add Lucia"`
+  porque:
+    es: Es un vector de textos, uno por palabra.
+    en: It is an array of texts, one per word.
+pistas:
+- es: '`args` es un `String[]`.'
+  en: '`args` is a `String[]`.'
+explicacion:
+  es: '`String[] args` recibe lo que se escribe detrás del nombre del programa al ejecutarlo, una palabra
+    por elemento: aquí, `{"alta", "Lucia"}`.'
+  en: '`String[] args` receives what is written after the program''s name when it runs, one word per element:
+    here, `{"add", "Lucia"}`.'

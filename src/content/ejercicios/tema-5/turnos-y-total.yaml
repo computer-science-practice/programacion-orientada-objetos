@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- atributo-de-clase
+- final
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Turno.java\nclass Turno {\n    private static int siguiente = 5;\n    private final int numero;\n\
+      \n    public Turno() {\n        numero = siguiente++;\n    }\n\n    public int getNumero() {\n \
+      \       return numero;\n    }\n\n    public static int creados() {\n        return siguiente - 5;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Turno a = new Turno();\n        Turno b = new Turno();\n        Turno c = new Turno();\n\
+      \        System.out.println(a.getNumero() + \" \" + b.getNumero() + \" \" + c.getNumero() + \" \"\
+      \ + Turno.creados());\n    }\n}\n"
+    en: "// Turn.java\nclass Turn {\n    private static int next = 5;\n    private final int number;\n\
+      \n    public Turn() {\n        number = next++;\n    }\n\n    public int getNumero() {\n       \
+      \ return number;\n    }\n\n    public static int created() {\n        return next - 5;\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Turn\
+      \ a = new Turn();\n        Turn b = new Turn();\n        Turn c = new Turn();\n        System.out.println(a.getNumero()\
+      \ + \" \" + b.getNumero() + \" \" + c.getNumero() + \" \" + Turn.created());\n    }\n}\n"
+respuestas:
+  es:
+  - 5 6 7 3
+  en:
+  - 5 6 7 3
+pistas:
+- es: '`siguiente++` da el valor y después suma 1.'
+  en: '`next++` gives the value and then adds 1.'
+explicacion:
+  es: '`siguiente` empieza en 5 y es compartido. Cada turno se queda con su valor y lo deja una unidad
+    más alto: 5, 6 y 7. Al final vale 8, así que `creados()` da 8 - 5 = 3.'
+  en: '`next` starts at 5 and is shared. Each turn keeps its value and leaves it one higher: 5, 6 and
+    7. At the end it is 8, so `created()` gives 8 - 5 = 3.'

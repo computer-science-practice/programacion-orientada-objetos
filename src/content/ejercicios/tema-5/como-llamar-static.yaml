@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-clase
+enunciado:
+  es: ¿Cómo se llama normalmente a un método `static` `contar()` de la clase `Ticket`?
+  en: How is a `static` method `contar()` of the class `Ticket` normally called?
+opciones:
+- texto:
+    es: '`Ticket.contar()`'
+    en: '`Ticket.contar()`'
+  correcta: true
+  porque:
+    es: Con el nombre de la clase, sin necesidad de objetos.
+    en: With the class name, without needing objects.
+- texto:
+    es: '`this.contar()` desde `main`'
+    en: '`this.contar()` from `main`'
+  porque:
+    es: En `main` no hay `this`.
+    en: There is no `this` in `main`.
+- texto:
+    es: '`new Ticket().contar()`'
+    en: '`new Ticket().contar()`'
+  porque:
+    es: No hace falta crear un objeto.
+    en: There is no need to create an object.
+- texto:
+    es: '`contar(Ticket)`'
+    en: '`contar(Ticket)`'
+  porque:
+    es: No se pasa la clase como argumento.
+    en: The class is not passed as an argument.
+pistas:
+- es: Pertenece a la clase.
+  en: It belongs to the class.
+explicacion:
+  es: 'Un método de clase se llama con el nombre de la clase: `Ticket.contar()`, igual que `Math.max(3,
+    7)`. No necesita ningún objeto.'
+  en: 'A class method is called with the class name: `Ticket.contar()`, just like `Math.max(3, 7)`. It
+    needs no object.'

@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enumeracion-con-atributos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Moneda.java\nenum Moneda {\n    CENTIMO(1), EURO(100);\n\n    private final int centimos;\n\
+      \n    Moneda(int centimos) {\n        this.centimos = centimos;\n    }\n\n    public int getCentimos()\
+      \ {\n        return centimos;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        System.out.println(Moneda.EURO.getCentimos() * 3);\n\
+      \    }\n}\n"
+    en: "// Coin.java\nenum Coin {\n    CENT(1), EURO(100);\n\n    private final int cents;\n\n    Coin(int\
+      \ cents) {\n        this.cents = cents;\n    }\n\n    public int getCents() {\n        return cents;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       System.out.println(Coin.EURO.getCents() * 3);\n    }\n}\n"
+respuestas:
+  es:
+  - '300'
+  en:
+  - '300'
+pistas:
+- es: Cada valor lleva su número entre paréntesis.
+  en: Each value carries its number in brackets.
+explicacion:
+  es: 'Cada valor de la enumeración llama al constructor con su número: `EURO` guarda 100. `getCentimos()`
+    lo devuelve, y por 3 da 300.'
+  en: 'Each enumeration value calls the constructor with its number: `EURO` stores 100. `getCents()` returns
+    it, and times 3 gives 300.'

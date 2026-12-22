@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- final
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        final int maximo\
+      \ = 3;\n        int n = maximo + 1;\n        maximo = 4;\n        System.out.println(n);\n    }\n\
+      }\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        final int maximum\
+      \ = 3;\n        int n = maximum + 1;\n        maximum = 4;\n        System.out.println(n);\n   \
+      \ }\n}\n"
+opciones:
+- texto:
+    es: La línea `final int maximo = 3;`
+    en: The line `final int maximum = 3;`
+  porque:
+    es: Darle su primer valor es correcto.
+    en: Giving it its first value is valid.
+- texto:
+    es: La línea `System.out.println(n);`
+    en: The line `System.out.println(n);`
+  porque:
+    es: '`n` no es `final`.'
+    en: '`n` is not `final`.'
+- texto:
+    es: La línea `maximo = 4;`
+    en: The line `maximum = 4;`
+  correcta: true
+  porque:
+    es: Una variable `final` solo recibe un valor una vez.
+    en: A `final` variable only receives a value once.
+- texto:
+    es: La línea `int n = maximo + 1;`
+    en: The line `int n = maximum + 1;`
+  porque:
+    es: Leer una variable `final` es correcto.
+    en: Reading a `final` variable is valid.
+pistas:
+- es: ¿Cuántas veces puede recibir valor algo `final`?
+  en: How many times can something `final` receive a value?
+explicacion:
+  es: '`final` hace que la variable reciba un valor una sola vez. Leerla es correcto, pero darle otro
+    valor no compila.'
+  en: '`final` makes the variable receive a value only once. Reading it is valid, but giving it another
+    value does not compile.'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-clase
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Ticket.java\nclass Ticket {\n    static int creados;\n    int precio;\n\n    static int contar()\
+      \ {\n        return creados;\n    }\n\n    static String resumen() {\n        return creados + \"\
+      \ tickets de \" + precio;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        System.out.println(Ticket.contar());\n        System.out.println(Ticket.resumen());\n\
+      \    }\n}\n"
+    en: "// Ticket.java\nclass Ticket {\n    static int created;\n    int price;\n\n    static int count()\
+      \ {\n        return created;\n    }\n\n    static String summary() {\n        return created + \"\
+      \ tickets de \" + price;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        System.out.println(Ticket.count());\n        System.out.println(Ticket.summary());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `return creados + " tickets de " + precio;`
+    en: The line `return created + " tickets de " + price;`
+  correcta: true
+  porque:
+    es: Un método `static` no puede usar el atributo de instancia `precio`.
+    en: A `static` method cannot use the instance attribute `price`.
+- texto:
+    es: La línea `System.out.println(Ticket.contar());`
+    en: The line `System.out.println(Ticket.count());`
+  porque:
+    es: Se llama al método de clase con el nombre de la clase.
+    en: The class method is called with the class name.
+- texto:
+    es: La línea `static int creados;`
+    en: The line `static int created;`
+  porque:
+    es: Es un atributo de clase correcto.
+    en: It is a valid class attribute.
+- texto:
+    es: La línea `return creados;`
+    en: The line `return created;`
+  porque:
+    es: '`creados` es `static`: se puede usar.'
+    en: '`created` is `static`: it can be used.'
+pistas:
+- es: ¿De qué ticket sería el `precio`?
+  en: Which ticket's `price` would it be?
+explicacion:
+  es: Un método de clase no trabaja sobre ningún objeto, así que no sabe de qué ticket es el `precio`.
+    Solo puede usar atributos `static` y sus parámetros.
+  en: A class method does not work on any object, so it does not know which ticket's `price` to use. It
+    can only use `static` attributes and its parameters.

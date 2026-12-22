@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- final
+enunciado:
+  es: En un diagrama de clases, ¿qué significa `{readOnly}` detrás de un atributo?
+  en: In a class diagram, what does `{readOnly}` after an attribute mean?
+opciones:
+- texto:
+    es: Que solo se puede leer desde la propia clase
+    en: That it can only be read from its own class
+  porque:
+    es: Eso sería la visibilidad, no `{readOnly}`.
+    en: That would be visibility, not `{readOnly}`.
+- texto:
+    es: 'Que es `final`: recibe su valor una vez y no cambia'
+    en: 'That it is `final`: it receives its value once and does not change'
+  correcta: true
+  porque:
+    es: Es como se marca `final` en UML.
+    en: It is how `final` is marked in UML.
+- texto:
+    es: Que es `static`
+    en: That it is `static`
+  porque:
+    es: Lo `static` se subraya.
+    en: What is `static` is underlined.
+- texto:
+    es: Que es privado
+    en: That it is private
+  porque:
+    es: Lo privado se marca con `-`.
+    en: Private is marked with `-`.
+pistas:
+- es: 'Solo lectura: se lee, pero no se cambia.'
+  en: 'Read only: it is read, but not changed.'
+explicacion:
+  es: '`{readOnly}` marca un atributo `final`: recibe su valor una vez (en la declaración o en el constructor)
+    y después no cambia.'
+  en: '`{readOnly}` marks a `final` attribute: it receives its value once (in the declaration or in the
+    constructor) and does not change afterwards.'

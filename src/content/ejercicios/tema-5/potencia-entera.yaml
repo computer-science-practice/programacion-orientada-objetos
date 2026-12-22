@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- metodo-de-clase
+- conversion-entre-tipos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int a = (int)\
+      \ Math.pow(2, 10);\n        double b = Math.pow(2, 10);\n        System.out.println(a + \" \" +\
+      \ b);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int a = (int) Math.pow(2,\
+      \ 10);\n        double b = Math.pow(2, 10);\n        System.out.println(a + \" \" + b);\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - 1024 1024.0
+  en:
+  - 1024 1024.0
+pistas:
+- es: '`pow` devuelve un `double`.'
+  en: '`pow` returns a `double`.'
+explicacion:
+  es: '`Math.pow(2, 10)` es 1024.0, un `double`. Convertido con `(int)` se escribe `1024`; guardado como
+    `double`, `1024.0`.'
+  en: '`Math.pow(2, 10)` is 1024.0, a `double`. Converted with `(int)` it is printed `1024`; stored as
+    a `double`, `1024.0`.'

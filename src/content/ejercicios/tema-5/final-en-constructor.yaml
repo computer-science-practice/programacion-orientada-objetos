@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- final
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Socio.java\nclass Socio {\n    private final int numero;\n\n    public Socio(int numero) {\n\
+      \        this.numero = numero;\n    }\n\n    public void setNumero(int nuevo) {\n        numero\
+      \ = nuevo;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Socio s = new Socio(7);\n        s.setNumero(8);\n    }\n}\n"
+    en: "// Member.java\nclass Member {\n    private final int number;\n\n    public Member(int number)\
+      \ {\n        this.number = number;\n    }\n\n    public void setNumber(int newOne) {\n        number\
+      \ = newOne;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Member s = new Member(7);\n        s.setNumber(8);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `private final int numero;`
+    en: The line `private final int number;`
+  porque:
+    es: Puede declararse sin valor si lo recibe en el constructor.
+    en: It can be declared without a value if it receives one in the constructor.
+- texto:
+    es: La línea `numero = nuevo;`
+    en: The line `number = newOne;`
+  correcta: true
+  porque:
+    es: Un atributo `final` ya recibió su valor en el constructor.
+    en: A `final` attribute already received its value in the constructor.
+- texto:
+    es: La línea `this.numero = numero;`
+    en: The line `this.number = number;`
+  porque:
+    es: El constructor puede dar su valor a un atributo `final`.
+    en: The constructor can give a `final` attribute its value.
+- texto:
+    es: La línea `s.setNumero(8);`
+    en: The line `s.setNumber(8);`
+  porque:
+    es: El método es público; el error está dentro de él.
+    en: The method is public; the error is inside it.
+pistas:
+- es: ¿Dónde puede recibir valor un atributo `final`?
+  en: Where can a `final` attribute receive its value?
+explicacion:
+  es: Un atributo `final` recibe su valor en la declaración o en el constructor, una sola vez. Un modificador
+    que lo cambia no compila.
+  en: A `final` attribute receives its value in the declaration or in the constructor, only once. A setter
+    that changes it does not compile.

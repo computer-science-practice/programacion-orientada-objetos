@@ -1,0 +1,31 @@
+tipo: test
+dificultad: alta
+conceptos:
+- final
+- atributo-de-clase
+enunciado:
+  es: ¿Verdadero o falso? Un atributo `final` que no es `static` puede tener un valor distinto en cada
+    objeto.
+  en: True or false? A `final` attribute that is not `static` can have a different value in each object.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Dónde recibe su valor un atributo `final`?
+  en: Where does a `final` attribute receive its value?
+explicacion:
+  es: Si es `final` pero no `static`, cada objeto tiene el suyo y lo recibe en su constructor, como el
+    `numero` de un turno. Solo es uno para todos si además es `static`.
+  en: If it is `final` but not `static`, each object has its own and receives it in its constructor, like
+    a turn's `number`. It is a single one for everyone only if it is also `static`.

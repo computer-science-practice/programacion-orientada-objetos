@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- atributo-de-clase
+- constructor
+- this
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Sala.java\nclass Sala {\n    static int creadas;\n    int plazas;\n\n    Sala() {\n      \
+      \  this(40);\n    }\n\n    Sala(int plazas) {\n        this.plazas = plazas;\n        creadas++;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Sala a = new Sala();\n        Sala b = new Sala(25);\n        System.out.println(Sala.creadas\
+      \ + \" \" + a.plazas);\n    }\n}\n"
+    en: "// Room.java\nclass Room {\n    static int created;\n    int seats;\n\n    Room() {\n       \
+      \ this(40);\n    }\n\n    Room(int seats) {\n        this.seats = seats;\n        created++;\n \
+      \   }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n  \
+      \      Room a = new Room();\n        Room b = new Room(25);\n        System.out.println(Room.created\
+      \ + \" \" + a.seats);\n    }\n}\n"
+respuestas:
+  es:
+  - 2 40
+  en:
+  - 2 40
+pistas:
+- es: '`new Sala()` ejecuta dos constructores. ¿Cuántas veces suma?'
+  en: '`new Room()` runs two constructors. How many times does it add?'
+explicacion:
+  es: 'El constructor sin parámetros llama al otro con `this(40)`, y solo ese suma. Cada objeto suma una
+    vez: 2 salas. La primera tiene 40 plazas.'
+  en: 'The no-parameter constructor calls the other with `this(40)`, and only that one adds. Each object
+    adds once: 2 rooms. The first has 40 seats.'

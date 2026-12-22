@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- atributo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Caja.java\nclass Caja {\n    static int total;\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Caja a = new Caja();\n        Caja b\
+      \ = new Caja();\n        a.total = 5;\n        b.total++;\n        System.out.println(Caja.total);\n\
+      \    }\n}\n"
+    en: "// Till.java\nclass Till {\n    static int total;\n}\n\n// Main.java\npublic class Main {\n \
+      \   public static void main(String[] args) {\n        Till a = new Till();\n        Till b = new\
+      \ Till();\n        a.total = 5;\n        b.total++;\n        System.out.println(Till.total);\n \
+      \   }\n}\n"
+opciones:
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: El `++` actúa sobre el atributo compartido, que ya valía 5.
+    en: The `++` acts on the shared attribute, which was already 5.
+- texto:
+    es: Escribe `5`
+    en: Prints `5`
+  porque:
+    es: '`b.total++` también cambia el atributo compartido.'
+    en: '`b.total++` also changes the shared attribute.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Se puede llegar a un atributo `static` por un objeto, aunque no se recomienda.
+    en: A `static` attribute can be reached through an object, although it is not recommended.
+- texto:
+    es: Escribe `6`
+    en: Prints `6`
+  correcta: true
+  porque:
+    es: '`a.total`, `b.total` y `Caja.total` son el mismo atributo.'
+    en: '`a.total`, `b.total` and `Till.total` are the same attribute.'
+pistas:
+- es: ¿Cuántos atributos `total` existen?
+  en: How many `total` attributes exist?
+explicacion:
+  es: 'Aunque se escriba `a.total` o `b.total`, el atributo es `static`: hay uno solo para toda la clase.
+    Por eso se recomienda escribir `Caja.total`, que deja claro que es compartido.'
+  en: 'Even if you write `a.total` or `b.total`, the attribute is `static`: there is a single one for
+    the whole class. That is why writing `Till.total` is recommended, which makes it clear it is shared.'

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué representa esta caja?
+  en: What does this box represent?
+figura:
+  diagrama:
+    entidades:
+      turno:
+        nombre: Turno|Shift
+        en:
+        - 0
+        - 0
+        estereotipo: enumeration
+        atributos:
+        - MANANA|MORNING
+        - TARDE|AFTERNOON
+        - NOCHE|NIGHT
+opciones:
+- texto:
+    es: Una clase con tres atributos de tipo texto
+    en: A class with three text attributes
+  porque:
+    es: El estereotipo dice que no es una clase normal.
+    en: The stereotype says it is not an ordinary class.
+- texto:
+    es: Tres objetos de la clase `Turno`
+    en: Three objects of the class `Shift`
+  porque:
+    es: Los objetos llevan el nombre subrayado.
+    en: Objects have their name underlined.
+- texto:
+    es: Una clase con tres métodos
+    en: A class with three methods
+  porque:
+    es: No llevan paréntesis ni están en la parte de operaciones.
+    en: They have no brackets and are not in the operations part.
+- texto:
+    es: Una enumeración con tres valores posibles
+    en: An enumeration with three possible values
+  correcta: true
+  porque:
+    es: Lo dice el estereotipo `<<enumeration>>`.
+    en: The stereotype `<<enumeration>>` says so.
+pistas:
+- es: Mira lo que hay encima del nombre.
+  en: Look at what is above the name.
+explicacion:
+  es: Una enumeración se dibuja como una caja con el estereotipo `<<enumeration>>` y sus valores debajo
+    del nombre.
+  en: An enumeration is drawn as a box with the stereotype `<<enumeration>>` and its values below the
+    name.

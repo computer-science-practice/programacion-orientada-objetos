@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- atributo-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    static int puntosTotales;\n    int puntos;\n\n    void\
+      \ marcar(int n) {\n        puntos += n;\n        puntosTotales += n;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Jugador a = new\
+      \ Jugador();\n        Jugador b = new Jugador();\n        a.marcar(2);\n        b.marcar(5);\n \
+      \       System.out.println(a.puntos + \" \" + b.puntos + \" \" + Jugador.puntosTotales);\n    }\n\
+      }\n"
+    en: "// Player.java\nclass Player {\n    static int totalPoints;\n    int points;\n\n    void score(int\
+      \ n) {\n        points += n;\n        totalPoints += n;\n    }\n}\n\n// Main.java\npublic class\
+      \ Main {\n    public static void main(String[] args) {\n        Player a = new Player();\n     \
+      \   Player b = new Player();\n        a.score(2);\n        b.score(5);\n        System.out.println(a.points\
+      \ + \" \" + b.points + \" \" + Player.totalPoints);\n    }\n}\n"
+respuestas:
+  es:
+  - 2 5 7
+  en:
+  - 2 5 7
+pistas:
+- es: '`puntos` es de cada jugador; `puntosTotales`, de la clase.'
+  en: '`points` belongs to each player; `totalPoints`, to the class.'
+explicacion:
+  es: 'Cada jugador tiene sus `puntos` (2 y 5), pero `puntosTotales` es uno solo, compartido, que suma
+    lo de los dos: 7.'
+  en: 'Each player has their own `points` (2 and 5), but `totalPoints` is a single shared one that adds
+    up both: 7.'

@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- objeto-inmutable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Punto.java\nclass Punto {\n    private final int x;\n    private final int y;\n\n    public\
+      \ Punto(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public Punto mover(int\
+      \ dx, int dy) {\n        return new Punto(x + dx, y + dy);\n    }\n\n    public String toString()\
+      \ {\n        return \"(\" + x + \", \" + y + \")\";\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Punto p = new Punto(1, 1);\n\
+      \        p.mover(2, 3);\n        System.out.println(p);\n    }\n}\n"
+    en: "// Point.java\nclass Point {\n    private final int x;\n    private final int y;\n\n    public\
+      \ Point(int x, int y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public Point move(int\
+      \ dx, int dy) {\n        return new Point(x + dx, y + dy);\n    }\n\n    public String toString()\
+      \ {\n        return \"(\" + x + \", \" + y + \")\";\n    }\n}\n\n// Main.java\npublic class Main\
+      \ {\n    public static void main(String[] args) {\n        Point p = new Point(1, 1);\n        p.move(2,\
+      \ 3);\n        System.out.println(p);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `(1, 1)`
+    en: Prints `(1, 1)`
+  correcta: true
+  porque:
+    es: '`mover` devuelve un punto nuevo, que no se guarda.'
+    en: '`move` returns a new point, which is not stored.'
+- texto:
+    es: No compila, porque los atributos son `final`
+    en: It does not compile, because the attributes are `final`
+  porque:
+    es: '`mover` no cambia los atributos: crea otro punto.'
+    en: '`move` does not change the attributes: it creates another point.'
+- texto:
+    es: Escribe `(3, 4)`
+    en: Prints `(3, 4)`
+  porque:
+    es: '`p` no cambia: es inmutable.'
+    en: '`p` does not change: it is immutable.'
+- texto:
+    es: Escribe `(2, 3)`
+    en: Prints `(2, 3)`
+  porque:
+    es: Lo que se escribe es `p`.
+    en: What is printed is `p`.
+pistas:
+- es: '¿Qué hace `mover`: cambiar `p` o crear otro?'
+  en: 'What does `move` do: change `p` or create another one?'
+explicacion:
+  es: '`Punto` es inmutable: `mover` no cambia el punto, sino que devuelve uno nuevo. Como no se guarda,
+    `p` sigue en (1, 1). Es el mismo error que llamar a `s.toUpperCase()` sin guardar el resultado.'
+  en: '`Point` is immutable: `move` does not change the point, but returns a new one. Since it is not
+    stored, `p` is still at (1, 1). It is the same mistake as calling `s.toUpperCase()` without storing
+    the result.'

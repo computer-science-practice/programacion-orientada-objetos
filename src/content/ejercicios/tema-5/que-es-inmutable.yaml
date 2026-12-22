@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-inmutable
+enunciado:
+  es: ¿Qué es un objeto inmutable?
+  en: What is an immutable object?
+opciones:
+- texto:
+    es: Uno cuyo estado no puede cambiar después de crearlo
+    en: One whose state cannot change after it is created
+  correcta: true
+  porque:
+    es: Sus operaciones devuelven objetos nuevos.
+    en: Its operations return new objects.
+- texto:
+    es: Uno que no tiene métodos
+    en: One that has no methods
+  porque:
+    es: Puede tener todos los que quiera, mientras no cambien su estado.
+    en: It can have as many as it likes, as long as they do not change its state.
+- texto:
+    es: Uno que solo existe una vez en el programa
+    en: One that exists only once in the program
+  porque:
+    es: Puede haber muchos objetos inmutables.
+    en: There can be many immutable objects.
+- texto:
+    es: Uno que no se puede borrar de la memoria
+    en: One that cannot be removed from memory
+  porque:
+    es: El recolector lo libera igual que a los demás.
+    en: The collector frees it like any other.
+pistas:
+- es: '`String` es el ejemplo de siempre.'
+  en: '`String` is the classic example.'
+explicacion:
+  es: 'Un objeto inmutable no cambia después de crearse: atributos `private final`, sin modificadores,
+    y operaciones que devuelven objetos nuevos, como hace `String`.'
+  en: 'An immutable object does not change after it is created: `private final` attributes, no setters,
+    and operations that return new objects, as `String` does.'

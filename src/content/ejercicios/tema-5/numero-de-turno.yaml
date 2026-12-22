@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- atributo-de-clase
+- final
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Turno.java\nclass Turno {\n    private static int siguiente = 1;\n    private final int numero;\n\
+      \n    public Turno() {\n        numero = siguiente;\n        siguiente++;\n    }\n\n    public int\
+      \ getNumero() {\n        return numero;\n    }\n}\n\n// Principal.java\npublic class Principal {\n\
+      \    public static void main(String[] args) {\n        Turno a = new Turno();\n        Turno b =\
+      \ new Turno();\n        Turno c = new Turno();\n        System.out.println(a.getNumero() + \" \"\
+      \ + b.getNumero() + \" \" + c.getNumero());\n    }\n}\n"
+    en: "// Turn.java\nclass Turn {\n    private static int next = 1;\n    private final int number;\n\
+      \n    public Turn() {\n        number = next;\n        next++;\n    }\n\n    public int getNumero()\
+      \ {\n        return number;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Turn a = new Turn();\n        Turn b = new Turn();\n        Turn\
+      \ c = new Turn();\n        System.out.println(a.getNumero() + \" \" + b.getNumero() + \" \" + c.getNumero());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 1 2 3
+  en:
+  - 1 2 3
+pistas:
+- es: Cada turno guarda el valor que tenía `siguiente` al crearse.
+  en: Each turn stores the value `next` had when it was created.
+explicacion:
+  es: '`siguiente` es compartido y avanza con cada turno. Cada objeto copia su valor en su `numero`, que
+    es `final`: 1, 2 y 3.'
+  en: '`next` is shared and advances with each turn. Each object copies its value into its `number`, which
+    is `final`: 1, 2 and 3.'

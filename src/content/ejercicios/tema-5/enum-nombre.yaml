@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- enumeracion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Nivel.java\nenum Nivel {\n    BAJO, MEDIO, ALTO\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Nivel n = Nivel.MEDIO;\n        System.out.println(n);\n\
+      \    }\n}\n"
+    en: "// Level.java\nenum Level {\n    LOW, MEDIUM, HIGH\n}\n\n// Main.java\npublic class Main {\n\
+      \    public static void main(String[] args) {\n        Level n = Level.MEDIUM;\n        System.out.println(n);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - MEDIO
+  en:
+  - MEDIUM
+pistas:
+- es: Al escribir un valor de una enumeración sale su nombre.
+  en: When an enumeration value is printed, its name comes out.
+explicacion:
+  es: 'Un valor de una enumeración se escribe con su nombre: `MEDIO` (`MEDIUM`).'
+  en: 'An enumeration value is printed with its name: `MEDIUM`.'
