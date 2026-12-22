@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-heredar
+enunciado:
+  es: ¿Por qué no conviene que una clase `Pila` herede de `ArrayList`?
+  en: Why is it not a good idea for a `Stack` class to inherit from `ArrayList`?
+opciones:
+- texto:
+    es: Porque las listas son más lentas que las pilas
+    en: Because lists are slower than stacks
+  porque:
+    es: La velocidad no es el problema.
+    en: Speed is not the problem.
+- texto:
+    es: Porque una pila no puede guardar objetos
+    en: Because a stack cannot store objects
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Porque heredaría métodos que se saltan el orden de la pila
+    en: Because it would inherit methods that skip the stack's order
+  correcta: true
+  porque:
+    es: Una pila no es una lista.
+    en: A stack is not a list.
+- texto:
+    es: Porque `ArrayList` es `final`
+    en: Because `ArrayList` is `final`
+  porque:
+    es: No lo es.
+    en: It is not.
+pistas:
+- es: ¿Es una pila una lista?
+  en: Is a stack a list?
+explicacion:
+  es: 'Una pila no es una lista: heredando, tendría métodos que rompen su orden. Mejor una `Pila` que
+    tenga dentro un `ArrayList` y solo ofrezca `apilar`, `desapilar` y `cima`.'
+  en: 'A stack is not a list: by inheriting, it would have methods that break its order. Better a `Stack`
+    that has an `ArrayList` inside and only offers `push`, `pop` and `peek`.'

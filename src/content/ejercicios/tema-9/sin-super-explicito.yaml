@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Herramienta.java\nclass Herramienta {\n    private String nombre;\n\n    public Herramienta(String\
+      \ nombre) {\n        this.nombre = nombre;\n    }\n}\n\n// Escalera.java\nclass Escalera extends\
+      \ Herramienta {\n    private double metros;\n\n    public Escalera(double metros) {\n        this.metros\
+      \ = metros;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Escalera e = new Escalera(2.5);\n    }\n}\n"
+    en: "// Tool.java\nclass Tool {\n    private String name;\n\n    public Tool(String name) {\n    \
+      \    this.name = name;\n    }\n}\n\n// Ladder.java\nclass Ladder extends Tool {\n    private double\
+      \ metres;\n\n    public Ladder(double metres) {\n        this.metres = metres;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Ladder e = new Ladder(2.5);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `public Herramienta(String nombre) {`
+    en: The line `public Tool(String name) {`
+  porque:
+    es: Es un constructor correcto.
+    en: It is a valid constructor.
+- texto:
+    es: La línea `Escalera e = new Escalera(2.5);`
+    en: The line `Ladder e = new Ladder(2.5);`
+  porque:
+    es: El constructor recibe un `double`.
+    en: The constructor receives a `double`.
+- texto:
+    es: La línea `public Escalera(double metros) {`
+    en: The line `public Ladder(double metres) {`
+  correcta: true
+  porque:
+    es: Java llama a `super()`, y `Herramienta` no tiene ese constructor.
+    en: Java calls `super()`, and `Tool` has no such constructor.
+- texto:
+    es: La línea `this.metros = metros;`
+    en: The line `this.metres = metres;`
+  porque:
+    es: '`metros` es de `Escalera`.'
+    en: '`metres` belongs to `Ladder`.'
+pistas:
+- es: Si no hay `super(…)`, ¿qué llama Java por su cuenta?
+  en: If there is no `super(…)`, what does Java call on its own?
+explicacion:
+  es: Si un constructor no llama a `super(…)`, Java llama a `super()`, sin argumentos. `Herramienta` solo
+    tiene el constructor con el nombre, así que no compila. Falta `super("Escalera");`.
+  en: If a constructor does not call `super(…)`, Java calls `super()`, with no arguments. `Tool` only
+    has the constructor with the name, so it does not compile. `super("Ladder");` is missing.

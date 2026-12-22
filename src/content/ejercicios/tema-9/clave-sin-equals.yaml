@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equals-y-hashcode
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Dia.java\nclass Dia {\n    private int n;\n\n    public Dia(int n) {\n        this.n = n;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        HashMap<Dia, String> turnos = new HashMap<>();\n        turnos.put(new Dia(3), \"Ana\"\
+      );\n        System.out.println(turnos.get(new Dia(3)));\n    }\n}\n"
+    en: "// Day.java\nclass Day {\n    private int n;\n\n    public Day(int n) {\n        this.n = n;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       HashMap<Day, String> shifts = new HashMap<>();\n        shifts.put(new Day(3), \"Ana\");\n\
+      \        System.out.println(shifts.get(new Day(3)));\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Cualquier objeto puede ser clave.
+    en: Any object can be a key.
+- texto:
+    es: Escribe `Ana`
+    en: Prints `Ana`
+  porque:
+    es: '`Dia` no compara los números.'
+    en: '`Day` does not compare the numbers.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: '`get` devuelve `null` si no encuentra la clave.'
+    en: '`get` returns `null` if it does not find the key.'
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  correcta: true
+  porque:
+    es: Sin `equals` ni `hashCode`, son dos claves distintas.
+    en: Without `equals` or `hashCode`, they are two different keys.
+pistas:
+- es: ¿Es `new Dia(3)` la misma clave que la que se guardó?
+  en: Is `new Day(3)` the same key as the one stored?
+explicacion:
+  es: '`Dia` usa el `equals` y el `hashCode` de `Object`, así que el `Dia(3)` nuevo es otra clave y `get`
+    da `null`. Para claves que son valores, hay que sobrescribir los dos.'
+  en: '`Day` uses `Object`''s `equals` and `hashCode`, so the new `Day(3)` is another key and `get` gives
+    `null`. For keys that are values, both must be overridden.'

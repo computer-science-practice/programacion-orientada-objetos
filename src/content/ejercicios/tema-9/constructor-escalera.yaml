@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- constructor-de-una-subclase
+enunciado:
+  es: '`Herramienta` solo tiene el constructor `Herramienta(String nombre)`. ¿Cómo debe empezar el constructor
+    `Escalera(double metros)` de su subclase?'
+  en: '`Tool` only has the constructor `Tool(String name)`. How must its subclass''s constructor `Ladder(double
+    metres)` start?'
+opciones:
+- texto:
+    es: Con `this.metros = metros;`, y `super` al final
+    en: With `this.metres = metres;`, and `super` at the end
+  porque:
+    es: '`super` tiene que ir primero.'
+    en: '`super` must go first.'
+- texto:
+    es: Con `this.nombre = "Escalera";`
+    en: With `this.name = "Ladder";`
+  porque:
+    es: '`nombre` es privado de `Herramienta`.'
+    en: '`name` is private to `Tool`.'
+- texto:
+    es: Con `super("Escalera");`
+    en: With `super("Ladder");`
+  correcta: true
+  porque:
+    es: Llama al único constructor de la superclase.
+    en: It calls the superclass's only constructor.
+- texto:
+    es: 'Con nada: Java llama a `super()` solo'
+    en: 'With nothing: Java calls `super()` on its own'
+  porque:
+    es: '`super()` sin argumentos no existe aquí.'
+    en: '`super()` without arguments does not exist here.'
+pistas:
+- es: Lo primero, la parte de la superclase.
+  en: First, the superclass part.
+explicacion:
+  es: 'El constructor de la subclase empieza llamando a un constructor de la superclase. Como `Herramienta`
+    solo tiene el que recibe el nombre, hay que pasárselo: `super("Escalera");`.'
+  en: 'The subclass constructor starts by calling a superclass constructor. Since `Tool` only has the
+    one that receives the name, it must be passed: `super("Ladder");`.'

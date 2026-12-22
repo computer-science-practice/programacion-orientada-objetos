@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrescritura
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Base.java\nclass Base {\n    public int valor() {\n        return 3;\n    }\n}\n\n// Hija.java\n\
+      class Hija extends Base {\n    @Override\n    public int valor() {\n        return 10;\n    }\n\n\
+      \    public int doble() {\n        return super.valor() * 2;\n    }\n\n    public int total() {\n\
+      \        return valor() + super.valor();\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Hija h = new Hija();\n        System.out.println(new\
+      \ Base().valor() + \" \" + h.doble() + \" \" + h.total());\n    }\n}\n"
+    en: "// Base.java\nclass Base {\n    public int value() {\n        return 3;\n    }\n}\n\n// Child.java\n\
+      class Child extends Base {\n    @Override\n    public int value() {\n        return 10;\n    }\n\
+      \n    public int twice() {\n        return super.value() * 2;\n    }\n\n    public int total() {\n\
+      \        return value() + super.value();\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Child h = new Child();\n        System.out.println(new\
+      \ Base().value() + \" \" + h.twice() + \" \" + h.total());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `3 20 20`
+    en: Prints `3 20 20`
+  porque:
+    es: '`super.valor()` usa la versión de la superclase.'
+    en: '`super.value()` uses the superclass''s version.'
+- texto:
+    es: Escribe `3 6 6`
+    en: Prints `3 6 6`
+  porque:
+    es: '`valor()` sin `super` es el de `Hija`.'
+    en: '`value()` without `super` is `Child`''s.'
+- texto:
+    es: Escribe `10 6 13`
+    en: Prints `10 6 13`
+  porque:
+    es: '`new Base()` usa el de `Base`.'
+    en: '`new Base()` uses `Base`''s.'
+- texto:
+    es: Escribe `3 6 13`
+    en: Prints `3 6 13`
+  correcta: true
+  porque:
+    es: '`super.valor()` es el de `Base`; `valor()`, el de `Hija`.'
+    en: '`super.value()` is `Base`''s; `value()`, `Child`''s.'
+pistas:
+- es: ¿Qué versión se ejecuta con `super.` y cuál sin él?
+  en: Which version runs with `super.` and which without?
+explicacion:
+  es: 'Un objeto `Base` usa su `valor`: 3. En `Hija`, `super.valor()` es el de `Base` (3 × 2 = 6) y `valor()`
+    el sobrescrito, 10: 10 + 3 = 13.'
+  en: 'A `Base` object uses its `value`: 3. In `Child`, `super.value()` is `Base`''s (3 × 2 = 6) and `value()`
+    the overridden one, 10: 10 + 3 = 13.'

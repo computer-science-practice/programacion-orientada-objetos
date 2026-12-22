@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-object
+enunciado:
+  es: Una clase escrita sin `extends`, ¿de qué clase hereda?
+  en: A class written without `extends`, which class does it inherit from?
+opciones:
+- texto:
+    es: De `String`
+    en: From `String`
+  porque:
+    es: '`String` es `final`.'
+    en: '`String` is `final`.'
+- texto:
+    es: De la clase que tenga `main`
+    en: From the class that has `main`
+  porque:
+    es: '`main` no tiene que ver.'
+    en: '`main` is unrelated.'
+- texto:
+    es: De ninguna
+    en: From none
+  porque:
+    es: Siempre hereda de alguna.
+    en: It always inherits from one.
+- texto:
+    es: De `Object`
+    en: From `Object`
+  correcta: true
+  porque:
+    es: Está en lo más alto de todas las jerarquías.
+    en: It is at the top of every hierarchy.
+pistas:
+- es: Por eso todos los objetos entienden `toString`.
+  en: That is why all objects understand `toString`.
+explicacion:
+  es: Una clase sin `extends` hereda de `Object`, la clase de Java que está en lo más alto de todas las
+    jerarquías.
+  en: A class without `extends` inherits from `Object`, the Java class at the top of every hierarchy.

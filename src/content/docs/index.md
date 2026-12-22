@@ -51,7 +51,7 @@ orden.
 
 ### Herencia
 
-9. [Herencia](temario/tema-9/) · [resumen](resumen/tema-9/)
+9. [Herencia](temario/tema-9/) · [resumen](resumen/tema-9/) · [ejercicios](ejercicios/tema-9/) · [examen](ejercicios/tema-9/examen/)
 10. [Polimorfismo](temario/tema-10/) · [resumen](resumen/tema-10/)
 11. [Clases abstractas e interfaces](temario/tema-11/) · [resumen](resumen/tema-11/)
 

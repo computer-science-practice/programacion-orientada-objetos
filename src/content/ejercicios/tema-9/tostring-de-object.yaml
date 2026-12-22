@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-object
+enunciado:
+  es: ¿Qué escribe `System.out.println(new Herramienta("Sierra"))` si `Herramienta` no tiene `toString`?
+  en: What does `System.out.println(new Tool("Saw"))` print if `Tool` has no `toString`?
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: '`println` funciona con cualquier objeto.'
+    en: '`println` works with any object.'
+- texto:
+    es: Algo como `Herramienta@1b6d3586`
+    en: Something like `Tool@1b6d3586`
+  correcta: true
+  porque:
+    es: Es el `toString` de `Object`.
+    en: It is `Object`'s `toString`.
+- texto:
+    es: Nada, porque no compila
+    en: Nothing, because it does not compile
+  porque:
+    es: Todo objeto tiene `toString`.
+    en: Every object has `toString`.
+- texto:
+    es: '`Sierra`, el nombre de la herramienta'
+    en: '`Saw`, the tool''s name'
+  porque:
+    es: Haría falta un `toString` que devolviera el nombre.
+    en: A `toString` returning the name would be needed.
+pistas:
+- es: Lo hereda de `Object`.
+  en: It inherits it from `Object`.
+explicacion:
+  es: Sin `toString` propio se usa el de `Object`, que da el nombre de la clase y un código. Por eso conviene
+    escribir uno.
+  en: Without its own `toString`, `Object`'s is used, which gives the class name and a code. That is why
+    it is worth writing one.

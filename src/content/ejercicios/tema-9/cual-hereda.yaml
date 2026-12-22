@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-heredar
+- herencia
+enunciado:
+  es: ¿En cuál de estos casos tiene sentido la herencia?
+  en: In which of these cases does inheritance make sense?
+opciones:
+- texto:
+    es: '`Pedido` y `Cliente`'
+    en: '`Order` and `Customer`'
+  porque:
+    es: 'Un pedido es de un cliente: asociación.'
+    en: 'An order belongs to a customer: association.'
+- texto:
+    es: '`Furgoneta` y `Vehiculo`'
+    en: '`Van` and `Vehicle`'
+  correcta: true
+  porque:
+    es: Una furgoneta es un vehículo.
+    en: A van is a vehicle.
+- texto:
+    es: '`Rueda` y `Coche`'
+    en: '`Wheel` and `Car`'
+  porque:
+    es: Una rueda es parte de un coche, no un coche.
+    en: A wheel is part of a car, not a car.
+- texto:
+    es: '`Motor` y `Coche`'
+    en: '`Engine` and `Car`'
+  porque:
+    es: Un coche tiene un motor.
+    en: A car has an engine.
+pistas:
+- es: ¿Cuál cumple "es un"?
+  en: Which one fulfils "is a"?
+explicacion:
+  es: 'La herencia solo tiene sentido si la subclase "es una" superclase: una furgoneta es un vehículo.
+    Una rueda o un motor son partes de un coche, y un pedido tiene un cliente.'
+  en: 'Inheritance only makes sense if the subclass "is a" superclass: a van is a vehicle. A wheel or
+    an engine are parts of a car, and an order has a customer.'

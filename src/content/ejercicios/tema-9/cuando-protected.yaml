@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- protected
+enunciado:
+  es: ¿Desde dónde se puede usar un método `protected`, y cuándo tiene sentido?
+  en: Where can a `protected` method be used from, and when does it make sense?
+opciones:
+- texto:
+    es: Desde subclases y paquete; si solo sirve a las subclases
+    en: From subclasses and package; if only subclasses need it
+  correcta: true
+  porque:
+    es: Es lo que pide `protected`.
+    en: It is what `protected` is for.
+- texto:
+    es: Desde cualquier clase; cuando se quiere que todos lo usen
+    en: From any class; when everyone should use it
+  porque:
+    es: Eso es `public`.
+    en: That is `public`.
+- texto:
+    es: Solo desde `main`; cuando es un método de prueba
+    en: Only from `main`; when it is a test method
+  porque:
+    es: '`protected` no tiene que ver con `main`.'
+    en: '`protected` has nothing to do with `main`.'
+- texto:
+    es: Solo desde la propia clase; cuando es un detalle interno
+    en: Only from its own class; when it is an internal detail
+  porque:
+    es: Eso es `private`.
+    en: That is `private`.
+pistas:
+- es: '`#` en UML.'
+  en: '`#` in UML.'
+explicacion:
+  es: Lo `protected` se usa desde las subclases y desde el mismo paquete. Los atributos suelen quedarse
+    `private`; algún método se hace `protected` cuando solo tiene sentido para las subclases.
+  en: What is `protected` is used from subclasses and from the same package. Attributes usually stay `private`;
+    a method is made `protected` when it only makes sense for subclasses.

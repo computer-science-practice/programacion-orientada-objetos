@@ -1,0 +1,29 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: ¿Verdadero o falso? Si una clase sobrescribe `equals`, debe sobrescribir también `hashCode`.
+  en: True or false? If a class overrides `equals`, it must also override `hashCode`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué usa un `HashSet` para colocar el objeto?
+  en: What does a `HashSet` use to place the object?
+explicacion:
+  es: Dos objetos iguales según `equals` tienen que dar el mismo `hashCode`. Si no se sobrescribe, el
+    de `Object` da números distintos, y los `HashSet` y `HashMap` no encuentran objetos que están.
+  en: Two objects equal according to `equals` must give the same `hashCode`. If it is not overridden,
+    `Object`'s gives different numbers, and `HashSet` and `HashMap` do not find objects that are there.

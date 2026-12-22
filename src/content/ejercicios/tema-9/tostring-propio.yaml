@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- clase-object
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Libro.java\nclass Libro {\n    private String titulo;\n    private int paginas;\n\n    public\
+      \ Libro(String titulo, int paginas) {\n        this.titulo = titulo;\n        this.paginas = paginas;\n\
+      \    }\n\n    @Override\n    public String toString() {\n        return titulo + \" (\" + paginas\
+      \ + \")\";\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Libro(\"Momo\", 248));\n    }\n}\n"
+    en: "// Book.java\nclass Book {\n    private String title;\n    private int pages;\n\n    public Book(String\
+      \ title, int pages) {\n        this.title = title;\n        this.pages = pages;\n    }\n\n    @Override\n\
+      \    public String toString() {\n        return title + \" (\" + pages + \")\";\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Book(\"Momo\", 248));\n    }\n}\n"
+respuestas:
+  es:
+  - Momo (248)
+  en:
+  - Momo (248)
+pistas:
+- es: '`println` llama a `toString`.'
+  en: '`println` calls `toString`.'
+explicacion:
+  es: '`Libro` sobrescribe el `toString` de `Object`, y `println` lo usa para escribir el objeto.'
+  en: '`Book` overrides `Object`''s `toString`, and `println` uses it to print the object.'

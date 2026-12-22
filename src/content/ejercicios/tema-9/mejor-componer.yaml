@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-heredar
+enunciado:
+  es: Una clase solo quiere reutilizar el código de otra, pero no "es una" de ellas. ¿Qué conviene?
+  en: A class only wants to reuse another's code, but it does not "be one" of them. What is best?
+opciones:
+- texto:
+    es: Heredar igualmente, porque ahorra código
+    en: Inherit anyway, because it saves code
+  porque:
+    es: La ataría a todo lo que haga la otra.
+    en: It would tie it to everything the other does.
+- texto:
+    es: Copiar el código de la otra clase
+    en: Copy the other class's code
+  porque:
+    es: Habría dos copias que mantener.
+    en: There would be two copies to maintain.
+- texto:
+    es: Guardar dentro un objeto de la otra clase y usarlo
+    en: Store an object of the other class inside and use it
+  correcta: true
+  porque:
+    es: Es preferir la composición a la herencia.
+    en: It is preferring composition to inheritance.
+- texto:
+    es: Hacer `protected` todo lo de la otra clase
+    en: Make everything in the other class `protected`
+  porque:
+    es: No cambia que no "es una".
+    en: It does not change that it is not "one of them".
+pistas:
+- es: ¿"Es un" o "tiene un"?
+  en: '"Is a" or "has a"?'
+explicacion:
+  es: 'Si solo se quiere reutilizar código, mejor usar otro objeto que heredar: la clase no queda atada
+    a todos los métodos de la otra. Es preferir la composición a la herencia.'
+  en: 'If you only want to reuse code, it is better to use another object than to inherit: the class is
+    not tied to all of the other''s methods. It is preferring composition to inheritance.'

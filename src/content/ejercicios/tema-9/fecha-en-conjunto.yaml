@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        HashSet<Fecha> fiestas = new HashSet<>();\n        fiestas.add(new Fecha(25,\
+      \ 12));\n        fiestas.add(new Fecha(25, 12));\n        System.out.println(fiestas.contains(new\
+      \ Fecha(25, 12)) + \" \" + fiestas.size());\n    }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        HashSet<Date> holidays = new HashSet<>();\n        holidays.add(new\
+      \ Date(25, 12));\n        holidays.add(new Date(25, 12));\n        System.out.println(holidays.contains(new\
+      \ Date(25, 12)) + \" \" + holidays.size());\n    }\n}\n"
+respuestas:
+  es:
+  - true 1
+  en:
+  - true 1
+pistas:
+- es: Con `equals` y `hashCode` propios, dos fechas con los mismos datos son iguales.
+  en: With their own `equals` and `hashCode`, two dates with the same data are equal.
+explicacion:
+  es: '`Fecha` tiene `equals` y `hashCode`, así que el conjunto ve iguales las fechas con el mismo día
+    y mes: la segunda no entra y `contains` la encuentra.'
+  en: '`Date` has `equals` and `hashCode`, so the set sees dates with the same day and month as equal:
+    the second does not go in and `contains` finds it.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- protected
+- encapsulacion
+enunciado:
+  es: Una subclase necesita leer un atributo `private` de su superclase. ¿Qué es lo normal?
+  en: A subclass needs to read a `private` attribute of its superclass. What is the normal thing to do?
+opciones:
+- texto:
+    es: Copiar el atributo en la subclase
+    en: Copy the attribute into the subclass
+  porque:
+    es: Habría dos datos que mantener de acuerdo.
+    en: There would be two pieces of data to keep in step.
+- texto:
+    es: Hacer el atributo `protected` siempre
+    en: Always make the attribute `protected`
+  porque:
+    es: Cualquier subclase futura podría romper el invariante.
+    en: Any future subclass could break the invariant.
+- texto:
+    es: Usar el consultor de la superclase
+    en: Use the superclass's getter
+  correcta: true
+  porque:
+    es: La superclase sigue protegiendo su invariante.
+    en: The superclass keeps protecting its invariant.
+- texto:
+    es: Hacer el atributo `public`
+    en: Make the attribute `public`
+  porque:
+    es: Lo abriría a todo el programa.
+    en: It would open it to the whole program.
+pistas:
+- es: ¿Quién debe seguir controlando el atributo?
+  en: Who should keep controlling the attribute?
+explicacion:
+  es: Lo normal es usar los métodos públicos de la superclase. `protected` abre la clase a todas las subclases
+    futuras, así que los atributos suelen quedarse `private`.
+  en: The normal thing is to use the superclass's public methods. `protected` opens the class to all future
+    subclasses, so attributes usually stay `private`.

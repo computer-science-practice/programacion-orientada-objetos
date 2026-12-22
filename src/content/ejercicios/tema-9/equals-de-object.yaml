@@ -1,0 +1,64 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-object
+- equals-y-hashcode
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Producto.java\nclass Producto {\n    private String nombre;\n    private int precio;\n\n \
+      \   public Producto(String nombre, int precio) {\n        this.nombre = nombre;\n        this.precio\
+      \ = precio;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ int precioFinal() {\n        return precio;\n    }\n}\n\n// Rebajado.java\nclass Rebajado extends\
+      \ Producto {\n    private int descuento;\n\n    public Rebajado(String nombre, int precio, int descuento)\
+      \ {\n        super(nombre, precio);\n        this.descuento = descuento;\n    }\n\n    @Override\n\
+      \    public int precioFinal() {\n        return super.precioFinal() * (100 - descuento) / 100;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Producto a = new Producto(\"Gorra\", 1000);\n        Producto b = new Producto(\"Gorra\"\
+      , 1000);\n        System.out.println(a.equals(b));\n    }\n}\n"
+    en: "// Product.java\nclass Product {\n    private String name;\n    private int price;\n\n    public\
+      \ Product(String name, int price) {\n        this.name = name;\n        this.price = price;\n  \
+      \  }\n\n    public String getName() {\n        return name;\n    }\n\n    public int finalPrice()\
+      \ {\n        return price;\n    }\n}\n\n// OnSale.java\nclass OnSale extends Product {\n    private\
+      \ int discount;\n\n    public OnSale(String name, int price, int discount) {\n        super(name,\
+      \ price);\n        this.discount = discount;\n    }\n\n    @Override\n    public int finalPrice()\
+      \ {\n        return super.finalPrice() * (100 - discount) / 100;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        Product a = new Product(\"\
+      Cap\", 1000);\n        Product b = new Product(\"Cap\", 1000);\n        System.out.println(a.equals(b));\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: El `equals` de `Object` compara con `==`.
+    en: '`Object`''s `equals` compares with `==`.'
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: '`Producto` no tiene su propio `equals`.'
+    en: '`Product` has no `equals` of its own.'
+- texto:
+    es: No compila, porque `Producto` no tiene `equals`
+    en: It does not compile, because `Product` has no `equals`
+  porque:
+    es: Lo hereda de `Object`.
+    en: It inherits it from `Object`.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: '`equals` funciona con cualquier objeto.'
+    en: '`equals` works with any object.'
+pistas:
+- es: ¿Qué `equals` usa `Producto`?
+  en: Which `equals` does `Product` use?
+explicacion:
+  es: '`Producto` hereda el `equals` de `Object`, que usa `==`: un objeto solo es igual a sí mismo. Son
+    dos objetos, así que da `false`.'
+  en: '`Product` inherits `Object`''s `equals`, which uses `==`: an object is only equal to itself. They
+    are two objects, so it gives `false`.'

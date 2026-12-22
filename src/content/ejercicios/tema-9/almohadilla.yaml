@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- protected
+enunciado:
+  es: En un diagrama de clases, ¿qué significa `#` delante de un atributo?
+  en: In a class diagram, what does `#` before an attribute mean?
+opciones:
+- texto:
+    es: Que es un número
+    en: That it is a number
+  porque:
+    es: Es un símbolo de visibilidad.
+    en: It is a visibility symbol.
+- texto:
+    es: Que es `private`
+    en: That it is `private`
+  porque:
+    es: Eso es `-`.
+    en: That is `-`.
+- texto:
+    es: Que es `static`
+    en: That it is `static`
+  porque:
+    es: Lo `static` se subraya.
+    en: What is `static` is underlined.
+- texto:
+    es: Que es `protected`
+    en: That it is `protected`
+  correcta: true
+  porque:
+    es: Se puede usar desde las subclases.
+    en: It can be used from the subclasses.
+pistas:
+- es: Hay cuatro símbolos de visibilidad.
+  en: There are four visibility symbols.
+explicacion:
+  es: '`#` marca lo `protected`: se puede usar desde las subclases y desde el mismo paquete.'
+  en: '`#` marks what is `protected`: it can be used from the subclasses and from the same package.'

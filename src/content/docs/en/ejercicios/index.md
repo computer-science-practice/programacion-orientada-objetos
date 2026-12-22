@@ -23,3 +23,7 @@ fails. Every program has been compiled and run with Java 21.
 6. [Associations](tema-6/) · [exam](tema-6/examen/)
 7. [Aggregation, composition and association classes](tema-7/) · [exam](tema-7/examen/)
 8. [Collections and generics](tema-8/) · [exam](tema-8/examen/)
+
+## Inheritance
+
+9. [Inheritance](tema-9/) · [exam](tema-9/examen/)

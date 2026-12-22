@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- protected
+enunciado:
+  es: ¿Por qué los atributos de una superclase suelen ser `private` y no `protected`?
+  en: Why are a superclass's attributes usually `private` rather than `protected`?
+opciones:
+- texto:
+    es: Porque cualquier subclase podría romper el invariante
+    en: Because any subclass could break the invariant
+  correcta: true
+  porque:
+    es: La superclase pierde el control de sus datos.
+    en: The superclass loses control of its data.
+- texto:
+    es: Porque las subclases no heredan lo `protected`
+    en: Because subclasses do not inherit what is `protected`
+  porque:
+    es: Lo heredan y lo pueden usar.
+    en: They inherit it and can use it.
+- texto:
+    es: Porque `protected` hace el atributo `static`
+    en: Because `protected` makes the attribute `static`
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Porque `protected` no compila en atributos
+    en: Because `protected` does not compile on attributes
+  porque:
+    es: Sí compila.
+    en: It does compile.
+pistas:
+- es: ¿Quién puede cambiar un atributo `protected`?
+  en: Who can change a `protected` attribute?
+explicacion:
+  es: '`protected` abre la clase a todas las subclases que se escriban en el futuro, y cualquiera puede
+    dejar el atributo en un valor que rompa el invariante. Por eso los atributos, casi siempre `private`.'
+  en: '`protected` opens the class to every subclass written in the future, and any of them can leave
+    the attribute with a value that breaks the invariant. That is why attributes are almost always `private`.'

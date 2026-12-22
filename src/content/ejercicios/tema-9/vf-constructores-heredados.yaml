@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Verdadero o falso? Los constructores de una clase se heredan, igual que sus métodos.
+  en: True or false? A class's constructors are inherited, just like its methods.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Por qué escribe `Rebajado` su propio constructor?
+  en: Why does `Rebajado` write its own constructor?
+explicacion:
+  es: 'Los constructores no se heredan: cada subclase escribe los suyos, y empieza llamando a uno de la
+    superclase con `super(…)`.'
+  en: 'Constructors are not inherited: each subclass writes its own, starting by calling one of the superclass''s
+    with `super(…)`.'

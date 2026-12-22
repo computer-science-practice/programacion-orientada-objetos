@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// A.java\nclass A {\n    A(int n) {\n        System.out.print(\"A\" + n + \" \");\n    }\n}\n\
+      \n// B.java\nclass B extends A {\n    B(int n) {\n        super(n - 1);\n        System.out.print(\"\
+      B\" + n + \" \");\n    }\n}\n\n// C.java\nclass C extends B {\n    C() {\n        super(2);\n  \
+      \      System.out.println(\"C3\");\n    }\n}\n\n// Principal.java\npublic class Principal {\n  \
+      \  public static void main(String[] args) {\n        new C();\n    }\n}\n"
+    en: "// A.java\nclass A {\n    A(int n) {\n        System.out.print(\"A\" + n + \" \");\n    }\n}\n\
+      \n// B.java\nclass B extends A {\n    B(int n) {\n        super(n - 1);\n        System.out.print(\"\
+      B\" + n + \" \");\n    }\n}\n\n// C.java\nclass C extends B {\n    C() {\n        super(2);\n  \
+      \      System.out.println(\"C3\");\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        new C();\n    }\n}\n"
+respuestas:
+  es:
+  - A1 B2 C3
+  en:
+  - A1 B2 C3
+pistas:
+- es: Cada constructor construye primero la parte de arriba.
+  en: Each constructor builds the part above first.
+explicacion:
+  es: '`C()` llama a `B(2)`, que llama a `A(1)`. `A` escribe primero, después `B` y al final `C`.'
+  en: '`C()` calls `B(2)`, which calls `A(1)`. `A` prints first, then `B` and finally `C`.'

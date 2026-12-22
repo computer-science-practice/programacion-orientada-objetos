@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-heredar
+enunciado:
+  es: Un `Rectangulo` tiene `setAncho` y `setAlto`. ¿Debería `Cuadrado` heredar de él?
+  en: A `Rectangle` has `setWidth` and `setHeight`. Should `Square` inherit from it?
+opciones:
+- texto:
+    es: Sí, si `Cuadrado` hace `protected` los atributos
+    en: Yes, if `Square` makes the attributes `protected`
+  porque:
+    es: No arregla el problema.
+    en: It does not fix the problem.
+- texto:
+    es: No, porque `Rectangulo` es `final`
+    en: No, because `Rectangle` is `final`
+  porque:
+    es: Nada dice que lo sea.
+    en: Nothing says it is.
+- texto:
+    es: 'Sí: en geometría todo cuadrado es un rectángulo'
+    en: 'Yes: in geometry every square is a rectangle'
+  porque:
+    es: Pero no se comporta como uno con estos métodos.
+    en: But it does not behave like one with these methods.
+- texto:
+    es: 'No: si se cambia solo el ancho, deja de ser cuadrado'
+    en: 'No: if only the width changes, it stops being a square'
+  correcta: true
+  porque:
+    es: No cumple lo que promete la superclase.
+    en: It does not fulfil what the superclass promises.
+pistas:
+- es: ¿Sirve un cuadrado en cualquier sitio donde sirve un rectángulo?
+  en: Does a square work anywhere a rectangle works?
+explicacion:
+  es: La subclase debe cumplir lo que promete la superclase. Un rectángulo promete que cambiar el ancho
+    no cambia el alto, y un cuadrado no puede cumplirlo. Aunque "es un" en geometría, no lo es en el programa.
+  en: The subclass must fulfil what the superclass promises. A rectangle promises that changing the width
+    does not change the height, and a square cannot fulfil that. Although it "is a" rectangle in geometry,
+    it is not in the program.

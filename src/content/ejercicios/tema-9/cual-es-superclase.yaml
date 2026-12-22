@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: En `class Gato extends Animal`, ¿cuál es la superclase?
+  en: In `class Cat extends Animal`, which is the superclass?
+opciones:
+- texto:
+    es: '`Gato`'
+    en: '`Cat`'
+  porque:
+    es: Es la subclase.
+    en: It is the subclass.
+- texto:
+    es: '`Animal`'
+    en: '`Animal`'
+  correcta: true
+  porque:
+    es: Es la clase de la que se hereda.
+    en: It is the class being inherited from.
+- texto:
+    es: 'Ninguna: las dos son subclases'
+    en: 'Neither: both are subclasses'
+  porque:
+    es: Una hereda de la otra.
+    en: One inherits from the other.
+- texto:
+    es: '`Object`'
+    en: '`Object`'
+  porque:
+    es: Lo es de `Animal`, pero no la de `Gato` directamente.
+    en: It is `Animal`'s, but not `Cat`'s directly.
+pistas:
+- es: La que va detrás de `extends`.
+  en: The one after `extends`.
+explicacion:
+  es: 'La superclase es la clase general, la que va detrás de `extends`: `Animal`. `Gato` es la subclase.'
+  en: 'The superclass is the general class, the one after `extends`: `Animal`. `Cat` is the subclass.'

@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- equals-y-hashcode
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        HashMap<Fecha, String> santos = new HashMap<>();\n        santos.put(new Fecha(6,\
+      \ 1), \"Reyes\");\n        System.out.println(santos.get(new Fecha(6, 1)));\n    }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        HashMap<Date, String> saints = new HashMap<>();\n        saints.put(new\
+      \ Date(6, 1), \"Epiphany\");\n        System.out.println(saints.get(new Date(6, 1)));\n    }\n}\n"
+respuestas:
+  es:
+  - Reyes
+  en:
+  - Epiphany
+pistas:
+- es: La clave que se busca es otro objeto, pero igual.
+  en: The key being looked up is another object, but equal.
+explicacion:
+  es: Gracias a `equals` y `hashCode`, el mapa reconoce la fecha nueva como la misma clave y encuentra
+    su valor.
+  en: Thanks to `equals` and `hashCode`, the map recognises the new date as the same key and finds its
+    value.

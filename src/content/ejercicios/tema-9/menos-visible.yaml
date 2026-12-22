@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- sobrescritura
+- visibilidad
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public int getSaldo() {\n     \
+      \   return saldo;\n    }\n\n    public void ingresar(int cantidad) {\n        saldo += cantidad;\n\
+      \    }\n\n    public boolean sacar(int cantidad) {\n        if (cantidad > saldo) {\n          \
+      \  return false;\n        }\n        saldo -= cantidad;\n        return true;\n    }\n}\n\n// Joven.java\n\
+      class Joven extends Cuenta {\n    @Override\n    boolean sacar(int cantidad) {\n        return false;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        new Joven().ingresar(50);\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public int getBalance() {\n\
+      \        return balance;\n    }\n\n    public void deposit(int amount) {\n        balance += amount;\n\
+      \    }\n\n    public boolean withdraw(int amount) {\n        if (amount > balance) {\n         \
+      \   return false;\n        }\n        balance -= amount;\n        return true;\n    }\n}\n\n// YouthAccount.java\n\
+      class YouthAccount extends Account {\n    @Override\n    boolean withdraw(int amount) {\n      \
+      \  return false;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        new YouthAccount().deposit(50);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `boolean sacar(int cantidad) {`
+    en: The line `boolean withdraw(int amount) {`
+  correcta: true
+  porque:
+    es: Es menos visible que el `public` original.
+    en: It is less visible than the original `public`.
+- texto:
+    es: La línea `return false;`
+    en: The line `return false;`
+  porque:
+    es: Devuelve un `boolean`.
+    en: It returns a `boolean`.
+- texto:
+    es: La línea `new Joven().ingresar(50);`
+    en: The line `new YouthAccount().deposit(50);`
+  porque:
+    es: '`ingresar` se hereda.'
+    en: '`deposit` is inherited.'
+- texto:
+    es: La línea `@Override`
+    en: The line `@Override`
+  porque:
+    es: El nombre y los parámetros coinciden.
+    en: The name and parameters match.
+pistas:
+- es: ¿Qué visibilidad tenía el `sacar` de `Cuenta`?
+  en: What visibility did `Account`'s `withdraw` have?
+explicacion:
+  es: Al sobrescribir, el método no puede ser menos visible que el original. `sacar` es `public` en `Cuenta`,
+    y aquí no lo es.
+  en: When overriding, the method cannot be less visible than the original. `withdraw` is `public` in
+    `Account`, and here it is not.

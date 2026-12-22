@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- equals-y-hashcode
+- sobrescritura
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Hora.java\nclass Hora {\n    private int h;\n    private int m;\n\n    public Hora(int h,\
+      \ int m) {\n        this.h = h;\n        this.m = m;\n    }\n\n    @Override\n    public boolean\
+      \ equals(Hora otra) {\n        return h == otra.h && m == otra.m;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Hora(9, 30).equals(new Hora(9, 30)));\n    }\n}\n"
+    en: "// Time.java\nclass Time {\n    private int h;\n    private int m;\n\n    public Time(int h,\
+      \ int m) {\n        this.h = h;\n        this.m = m;\n    }\n\n    @Override\n    public boolean\
+      \ equals(Time other) {\n        return h == other.h && m == other.m;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Time(9, 30).equals(new Time(9, 30)));\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `class Hora {`
+    en: The line `class Time {`
+  porque:
+    es: Es una clase correcta.
+    en: It is a valid class.
+- texto:
+    es: La línea `return h == otra.h && m == otra.m;`
+    en: The line `return h == other.h && m == other.m;`
+  porque:
+    es: Se pueden leer los atributos privados de otro objeto de la clase.
+    en: The private attributes of another object of the class can be read.
+- texto:
+    es: La línea `@Override`
+    en: The line `@Override`
+  correcta: true
+  porque:
+    es: El parámetro tiene que ser `Object`.
+    en: The parameter must be `Object`.
+- texto:
+    es: La línea `System.out.println(new Hora(9, 30).equals(new Hora(9, 30)));`
+    en: The line `System.out.println(new Time(9, 30).equals(new Time(9, 30)));`
+  porque:
+    es: '`equals` existe.'
+    en: '`equals` exists.'
+pistas:
+- es: ¿Qué parámetro tiene el `equals` de `Object`?
+  en: What parameter does `Object`'s `equals` have?
+explicacion:
+  es: 'El `equals` de `Object` recibe un `Object`. Uno que recibe una `Hora` no lo sobrescribe: es una
+    sobrecarga, y `@Override` lo avisa.'
+  en: '`Object`''s `equals` receives an `Object`. One that receives a `Time` does not override it: it
+    is an overload, and `@Override` flags it.'

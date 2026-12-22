@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- herencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Ser.java\nclass Ser {\n    public boolean vivo() {\n        return true;\n    }\n}\n\n// Animal.java\n\
+      class Animal extends Ser {\n    public int patas() {\n        return 4;\n    }\n}\n\n// Perro.java\n\
+      class Perro extends Animal {\n    public String ladrar() {\n        return \"Guau\";\n    }\n}\n\
+      \n// Principal.java\npublic class Principal {\n    public static void main(String[] args) {\n  \
+      \      Perro p = new Perro();\n        System.out.println(p.vivo() + \" \" + p.patas() + \" \" +\
+      \ p.ladrar());\n    }\n}\n"
+    en: "// Being.java\nclass Being {\n    public boolean alive() {\n        return true;\n    }\n}\n\n\
+      // Animal.java\nclass Animal extends Being {\n    public int legs() {\n        return 4;\n    }\n\
+      }\n\n// Dog.java\nclass Dog extends Animal {\n    public String bark() {\n        return \"Woof\"\
+      ;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n\
+      \        Dog p = new Dog();\n        System.out.println(p.alive() + \" \" + p.legs() + \" \" + p.bark());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - true 4 Guau
+  en:
+  - true 4 Woof
+pistas:
+- es: Una subclase puede tener a su vez subclases.
+  en: A subclass can have subclasses of its own.
+explicacion:
+  es: '`Perro` hereda de `Animal`, que hereda de `Ser`: un perro tiene los métodos de las tres clases.'
+  en: '`Dog` inherits from `Animal`, which inherits from `Being`: a dog has the methods of all three classes.'

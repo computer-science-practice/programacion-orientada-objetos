@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- sobrescritura
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Animal.java\nclass Animal {\n    public String sonido() {\n        return \"...\";\n    }\n\
+      }\n\n// Perro.java\nclass Perro extends Animal {\n    @Override\n    public String sonid() {\n \
+      \       return \"Guau\";\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        System.out.println(new Perro().sonido());\n    }\n}\n"
+    en: "// Animal.java\nclass Animal {\n    public String sound() {\n        return \"...\";\n    }\n\
+      }\n\n// Dog.java\nclass Dog extends Animal {\n    @Override\n    public String soudn() {\n     \
+      \   return \"Woof\";\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Dog().sound());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `@Override`
+    en: The line `@Override`
+  correcta: true
+  porque:
+    es: '`sonid` no sobrescribe nada.'
+    en: '`soudn` overrides nothing.'
+- texto:
+    es: La línea `System.out.println(new Perro().sonido());`
+    en: The line `System.out.println(new Dog().sound());`
+  porque:
+    es: '`Perro` hereda `sonido`.'
+    en: '`Dog` inherits `sound`.'
+- texto:
+    es: La línea `class Perro extends Animal {`
+    en: The line `class Dog extends Animal {`
+  porque:
+    es: Heredar es correcto.
+    en: Inheriting is valid.
+- texto:
+    es: La línea `public String sonido() {`
+    en: The line `public String sound() {`
+  porque:
+    es: Es el método de la superclase.
+    en: It is the superclass's method.
+pistas:
+- es: Fíjate en el nombre del método de `Perro`.
+  en: Look at the name of `Dog`'s method.
+explicacion:
+  es: '`sonid` está mal escrito, así que no sobrescribe nada: sería un método nuevo. `@Override` lo detecta
+    y no compila. Sin él, el perro diría `...` sin que nadie se diera cuenta.'
+  en: '`soudn` is misspelt, so it overrides nothing: it would be a new method. `@Override` detects it
+    and it does not compile. Without it, the dog would say `...` without anyone noticing.'

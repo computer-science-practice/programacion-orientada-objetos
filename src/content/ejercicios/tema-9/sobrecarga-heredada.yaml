@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrescritura
+- sobrecarga
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Coche.java\nclass Coche {\n    public int precio(int dias) {\n        return dias * 30;\n\
+      \    }\n}\n\n// Furgoneta.java\nclass Furgoneta extends Coche {\n    public int precio(int dias,\
+      \ int kilos) {\n        return precio(dias) + kilos / 10;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Furgoneta f = new Furgoneta();\n\
+      \        System.out.println(f.precio(3) + \" \" + f.precio(3, 300));\n    }\n}\n"
+    en: "// Car.java\nclass Car {\n    public int price(int days) {\n        return days * 30;\n    }\n\
+      }\n\n// Van.java\nclass Van extends Car {\n    public int price(int days, int kilos) {\n       \
+      \ return price(days) + kilos / 10;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Van f = new Van();\n        System.out.println(f.price(3)\
+      \ + \" \" + f.price(3, 300));\n    }\n}\n"
+respuestas:
+  es:
+  - 90 120
+  en:
+  - 90 120
+pistas:
+- es: '`Furgoneta` tiene los dos `precio`.'
+  en: '`Van` has both `price` methods.'
+explicacion:
+  es: '`Furgoneta` no sobrescribe: añade otro `precio` con más parámetros. `precio(3)` usa el heredado,
+    90, y `precio(3, 300)` el nuevo, 90 + 30 = 120.'
+  en: '`Van` does not override: it adds another `price` with more parameters. `price(3)` uses the inherited
+    one, 90, and `price(3, 300)` the new one, 90 + 30 = 120.'

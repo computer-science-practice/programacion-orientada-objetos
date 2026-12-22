@@ -23,3 +23,7 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 6. [Asociaciones](tema-6/) · [examen](tema-6/examen/)
 7. [Agregación, composición y clases asociativas](tema-7/) · [examen](tema-7/examen/)
 8. [Colecciones y genéricos](tema-8/) · [examen](tema-8/examen/)
+
+## Herencia
+
+9. [Herencia](tema-9/) · [examen](tema-9/examen/)

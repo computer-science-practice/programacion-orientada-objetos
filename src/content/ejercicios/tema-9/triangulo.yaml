@@ -1,0 +1,70 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: En este diagrama, ¿qué clase es la superclase?
+  en: In this diagram, which class is the superclass?
+figura:
+  diagrama:
+    entidades:
+      vehiculo:
+        nombre: Vehiculo|Vehicle
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- matricula: String|- plate: String'
+      coche:
+        nombre: Coche|Car
+        en:
+        - 0
+        - 1
+        atributos:
+        - '- puertas: int|- doors: int'
+      moto:
+        nombre: Moto|Motorbike
+        en:
+        - 1
+        - 1
+        atributos:
+        - '- cilindrada: int|- engineSize: int'
+    jerarquias:
+    - general: vehiculo
+      especificas:
+      - coche
+      - moto
+opciones:
+- texto:
+    es: '`Moto`'
+    en: '`Motorbike`'
+  porque:
+    es: Es una subclase.
+    en: It is a subclass.
+- texto:
+    es: '`Coche`'
+    en: '`Car`'
+  porque:
+    es: Es una subclase.
+    en: It is a subclass.
+- texto:
+    es: 'Ninguna: es una asociación'
+    en: 'None: it is an association'
+  porque:
+    es: El triángulo vacío es herencia.
+    en: The empty triangle is inheritance.
+- texto:
+    es: '`Vehiculo`'
+    en: '`Vehicle`'
+  correcta: true
+  porque:
+    es: El triángulo apunta a ella.
+    en: The triangle points to it.
+pistas:
+- es: ¿Hacia dónde apunta el triángulo?
+  en: Where does the triangle point?
+explicacion:
+  es: 'La herencia se dibuja con un triángulo vacío que apunta a la superclase: `Coche` y `Moto` heredan
+    de `Vehiculo`.'
+  en: 'Inheritance is drawn with an empty triangle pointing to the superclass: `Car` and `Motorbike` inherit
+    from `Vehicle`.'

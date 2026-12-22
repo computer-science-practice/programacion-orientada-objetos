@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Fecha a = new Fecha(6, 1);\n        System.out.println(a.equals(null));\n   \
+      \ }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Date a = new Date(6, 1);\n        System.out.println(a.equals(null));\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: '`null` no es una fecha.'
+    en: '`null` is not a date.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`null` vale para un parámetro `Object`.'
+    en: '`null` is valid for an `Object` parameter.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: '`instanceof` no envía ningún mensaje a `null`.'
+    en: '`instanceof` sends no message to `null`.'
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: '`null instanceof Fecha` es `false`.'
+    en: '`null instanceof Date` is `false`.'
+pistas:
+- es: ¿Qué da `instanceof` con `null`?
+  en: What does `instanceof` give with `null`?
+explicacion:
+  es: '`o instanceof Fecha` es `false` si `o` es `null`, así que `equals` devuelve `false` sin tocar sus
+    atributos.'
+  en: '`o instanceof Date` is `false` if `o` is `null`, so `equals` returns `false` without touching its
+    attributes.'

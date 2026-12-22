@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- final-en-la-herencia
+- final
+enunciado:
+  es: ¿Qué significa `final` en cada sitio?
+  en: What does `final` mean in each place?
+opciones:
+- texto:
+    es: En los tres casos, que no se puede usar desde fuera
+    en: In all three cases, that it cannot be used from outside
+  porque:
+    es: Eso es la visibilidad.
+    en: That is visibility.
+- texto:
+    es: 'Atributo: un solo valor; método y clase: no se pueden llamar'
+    en: 'Attribute: a single value; method and class: cannot be called'
+  porque:
+    es: Se pueden usar con normalidad.
+    en: They can be used normally.
+- texto:
+    es: 'Atributo: privado; método: estático; clase: abstracta'
+    en: 'Attribute: private; method: static; class: abstract'
+  porque:
+    es: Son otras palabras.
+    en: Those are other words.
+- texto:
+    es: 'Atributo: un solo valor; método: no se sobrescribe; clase: no tiene subclases'
+    en: 'Attribute: a single value; method: not overridden; class: no subclasses'
+  correcta: true
+  porque:
+    es: Tres usos de la misma palabra.
+    en: Three uses of the same word.
+pistas:
+- es: Piensa en qué no puede cambiar en cada caso.
+  en: Think about what cannot change in each case.
+explicacion:
+  es: Un atributo `final` recibe su valor una vez, un método `final` no se puede sobrescribir y una clase
+    `final` no puede tener subclases.
+  en: A `final` attribute receives its value once, a `final` method cannot be overridden and a `final`
+    class cannot have subclasses.

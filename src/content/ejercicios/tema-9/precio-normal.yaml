@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sobrescritura
+- herencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Producto.java\nclass Producto {\n    private String nombre;\n    private int precio;\n\n \
+      \   public Producto(String nombre, int precio) {\n        this.nombre = nombre;\n        this.precio\
+      \ = precio;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ int precioFinal() {\n        return precio;\n    }\n}\n\n// Rebajado.java\nclass Rebajado extends\
+      \ Producto {\n    private int descuento;\n\n    public Rebajado(String nombre, int precio, int descuento)\
+      \ {\n        super(nombre, precio);\n        this.descuento = descuento;\n    }\n\n    @Override\n\
+      \    public int precioFinal() {\n        return super.precioFinal() * (100 - descuento) / 100;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Producto bufanda = new Producto(\"Bufanda\", 1000);\n        Rebajado gorra = new Rebajado(\"\
+      Gorra\", 1000, 20);\n        System.out.println(bufanda.precioFinal() + \" \" + gorra.precioFinal());\n\
+      \    }\n}\n"
+    en: "// Product.java\nclass Product {\n    private String name;\n    private int price;\n\n    public\
+      \ Product(String name, int price) {\n        this.name = name;\n        this.price = price;\n  \
+      \  }\n\n    public String getName() {\n        return name;\n    }\n\n    public int finalPrice()\
+      \ {\n        return price;\n    }\n}\n\n// OnSale.java\nclass OnSale extends Product {\n    private\
+      \ int discount;\n\n    public OnSale(String name, int price, int discount) {\n        super(name,\
+      \ price);\n        this.discount = discount;\n    }\n\n    @Override\n    public int finalPrice()\
+      \ {\n        return super.finalPrice() * (100 - discount) / 100;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        Product scarf = new Product(\"\
+      Scarf\", 1000);\n        OnSale cap = new OnSale(\"Cap\", 1000, 20);\n        System.out.println(scarf.finalPrice()\
+      \ + \" \" + cap.finalPrice());\n    }\n}\n"
+respuestas:
+  es:
+  - 1000 800
+  en:
+  - 1000 800
+pistas:
+- es: Cada objeto usa la versión de su clase.
+  en: Each object uses its own class's version.
+explicacion:
+  es: La bufanda es un `Producto` y usa su `precioFinal`, que devuelve el precio sin más. La gorra usa
+    la versión sobrescrita.
+  en: The scarf is a `Product` and uses its `finalPrice`, which just returns the price. The cap uses the
+    overridden version.

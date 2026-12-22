@@ -1,0 +1,62 @@
+tipo: test
+dificultad: media
+conceptos:
+- final-en-la-herencia
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Festivo.java\nclass Festivo extends Fecha {\n    private String nombre;\n\
+      \n    public Festivo(int dia, int mes, String nombre) {\n        super(dia, mes);\n        this.nombre\
+      \ = nombre;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Festivo(1, 5, \"Trabajo\").equals(null));\n    }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Holiday.java\nclass Holiday extends Date {\n    private\
+      \ String name;\n\n    public Holiday(int day, int month, String name) {\n        super(day, month);\n\
+      \        this.name = name;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        System.out.println(new Holiday(1, 5, \"Trabajo\").equals(null));\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `class Festivo extends Fecha {`
+    en: The line `class Holiday extends Date {`
+  correcta: true
+  porque:
+    es: '`Fecha` es `final`.'
+    en: '`Date` is `final`.'
+- texto:
+    es: La línea `super(dia, mes);`
+    en: The line `super(day, month);`
+  porque:
+    es: El constructor existe.
+    en: The constructor exists.
+- texto:
+    es: La línea `final class Fecha {`
+    en: The line `final class Date {`
+  porque:
+    es: Una clase puede ser `final`.
+    en: A class can be `final`.
+- texto:
+    es: La línea `private String nombre;`
+    en: The line `private String name;`
+  porque:
+    es: Es un atributo correcto.
+    en: It is a valid attribute.
+pistas:
+- es: Mira cómo empieza `Fecha`.
+  en: Look at how `Date` starts.
+explicacion:
+  es: '`Fecha` es `final`, así que no puede tener subclases. Si pudiera, una subclase con atributos que
+    cambian dejaría de ser inmutable.'
+  en: '`Date` is `final`, so it cannot have subclasses. If it could, a subclass with changing attributes
+    would stop being immutable.'

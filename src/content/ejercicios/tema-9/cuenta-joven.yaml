@@ -1,0 +1,47 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrescritura
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public int getSaldo() {\n     \
+      \   return saldo;\n    }\n\n    public void ingresar(int cantidad) {\n        saldo += cantidad;\n\
+      \    }\n\n    public boolean sacar(int cantidad) {\n        if (cantidad > saldo) {\n          \
+      \  return false;\n        }\n        saldo -= cantidad;\n        return true;\n    }\n}\n\n// Joven.java\n\
+      class Joven extends Cuenta {\n    private int retiradas;\n\n    @Override\n    public boolean sacar(int\
+      \ cantidad) {\n        if (retiradas >= 2) {\n            return false;\n        }\n        boolean\
+      \ ok = super.sacar(cantidad);\n        if (ok) {\n            retiradas++;\n        }\n        return\
+      \ ok;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Joven c = new Joven();\n        c.ingresar(100);\n        boolean a = c.sacar(30);\n\
+      \        boolean b = c.sacar(200);\n        boolean d = c.sacar(20);\n        boolean e = c.sacar(10);\n\
+      \        System.out.println(a + \" \" + b + \" \" + d + \" \" + e + \" \" + c.getSaldo());\n   \
+      \ }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public int getBalance() {\n\
+      \        return balance;\n    }\n\n    public void deposit(int amount) {\n        balance += amount;\n\
+      \    }\n\n    public boolean withdraw(int amount) {\n        if (amount > balance) {\n         \
+      \   return false;\n        }\n        balance -= amount;\n        return true;\n    }\n}\n\n// YouthAccount.java\n\
+      class YouthAccount extends Account {\n    private int withdrawals;\n\n    @Override\n    public\
+      \ boolean withdraw(int amount) {\n        if (withdrawals >= 2) {\n            return false;\n \
+      \       }\n        boolean ok = super.withdraw(amount);\n        if (ok) {\n            withdrawals++;\n\
+      \        }\n        return ok;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        YouthAccount c = new YouthAccount();\n        c.deposit(100);\n\
+      \        boolean a = c.withdraw(30);\n        boolean b = c.withdraw(200);\n        boolean d =\
+      \ c.withdraw(20);\n        boolean e = c.withdraw(10);\n        System.out.println(a + \" \" + b\
+      \ + \" \" + d + \" \" + e + \" \" + c.getBalance());\n    }\n}\n"
+respuestas:
+  es:
+  - true false true false 50
+  en:
+  - true false true false 50
+pistas:
+- es: Solo cuentan las retiradas que salen bien.
+  en: Only successful withdrawals count.
+explicacion:
+  es: 30 sale bien (1 retirada). 200 no cabe y no cuenta. 20 sale bien (2 retiradas). La cuarta ya no
+    se permite. Quedan 100 - 30 - 20 = 50.
+  en: 30 succeeds (1 withdrawal). 200 does not fit and does not count. 20 succeeds (2 withdrawals). The
+    fourth is no longer allowed. 100 - 30 - 20 = 50 remain.

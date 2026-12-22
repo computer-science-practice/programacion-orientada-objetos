@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- final-en-la-herencia
+- sobrescritura
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    protected int saldo;\n\n    public final boolean comprobar()\
+      \ {\n        return saldo >= 0;\n    }\n}\n\n// Joven.java\nclass Joven extends Cuenta {\n    @Override\n\
+      \    public boolean comprobar() {\n        return true;\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        System.out.println(new Joven().comprobar());\n\
+      \    }\n}\n"
+    en: "// Account.java\nclass Account {\n    protected int balance;\n\n    public final boolean check()\
+      \ {\n        return balance >= 0;\n    }\n}\n\n// YouthAccount.java\nclass YouthAccount extends\
+      \ Account {\n    @Override\n    public boolean check() {\n        return true;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ YouthAccount().check());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `public final boolean comprobar() {`
+    en: The line `public final boolean check() {`
+  porque:
+    es: Un método puede ser `final`.
+    en: A method can be `final`.
+- texto:
+    es: La línea `class Joven extends Cuenta {`
+    en: The line `class YouthAccount extends Account {`
+  porque:
+    es: La clase no es `final`.
+    en: The class is not `final`.
+- texto:
+    es: La línea `return saldo >= 0;`
+    en: The line `return balance >= 0;`
+  porque:
+    es: Es una comparación correcta.
+    en: It is a valid comparison.
+- texto:
+    es: La línea `public boolean comprobar() {`
+    en: The line `public boolean check() {`
+  correcta: true
+  porque:
+    es: '`comprobar` es `final` en `Cuenta`.'
+    en: '`check` is `final` in `Account`.'
+pistas:
+- es: ¿Qué impide `final` en un método?
+  en: What does `final` prevent on a method?
+explicacion:
+  es: Un método `final` no se puede sobrescribir. Sirve para lo que las subclases no deben cambiar, como
+    la comprobación del invariante.
+  en: A `final` method cannot be overridden. It is used for what subclasses must not change, such as checking
+    the invariant.

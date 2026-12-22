@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrescritura
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Animal.java\nclass Animal {\n    public String sonido() {\n        return \"...\";\n    }\n\
+      }\n\n// Gato.java\nclass Gato extends Animal {\n    public String sonidos() {\n        return \"\
+      Miau\";\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Gato().sonido());\n    }\n}\n"
+    en: "// Animal.java\nclass Animal {\n    public String sound() {\n        return \"...\";\n    }\n\
+      }\n\n// Cat.java\nclass Cat extends Animal {\n    public String sounds() {\n        return \"Meow\"\
+      ;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n\
+      \        System.out.println(new Cat().sound());\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: '`sonido` existe: es el de `Animal`.'
+    en: '`sound` exists: it is `Animal`''s.'
+- texto:
+    es: Escribe `Miau`
+    en: Prints `Meow`
+  porque:
+    es: El nombre no coincide, así que no sobrescribe nada.
+    en: The name does not match, so it overrides nothing.
+- texto:
+    es: Escribe `...`
+    en: Prints `...`
+  correcta: true
+  porque:
+    es: '`sonidos` es otro método: `sonido` sigue siendo el heredado.'
+    en: '`sounds` is another method: `sound` is still the inherited one.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Sin `@Override`, el compilador no tiene nada que comprobar.
+    en: Without `@Override`, the compiler has nothing to check.
+pistas:
+- es: Compara los nombres de los dos métodos.
+  en: Compare the names of the two methods.
+explicacion:
+  es: 'El gato quería sobrescribir `sonido`, pero escribió `sonidos`: es un método nuevo, y `sonido()`
+    sigue siendo el de `Animal`. Compila y escribe `...` sin avisar. Con `@Override`, no habría compilado.'
+  en: 'The cat meant to override `sound`, but wrote `sounds`: it is a new method, and `sound()` is still
+    `Animal`''s. It compiles and prints `...` without warning. With `@Override`, it would not have compiled.'

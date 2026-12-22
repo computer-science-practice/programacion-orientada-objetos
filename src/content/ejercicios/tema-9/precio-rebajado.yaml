@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sobrescritura
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Producto.java\nclass Producto {\n    private String nombre;\n    private int precio;\n\n \
+      \   public Producto(String nombre, int precio) {\n        this.nombre = nombre;\n        this.precio\
+      \ = precio;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ int precioFinal() {\n        return precio;\n    }\n}\n\n// Rebajado.java\nclass Rebajado extends\
+      \ Producto {\n    private int descuento;\n\n    public Rebajado(String nombre, int precio, int descuento)\
+      \ {\n        super(nombre, precio);\n        this.descuento = descuento;\n    }\n\n    @Override\n\
+      \    public int precioFinal() {\n        return super.precioFinal() * (100 - descuento) / 100;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Rebajado gorra = new Rebajado(\"Gorra\", 1000, 20);\n        System.out.println(gorra.precioFinal());\n\
+      \    }\n}\n"
+    en: "// Product.java\nclass Product {\n    private String name;\n    private int price;\n\n    public\
+      \ Product(String name, int price) {\n        this.name = name;\n        this.price = price;\n  \
+      \  }\n\n    public String getName() {\n        return name;\n    }\n\n    public int finalPrice()\
+      \ {\n        return price;\n    }\n}\n\n// OnSale.java\nclass OnSale extends Product {\n    private\
+      \ int discount;\n\n    public OnSale(String name, int price, int discount) {\n        super(name,\
+      \ price);\n        this.discount = discount;\n    }\n\n    @Override\n    public int finalPrice()\
+      \ {\n        return super.finalPrice() * (100 - discount) / 100;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        OnSale cap = new OnSale(\"\
+      Cap\", 1000, 20);\n        System.out.println(cap.finalPrice());\n    }\n}\n"
+respuestas:
+  es:
+  - '800'
+  en:
+  - '800'
+pistas:
+- es: '`Rebajado` sobrescribe `precioFinal`.'
+  en: '`OnSale` overrides `finalPrice`.'
+explicacion:
+  es: 'Se ejecuta la versión de `Rebajado`, que pide el precio a la superclase con `super.precioFinal()`
+    y le quita el 20 %: 1000 × 80 / 100 = 800.'
+  en: 'The `OnSale` version runs, which asks the superclass for the price with `super.finalPrice()` and
+    takes 20 % off: 1000 × 80 / 100 = 800.'

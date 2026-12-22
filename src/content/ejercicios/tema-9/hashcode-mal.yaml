@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: '`Fecha` tiene un atributo más, `nota`, que su `equals` no compara. ¿Qué `hashCode` incumple la
+    regla?'
+  en: '`Date` has one more attribute, `note`, which its `equals` does not compare. Which `hashCode` breaks
+    the rule?'
+opciones:
+- texto:
+    es: '`return dia * 100 + mes * 7 + 1;`'
+    en: '`return day * 100 + month * 7 + 1;`'
+  porque:
+    es: Fechas iguales dan el mismo número.
+    en: Equal dates give the same number.
+- texto:
+    es: '`return 31 * dia + mes + nota.length();`'
+    en: '`return 31 * day + month + note.length();`'
+  correcta: true
+  porque:
+    es: Dos fechas iguales con notas distintas darían números distintos.
+    en: Two equal dates with different notes would give different numbers.
+- texto:
+    es: '`return 31 * dia + mes;`'
+    en: '`return 31 * day + month;`'
+  porque:
+    es: Solo usa lo que compara `equals`.
+    en: It only uses what `equals` compares.
+- texto:
+    es: '`return dia + mes + dia * mes;`'
+    en: '`return day + month + day * month;`'
+  porque:
+    es: Fechas iguales dan el mismo número.
+    en: Equal dates give the same number.
+pistas:
+- es: 'La regla: iguales según `equals`, mismo `hashCode`.'
+  en: 'The rule: equal according to `equals`, same `hashCode`.'
+explicacion:
+  es: Dos objetos iguales según `equals` tienen que dar el mismo `hashCode`. Si `hashCode` usa un dato
+    que `equals` no compara, dos fechas iguales pueden dar números distintos. Que dos fechas distintas
+    den el mismo número sí está permitido.
+  en: Two objects equal according to `equals` must give the same `hashCode`. If `hashCode` uses data that
+    `equals` does not compare, two equal dates can give different numbers. Two different dates giving
+    the same number is allowed.

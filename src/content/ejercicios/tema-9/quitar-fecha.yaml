@@ -1,0 +1,42 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- equals-y-hashcode
+- buscar-en-una-coleccion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        ArrayList<Fecha> fiestas = new ArrayList<>();\n        fiestas.add(new Fecha(1,\
+      \ 1));\n        fiestas.add(new Fecha(6, 1));\n        fiestas.remove(new Fecha(1, 1));\n      \
+      \  System.out.println(fiestas.size() + \" \" + fiestas.indexOf(new Fecha(6, 1)));\n    }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        ArrayList<Date> holidays = new ArrayList<>();\n        holidays.add(new\
+      \ Date(1, 1));\n        holidays.add(new Date(6, 1));\n        holidays.remove(new Date(1, 1));\n\
+      \        System.out.println(holidays.size() + \" \" + holidays.indexOf(new Date(6, 1)));\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - 1 0
+  en:
+  - 1 0
+pistas:
+- es: '`remove` e `indexOf` usan el `equals` de `Fecha`.'
+  en: '`remove` and `indexOf` use `Date`''s `equals`.'
+explicacion:
+  es: 'Con su propio `equals`, una fecha nueva con los mismos datos encuentra la de la lista: `remove`
+    quita el 1 de enero y el 6 de enero pasa a la posición 0.'
+  en: 'With its own `equals`, a new date with the same data finds the one in the list: `remove` removes
+    1 January and 6 January moves to position 0.'

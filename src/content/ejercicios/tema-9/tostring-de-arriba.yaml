@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clase-object
+- herencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Herramienta.java\nclass Herramienta {\n    private String nombre;\n\n    public Herramienta(String\
+      \ nombre) {\n        this.nombre = nombre;\n    }\n\n    @Override\n    public String toString()\
+      \ {\n        return nombre + \" (libre)\";\n    }\n}\n\n// Taladro.java\nclass Taladro extends Herramienta\
+      \ {\n    private int vatios;\n\n    public Taladro(int vatios) {\n        super(\"Taladro\");\n\
+      \        this.vatios = vatios;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        System.out.println(new Taladro(750));\n    }\n}\n"
+    en: "// Tool.java\nclass Tool {\n    private String name;\n\n    public Tool(String name) {\n    \
+      \    this.name = name;\n    }\n\n    @Override\n    public String toString() {\n        return name\
+      \ + \" (libre)\";\n    }\n}\n\n// Drill.java\nclass Drill extends Tool {\n    private int watts;\n\
+      \n    public Drill(int watts) {\n        super(\"Drill\");\n        this.watts = watts;\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Drill(750));\n    }\n}\n"
+respuestas:
+  es:
+  - Taladro (libre)
+  en:
+  - Drill (libre)
+pistas:
+- es: '`Taladro` no tiene `toString`, pero su superclase sí.'
+  en: '`Drill` has no `toString`, but its superclass does.'
+explicacion:
+  es: El `toString` escrito en `Herramienta` lo heredan sus subclases, así que el taladro se escribe con
+    él.
+  en: The `toString` written in `Tool` is inherited by its subclasses, so the drill is printed with it.

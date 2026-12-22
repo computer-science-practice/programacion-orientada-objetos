@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Base.java\nclass Base {\n    Base() {\n        System.out.print(\"base \");\n    }\n}\n\n\
+      // Hija.java\nclass Hija extends Base {\n    Hija() {\n        System.out.println(\"hija\");\n \
+      \   }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        new Hija();\n    }\n}\n"
+    en: "// Base.java\nclass Base {\n    Base() {\n        System.out.print(\"base \");\n    }\n}\n\n\
+      // Child.java\nclass Child extends Base {\n    Child() {\n        System.out.println(\"child\");\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       new Child();\n    }\n}\n"
+respuestas:
+  es:
+  - base hija
+  en:
+  - base child
+pistas:
+- es: '`Hija()` no escribe `super()`, pero Java lo llama igual.'
+  en: '`Child()` does not write `super()`, but Java calls it anyway.'
+explicacion:
+  es: Antes de seguir con lo suyo, el constructor de `Hija` llama a `super()`, que escribe `base `. Después
+    escribe `hija`.
+  en: Before carrying on with its own work, `Child`'s constructor calls `super()`, which prints `base
+    `. Then it prints `child`.

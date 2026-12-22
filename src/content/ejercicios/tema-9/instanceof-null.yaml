@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Fecha.java\nfinal class Fecha {\n    private final int dia;\n    private final int mes;\n\n\
+      \    public Fecha(int dia, int mes) {\n        this.dia = dia;\n        this.mes = mes;\n    }\n\
+      \n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Fecha)) {\n \
+      \           return false;\n        }\n        Fecha otra = (Fecha) o;\n        return dia == otra.dia\
+      \ && mes == otra.mes;\n    }\n\n    @Override\n    public int hashCode() {\n        return 31 *\
+      \ dia + mes;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Fecha f = new Fecha(6, 1);\n        boolean a = f instanceof Fecha;\n       \
+      \ f = null;\n        System.out.println(a + \" \" + (f instanceof Fecha));\n    }\n}\n"
+    en: "// Date.java\nfinal class Date {\n    private final int day;\n    private final int month;\n\n\
+      \    public Date(int day, int month) {\n        this.day = day;\n        this.month = month;\n \
+      \   }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Date))\
+      \ {\n            return false;\n        }\n        Date other = (Date) o;\n        return day ==\
+      \ other.day && month == other.month;\n    }\n\n    @Override\n    public int hashCode() {\n    \
+      \    return 31 * day + month;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Date d = new Date(6, 1);\n        boolean a = d instanceof\
+      \ Date;\n        d = null;\n        System.out.println(a + \" \" + (d instanceof Date));\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - true false
+  en:
+  - true false
+pistas:
+- es: ¿Apunta `f` a una fecha en la segunda comprobación?
+  en: Does `d` point to a date in the second check?
+explicacion:
+  es: '`instanceof` es `true` si la variable apunta a un objeto de esa clase y `false` si es `null`. Por
+    eso un `equals` que empieza con `instanceof` no falla con `null`.'
+  en: '`instanceof` is `true` if the variable points to an object of that class and `false` if it is `null`.
+    That is why an `equals` that starts with `instanceof` does not fail with `null`.'

@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- sobrescritura
+- sobrecarga
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Cuenta.java\nclass Cuenta {\n    private int saldo;\n\n    public int getSaldo() {\n     \
+      \   return saldo;\n    }\n\n    public void ingresar(int cantidad) {\n        saldo += cantidad;\n\
+      \    }\n\n    public boolean sacar(int cantidad) {\n        if (cantidad > saldo) {\n          \
+      \  return false;\n        }\n        saldo -= cantidad;\n        return true;\n    }\n}\n\n// Joven.java\n\
+      class Joven extends Cuenta {\n    @Override\n    public boolean sacar(int cantidad, int dias) {\n\
+      \        return sacar(cantidad);\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        new Joven().ingresar(50);\n    }\n}\n"
+    en: "// Account.java\nclass Account {\n    private int balance;\n\n    public int getBalance() {\n\
+      \        return balance;\n    }\n\n    public void deposit(int amount) {\n        balance += amount;\n\
+      \    }\n\n    public boolean withdraw(int amount) {\n        if (amount > balance) {\n         \
+      \   return false;\n        }\n        balance -= amount;\n        return true;\n    }\n}\n\n// YouthAccount.java\n\
+      class YouthAccount extends Account {\n    @Override\n    public boolean withdraw(int amount, int\
+      \ days) {\n        return withdraw(amount);\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        new YouthAccount().deposit(50);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `@Override`
+    en: The line `@Override`
+  correcta: true
+  porque:
+    es: Con otros parámetros no sobrescribe nada.
+    en: With other parameters it overrides nothing.
+- texto:
+    es: La línea `return sacar(cantidad);`
+    en: The line `return withdraw(amount);`
+  porque:
+    es: Llama al `sacar` heredado.
+    en: It calls the inherited `withdraw`.
+- texto:
+    es: La línea `class Joven extends Cuenta {`
+    en: The line `class YouthAccount extends Account {`
+  porque:
+    es: Heredar es correcto.
+    en: Inheriting is valid.
+- texto:
+    es: La línea `new Joven().ingresar(50);`
+    en: The line `new YouthAccount().deposit(50);`
+  porque:
+    es: '`ingresar` se hereda.'
+    en: '`deposit` is inherited.'
+pistas:
+- es: ¿Tiene la misma cabecera que el `sacar` de `Cuenta`?
+  en: Does it have the same header as `Account`'s `withdraw`?
+explicacion:
+  es: Un método con el mismo nombre y otros parámetros es una sobrecarga, no una sobrescritura. Con `@Override`,
+    no compila.
+  en: A method with the same name and other parameters is an overload, not an override. With `@Override`,
+    it does not compile.

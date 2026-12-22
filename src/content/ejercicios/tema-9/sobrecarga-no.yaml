@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sobrescritura
+- sobrecarga
+enunciado:
+  es: '`Coche` tiene `public double precio(int dias)` y su subclase `Furgoneta` escribe `public double
+    precio(int dias, int kilos)`. ¿Qué hace `Furgoneta`?'
+  en: '`Car` has `public double price(int days)` and its subclass `Van` writes `public double price(int
+    days, int kilos)`. What does `Van` do?'
+opciones:
+- texto:
+    es: Nada, porque no compila
+    en: Nothing, because it does not compile
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: Sobrescribe el `precio` de `Coche`
+    en: It overrides `Car`'s `price`
+  porque:
+    es: Haría falta la misma cabecera.
+    en: The same header would be needed.
+- texto:
+    es: Borra el `precio` heredado
+    en: It deletes the inherited `price`
+  porque:
+    es: Sigue teniendo los dos.
+    en: It still has both.
+- texto:
+    es: 'Sobrecarga: añade otro `precio`'
+    en: 'Overloading: it adds another `price`'
+  correcta: true
+  porque:
+    es: Los parámetros son distintos.
+    en: The parameters are different.
+pistas:
+- es: ¿Coinciden los parámetros?
+  en: Do the parameters match?
+explicacion:
+  es: 'Con otros parámetros no se sobrescribe nada: es otro método con el mismo nombre, una sobrecarga.
+    `Furgoneta` tiene los dos `precio`.'
+  en: 'With other parameters nothing is overridden: it is another method with the same name, an overload.
+    `Van` has both `price` methods.'

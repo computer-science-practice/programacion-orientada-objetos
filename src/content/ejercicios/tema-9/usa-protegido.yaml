@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- protected
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Figura.java\nclass Figura {\n    protected String nombre;\n\n    public Figura(String nombre)\
+      \ {\n        this.nombre = nombre;\n    }\n}\n\n// Cuadrado.java\nclass Cuadrado extends Figura\
+      \ {\n    private int lado;\n\n    public Cuadrado(int lado) {\n        super(\"cuadrado\");\n  \
+      \      this.lado = lado;\n    }\n\n    public String describir() {\n        return nombre + \" de\
+      \ \" + lado;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Cuadrado(3).describir());\n    }\n}\n"
+    en: "// Shape.java\nclass Shape {\n    protected String name;\n\n    public Shape(String name) {\n\
+      \        this.name = name;\n    }\n}\n\n// Square.java\nclass Square extends Shape {\n    private\
+      \ int side;\n\n    public Square(int side) {\n        super(\"square\");\n        this.side = side;\n\
+      \    }\n\n    public String describe() {\n        return name + \" de \" + side;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new\
+      \ Square(3).describe());\n    }\n}\n"
+respuestas:
+  es:
+  - cuadrado de 3
+  en:
+  - square de 3
+pistas:
+- es: '`protected` se puede usar desde las subclases.'
+  en: '`protected` can be used from subclasses.'
+explicacion:
+  es: '`nombre` es `protected`, así que `Cuadrado` lo usa directamente. Con `private` no compilaría y
+    habría que usar un consultor.'
+  en: '`name` is `protected`, so `Square` uses it directly. With `private` it would not compile and a
+    getter would be needed.'

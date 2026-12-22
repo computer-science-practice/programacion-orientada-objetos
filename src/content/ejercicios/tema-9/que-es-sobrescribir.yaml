@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sobrescritura
+enunciado:
+  es: ¿Qué es sobrescribir un método?
+  en: What is overriding a method?
+opciones:
+- texto:
+    es: Borrar un método heredado
+    en: Deleting an inherited method
+  porque:
+    es: No se pueden borrar.
+    en: They cannot be deleted.
+- texto:
+    es: Volver a escribirlo en una subclase con la misma cabecera
+    en: Writing it again in a subclass with the same header
+  correcta: true
+  porque:
+    es: Así la subclase cambia lo heredado.
+    en: That way the subclass changes what it inherits.
+- texto:
+    es: Escribir otro método con el mismo nombre y otros parámetros
+    en: Writing another method with the same name and other parameters
+  porque:
+    es: Eso es sobrecargar.
+    en: That is overloading.
+- texto:
+    es: Llamar a un método de la superclase
+    en: Calling a superclass method
+  porque:
+    es: Eso es usarlo, no sobrescribirlo.
+    en: That is using it, not overriding it.
+pistas:
+- es: Misma cabecera, otra versión.
+  en: Same header, another version.
+explicacion:
+  es: Sobrescribir es reemplazar en una subclase un método heredado escribiéndolo con la misma cabecera.
+  en: Overriding is replacing an inherited method in a subclass by writing it with the same header.

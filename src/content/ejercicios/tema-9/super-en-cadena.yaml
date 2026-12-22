@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrescritura
+- herencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Ser.java\nclass Ser {\n    public String describir() {\n        return \"ser\";\n    }\n}\n\
+      \n// Animal.java\nclass Animal extends Ser {\n    @Override\n    public String describir() {\n \
+      \       return super.describir() + \" animal\";\n    }\n}\n\n// Perro.java\nclass Perro extends\
+      \ Animal {\n    @Override\n    public String describir() {\n        return super.describir() + \"\
+      \ perro\";\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(new Perro().describir());\n    }\n}\n"
+    en: "// Being.java\nclass Being {\n    public String describe() {\n        return \"being\";\n   \
+      \ }\n}\n\n// Animal.java\nclass Animal extends Being {\n    @Override\n    public String describe()\
+      \ {\n        return super.describe() + \" animal\";\n    }\n}\n\n// Dog.java\nclass Dog extends\
+      \ Animal {\n    @Override\n    public String describe() {\n        return super.describe() + \"\
+      \ dog\";\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
+      \ {\n        System.out.println(new Dog().describe());\n    }\n}\n"
+respuestas:
+  es:
+  - ser animal perro
+  en:
+  - being animal dog
+pistas:
+- es: '`super.describir()` llama a la versión de la clase de arriba.'
+  en: '`super.describe()` calls the version of the class above.'
+explicacion:
+  es: 'El `describir` de `Perro` pide el de `Animal`, que pide el de `Ser`. Cada uno añade su parte: `ser
+    animal perro`.'
+  en: '`Dog`''s `describe` asks for `Animal`''s, which asks for `Being`''s. Each adds its part: `being
+    animal dog`.'

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- final-en-la-herencia
+enunciado:
+  es: ¿Verdadero o falso? Una clase `final` no puede tener subclases.
+  en: True or false? A `final` class cannot have subclasses.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en `String`.
+  en: Think of `String`.
+explicacion:
+  es: Una clase `final` no se puede heredar, como `String`. Sirve, por ejemplo, para que una clase inmutable
+    no tenga subclases que la hagan cambiar.
+  en: A `final` class cannot be inherited from, like `String`. It is used, for example, so that an immutable
+    class has no subclasses that make it change.

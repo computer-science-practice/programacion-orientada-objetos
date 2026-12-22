@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Color.java\nclass Color {\n    private String nombre;\n\n    public Color(String nombre) {\n\
+      \        this.nombre = nombre;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n\
+      \        if (!(o instanceof Color)) {\n            return false;\n        }\n        Color otro\
+      \ = (Color) o;\n        return nombre.equals(otro.nombre);\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        HashSet<Color> vistos\
+      \ = new HashSet<>();\n        vistos.add(new Color(\"rojo\"));\n        System.out.println(new Color(\"\
+      rojo\").equals(new Color(\"rojo\")) + \" \" + vistos.contains(new Color(\"rojo\")));\n    }\n}\n"
+    en: "// Colour.java\nclass Colour {\n    private String name;\n\n    public Colour(String name) {\n\
+      \        this.name = name;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n    \
+      \    if (!(o instanceof Colour)) {\n            return false;\n        }\n        Colour other =\
+      \ (Colour) o;\n        return name.equals(other.name);\n    }\n}\n\n// Main.java\npublic class Main\
+      \ {\n    public static void main(String[] args) {\n        HashSet<Colour> seen = new HashSet<>();\n\
+      \        seen.add(new Colour(\"red\"));\n        System.out.println(new Colour(\"red\").equals(new\
+      \ Colour(\"red\")) + \" \" + seen.contains(new Colour(\"red\")));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false false`
+    en: Prints `false false`
+  porque:
+    es: '`equals` sí compara los nombres.'
+    en: '`equals` does compare the names.'
+- texto:
+    es: Escribe `true true`
+    en: Prints `true true`
+  porque:
+    es: Haría falta sobrescribir también `hashCode`.
+    en: '`hashCode` would also need overriding.'
+- texto:
+    es: Escribe `true false`
+    en: Prints `true false`
+  correcta: true
+  porque:
+    es: Sin `hashCode`, el conjunto busca en un sitio equivocado.
+    en: Without `hashCode`, the set looks in the wrong place.
+- texto:
+    es: No compila, porque falta `hashCode`
+    en: It does not compile, because `hashCode` is missing
+  porque:
+    es: 'Compila: el error se ve al ejecutar.'
+    en: 'It compiles: the error shows when running.'
+pistas:
+- es: ¿Qué usa un `HashSet` antes de llamar a `equals`?
+  en: What does a `HashSet` use before calling `equals`?
+explicacion:
+  es: Dos colores iguales según `equals` tienen que dar el mismo `hashCode`. Con el de `Object`, cada
+    objeto da uno distinto, y el `HashSet` no encuentra el color aunque esté. Quien sobrescribe `equals`
+    sobrescribe también `hashCode`.
+  en: Two colours equal according to `equals` must give the same `hashCode`. With `Object`'s, each object
+    gives a different one, and the `HashSet` does not find the colour even though it is there. Whoever
+    overrides `equals` also overrides `hashCode`.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constructor-de-una-subclase
+enunciado:
+  es: ¿Dónde va la llamada `super(…)` en el constructor de una subclase?
+  en: Where does the `super(…)` call go in a subclass constructor?
+opciones:
+- texto:
+    es: Lo primero de todo
+    en: First of all
+  correcta: true
+  porque:
+    es: Antes se construye la parte de la superclase.
+    en: The superclass part is built first.
+- texto:
+    es: Al final, cuando ya se han guardado los atributos propios
+    en: At the end, once the own attributes are stored
+  porque:
+    es: Tiene que ir antes.
+    en: It must go before.
+- texto:
+    es: Fuera del constructor, en `main`
+    en: Outside the constructor, in `main`
+  porque:
+    es: Solo se usa dentro de un constructor.
+    en: It is only used inside a constructor.
+- texto:
+    es: En cualquier sitio, mientras se llame una vez
+    en: Anywhere, as long as it is called once
+  porque:
+    es: No compila si no va primero.
+    en: It does not compile if it is not first.
+pistas:
+- es: Como `this(…)` en el tema 3.
+  en: Like `this(…)` in topic 3.
+explicacion:
+  es: El constructor de una subclase construye primero la parte de la superclase con `super(…)`, que tiene
+    que ser lo primero del constructor.
+  en: A subclass constructor first builds the superclass part with `super(…)`, which must come first in
+    the constructor.

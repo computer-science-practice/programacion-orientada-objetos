@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- equals-y-hashcode
+enunciado:
+  es: ¿Para cuál de estas clases conviene sobrescribir `equals` para que compare los datos?
+  en: For which of these classes is it worth overriding `equals` to compare the data?
+opciones:
+- texto:
+    es: '`Cuenta`, con su saldo'
+    en: '`Account`, with its balance'
+  porque:
+    es: Dos cuentas con el mismo saldo son dos cuentas.
+    en: Two accounts with the same balance are two accounts.
+- texto:
+    es: '`Taladro`, con marca y vatios'
+    en: '`Drill`, with brand and watts'
+  porque:
+    es: Dos taladros iguales son dos taladros.
+    en: Two identical drills are two drills.
+- texto:
+    es: '`Fecha`, con día y mes'
+    en: '`Date`, with day and month'
+  correcta: true
+  porque:
+    es: Dos fechas con los mismos datos son la misma fecha.
+    en: Two dates with the same data are the same date.
+- texto:
+    es: '`Socio`, con nombre y número'
+    en: '`Member`, with name and number'
+  porque:
+    es: Cada socio es alguien con identidad propia.
+    en: Each member is someone with their own identity.
+pistas:
+- es: ¿Qué objetos son un valor y cuáles algo con identidad?
+  en: Which objects are a value and which something with identity?
+explicacion:
+  es: Para los objetos que son un valor, como una fecha o un precio, `equals` debe comparar sus datos.
+    Para los que tienen identidad propia, el `equals` de `Object` ya es el correcto.
+  en: For objects that are a value, such as a date or a price, `equals` should compare their data. For
+    those with their own identity, `Object`'s `equals` is already the right one.

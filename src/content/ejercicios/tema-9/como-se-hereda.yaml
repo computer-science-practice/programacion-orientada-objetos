@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: ¿Cómo se declara que `Moto` hereda de `Vehiculo`?
+  en: How do you declare that `Motorbike` inherits from `Vehicle`?
+opciones:
+- texto:
+    es: '`class Vehiculo extends Moto`'
+    en: '`class Vehicle extends Motorbike`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`class Moto extends Vehiculo`'
+    en: '`class Motorbike extends Vehicle`'
+  correcta: true
+  porque:
+    es: Con `extends` y la superclase.
+    en: With `extends` and the superclass.
+- texto:
+    es: '`class Moto implements Vehiculo`'
+    en: '`class Motorbike implements Vehicle`'
+  porque:
+    es: '`implements` es para otra cosa.'
+    en: '`implements` is for something else.'
+- texto:
+    es: '`class Moto : Vehiculo`'
+    en: '`class Motorbike : Vehicle`'
+  porque:
+    es: Así no es en Java.
+    en: That is not how it is in Java.
+pistas:
+- es: La palabra significa "extiende".
+  en: The word means "extends".
+explicacion:
+  es: 'Una subclase dice de cuál hereda con `extends`: `class Moto extends Vehiculo`.'
+  en: 'A subclass states which class it inherits from with `extends`: `class Motorbike extends Vehicle`.'

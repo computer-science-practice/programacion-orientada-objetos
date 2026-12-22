@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sobrescritura
+enunciado:
+  es: ¿Para qué sirve escribir `@Override` encima de un método?
+  en: What is writing `@Override` above a method for?
+opciones:
+- texto:
+    es: Para que el método sea público
+    en: So that the method is public
+  porque:
+    es: La visibilidad se escribe aparte.
+    en: Visibility is written separately.
+- texto:
+    es: Es obligatorio para heredar
+    en: It is required to inherit
+  porque:
+    es: No es obligatorio.
+    en: It is not required.
+- texto:
+    es: Para comprobar que de verdad sobrescribe otro
+    en: To check it really overrides another
+  correcta: true
+  porque:
+    es: Si el nombre o los parámetros no coinciden, no compila.
+    en: If the name or parameters do not match, it does not compile.
+- texto:
+    es: Para que el método se ejecute dos veces
+    en: So that the method runs twice
+  porque:
+    es: No cambia lo que hace.
+    en: It does not change what it does.
+pistas:
+- es: ¿Qué pasa si el nombre está mal escrito?
+  en: What happens if the name is misspelt?
+explicacion:
+  es: '`@Override` le dice al compilador que el método sobrescribe otro. Si no es verdad, no compila.
+    No es obligatorio, pero evita errores difíciles de ver.'
+  en: '`@Override` tells the compiler the method overrides another. If that is not true, it does not compile.
+    It is not required, but it avoids hard-to-spot errors.'

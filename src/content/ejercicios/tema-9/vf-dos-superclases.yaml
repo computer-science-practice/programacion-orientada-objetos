@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: ¿Verdadero o falso? En Java, una clase puede heredar de dos superclases a la vez.
+  en: True or false? In Java, a class can inherit from two superclasses at once.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cuántas clases caben detrás de `extends`?
+  en: How many classes fit after `extends`?
+explicacion:
+  es: En Java cada clase hereda de una sola superclase. Lo que sí puede tener una superclase es muchas
+    subclases.
+  en: In Java each class inherits from a single superclass. What a superclass can have is many subclasses.

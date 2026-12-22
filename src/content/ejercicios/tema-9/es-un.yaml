@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: ¿Qué relación expresa la herencia entre dos clases?
+  en: What relationship does inheritance express between two classes?
+opciones:
+- texto:
+    es: '"Es un": la subclase es un tipo de la superclase'
+    en: '"Is a": the subclass is a kind of the superclass'
+  correcta: true
+  porque:
+    es: Un producto rebajado es un producto.
+    en: A product on sale is a product.
+- texto:
+    es: '"Tiene un": la subclase guarda un objeto de la superclase'
+    en: '"Has a": the subclass stores an object of the superclass'
+  porque:
+    es: Eso es una asociación.
+    en: That is an association.
+- texto:
+    es: '"Es parte de": la subclase es una parte de la superclase'
+    en: '"Is part of": the subclass is a part of the superclass'
+  porque:
+    es: Eso es una composición.
+    en: That is a composition.
+- texto:
+    es: '"Usa un": la subclase recibe la superclase como parámetro'
+    en: '"Uses a": the subclass receives the superclass as a parameter'
+  porque:
+    es: Eso es una dependencia.
+    en: That is a dependency.
+pistas:
+- es: Una herramienta eléctrica… una herramienta.
+  en: A power tool… a tool.
+explicacion:
+  es: 'La herencia es la relación "es un": la subclase es un tipo particular de la superclase y tiene
+    todo lo suyo.'
+  en: 'Inheritance is the "is a" relationship: the subclass is a particular kind of the superclass and
+    has everything it has.'

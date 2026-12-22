@@ -1,0 +1,67 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrescritura
+- herencia
+enunciado:
+  es: En este diagrama, `prestar()` aparece en las dos clases. ¿Qué indica?
+  en: In this diagram, `lend()` appears in both classes. What does it indicate?
+figura:
+  diagrama:
+    entidades:
+      vehiculo:
+        nombre: Vehiculo|Vehicle
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- libre: boolean|- free: boolean'
+        operaciones:
+        - '+ prestar(): boolean|+ lend(): boolean'
+      bici:
+        nombre: Bicicleta|Bike
+        en:
+        - 0
+        - 1
+        atributos:
+        - '- pinchada: boolean|- flat: boolean'
+        operaciones:
+        - '+ prestar(): boolean|+ lend(): boolean'
+    jerarquias:
+    - general: vehiculo
+      especificas:
+      - bici
+opciones:
+- texto:
+    es: Que es un error del diagrama
+    en: That it is a mistake in the diagram
+  porque:
+    es: Es como se indica una sobrescritura.
+    en: It is how an override is shown.
+- texto:
+    es: Que `Vehiculo` hereda el `prestar` de `Bicicleta`
+    en: That `Vehicle` inherits `Bike`'s `lend`
+  porque:
+    es: La herencia va hacia abajo.
+    en: Inheritance goes downwards.
+- texto:
+    es: Que `Bicicleta` sobrescribe el `prestar` de `Vehiculo`
+    en: That `Bike` overrides `Vehicle`'s `lend`
+  correcta: true
+  porque:
+    es: Lo repite con la misma cabecera.
+    en: It repeats it with the same header.
+- texto:
+    es: Que hay dos métodos distintos y la bicicleta tiene los dos
+    en: That there are two different methods and the bike has both
+  porque:
+    es: Con la misma cabecera, uno reemplaza al otro.
+    en: With the same header, one replaces the other.
+pistas:
+- es: Un método heredado no se vuelve a escribir en la subclase… salvo que cambie.
+  en: An inherited method is not written again in the subclass… unless it changes.
+explicacion:
+  es: Lo heredado no se repite en el diagrama. Si una subclase vuelve a poner una operación de la superclase
+    con la misma cabecera, es que la sobrescribe.
+  en: What is inherited is not repeated in the diagram. If a subclass lists a superclass operation again
+    with the same header, it is overriding it.

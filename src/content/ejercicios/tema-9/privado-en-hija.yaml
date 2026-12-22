@@ -1,0 +1,67 @@
+tipo: test
+dificultad: baja
+conceptos:
+- protected
+- herencia
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Producto.java\nclass Producto {\n    private String nombre;\n    private int precio;\n\n \
+      \   public Producto(String nombre, int precio) {\n        this.nombre = nombre;\n        this.precio\
+      \ = precio;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ int precioFinal() {\n        return precio;\n    }\n}\n\n// Rebajado.java\nclass Rebajado extends\
+      \ Producto {\n    private int descuento;\n\n    public Rebajado(String nombre, int precio, int descuento)\
+      \ {\n        super(nombre, precio);\n        this.descuento = descuento;\n    }\n\n    @Override\n\
+      \    public int precioFinal() {\n        return super.precioFinal() * (100 - descuento) / 100;\n\
+      \    }\n}\n\n// Oferta.java\nclass Oferta extends Producto {\n    public Oferta(String nombre, int\
+      \ precio) {\n        super(nombre, precio);\n    }\n\n    public void renombrar(String nuevo) {\n\
+      \        nombre = nuevo;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Oferta o = new Oferta(\"Gorra\", 1000);\n        o.renombrar(\"\
+      Bufanda\");\n    }\n}\n"
+    en: "// Product.java\nclass Product {\n    private String name;\n    private int price;\n\n    public\
+      \ Product(String name, int price) {\n        this.name = name;\n        this.price = price;\n  \
+      \  }\n\n    public String getName() {\n        return name;\n    }\n\n    public int finalPrice()\
+      \ {\n        return price;\n    }\n}\n\n// OnSale.java\nclass OnSale extends Product {\n    private\
+      \ int discount;\n\n    public OnSale(String name, int price, int discount) {\n        super(name,\
+      \ price);\n        this.discount = discount;\n    }\n\n    @Override\n    public int finalPrice()\
+      \ {\n        return super.finalPrice() * (100 - discount) / 100;\n    }\n}\n\n// Deal.java\nclass\
+      \ Deal extends Product {\n    public Deal(String name, int price) {\n        super(name, price);\n\
+      \    }\n\n    public void rename(String newName) {\n        name = newName;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Deal o = new Deal(\"\
+      Cap\", 1000);\n        o.rename(\"Scarf\");\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `nombre = nuevo;`
+    en: The line `name = newName;`
+  correcta: true
+  porque:
+    es: '`nombre` es `private` de `Producto`.'
+    en: '`name` is `private` to `Product`.'
+- texto:
+    es: La línea `o.renombrar("Bufanda");`
+    en: The line `o.rename("Scarf");`
+  porque:
+    es: El método es público.
+    en: The method is public.
+- texto:
+    es: La línea `super(nombre, precio);`
+    en: The line `super(name, price);`
+  porque:
+    es: Llama al constructor de la superclase.
+    en: It calls the superclass constructor.
+- texto:
+    es: La línea `class Oferta extends Producto {`
+    en: The line `class Deal extends Product {`
+  porque:
+    es: Heredar de `Producto` es correcto.
+    en: Inheriting from `Product` is valid.
+pistas:
+- es: ¿Desde dónde se puede usar algo `private`?
+  en: Where can something `private` be used from?
+explicacion:
+  es: El objeto tiene un `nombre`, pero es `private` de `Producto`, y lo privado solo se usa dentro de
+    su propia clase, no desde las subclases.
+  en: The object has a `name`, but it is `private` to `Product`, and what is private is only used inside
+    its own class, not from the subclasses.
