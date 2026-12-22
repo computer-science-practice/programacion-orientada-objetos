@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- refactorizar
+- cohesion-y-acoplamiento
+enunciado:
+  es: Un método de cuarenta líneas comprueba una orden, busca al socio y prepara el mensaje. ¿Qué refactorización
+    conviene?
+  en: A forty-line method checks an order, finds the member and prepares the message. Which refactoring
+    is best?
+opciones:
+- texto:
+    es: Juntarlo todo en una sola línea más corta
+    en: Squeeze it all into one shorter line
+  porque:
+    es: Se lee peor.
+    en: It reads worse.
+- texto:
+    es: Sacar cada parte a un método con un nombre que diga qué hace
+    en: Extract each part into a method whose name says what it does
+  correcta: true
+  porque:
+    es: El método largo se lee como una lista de pasos.
+    en: The long method reads like a list of steps.
+- texto:
+    es: Poner un comentario encima de cada parte y dejarlo así
+    en: Put a comment above each part and leave it so
+  porque:
+    es: Sigue siendo un método largo.
+    en: It is still a long method.
+- texto:
+    es: Copiar el método en cada clase que lo necesite
+    en: Copy the method into each class that needs it
+  porque:
+    es: Duplicar empeora las cosas.
+    en: Duplicating makes things worse.
+pistas:
+- es: Cada parte hace una cosa.
+  en: Each part does one thing.
+explicacion:
+  es: 'Sacar un trozo de un método largo a un método propio, con un nombre que explique qué hace, es una
+    refactorización habitual: el método original queda corto y se lee como una lista de pasos.'
+  en: 'Extracting a piece of a long method into its own method, with a name that explains what it does,
+    is a common refactoring: the original method becomes short and reads like a list of steps.'

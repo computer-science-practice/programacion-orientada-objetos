@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cohesion-y-acoplamiento
+enunciado:
+  es: ¿Qué mide el acoplamiento?
+  en: What does coupling measure?
+opciones:
+- texto:
+    es: Si lo que hay dentro de una clase va junto
+    en: Whether what is inside a class belongs together
+  porque:
+    es: Eso es la cohesión.
+    en: That is cohesion.
+- texto:
+    es: Cuántas interfaces implementa una clase
+    en: How many interfaces a class implements
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Cuántas subclases tiene una clase
+    en: How many subclasses a class has
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Cuánto depende una clase de los detalles de otras
+    en: How much a class depends on others' details
+  correcta: true
+  porque:
+    es: Se busca poco.
+    en: Little is wanted.
+pistas:
+- es: Si una clase cambia, ¿cuántas otras hay que cambiar?
+  en: If a class changes, how many others must change?
+explicacion:
+  es: El acoplamiento dice cuánto depende una clase de los detalles de otras. Con poco acoplamiento, una
+    clase cambia por dentro sin que las demás se enteren.
+  en: Coupling says how much a class depends on the details of others. With little coupling, a class changes
+    inside without the others noticing.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- principios-solid
+enunciado:
+  es: ¿Qué dice el principio de las interfaces pequeñas (la I de SOLID)?
+  en: What does the small interfaces principle (SOLID's I) say?
+opciones:
+- texto:
+    es: Cada clase implementa una sola interfaz
+    en: Each class implements a single interface
+  porque:
+    es: Puede implementar varias.
+    en: It can implement several.
+- texto:
+    es: Las interfaces tienen nombres cortos
+    en: Interfaces have short names
+  porque:
+    es: No va de nombres.
+    en: It is not about names.
+- texto:
+    es: Las interfaces no deben tener métodos `default`
+    en: Interfaces must not have `default` methods
+  porque:
+    es: No va de eso.
+    en: It is not about that.
+- texto:
+    es: Mejor varias interfaces pequeñas que una grande
+    en: Several small interfaces are better than a big one
+  correcta: true
+  porque:
+    es: Que no obligue a escribir lo que no se usa.
+    en: So it does not force writing what is unused.
+pistas:
+- es: '`Prestable` y `Comparable` van por separado.'
+  en: '`Lendable` and `Comparable` go separately.'
+explicacion:
+  es: Una interfaz grande obliga a escribir métodos que no se usan. Varias pequeñas, como `Prestable`
+    y `Comparable`, dejan que cada clase implemente solo lo que necesita.
+  en: A big interface forces writing methods that are not used. Several small ones, like `Lendable` and
+    `Comparable`, let each class implement only what it needs.

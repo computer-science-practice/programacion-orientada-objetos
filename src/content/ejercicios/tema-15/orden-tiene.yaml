@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelo-vista-controlador
+- asignar-responsabilidades
+enunciado:
+  es: Se quiere una orden `"tiene Ana"` que enseñe las clases de un socio. ¿Qué hay que cambiar?
+  en: An order `"has Ana"` showing a member's sessions is wanted. What must change?
+opciones:
+- texto:
+    es: El controlador y el modelo, no la vista
+    en: The controller and the model, not the view
+  correcta: true
+  porque:
+    es: La vista ya enseña mensajes.
+    en: The view already shows messages.
+- texto:
+    es: Solo la vista, que es lo que el usuario ve
+    en: Only the view, which is what the user sees
+  porque:
+    es: La vista no sabe nada de socios.
+    en: The view knows nothing of members.
+- texto:
+    es: Solo `main`, que monta las piezas
+    en: Only `main`, which assembles the pieces
+  porque:
+    es: Hay que entender la orden y dar los datos.
+    en: The order must be understood and the data given.
+- texto:
+    es: Todas las clases de la aplicación
+    en: All the classes of the application
+  porque:
+    es: '`Clase` y la vista no cambian.'
+    en: '`Session` and the view do not change.'
+pistas:
+- es: ¿Quién entiende las órdenes, quién sabe las clases y quién enseña?
+  en: Who understands orders, who knows the sessions and who shows?
+explicacion:
+  es: 'El controlador tiene que entender la orden nueva, y el modelo dar las clases del socio (`Socio`,
+    y `Gimnasio` para buscarlo). La vista sigue igual: solo enseña lo que le pasan.'
+  en: 'The controller must understand the new order, and the model give the member''s sessions (`Member`,
+    and `Gym` to find it). The view stays the same: it only shows what it is given.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-vista-controlador
+enunciado:
+  es: En modelo, vista y controlador, ¿qué hace el modelo?
+  en: In model, view and controller, what does the model do?
+opciones:
+- texto:
+    es: Guarda los datos y cumple las reglas
+    en: Stores the data and enforces the rules
+  correcta: true
+  porque:
+    es: Sin saber nada de pantallas.
+    en: Knowing nothing of screens.
+- texto:
+    es: Recibe lo que pide el usuario
+    en: Receives what the user asks for
+  porque:
+    es: Eso es el controlador.
+    en: That is the controller.
+- texto:
+    es: Enseña las cosas al usuario
+    en: Shows things to the user
+  porque:
+    es: Eso es la vista.
+    en: That is the view.
+- texto:
+    es: Lee del teclado las órdenes
+    en: Reads orders from the keyboard
+  porque:
+    es: No sabe nada de teclados.
+    en: It knows nothing of keyboards.
+pistas:
+- es: '`Gimnasio`, `Socio` y `Clase` son el modelo.'
+  en: '`Gym`, `Member` and `Session` are the model.'
+explicacion:
+  es: 'El modelo son las clases del problema: guardan los datos y cumplen las reglas, y no saben nada
+    de pantallas ni teclados.'
+  en: 'The model is the problem''s classes: they store the data and enforce the rules, and know nothing
+    of screens or keyboards.'

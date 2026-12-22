@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- refactorizar
+enunciado:
+  es: ¿Qué es refactorizar?
+  en: What is refactoring?
+opciones:
+- texto:
+    es: Añadir funciones nuevas a un programa
+    en: Adding new features to a program
+  porque:
+    es: Eso cambia lo que hace.
+    en: That changes what it does.
+- texto:
+    es: Corregir los errores que dan las pruebas
+    en: Fixing the errors tests report
+  porque:
+    es: Eso cambia lo que hace.
+    en: That changes what it does.
+- texto:
+    es: Volver a escribir el programa desde cero
+    en: Rewriting the program from scratch
+  porque:
+    es: Se hace en pasos pequeños.
+    en: It is done in small steps.
+- texto:
+    es: Cambiar la estructura sin cambiar lo que hace
+    en: Changing the structure without changing what it does
+  correcta: true
+  porque:
+    es: Para que el siguiente cambio sea más fácil.
+    en: So the next change is easier.
+pistas:
+- es: Lo que hace el programa no cambia.
+  en: What the program does does not change.
+explicacion:
+  es: Refactorizar es cambiar la estructura del código sin cambiar lo que hace, para que el siguiente
+    cambio sea más fácil.
+  en: Refactoring is changing the code's structure without changing what it does, so that the next change
+    is easier.

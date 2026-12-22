@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- principios-solid
+enunciado:
+  es: ¿Qué dice el principio de sustitución (la L de SOLID)?
+  en: What does the substitution principle (SOLID's L) say?
+opciones:
+- texto:
+    es: Una superclase sirve donde se espera una subclase
+    en: A superclass works where a subclass is expected
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Una subclase sirve donde se espera su superclase
+    en: A subclass works where its superclass is expected
+  correcta: true
+  porque:
+    es: Sin sorpresas para quien la usa.
+    en: With no surprises for the user.
+- texto:
+    es: Toda clase se puede sustituir por una interfaz
+    en: Every class can be replaced by an interface
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Los métodos largos se sustituyen por cortos
+    en: Long methods are replaced by short ones
+  porque:
+    es: Eso es refactorizar.
+    en: That is refactoring.
+pistas:
+- es: Ya salió en el tema 10.
+  en: It came up in topic 10.
+explicacion:
+  es: El principio de sustitución dice que un objeto de una subclase tiene que poder usarse en cualquier
+    sitio donde se espera su superclase, sin sorpresas.
+  en: The substitution principle says an object of a subclass must be usable anywhere its superclass is
+    expected, without surprises.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: Al leer la descripción de una aplicación, ¿qué palabras son candidatas a clases o atributos?
+  en: When reading an application's description, which words are candidates for classes or attributes?
+opciones:
+- texto:
+    es: Las palabras repetidas
+    en: The repeated words
+  porque:
+    es: Repetir no las hace clases.
+    en: Repeating does not make them classes.
+- texto:
+    es: Los sustantivos
+    en: The nouns
+  correcta: true
+  porque:
+    es: Los verbos, a métodos.
+    en: Verbs, for methods.
+- texto:
+    es: Los adjetivos
+    en: The adjectives
+  porque:
+    es: Como mucho, dan valores o subclases.
+    en: At most, they give values or subclasses.
+- texto:
+    es: Los verbos
+    en: The verbs
+  porque:
+    es: Son candidatos a métodos.
+    en: They are candidates for methods.
+pistas:
+- es: Vecino, herramienta, nombre…
+  en: Neighbour, tool, name…
+explicacion:
+  es: Un primer paso sencillo es subrayar los sustantivos, candidatos a clases o atributos, y los verbos,
+    candidatos a métodos. Después se decide cada uno.
+  en: A simple first step is to underline the nouns, candidates for classes or attributes, and the verbs,
+    candidates for methods. Then each is decided.

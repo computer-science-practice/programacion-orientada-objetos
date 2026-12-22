@@ -1,0 +1,63 @@
+tipo: test
+dificultad: alta
+conceptos:
+- depender-de-interfaces
+enunciado:
+  es: Ahora `Saludo` recibe una `Vista`, la interfaz. ¿Qué escribe este programa?
+  en: Now `Greeter` receives a `View`, the interface. What does this program print?
+figura:
+  java:
+    es: "// Vista.java\ninterface Vista {\n    void mostrar(String mensaje);\n}\n\n// VistaConsola.java\n\
+      class VistaConsola implements Vista {\n    @Override\n    public void mostrar(String mensaje) {\n\
+      \        System.out.println(mensaje);\n    }\n}\n\n// VistaDePrueba.java\nclass VistaDePrueba implements\
+      \ Vista {\n    List<String> mensajes = new ArrayList<>();\n\n    @Override\n    public void mostrar(String\
+      \ mensaje) {\n        mensajes.add(mensaje);\n    }\n}\n\n// Saludo.java\nclass Saludo {\n    private\
+      \ Vista vista;\n\n    public Saludo(Vista vista) {\n        this.vista = vista;\n    }\n\n    public\
+      \ void saludar(String nombre) {\n        vista.mostrar(\"Hola, \" + nombre);\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        VistaDePrueba prueba\
+      \ = new VistaDePrueba();\n        Saludo s = new Saludo(prueba);\n        s.saludar(\"Ana\");\n\
+      \        System.out.println(prueba.mensajes);\n    }\n}\n"
+    en: "// View.java\ninterface View {\n    void show(String message);\n}\n\n// ConsoleView.java\nclass\
+      \ ConsoleView implements View {\n    @Override\n    public void show(String message) {\n       \
+      \ System.out.println(message);\n    }\n}\n\n// TestView.java\nclass TestView implements View {\n\
+      \    List<String> messages = new ArrayList<>();\n\n    @Override\n    public void show(String message)\
+      \ {\n        messages.add(message);\n    }\n}\n\n// Greeter.java\nclass Greeter {\n    private View\
+      \ view;\n\n    public Greeter(View view) {\n        this.view = view;\n    }\n\n    public void\
+      \ greet(String name) {\n        view.show(\"Hello, \" + name);\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        TestView test = new TestView();\n\
+      \        Greeter g = new Greeter(test);\n        g.greet(\"Ana\");\n        System.out.println(test.messages);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Hola, Ana` dos veces
+    en: Prints `Hello, Ana` twice
+  porque:
+    es: La vista de prueba no escribe.
+    en: The test view does not print.
+- texto:
+    es: Escribe `[Hola, Ana]`
+    en: Prints `[Hello, Ana]`
+  correcta: true
+  porque:
+    es: La vista de prueba lo guarda.
+    en: The test view stores it.
+- texto:
+    es: No escribe nada
+    en: Prints nothing
+  porque:
+    es: Escribe la lista de mensajes.
+    en: It prints the list of messages.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`VistaDePrueba` es una `Vista`.'
+    en: '`TestView` is a `View`.'
+pistas:
+- es: ¿Qué hace `mostrar` en la vista de prueba?
+  en: What does `show` do in the test view?
+explicacion:
+  es: Con `Vista` como tipo, `Saludo` acepta cualquier vista. La de prueba guarda el mensaje en su lista
+    en lugar de escribirlo, y `main` escribe la lista.
+  en: With `View` as the type, `Greeter` accepts any view. The test one stores the message in its list
+    instead of printing it, and `main` prints the list.

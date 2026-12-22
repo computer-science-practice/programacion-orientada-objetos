@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: '"Cada socio tiene un nombre". ¿Qué es `nombre`?'
+  en: '"Each member has a name". What is `name`?'
+opciones:
+- texto:
+    es: Un atributo de `Socio`
+    en: An attribute of `Member`
+  correcta: true
+  porque:
+    es: Es un dato simple de un socio.
+    en: It is a simple piece of data of a member.
+- texto:
+    es: Un método
+    en: A method
+  porque:
+    es: Es un sustantivo.
+    en: It is a noun.
+- texto:
+    es: Una clase
+    en: A class
+  porque:
+    es: No tiene datos ni reglas propias.
+    en: It has no data or rules of its own.
+- texto:
+    es: Una interfaz
+    en: An interface
+  porque:
+    es: No es un comportamiento.
+    en: It is not a behaviour.
+pistas:
+- es: ¿Tiene datos y reglas propias?
+  en: Does it have its own data and rules?
+explicacion:
+  es: Un sustantivo que es un dato simple de otro, como el nombre de un socio, es un atributo. Las clases
+    tienen datos y reglas propias.
+  en: A noun that is a simple piece of data of another, like a member's name, is an attribute. Classes
+    have their own data and rules.

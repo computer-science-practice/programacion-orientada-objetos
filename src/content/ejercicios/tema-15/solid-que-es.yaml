@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- principios-solid
+enunciado:
+  es: ¿Qué es SOLID?
+  en: What is SOLID?
+opciones:
+- texto:
+    es: Una forma de guardar datos en ficheros
+    en: A way of storing data in files
+  porque:
+    es: Son principios de diseño.
+    en: They are design principles.
+- texto:
+    es: Una biblioteca de Java para pruebas
+    en: A Java library for tests
+  porque:
+    es: Eso es JUnit.
+    en: That is JUnit.
+- texto:
+    es: Un tipo de diagrama UML
+    en: A kind of UML diagram
+  porque:
+    es: Son principios.
+    en: They are principles.
+- texto:
+    es: Cinco principios de diseño, por sus iniciales
+    en: Five design principles, by their initials
+  correcta: true
+  porque:
+    es: En inglés.
+    en: In English.
+pistas:
+- es: Son pautas, no leyes.
+  en: They are guidelines, not laws.
+explicacion:
+  es: 'SOLID son cinco principios de diseño conocidos por sus iniciales en inglés: responsabilidad única,
+    abierto y cerrado, sustitución, interfaces pequeñas y depender de abstracciones.'
+  en: 'SOLID is five design principles known by their initials: single responsibility, open/closed, Liskov
+    substitution, interface segregation and dependency inversion.'

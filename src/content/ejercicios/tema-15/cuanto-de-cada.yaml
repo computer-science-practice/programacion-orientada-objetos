@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cohesion-y-acoplamiento
+enunciado:
+  es: ¿Qué se busca en un buen diseño?
+  en: What is wanted in a good design?
+opciones:
+- texto:
+    es: Poca cohesión y poco acoplamiento
+    en: Low cohesion and low coupling
+  porque:
+    es: Las clases mezclarían cosas.
+    en: Classes would mix things.
+- texto:
+    es: Mucha cohesión y poco acoplamiento
+    en: High cohesion and low coupling
+  correcta: true
+  porque:
+    es: Clases pequeñas que se hablan por su interfaz.
+    en: Small classes talking through their interface.
+- texto:
+    es: Poca cohesión y mucho acoplamiento
+    en: Low cohesion and high coupling
+  porque:
+    es: Es justo lo contrario.
+    en: It is exactly the opposite.
+- texto:
+    es: Mucha cohesión y mucho acoplamiento
+    en: High cohesion and high coupling
+  porque:
+    es: El acoplamiento hace difícil cambiar.
+    en: Coupling makes change hard.
+pistas:
+- es: Las dos van juntas.
+  en: Both go together.
+explicacion:
+  es: Se busca mucha cohesión (cada clase, una responsabilidad) y poco acoplamiento (las clases se hablan
+    solo por su interfaz pública).
+  en: High cohesion (each class, one responsibility) and low coupling (classes talk only through their
+    public interface) are wanted.

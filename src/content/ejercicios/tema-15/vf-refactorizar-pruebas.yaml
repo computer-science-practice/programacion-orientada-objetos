@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- refactorizar
+enunciado:
+  es: ¿Verdadero o falso? Después de cada paso de una refactorización conviene ejecutar las pruebas.
+  en: True or false? After each refactoring step it is worth running the tests.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Cómo se sabe que lo que hace no ha cambiado?
+  en: How do you know what it does has not changed?
+explicacion:
+  es: 'Se refactoriza en pasos pequeños, y después de cada uno se ejecutan las pruebas: si siguen pasando,
+    lo que hace el programa no ha cambiado.'
+  en: 'Refactoring goes in small steps, and after each one the tests are run: if they still pass, what
+    the program does has not changed.'

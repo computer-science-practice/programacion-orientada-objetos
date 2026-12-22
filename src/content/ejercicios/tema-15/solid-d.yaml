@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- principios-solid
+- depender-de-interfaces
+enunciado:
+  es: ¿Qué dice el principio de depender de abstracciones (la D de SOLID)?
+  en: What does the depend-on-abstractions principle (SOLID's D) say?
+opciones:
+- texto:
+    es: Se depende de interfaces, no de clases concretas
+    en: Depend on interfaces, not concrete classes
+  correcta: true
+  porque:
+    es: Como `Vista` en el controlador.
+    en: Like `View` in the controller.
+- texto:
+    es: Cada clase depende de todas las demás
+    en: Each class depends on all the others
+  porque:
+    es: Sería mucho acoplamiento.
+    en: It would be a lot of coupling.
+- texto:
+    es: Las clases concretas no se pueden usar
+    en: Concrete classes cannot be used
+  porque:
+    es: Se usan, pero a través de interfaces.
+    en: They are used, but through interfaces.
+- texto:
+    es: Las clases abstractas no deben tener subclases
+    en: Abstract classes must not have subclasses
+  porque:
+    es: Existen para tenerlas.
+    en: They exist to have them.
+pistas:
+- es: Piensa en `Vista` y `List`.
+  en: Think of `View` and `List`.
+explicacion:
+  es: Las clases dependen de interfaces (`Vista`, `List`), no de clases concretas (`VistaConsola`, `ArrayList`),
+    y así se pueden cambiar las piezas sin tocarlas.
+  en: Classes depend on interfaces (`View`, `List`), not concrete classes (`ConsoleView`, `ArrayList`),
+    so pieces can be changed without touching them.

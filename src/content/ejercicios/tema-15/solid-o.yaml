@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- principios-solid
+enunciado:
+  es: ¿Qué dice el principio abierto y cerrado (la O de SOLID)?
+  en: What does the open/closed principle (SOLID's O) say?
+opciones:
+- texto:
+    es: Una clase está abierta hasta que tiene pruebas
+    en: A class is open until it has tests
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Los atributos son privados y los métodos públicos
+    en: Attributes are private and methods public
+  porque:
+    es: Eso es encapsulación.
+    en: That is encapsulation.
+- texto:
+    es: Se añade comportamiento sin cambiar lo que funciona
+    en: Behaviour is added without changing what works
+  correcta: true
+  porque:
+    es: Como una subclase nueva.
+    en: Like a new subclass.
+- texto:
+    es: Las clases se cierran con `final` para no cambiarlas
+    en: Classes are closed with `final` so they never change
+  porque:
+    es: No va de `final`.
+    en: It is not about `final`.
+pistas:
+- es: Piensa en el bucle polimórfico del tema 10.
+  en: Think of topic 10's polymorphic loop.
+explicacion:
+  es: 'Abierto a añadir, cerrado a cambiar: una subclase nueva funciona en el bucle polimórfico sin tocar
+    el bucle.'
+  en: 'Open to adding, closed to changing: a new subclass works in the polymorphic loop without touching
+    the loop.'

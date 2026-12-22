@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- principios-solid
+enunciado:
+  es: ¿Qué dice el principio de responsabilidad única (la S de SOLID)?
+  en: What does the single responsibility principle (SOLID's S) say?
+opciones:
+- texto:
+    es: Cada clase tiene un solo método
+    en: Each class has a single method
+  porque:
+    es: Puede tener muchos.
+    en: It can have many.
+- texto:
+    es: Cada método lo usa una sola clase
+    en: Each method is used by a single class
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Cada programa tiene una sola clase
+    en: Each program has a single class
+  porque:
+    es: Al contrario.
+    en: The opposite.
+- texto:
+    es: Cada clase tiene un solo motivo para cambiar
+    en: Each class has a single reason to change
+  correcta: true
+  porque:
+    es: Como modelo, vista y controlador.
+    en: Like model, view and controller.
+pistas:
+- es: Una responsabilidad, un motivo.
+  en: One responsibility, one reason.
+explicacion:
+  es: La responsabilidad única dice que cada clase tiene un solo motivo para cambiar. Separar modelo,
+    vista y controlador lo cumple.
+  en: Single responsibility says each class has a single reason to change. Separating model, view and
+    controller fulfils it.

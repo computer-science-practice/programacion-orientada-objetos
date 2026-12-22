@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cohesion-y-acoplamiento
+enunciado:
+  es: '`Gimnasio` guarda las clases y los socios, lee las órdenes del teclado y escribe los resultados
+    en pantalla. ¿Qué le pasa?'
+  en: '`Gym` stores sessions and members, reads orders from the keyboard and prints results on screen.
+    What is wrong with it?'
+opciones:
+- texto:
+    es: Tiene demasiados atributos privados para una clase
+    en: It has too many private attributes for a class
+  porque:
+    es: No es cuestión de atributos.
+    en: It is not a matter of attributes.
+- texto:
+    es: 'Tiene poca cohesión: mezcla modelo, vista y controlador'
+    en: 'It has low cohesion: it mixes model, view and controller'
+  correcta: true
+  porque:
+    es: Tiene tres motivos para cambiar.
+    en: It has three reasons to change.
+- texto:
+    es: 'Nada: así está todo en un solo sitio, que es mejor'
+    en: 'Nothing: that way everything is in one place, which is better'
+  porque:
+    es: Es justo el problema.
+    en: That is exactly the problem.
+- texto:
+    es: Tiene mucho acoplamiento con `Socio`, que usa mucho
+    en: It is highly coupled to `Member`, which it uses a lot
+  porque:
+    es: El problema es lo que hace dentro.
+    en: The problem is what it does inside.
+pistas:
+- es: ¿Cuántas responsabilidades tiene?
+  en: How many responsibilities does it have?
+explicacion:
+  es: 'Una clase que guarda datos, lee del teclado y escribe en pantalla tiene tres responsabilidades:
+    poca cohesión. Es difícil de probar y cambia por cualquier motivo.'
+  en: 'A class that stores data, reads the keyboard and prints has three responsibilities: low cohesion.
+    It is hard to test and changes for any reason.'

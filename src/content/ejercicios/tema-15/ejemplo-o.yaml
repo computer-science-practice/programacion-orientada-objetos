@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- principios-solid
+enunciado:
+  es: Se añade `Spinning`, una subclase nueva de `Clase`, y el resto del programa la usa sin cambiar nada.
+    ¿Qué principio se cumple?
+  en: '`Spinning`, a new subclass of `Session`, is added, and the rest of the program uses it without
+    any change. Which principle is met?'
+opciones:
+- texto:
+    es: Depender de abstracciones
+    en: Depending on abstractions
+  porque:
+    es: Ayuda, pero lo que se describe es otra cosa.
+    en: It helps, but what is described is something else.
+- texto:
+    es: Interfaces pequeñas
+    en: Small interfaces
+  porque:
+    es: No hay ninguna interfaz nueva.
+    en: There is no new interface.
+- texto:
+    es: Abierto y cerrado
+    en: Open/closed
+  correcta: true
+  porque:
+    es: Se añade sin cambiar lo que funciona.
+    en: It is added without changing what works.
+- texto:
+    es: Responsabilidad única
+    en: Single responsibility
+  porque:
+    es: No va de cuántas cosas hace una clase.
+    en: It is not about how many things a class does.
+pistas:
+- es: Se añade comportamiento. ¿Se cambia algo?
+  en: Behaviour is added. Is anything changed?
+explicacion:
+  es: Añadir comportamiento (una subclase nueva) sin cambiar el código que ya funciona es el principio
+    abierto y cerrado.
+  en: Adding behaviour (a new subclass) without changing code that already works is the open/closed principle.

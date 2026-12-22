@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-vista-controlador
+enunciado:
+  es: En modelo, vista y controlador, ¿qué hace la vista?
+  en: In model, view and controller, what does the view do?
+opciones:
+- texto:
+    es: Enseña las cosas al usuario, sin decidir nada
+    en: Shows things to the user, deciding nothing
+  correcta: true
+  porque:
+    es: Las reglas son del modelo.
+    en: Rules belong to the model.
+- texto:
+    es: Decide qué parte del modelo usar
+    en: Decides which part of the model to use
+  porque:
+    es: Eso es del controlador.
+    en: That belongs to the controller.
+- texto:
+    es: Comprueba si se puede hacer lo que se pide
+    en: Checks whether what is asked can be done
+  porque:
+    es: Eso es del modelo.
+    en: That belongs to the model.
+- texto:
+    es: Guarda los datos de la aplicación
+    en: Stores the application's data
+  porque:
+    es: Eso es del modelo.
+    en: That belongs to the model.
+pistas:
+- es: Piensa en `VistaConsola`.
+  en: Think of `ConsoleView`.
+explicacion:
+  es: 'La vista solo enseña las cosas al usuario. No decide nada: lo que hay que enseñar se lo pasa el
+    controlador.'
+  en: 'The view only shows things to the user. It decides nothing: the controller passes it what to show.'

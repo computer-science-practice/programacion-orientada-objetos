@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: ¿Verdadero o falso? Cada sustantivo de la descripción acaba siendo una clase.
+  en: True or false? Every noun in the description ends up being a class.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa con "nombre" o con "aplicación"?
+  en: What about "name" or "application"?
+explicacion:
+  es: 'Los sustantivos son solo candidatos: unos son clases, otros atributos (nombre, potencia), otros
+    comportamiento (revisión) y otros no son parte del problema (aplicación).'
+  en: 'Nouns are only candidates: some are classes, others attributes (name, power), others behaviour
+    (service) and others not part of the problem (application).'

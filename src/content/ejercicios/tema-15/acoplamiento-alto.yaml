@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cohesion-y-acoplamiento
+enunciado:
+  es: Si la lista de clases de `Socio` fuera pública y `Gimnasio` la cambiara directamente, ¿qué pasaría?
+  en: If `Member`'s list of sessions were public and `Gym` changed it directly, what would happen?
+opciones:
+- texto:
+    es: Cambiar cómo la guarda `Socio` obligaría a cambiar `Gimnasio`
+    en: Changing how `Member` stores it would force changing `Gym`
+  correcta: true
+  porque:
+    es: Mucho acoplamiento.
+    en: High coupling.
+- texto:
+    es: Que `Socio` tendría más cohesión al tener menos métodos
+    en: That `Member` would be more cohesive with fewer methods
+  porque:
+    es: No cambia lo que hace dentro.
+    en: It does not change what it does inside.
+- texto:
+    es: Nada, porque las dos clases son del mismo modelo
+    en: Nothing, because both classes are in the same model
+  porque:
+    es: El acoplamiento no depende de eso.
+    en: Coupling does not depend on that.
+- texto:
+    es: Que `Gimnasio` ya no compilaría al tocar la lista
+    en: That `Gym` would no longer compile when touching the list
+  porque:
+    es: Compilaría.
+    en: It would compile.
+pistas:
+- es: ¿Depende `Gimnasio` de los detalles de `Socio`?
+  en: Does `Gym` depend on `Member`'s details?
+explicacion:
+  es: 'Si `Gimnasio` toca directamente la lista de `Socio`, depende de cómo la guarda: mucho acoplamiento.
+    Usando solo sus métodos, `Socio` puede cambiar sin que `Gimnasio` se entere.'
+  en: 'If `Gym` touches `Member`''s list directly, it depends on how it is stored: high coupling. Using
+    only its methods, `Member` can change without `Gym` noticing.'

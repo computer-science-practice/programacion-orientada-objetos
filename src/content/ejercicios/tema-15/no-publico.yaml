@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- asignar-responsabilidades
+- cohesion-y-acoplamiento
+enunciado:
+  es: ¿Por qué `apuntar` de `Socio` no es público?
+  en: Why is `Member`'s `join` not public?
+opciones:
+- texto:
+    es: Porque `Socio` es una clase abstracta
+    en: Because `Member` is an abstract class
+  porque:
+    es: No lo es.
+    en: It is not.
+- texto:
+    es: Porque lo usa la vista
+    en: Because the view uses it
+  porque:
+    es: La vista no usa el modelo.
+    en: The view does not use the model.
+- texto:
+    es: Porque los métodos `void` no pueden ser públicos
+    en: Because `void` methods cannot be public
+  porque:
+    es: Pueden.
+    en: They can.
+- texto:
+    es: Para que solo `Gimnasio` cambie los dos lados a la vez
+    en: So only `Gym` changes both sides at once
+  correcta: true
+  porque:
+    es: Socio y clase siempre de acuerdo.
+    en: Member and session always agree.
+pistas:
+- es: ¿Qué pasaría si se apuntara un socio sin ocupar la plaza?
+  en: What would happen if a member joined without taking the place?
+explicacion:
+  es: Si cualquiera pudiera llamar a `apuntar`, un socio podría quedar apuntado sin que la clase ocupe
+    la plaza. Sin `public`, solo `Gimnasio` (del mismo paquete) lo hace, y cambia los dos lados a la vez.
+  en: If anyone could call `join`, a member could end up signed up without the session taking the place.
+    Without `public`, only `Gym` (in the same package) does it, and it changes both sides at once.

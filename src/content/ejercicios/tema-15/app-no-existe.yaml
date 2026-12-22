@@ -1,0 +1,116 @@
+tipo: test
+dificultad: media
+conceptos:
+- asignar-responsabilidades
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// ReservaException.java\nclass ReservaException extends Exception {\n    public ReservaException(String\
+      \ mensaje) {\n        super(mensaje);\n    }\n}\n\n// Clase.java\nclass Clase {\n    private String\
+      \ nombre;\n    private int plazas;\n\n    public Clase(String nombre, int plazas) {\n        this.nombre\
+      \ = nombre;\n        this.plazas = plazas;\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n\n    public boolean hayPlaza() {\n        return plazas > 0;\n    }\n\n    void\
+      \ ocupar() {\n        plazas--;\n    }\n}\n\n// Socio.java\nclass Socio {\n    public static final\
+      \ int MAX = 2;\n    private String nombre;\n    private List<Clase> clases = new ArrayList<>();\n\
+      \n    public Socio(String nombre) {\n        this.nombre = nombre;\n    }\n\n    public String getNombre()\
+      \ {\n        return nombre;\n    }\n\n    public boolean puedeApuntarse() {\n        return clases.size()\
+      \ < MAX;\n    }\n\n    void apuntar(Clase c) {\n        clases.add(c);\n    }\n}\n\n// Gimnasio.java\n\
+      class Gimnasio {\n    private Map<String, Clase> clases = new TreeMap<>();\n    private Map<String,\
+      \ Socio> socios = new HashMap<>();\n\n    public void anadir(Clase c) {\n        clases.put(c.getNombre(),\
+      \ c);\n    }\n\n    public void anadir(Socio s) {\n        socios.put(s.getNombre(), s);\n    }\n\
+      \n    public void apuntar(String clase, String socio) throws ReservaException {\n        Clase c\
+      \ = clases.get(clase);\n        Socio s = socios.get(socio);\n        if (c == null || s == null)\
+      \ {\n            throw new ReservaException(\"No existe\");\n        }\n        if (!s.puedeApuntarse())\
+      \ {\n            throw new ReservaException(socio + \" ya tiene \" + Socio.MAX);\n        }\n  \
+      \      if (!c.hayPlaza()) {\n            throw new ReservaException(clase + \" está llena\");\n\
+      \        }\n        c.ocupar();\n        s.apuntar(c);\n    }\n\n    public List<String> conPlaza()\
+      \ {\n        return clases.values().stream().filter(Clase::hayPlaza).map(Clase::getNombre).toList();\n\
+      \    }\n}\n\n// Vista.java\ninterface Vista {\n    void mostrar(String mensaje);\n}\n\n// VistaDePrueba.java\n\
+      class VistaDePrueba implements Vista {\n    List<String> mensajes = new ArrayList<>();\n\n    @Override\n\
+      \    public void mostrar(String mensaje) {\n        mensajes.add(mensaje);\n    }\n}\n\n// Controlador.java\n\
+      class Controlador {\n    private Gimnasio gimnasio;\n    private Vista vista;\n\n    public Controlador(Gimnasio\
+      \ gimnasio, Vista vista) {\n        this.gimnasio = gimnasio;\n        this.vista = vista;\n   \
+      \ }\n\n    public void ejecutar(String orden) {\n        String[] partes = orden.split(\" \");\n\
+      \        try {\n            if (partes[0].equals(\"plazas\")) {\n                vista.mostrar(\"\
+      Con plaza: \" + String.join(\", \", gimnasio.conPlaza()));\n            } else if (partes[0].equals(\"\
+      apuntar\") && partes.length == 3) {\n                gimnasio.apuntar(partes[1], partes[2]);\n \
+      \               vista.mostrar(\"Apuntado\");\n            } else {\n                vista.mostrar(\"\
+      No entiendo: \" + orden);\n            }\n        } catch (ReservaException e) {\n            vista.mostrar(e.getMessage());\n\
+      \        }\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Gimnasio g = new Gimnasio();\n        g.anadir(new Clase(\"Yoga\", 1));\n   \
+      \     g.anadir(new Clase(\"Pilates\", 2));\n        g.anadir(new Clase(\"Zumba\", 2));\n       \
+      \ g.anadir(new Socio(\"Ana\"));\n        g.anadir(new Socio(\"Leo\"));\n        VistaDePrueba vista\
+      \ = new VistaDePrueba();\n        Controlador control = new Controlador(g, vista);\n        control.ejecutar(\"\
+      apuntar Tenis Ana\");\n        System.out.println(vista.mensajes);\n    }\n}\n"
+    en: "// BookingException.java\nclass BookingException extends Exception {\n    public BookingException(String\
+      \ message) {\n        super(message);\n    }\n}\n\n// Session.java\nclass Session {\n    private\
+      \ String name;\n    private int places;\n\n    public Session(String name, int places) {\n     \
+      \   this.name = name;\n        this.places = places;\n    }\n\n    public String getName() {\n \
+      \       return name;\n    }\n\n    public boolean hasPlace() {\n        return places > 0;\n   \
+      \ }\n\n    void take() {\n        places--;\n    }\n}\n\n// Member.java\nclass Member {\n    public\
+      \ static final int MAX = 2;\n    private String name;\n    private List<Session> sessions = new\
+      \ ArrayList<>();\n\n    public Member(String name) {\n        this.name = name;\n    }\n\n    public\
+      \ String getName() {\n        return name;\n    }\n\n    public boolean canJoin() {\n        return\
+      \ sessions.size() < MAX;\n    }\n\n    void join(Session c) {\n        sessions.add(c);\n    }\n\
+      }\n\n// Gym.java\nclass Gym {\n    private Map<String, Session> sessions = new TreeMap<>();\n  \
+      \  private Map<String, Member> members = new HashMap<>();\n\n    public void add(Session c) {\n\
+      \        sessions.put(c.getName(), c);\n    }\n\n    public void add(Member s) {\n        members.put(s.getName(),\
+      \ s);\n    }\n\n    public void join(String session, String member) throws BookingException {\n\
+      \        Session c = sessions.get(session);\n        Member s = members.get(member);\n        if\
+      \ (c == null || s == null) {\n            throw new BookingException(\"Not found\");\n        }\n\
+      \        if (!s.canJoin()) {\n            throw new BookingException(member + \" already has \"\
+      \ + Member.MAX);\n        }\n        if (!c.hasPlace()) {\n            throw new BookingException(session\
+      \ + \" is full\");\n        }\n        c.take();\n        s.join(c);\n    }\n\n    public List<String>\
+      \ withPlace() {\n        return sessions.values().stream().filter(Session::hasPlace).map(Session::getName).toList();\n\
+      \    }\n}\n\n// View.java\ninterface View {\n    void show(String message);\n}\n\n// TestView.java\n\
+      class TestView implements View {\n    List<String> messages = new ArrayList<>();\n\n    @Override\n\
+      \    public void show(String message) {\n        messages.add(message);\n    }\n}\n\n// Controller.java\n\
+      class Controller {\n    private Gym gym;\n    private View view;\n\n    public Controller(Gym gym,\
+      \ View view) {\n        this.gym = gym;\n        this.view = view;\n    }\n\n    public void run(String\
+      \ order) {\n        String[] parts = order.split(\" \");\n        try {\n            if (parts[0].equals(\"\
+      places\")) {\n                view.show(\"With places: \" + String.join(\", \", gym.withPlace()));\n\
+      \            } else if (parts[0].equals(\"join\") && parts.length == 3) {\n                gym.join(parts[1],\
+      \ parts[2]);\n                view.show(\"Joined\");\n            } else {\n                view.show(\"\
+      Unknown: \" + order);\n            }\n        } catch (BookingException e) {\n            view.show(e.getMessage());\n\
+      \        }\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Gym g = new Gym();\n        g.add(new Session(\"Yoga\", 1));\n        g.add(new\
+      \ Session(\"Pilates\", 2));\n        g.add(new Session(\"Zumba\", 2));\n        g.add(new Member(\"\
+      Ana\"));\n        g.add(new Member(\"Leo\"));\n        TestView view = new TestView();\n       \
+      \ Controller control = new Controller(g, view);\n        control.run(\"join Tenis Ana\");\n    \
+      \    System.out.println(view.messages);\n    }\n}\n"
+opciones:
+- texto:
+    es: 'Escribe `[No entiendo: apuntar Tenis Ana]`'
+    en: 'Prints `[Unknown: join Tenis Ana]`'
+  porque:
+    es: La orden tiene la forma correcta.
+    en: The order has the right form.
+- texto:
+    es: Escribe `[Apuntado]`
+    en: Prints `[Joined]`
+  porque:
+    es: La clase no existe.
+    en: The session does not exist.
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  porque:
+    es: Se comprueba `null` antes.
+    en: '`null` is checked first.'
+- texto:
+    es: Escribe `[No existe]`
+    en: Prints `[Not found]`
+  correcta: true
+  porque:
+    es: No hay ninguna clase de tenis.
+    en: There is no tennis session.
+pistas:
+- es: ¿Qué da `get` de un mapa con una clave que no está?
+  en: What does a map's `get` give with a missing key?
+explicacion:
+  es: El mapa da `null` para Tenis, y `Gimnasio` lo comprueba antes de usarlo y lanza la excepción. El
+    controlador la captura y la vista enseña el mensaje.
+  en: The map gives `null` for Tenis, and `Gym` checks it before using it and throws the exception. The
+    controller catches it and the view shows the message.

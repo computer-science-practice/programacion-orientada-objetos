@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cohesion-y-acoplamiento
+enunciado:
+  es: ¿Qué mide la cohesión de una clase?
+  en: What does a class's cohesion measure?
+opciones:
+- texto:
+    es: Cuánto depende de otras clases
+    en: How much it depends on other classes
+  porque:
+    es: Eso es el acoplamiento.
+    en: That is coupling.
+- texto:
+    es: Cuántas veces se usa en el programa
+    en: How many times it is used in the program
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Si lo que hay dentro de ella va junto
+    en: Whether what is inside it belongs together
+  correcta: true
+  porque:
+    es: Una sola responsabilidad clara.
+    en: A single clear responsibility.
+- texto:
+    es: Cuántos atributos tiene
+    en: How many attributes it has
+  porque:
+    es: No es cuestión de número.
+    en: It is not a matter of number.
+pistas:
+- es: Una clase que guarda socios y también lee del teclado…
+  en: A class that stores members and also reads the keyboard…
+explicacion:
+  es: La cohesión dice si lo que hay dentro de una clase va junto. Una clase cohesionada tiene una sola
+    responsabilidad clara. Se busca mucha.
+  en: Cohesion says whether what is inside a class belongs together. A cohesive class has a single clear
+    responsibility. A lot is wanted.

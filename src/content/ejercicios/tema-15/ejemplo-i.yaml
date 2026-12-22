@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- principios-solid
+enunciado:
+  es: Una interfaz `Socio` obliga a escribir `pagar`, `apuntar`, `entrenar` y `limpiar`, aunque muchas
+    clases solo usan uno. ¿Qué principio se incumple?
+  en: A `Member` interface forces writing `pay`, `join`, `train` and `clean`, though many classes only
+    use one. Which principle is broken?
+opciones:
+- texto:
+    es: Sustitución
+    en: Substitution
+  porque:
+    es: No hay subclases que fallen.
+    en: No subclasses fail.
+- texto:
+    es: Abierto y cerrado
+    en: Open/closed
+  porque:
+    es: No va de añadir sin cambiar.
+    en: It is not about adding without changing.
+- texto:
+    es: Interfaces pequeñas
+    en: Small interfaces
+  correcta: true
+  porque:
+    es: Mejor varias, una por uso.
+    en: Better several, one per use.
+- texto:
+    es: Responsabilidad única
+    en: Single responsibility
+  porque:
+    es: Habla de clases, no de interfaces.
+    en: It is about classes, not interfaces.
+pistas:
+- es: Obliga a escribir métodos que no se usan.
+  en: It forces writing unused methods.
+explicacion:
+  es: Una interfaz grande obliga a escribir métodos que no se usan. Mejor varias pequeñas, y cada clase
+    implementa las que necesita.
+  en: A big interface forces writing methods that are not used. Better several small ones, and each class
+    implements those it needs.

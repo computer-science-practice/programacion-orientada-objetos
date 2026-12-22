@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: En "la aplicación tiene que prestar y devolver herramientas", ¿qué son `prestar` y `devolver`?
+  en: In "the application must lend and return tools", what are `lend` and `return`?
+opciones:
+- texto:
+    es: Candidatos a métodos
+    en: Candidates for methods
+  correcta: true
+  porque:
+    es: Son verbos.
+    en: They are verbs.
+- texto:
+    es: Candidatos a atributos
+    en: Candidates for attributes
+  porque:
+    es: Los atributos salen de sustantivos.
+    en: Attributes come from nouns.
+- texto:
+    es: Candidatos a clases
+    en: Candidates for classes
+  porque:
+    es: Las clases salen de sustantivos.
+    en: Classes come from nouns.
+- texto:
+    es: 'Nada: se ignoran'
+    en: 'Nothing: they are ignored'
+  porque:
+    es: Son lo que la aplicación hace.
+    en: They are what the application does.
+pistas:
+- es: ¿Son sustantivos o verbos?
+  en: Are they nouns or verbs?
+explicacion:
+  es: Los verbos de la descripción son candidatos a métodos. Falta decidir en qué clase va cada uno.
+  en: The description's verbs are candidates for methods. It remains to decide which class each goes in.

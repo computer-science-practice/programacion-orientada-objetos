@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asignar-responsabilidades
+enunciado:
+  es: ¿Qué clase debe decir si un socio puede apuntarse a otra clase del gimnasio?
+  en: Which class should say whether a member can join another gym session?
+opciones:
+- texto:
+    es: '`Clase`, que sabe sus plazas'
+    en: '`Session`, which knows its places'
+  porque:
+    es: No sabe nada del socio.
+    en: It knows nothing of the member.
+- texto:
+    es: '`Socio`, que sabe a cuántas está apuntado'
+    en: '`Member`, which knows how many it has joined'
+  correcta: true
+  porque:
+    es: Tiene la información.
+    en: It has the information.
+- texto:
+    es: '`main`, que crea los objetos'
+    en: '`main`, which creates the objects'
+  porque:
+    es: Solo monta las piezas.
+    en: It only assembles the pieces.
+- texto:
+    es: La vista, que enseña los mensajes
+    en: The view, which shows messages
+  porque:
+    es: La vista no decide nada.
+    en: The view decides nothing.
+pistas:
+- es: ¿Quién tiene la información?
+  en: Who has the information?
+explicacion:
+  es: 'Saber si un socio puede apuntarse necesita saber a cuántas clases va, y eso lo sabe `Socio`: la
+    responsabilidad es suya.'
+  en: 'Knowing whether a member can join needs knowing how many sessions it attends, and `Member` knows
+    that: the responsibility is its own.'

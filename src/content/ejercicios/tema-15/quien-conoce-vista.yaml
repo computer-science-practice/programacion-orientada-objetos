@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelo-vista-controlador
+enunciado:
+  es: En el diseño de modelo, vista y controlador de este tema, ¿qué clases conocen a la vista?
+  en: In this topic's model, view and controller design, which classes know the view?
+opciones:
+- texto:
+    es: 'Ninguna: la vista se enseña sola'
+    en: 'None: the view shows itself'
+  porque:
+    es: Alguien tiene que pasarle los mensajes.
+    en: Someone has to pass it the messages.
+- texto:
+    es: El modelo, para avisar de sus cambios
+    en: The model, to report its changes
+  porque:
+    es: En esta variante, no la conoce.
+    en: In this variant, it does not know it.
+- texto:
+    es: Solo el controlador (y `main`, que la crea)
+    en: Only the controller (and `main`, which creates it)
+  correcta: true
+  porque:
+    es: El modelo no sabe nada de ella.
+    en: The model knows nothing of it.
+- texto:
+    es: Todas las clases de la aplicación
+    en: All the classes of the application
+  porque:
+    es: Sería mucho acoplamiento.
+    en: It would be high coupling.
+pistas:
+- es: ¿Se conocen la vista y el modelo?
+  en: Do the view and the model know each other?
+explicacion:
+  es: 'En la variante de este tema, la vista y el modelo no se conocen: todo pasa por el controlador,
+    que recibe la vista desde `main`.'
+  en: 'In this topic''s variant, view and model do not know each other: everything goes through the controller,
+    which receives the view from `main`.'

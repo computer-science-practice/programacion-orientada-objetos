@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- asignar-responsabilidades
+enunciado:
+  es: En `Gimnasio.apuntar`, ¿por qué se comprueba `puedeApuntarse` antes de ocupar la plaza?
+  en: In `Gym.join`, why is `canJoin` checked before taking the place?
+opciones:
+- texto:
+    es: 'Da igual: el resultado es el mismo en los dos órdenes'
+    en: 'It does not matter: the result is the same either way'
+  porque:
+    es: Si se ocupa antes, la plaza se pierde.
+    en: If taken first, the place is lost.
+- texto:
+    es: Para no ocupar una plaza de un socio que no la recibirá
+    en: So as not to take a place for a member who will not get it
+  correcta: true
+  porque:
+    es: Primero lo que no cambia nada.
+    en: First what changes nothing.
+- texto:
+    es: Porque es más rápido comprobar antes al socio
+    en: Because checking the member first is faster
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+- texto:
+    es: Porque el compilador obliga a comprobar en ese orden
+    en: Because the compiler forces checking in that order
+  porque:
+    es: Compilaría en cualquier orden.
+    en: It would compile in any order.
+pistas:
+- es: ¿Qué pasa si se ocupa la plaza y después el socio no puede?
+  en: What happens if the place is taken and then the member cannot?
+explicacion:
+  es: Primero se mira lo que no cambia nada y solo después se cambia el estado. Si se ocupara la plaza
+    antes, un socio rechazado dejaría la plaza ocupada sin estar apuntado.
+  en: First check what changes nothing and only then change the state. If the place were taken first,
+    a rejected member would leave the place taken without being signed up.

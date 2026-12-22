@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- principios-solid
+enunciado:
+  es: '`ClaseOnline` hereda de `Clase`, pero su `ocupar()` lanza `UnsupportedOperationException`. ¿Qué
+    principio incumple?'
+  en: '`OnlineSession` inherits from `Session`, but its `take()` throws `UnsupportedOperationException`.
+    Which principle does it break?'
+opciones:
+- texto:
+    es: Sustitución
+    en: Substitution
+  correcta: true
+  porque:
+    es: No sirve donde se espera una `Clase`.
+    en: It does not work where a `Session` is expected.
+- texto:
+    es: Interfaces pequeñas
+    en: Small interfaces
+  porque:
+    es: No hay ninguna interfaz.
+    en: There is no interface.
+- texto:
+    es: Responsabilidad única
+    en: Single responsibility
+  porque:
+    es: No hace demasiadas cosas.
+    en: It does not do too much.
+- texto:
+    es: Depender de abstracciones
+    en: Depending on abstractions
+  porque:
+    es: No va de qué tipo se recibe.
+    en: It is not about which type is received.
+pistas:
+- es: ¿Qué le pasaría a `Gimnasio` con una `ClaseOnline`?
+  en: What would happen to `Gym` with an `OnlineSession`?
+explicacion:
+  es: 'Una subclase tiene que servir donde se espera su superclase. `Gimnasio` llama a `ocupar` en cualquier
+    `Clase`, y con una `ClaseOnline` se detendría: incumple el principio de sustitución.'
+  en: 'A subclass must work where its superclass is expected. `Gym` calls `take` on any `Session`, and
+    with an `OnlineSession` it would stop: it breaks the substitution principle.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- refactorizar
+enunciado:
+  es: ¿Cuál de estos cambios no es una refactorización?
+  en: Which of these changes is not a refactoring?
+opciones:
+- texto:
+    es: Poner un nombre mejor a un método
+    en: Giving a method a better name
+  porque:
+    es: No cambia lo que hace.
+    en: It does not change what it does.
+- texto:
+    es: Mover un método a la clase que tiene sus datos
+    en: Moving a method to the class that has its data
+  porque:
+    es: No cambia lo que hace.
+    en: It does not change what it does.
+- texto:
+    es: Sacar un trozo de un método largo a otro método
+    en: Extracting a piece of a long method to another method
+  porque:
+    es: No cambia lo que hace.
+    en: It does not change what it does.
+- texto:
+    es: Añadir una orden nueva que enseñe las clases de un socio
+    en: Adding a new order showing a member's sessions
+  correcta: true
+  porque:
+    es: Cambia lo que hace el programa.
+    en: It changes what the program does.
+pistas:
+- es: ¿Cuál cambia lo que hace el programa?
+  en: Which changes what the program does?
+explicacion:
+  es: 'Refactorizar cambia la estructura sin cambiar lo que hace el programa. Añadir una orden nueva sí
+    cambia lo que hace: es una función nueva.'
+  en: 'Refactoring changes the structure without changing what the program does. Adding a new order does
+    change what it does: it is a new feature.'

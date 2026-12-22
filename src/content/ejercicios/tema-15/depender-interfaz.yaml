@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- depender-de-interfaces
+enunciado:
+  es: '`Controlador` recibe la vista como `Vista`, la interfaz, y no como `VistaConsola`. ¿Qué se gana?'
+  en: '`Controller` receives the view as `View`, the interface, and not as `ConsoleView`. What is gained?'
+opciones:
+- texto:
+    es: Que el controlador pueda escribir en pantalla
+    en: That the controller can print on screen
+  porque:
+    es: Eso es de la vista.
+    en: That belongs to the view.
+- texto:
+    es: Que el programa vaya más deprisa
+    en: That the program runs faster
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+- texto:
+    es: Cambiarla, o usar una falsa en las pruebas, sin tocarlo
+    en: Changing it, or using a fake one in tests, without touching it
+  correcta: true
+  porque:
+    es: No depende de cómo se enseña.
+    en: It does not depend on how things are shown.
+- texto:
+    es: Que la vista no necesite métodos
+    en: That the view needs no methods
+  porque:
+    es: Tiene que implementar la interfaz.
+    en: It must implement the interface.
+pistas:
+- es: ¿Qué objetos se pueden pasar como `Vista`?
+  en: Which objects can be passed as `View`?
+explicacion:
+  es: Las clases dependen de interfaces, no de clases concretas, y reciben desde fuera los objetos que
+    usan. Así se puede cambiar la vista, o sustituirla en las pruebas, sin tocar `Controlador`.
+  en: Classes depend on interfaces, not concrete classes, and receive from outside the objects they use.
+    That way the view can be changed, or replaced in tests, without touching `Controller`.

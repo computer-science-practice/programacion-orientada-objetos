@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- depender-de-interfaces
+enunciado:
+  es: ¿Para qué sirve una `VistaDePrueba` que guarda los mensajes en una lista?
+  en: What is a `TestView` that stores messages in a list for?
+opciones:
+- texto:
+    es: Para comprobar con aserciones qué enseñaría el controlador
+    en: To check with assertions what the controller would show
+  correcta: true
+  porque:
+    es: No hay que mirar la pantalla.
+    en: No need to look at the screen.
+- texto:
+    es: Para guardar los mensajes en un fichero
+    en: To store the messages in a file
+  porque:
+    es: Los guarda en una lista.
+    en: It stores them in a list.
+- texto:
+    es: Para sustituir al modelo en la aplicación de verdad
+    en: To replace the model in the real application
+  porque:
+    es: Sustituye a la vista, y solo en las pruebas.
+    en: It replaces the view, and only in tests.
+- texto:
+    es: Para que el usuario vea los mensajes más deprisa
+    en: So the user sees the messages faster
+  porque:
+    es: No la ve ningún usuario.
+    en: No user sees it.
+pistas:
+- es: Piensa en el tema 13.
+  en: Think of topic 13.
+explicacion:
+  es: Una vista falsa guarda los mensajes en lugar de escribirlos, y así las pruebas comparan con `assertEquals`
+    lo que el controlador le ha pasado.
+  en: A fake view stores the messages instead of printing them, so tests compare with `assertEquals` what
+    the controller passed to it.

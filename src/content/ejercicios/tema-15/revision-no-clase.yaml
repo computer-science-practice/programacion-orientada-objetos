@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: '"Las herramientas eléctricas necesitan una revisión cada diez préstamos". ¿Qué es la revisión en
+    el diseño?'
+  en: '"Power tools need a service every ten loans". What is the service in the design?'
+opciones:
+- texto:
+    es: Una interfaz que implementan las herramientas
+    en: An interface the tools implement
+  porque:
+    es: Solo la tienen las eléctricas, y no hay varias formas.
+    en: Only power tools have it, and there are no several forms.
+- texto:
+    es: Una subclase de `Herramienta`
+    en: A subclass of `Tool`
+  porque:
+    es: No es un tipo de herramienta.
+    en: It is not a kind of tool.
+- texto:
+    es: Una clase `Revision` con sus atributos
+    en: A `Service` class with its attributes
+  porque:
+    es: No hay nada que guardar de ella.
+    en: There is nothing to store about it.
+- texto:
+    es: Comportamiento de la herramienta eléctrica
+    en: Behaviour of the power tool
+  correcta: true
+  porque:
+    es: No tiene datos propios.
+    en: It has no data of its own.
+pistas:
+- es: ¿Tiene datos propios la revisión?
+  en: Does the service have data of its own?
+explicacion:
+  es: 'No todos los sustantivos son clases. La revisión no tiene datos propios: es algo que hace o necesita
+    la herramienta eléctrica, así que es comportamiento suyo.'
+  en: 'Not all nouns are classes. The service has no data of its own: it is something the power tool does
+    or needs, so it is its behaviour.'

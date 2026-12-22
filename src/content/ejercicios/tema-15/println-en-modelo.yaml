@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-vista-controlador
+- cohesion-y-acoplamiento
+enunciado:
+  es: ¿Por qué no conviene poner `println` dentro de `Gimnasio`?
+  en: Why should `println` not go inside `Gym`?
+opciones:
+- texto:
+    es: Porque hace el programa más lento
+    en: Because it makes the program slower
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+- texto:
+    es: Porque `println` no funciona dentro de un modelo
+    en: Because `println` does not work inside a model
+  porque:
+    es: Funciona, pero no va ahí.
+    en: It works, but it does not belong there.
+- texto:
+    es: Porque los modelos no pueden usar `System`
+    en: Because models cannot use `System`
+  porque:
+    es: Pueden, pero no deben escribir.
+    en: They can, but should not print.
+- texto:
+    es: Mezcla dos responsabilidades y es difícil de probar
+    en: It mixes two responsibilities and is hard to test
+  correcta: true
+  porque:
+    es: El modelo no sabe de pantallas.
+    en: The model knows nothing of screens.
+pistas:
+- es: ¿Qué pasaría al cambiar a una versión con ventanas?
+  en: What would happen when switching to a windowed version?
+explicacion:
+  es: 'Un modelo que escribe en pantalla mezcla sus reglas con la forma de enseñarlas: es menos cohesionado,
+    más difícil de probar y habría que cambiarlo para otra vista.'
+  en: 'A model that prints mixes its rules with the way of showing them: it is less cohesive, harder to
+    test and would have to change for another view.'

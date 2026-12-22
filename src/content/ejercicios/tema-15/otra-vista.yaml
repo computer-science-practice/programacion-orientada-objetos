@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- depender-de-interfaces
+enunciado:
+  es: Se escribe otra vista de consola que enseña las listas de otra forma. ¿Qué más hay que tocar para
+    usarla?
+  en: Another console view is written that shows lists differently. What else must be touched to use it?
+opciones:
+- texto:
+    es: El controlador, para que la conozca
+    en: The controller, so it knows it
+  porque:
+    es: Recibe cualquier `Vista`.
+    en: It receives any `View`.
+- texto:
+    es: Solo `main`, que la pasa al controlador
+    en: Only `main`, which passes it to the controller
+  correcta: true
+  porque:
+    es: El controlador recibe una `Vista`.
+    en: The controller receives a `View`.
+- texto:
+    es: La interfaz `Vista`, para añadirla
+    en: The `View` interface, to add it
+  porque:
+    es: La interfaz no cambia.
+    en: The interface does not change.
+- texto:
+    es: El modelo, para que la use
+    en: The model, so it uses it
+  porque:
+    es: El modelo no conoce la vista.
+    en: The model does not know the view.
+pistas:
+- es: ¿De qué depende el controlador?
+  en: What does the controller depend on?
+explicacion:
+  es: 'Como el controlador depende de la interfaz `Vista`, una vista nueva que la implementa se usa sin
+    tocarlo: solo cambia `main`, que monta las piezas.'
+  en: 'As the controller depends on the `View` interface, a new view implementing it is used without touching
+    it: only `main`, which assembles the pieces, changes.'

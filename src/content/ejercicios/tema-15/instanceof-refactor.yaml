@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- refactorizar
+enunciado:
+  es: Un método tiene una cadena de `if (x instanceof …)` para cada subclase. ¿Qué refactorización conviene?
+  en: A method has a chain of `if (x instanceof …)` for each subclass. Which refactoring is best?
+opciones:
+- texto:
+    es: Cambiar los `if` por un `switch`
+    en: Replacing the `if`s with a `switch`
+  porque:
+    es: El problema sigue igual.
+    en: The problem stays the same.
+- texto:
+    es: Un método sobrescrito en cada subclase
+    en: An overridden method in each subclass
+  correcta: true
+  porque:
+    es: El polimorfismo elige.
+    en: Polymorphism chooses.
+- texto:
+    es: Juntar todas las subclases en una
+    en: Merging all the subclasses into one
+  porque:
+    es: Se pierde el diseño.
+    en: The design is lost.
+- texto:
+    es: Añadir un `else` al final de la cadena
+    en: Adding an `else` at the end of the chain
+  porque:
+    es: Sigue habiendo una cadena que crecer.
+    en: There is still a chain to grow.
+pistas:
+- es: Piensa en el tema 10.
+  en: Think of topic 10.
+explicacion:
+  es: Una cadena de `instanceof` obliga a cambiar el método con cada subclase nueva. Un método sobrescrito
+    deja que el polimorfismo elija, y una subclase nueva no toca nada.
+  en: A chain of `instanceof` forces changing the method with each new subclass. An overridden method
+    lets polymorphism choose, and a new subclass touches nothing.

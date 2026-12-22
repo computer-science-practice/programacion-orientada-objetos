@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- refactorizar
+- asignar-responsabilidades
+enunciado:
+  es: Un método de `Gimnasio` calcula cuántas plazas libres tiene una clase usando solo datos de `Clase`.
+    ¿Qué refactorización conviene?
+  en: A `Gym` method computes how many free places a session has using only `Session` data. Which refactoring
+    is best?
+opciones:
+- texto:
+    es: Mover el método a `Clase`
+    en: Moving the method to `Session`
+  correcta: true
+  porque:
+    es: Es quien tiene los datos.
+    en: It is the one with the data.
+- texto:
+    es: Hacer públicos los atributos de `Clase`
+    en: Making `Session`'s attributes public
+  porque:
+    es: Rompe la encapsulación.
+    en: It breaks encapsulation.
+- texto:
+    es: Mover los datos de `Clase` a `Gimnasio`
+    en: Moving `Session`'s data to `Gym`
+  porque:
+    es: '`Gimnasio` haría demasiado.'
+    en: '`Gym` would do too much.'
+- texto:
+    es: Copiar el método en las dos clases
+    en: Copying the method into both classes
+  porque:
+    es: Duplicar no ayuda.
+    en: Duplicating does not help.
+pistas:
+- es: ¿Quién tiene la información?
+  en: Who has the information?
+explicacion:
+  es: Un método que solo usa datos de otra clase está en el sitio equivocado. Moverlo a la clase que tiene
+    los datos es una refactorización habitual.
+  en: A method that only uses another class's data is in the wrong place. Moving it to the class that
+    has the data is a common refactoring.

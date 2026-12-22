@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asignar-responsabilidades
+enunciado:
+  es: ¿A qué clase conviene dar una responsabilidad?
+  en: Which class should be given a responsibility?
+opciones:
+- texto:
+    es: A la que tiene la información para cumplirla
+    en: The one that has the information to fulfil it
+  correcta: true
+  porque:
+    es: Es la regla más útil.
+    en: It is the most useful rule.
+- texto:
+    es: Siempre a la clase con el `main`
+    en: Always the class with `main`
+  porque:
+    es: '`main` solo monta las piezas.'
+    en: '`main` only assembles the pieces.'
+- texto:
+    es: A una clase nueva creada solo para ella
+    en: A new class created just for it
+  porque:
+    es: Saldrían demasiadas clases.
+    en: There would be too many classes.
+- texto:
+    es: A la que tiene menos métodos, para repartir
+    en: The one with fewest methods, to share out
+  porque:
+    es: No se reparte por igual.
+    en: It is not shared out evenly.
+pistas:
+- es: ¿Quién sabe si un socio puede apuntarse a otra clase?
+  en: Who knows whether a member can join another session?
+explicacion:
+  es: 'La regla más útil es dar cada responsabilidad a la clase que tiene la información para cumplirla:
+    saber si un socio puede apuntarse es de `Socio`, que sabe cuántas clases tiene.'
+  en: 'The most useful rule is to give each responsibility to the class with the information to fulfil
+    it: knowing whether a member can join is `Member`''s, which knows how many sessions it has.'

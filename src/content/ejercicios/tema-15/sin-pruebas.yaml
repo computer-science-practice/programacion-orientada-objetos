@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- refactorizar
+- prueba-unitaria
+enunciado:
+  es: ¿Qué riesgo tiene refactorizar un programa que no tiene pruebas?
+  en: What risk does refactoring a program without tests carry?
+opciones:
+- texto:
+    es: Ninguno, si los cambios son pequeños
+    en: None, if the changes are small
+  porque:
+    es: Pequeños ayudan, pero no bastan.
+    en: Small ones help, but are not enough.
+- texto:
+    es: Romper algo sin darse cuenta
+    en: Breaking something without noticing
+  correcta: true
+  porque:
+    es: Nada avisa si cambia lo que hace.
+    en: Nothing warns if what it does changes.
+- texto:
+    es: Que ya no compile nunca más
+    en: That it never compiles again
+  porque:
+    es: El compilador avisa de eso.
+    en: The compiler warns of that.
+- texto:
+    es: Que el programa vaya más lento
+    en: That the program runs slower
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+pistas:
+- es: ¿Cómo se sabe que lo que hace no ha cambiado?
+  en: How do you know what it does has not changed?
+explicacion:
+  es: Las pruebas son las que dicen que, tras cada paso, lo que hace el programa no ha cambiado. Sin ellas,
+    refactorizar es arriesgarse a romper algo sin darse cuenta.
+  en: Tests are what say that, after each step, what the program does has not changed. Without them, refactoring
+    is risking breaking something without noticing.

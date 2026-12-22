@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- modelo-vista-controlador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String[] partes\
+      \ = \"apuntar Yoga Ana\".split(\" \");\n        System.out.println(partes.length + \" \" + partes[1]);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String[] parts = \"\
+      apuntar Yoga Ana\".split(\" \");\n        System.out.println(parts.length + \" \" + parts[1]);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 3 Yoga
+  en:
+  - 3 Yoga
+pistas:
+- es: '`split(" ")` parte el texto por los espacios.'
+  en: '`split(" ")` splits the text at the spaces.'
+explicacion:
+  es: '`split(" ")` da un vector con los trozos: `apuntar`, `Yoga` y `Ana`. Tiene 3, y el de la posición
+    1 es `Yoga`.'
+  en: '`split(" ")` gives an array with the pieces: `apuntar`, `Yoga` and `Ana`. It has 3, and the one
+    at position 1 is `Yoga`.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: '"La aplicación tiene que apuntar socios a las clases". ¿Qué se hace con el sustantivo "aplicación"?'
+  en: '"The application must sign members up to sessions". What is done with the noun "application"?'
+opciones:
+- texto:
+    es: Una interfaz que implementan todas las clases
+    en: An interface all classes implement
+  porque:
+    es: No es un comportamiento.
+    en: It is not a behaviour.
+- texto:
+    es: Una clase `Aplicacion` con todos los datos
+    en: An `Application` class with all the data
+  porque:
+    es: Mezclaría todas las responsabilidades.
+    en: It would mix all responsibilities.
+- texto:
+    es: 'Nada: es el programa entero, no parte del problema'
+    en: 'Nothing: it is the whole program, not part of the problem'
+  correcta: true
+  porque:
+    es: No se modela.
+    en: It is not modelled.
+- texto:
+    es: Un atributo de `Gimnasio`
+    en: An attribute of `Gym`
+  porque:
+    es: No es un dato.
+    en: It is not data.
+pistas:
+- es: ¿Es una cosa del problema que se describe?
+  en: Is it a thing in the problem being described?
+explicacion:
+  es: '"Aplicación" no es parte del problema: es el programa entero. No se convierte en una clase del
+    modelo.'
+  en: '"Application" is not part of the problem: it is the whole program. It does not become a model class.'

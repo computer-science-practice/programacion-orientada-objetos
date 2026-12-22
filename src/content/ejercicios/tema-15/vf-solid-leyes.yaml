@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- principios-solid
+enunciado:
+  es: '¿Verdadero o falso? Los principios SOLID son leyes: un programa que no los cumple todos está mal.'
+  en: 'True or false? SOLID principles are laws: a program not meeting all of them is wrong.'
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Necesita un programa pequeño una interfaz para cada clase?
+  en: Does a small program need an interface for each class?
+explicacion:
+  es: 'No son leyes, sino pautas: sirven para reconocer por qué un diseño cuesta de cambiar y por dónde
+    mejorarlo. Un programa pequeño no necesita una interfaz para cada clase.'
+  en: 'They are not laws, but guidelines: they help recognise why a design is hard to change and where
+    to improve it. A small program does not need an interface for each class.'

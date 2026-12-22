@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-vista-controlador
+enunciado:
+  es: En modelo, vista y controlador, ¿qué hace el controlador?
+  en: In model, view and controller, what does the controller do?
+opciones:
+- texto:
+    es: Guarda los datos y cumple las reglas
+    en: Stores the data and enforces the rules
+  porque:
+    es: Eso es el modelo.
+    en: That is the model.
+- texto:
+    es: Sustituye al `main` en Java
+    en: Replaces `main` in Java
+  porque:
+    es: '`main` sigue montando las piezas.'
+    en: '`main` still assembles the pieces.'
+- texto:
+    es: Enseña los mensajes en la pantalla
+    en: Shows the messages on screen
+  porque:
+    es: Eso es la vista.
+    en: That is the view.
+- texto:
+    es: Encarga al modelo lo pedido y avisa a la vista
+    en: Asks the model for what was requested and tells the view
+  correcta: true
+  porque:
+    es: Todo pasa por él.
+    en: Everything goes through it.
+pistas:
+- es: Está entre el usuario y el modelo.
+  en: It sits between the user and the model.
+explicacion:
+  es: El controlador recibe lo que pide el usuario, se lo encarga al modelo y le pasa a la vista lo que
+    hay que enseñar. La vista y el modelo no se conocen.
+  en: The controller receives what the user asks, gives it to the model and passes the view what to show.
+    View and model do not know each other.

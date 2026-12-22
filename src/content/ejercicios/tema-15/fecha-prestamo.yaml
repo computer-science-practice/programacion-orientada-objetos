@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- de-requisitos-a-clases
+enunciado:
+  es: Hay que guardar la fecha de cada préstamo entre un vecino y una herramienta. ¿Cómo cambia el diseño?
+  en: The date of each loan between a neighbour and a tool must be stored. How does the design change?
+opciones:
+- texto:
+    es: Se añade la fecha como atributo de `Herramienta`
+    en: The date is added as an attribute of `Tool`
+  porque:
+    es: Una herramienta tiene muchos préstamos.
+    en: A tool has many loans.
+- texto:
+    es: 'No cambia: las fechas no se guardan'
+    en: 'It does not change: dates are not stored'
+  porque:
+    es: Es lo que se pide.
+    en: It is what is asked.
+- texto:
+    es: El préstamo pasa a ser una clase asociativa
+    en: The loan becomes an association class
+  correcta: true
+  porque:
+    es: Con la fecha como atributo.
+    en: With the date as an attribute.
+- texto:
+    es: Se añade la fecha como atributo de `Vecino`
+    en: The date is added as an attribute of `Neighbour`
+  porque:
+    es: Un vecino tiene varios préstamos.
+    en: A neighbour has several loans.
+pistas:
+- es: La fecha es del préstamo, no de uno de los dos.
+  en: The date belongs to the loan, not to either of the two.
+explicacion:
+  es: Mientras el préstamo solo une a un vecino con una herramienta, es una asociación. Si tiene datos
+    propios, como la fecha, se convierte en una clase asociativa.
+  en: While the loan only joins a neighbour and a tool, it is an association. If it has its own data,
+    like the date, it becomes an association class.
