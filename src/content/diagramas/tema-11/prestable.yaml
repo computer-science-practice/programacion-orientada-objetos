@@ -1,0 +1,19 @@
+# Una interfaz y dos clases sin nada más en común que la implementan.
+entidades:
+  prestable:
+    nombre: Prestable|Lendable
+    en: [0, 0]
+    estereotipo: interface
+    operaciones: ['+ prestar(): boolean|+ lend(): boolean', '+ devolver()|+ giveBack()', '+ isDisponible(): boolean|+ isAvailable(): boolean']
+  herramienta:
+    nombre: Herramienta|Tool
+    en: [0, 1]
+    abstracta: true
+    operaciones: []
+  libro:
+    nombre: Libro|Book
+    en: [1, 1]
+    atributos: ['- titulo: String|- title: String', '- autor: String|- author: String', '- disponible: boolean|- available: boolean']
+    operaciones: []
+jerarquias:
+  - { general: prestable, especificas: [herramienta, libro], realizacion: true }

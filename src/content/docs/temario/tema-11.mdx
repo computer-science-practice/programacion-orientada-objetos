@@ -1,0 +1,457 @@
+---
+title: 'Tema 11. Clases abstractas e interfaces'
+description: 'Clases que no se instancian y métodos sin cuerpo, interfaces y cómo se dibujan en UML, una interfaz como tipo con List y Map, métodos por defecto, ordenar con Comparable y Comparator, y cuándo usar cada cosa.'
+sidebar:
+  label: '11. Clases abstractas e interfaces'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En el tema 10, `Herramienta` tenía un método `fianza()` que devolvía 5 y que la herramienta eléctrica
+cambiaba por 20. Pero en el barrio no hay ninguna herramienta "a secas": todas son eléctricas o
+manuales, y ese 5 es en realidad la fianza de las manuales, escrita en un sitio que no le toca. Además,
+los vecinos quieren prestarse también libros, que no son herramientas. Este tema da dos formas de
+escribir lo que varias clases tienen en común sin dar un código que no corresponde: las clases
+abstractas y las interfaces.
+
+## Clases que no se instancian
+
+<Explica concepto="clase-abstracta">
+
+Una clase **abstracta** existe para que otras hereden de ella, y no se pueden crear objetos suyos. Se
+marca con `abstract`:
+
+```java
+public abstract class Herramienta {
+    // los atributos, el constructor y los métodos del tema 9
+}
+```
+
+```java
+Herramienta h = new Herramienta("Cosa");   // no compila
+```
+
+Todo lo demás sigue igual. `Herramienta` tiene su constructor, que las subclases llaman con
+`super(nombre)`, y las variables de tipo `Herramienta` siguen apuntando a objetos de sus subclases: el
+[[polimorfismo|polimorfismo]] del tema 10 funciona igual. Lo único que se prohíbe es el objeto que no
+tenía sentido.
+
+</Explica>
+
+## Métodos sin cuerpo
+
+<Explica concepto="metodo-abstracto">
+
+Una clase abstracta puede declarar un método sin escribirlo: un **método abstracto**. Solo lleva la
+cabecera, con `abstract` y un punto y coma en lugar del cuerpo:
+
+```java
+public abstract class Herramienta {
+    // lo de antes, sin el método fianza() del tema 10
+
+    public abstract int fianza();
+
+    public String recibo() {
+        return getNombre() + ": fianza de " + fianza() + " euros";
+    }
+}
+```
+
+`Herramienta` dice que toda herramienta tiene fianza, pero no cuánto: eso lo decide cada subclase, que
+está obligada a escribir el método. La eléctrica ya tenía su `fianza()`, que devuelve 20, y la manual
+pasa a tener la suya:
+
+```java
+public class HerramientaManual extends Herramienta {
+    public HerramientaManual(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    public int fianza() {
+        return 5;
+    }
+}
+```
+
+Una subclase que no escriba los métodos abstractos no compila, salvo que sea también abstracta:
+
+```java
+public class Carretilla extends Herramienta {   // no compila: falta fianza()
+    public Carretilla() {
+        super("Carretilla");
+    }
+}
+```
+
+Fíjate en `recibo()`: es un método normal que llama a uno abstracto. Funciona porque nunca habrá un
+objeto que sea solo `Herramienta`, y el [[enlace-dinamico|enlace dinámico]] elige la `fianza()` de la
+clase del objeto:
+
+```java
+import java.util.ArrayList;
+
+public class Recibos {
+    public static void main(String[] args) {
+        ArrayList<Herramienta> herramientas = new ArrayList<>();
+        herramientas.add(new HerramientaElectrica("Taladro", 750));
+        herramientas.add(new HerramientaManual("Martillo"));
+        for (Herramienta h : herramientas) {
+            System.out.println(h.recibo());
+        }
+    }
+}
+```
+
+```text
+Taladro: fianza de 20 euros
+Martillo: fianza de 5 euros
+```
+
+Algunas reglas:
+
+- Una clase con algún método abstracto tiene que ser abstracta. Al revés no: una clase abstracta puede
+  no tener ninguno.
+- Un método abstracto no puede ser `private`, `static` ni `final`, porque los tres impiden que una
+  subclase lo escriba.
+
+En UML, el nombre de una clase abstracta y sus métodos abstractos van en cursiva (a mano, como la cursiva
+no se nota, se añade `{abstract}` junto al nombre):
+
+<Diagrama nombre="tema-11/herramientas" pie="Herramienta es abstracta y su fianza() también: cada subclase escribe la suya." />
+
+</Explica>
+
+## Interfaces
+
+<Explica concepto="interfaz">
+
+Un libro no es una herramienta: no tiene vatios ni fianza, y no tiene sentido que herede de
+`Herramienta`. Pero se presta y se devuelve igual, y el programa que lleva los préstamos querría
+tratarlos juntos. Lo que tienen en común no es lo que son, sino algo que **se puede hacer** con ellos.
+
+Una **interfaz** es una lista de mensajes, sin código y sin atributos:
+
+```java
+public interface Prestable {
+    boolean prestar();
+    void devolver();
+    boolean isDisponible();
+}
+```
+
+Sus métodos son `public` y `abstract` sin escribirlo. Una interfaz no tiene constructor, no se pueden
+crear objetos suyos con `new`, y si declara algún atributo, es una [[constante|constante]]
+(`public static final`, también sin escribirlo).
+
+Una clase **implementa** la interfaz con `implements`, y queda obligada a escribir todos sus métodos.
+`Herramienta` ya los tenía, así que basta con decirlo:
+
+```java
+public abstract class Herramienta implements Prestable {
+    // lo de antes
+}
+```
+
+Y `Libro` los escribe a su manera:
+
+```java
+public class Libro implements Prestable {
+    private String titulo;
+    private String autor;
+    private boolean disponible = true;
+
+    public Libro(String titulo, String autor) {
+        this.titulo = titulo;
+        this.autor = autor;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    @Override
+    public boolean prestar() {
+        if (!disponible) {
+            return false;
+        }
+        disponible = false;
+        return true;
+    }
+
+    @Override
+    public void devolver() {
+        disponible = true;
+    }
+
+    @Override
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    @Override
+    public String toString() {
+        return titulo + " (" + autor + ")";
+    }
+}
+```
+
+`@Override` también vale al escribir un método de una interfaz. Un error muy común es olvidar el
+`public`: en la interfaz los métodos son públicos, y escribirlos con menos visibilidad no compila, como
+al sobrescribir:
+
+```java
+public class Bici implements Prestable {   // no compila
+    boolean prestar() {
+        return true;
+    }
+
+    public void devolver() {
+    }
+
+    public boolean isDisponible() {
+        return true;
+    }
+}
+```
+
+Una clase solo puede heredar de una superclase, pero puede implementar todas las interfaces que
+quiera, separadas por comas, y además heredar: `class A extends B implements C, D`.
+
+En UML, una interfaz es una caja con `<<interface>>` sobre el nombre, y la clase que la implementa se
+une a ella con una **realización**: una línea discontinua con el triángulo vacío de la herencia.
+
+<Diagrama nombre="tema-11/prestable" pie="Herramienta y Libro implementan Prestable sin tener nada más en común." />
+
+</Explica>
+
+## Una interfaz como tipo
+
+<Explica concepto="interfaz-como-tipo">
+
+Igual que una superclase, una interfaz es un tipo: una variable `Prestable` puede apuntar a cualquier
+objeto de una clase que la implemente, y solo deja enviarle los mensajes de la interfaz.
+
+```java
+import java.util.ArrayList;
+
+public class Prestamos {
+    public static void main(String[] args) {
+        ArrayList<Prestable> cosas = new ArrayList<>();
+        cosas.add(new HerramientaManual("Martillo"));
+        cosas.add(new Libro("Agua quieta", "Teresa Gil"));
+        cosas.get(1).prestar();
+        int disponibles = 0;
+        for (Prestable p : cosas) {
+            if (p.isDisponible()) {
+                disponibles++;
+            }
+        }
+        System.out.println(disponibles + " de " + cosas.size() + " disponibles");
+    }
+}
+```
+
+```text
+1 de 2 disponibles
+```
+
+El tema 8 dejó pendiente qué eran `List` y `Map`. Son interfaces de la biblioteca de Java: `List` dice
+qué se le puede pedir a una lista (`add`, `get`, `size`…), y `ArrayList` es una clase que la
+implementa; hay otras, como `LinkedList`, que guardan los elementos de otra forma. Igual con `Map`, que
+implementan `HashMap` y `TreeMap`, y con `Set`, que implementan `HashSet` y `TreeSet`.
+
+Por eso es costumbre declarar las variables y los parámetros con la interfaz, y escribir la clase solo
+en el `new`:
+
+```java
+static int contarLargas(List<String> palabras) {
+    int largas = 0;
+    for (String p : palabras) {
+        if (p.length() > 6) {
+            largas++;
+        }
+    }
+    return largas;
+}
+```
+
+```java
+List<String> tareas = new ArrayList<>();
+Map<String, Integer> cuenta = new HashMap<>();
+```
+
+Así, `contarLargas` acepta cualquier lista, y cambiar `ArrayList` por otra clase solo toca la línea del
+`new`. Un caso que conviene conocer: `List.of("a", "b")` crea una lista que no se puede cambiar, y un
+`add` sobre ella detiene el programa con un error, `UnsupportedOperationException`. Su tipo es `List`, y
+el compilador no puede saberlo.
+
+</Explica>
+
+## Métodos por defecto
+
+<Explica concepto="metodo-default">
+
+Desde Java 8, una interfaz puede dar el código de un método, marcado con `default`, construido con los
+demás:
+
+```java
+public interface Prestable {
+    boolean prestar();
+    void devolver();
+    boolean isDisponible();
+
+    default String estado() {
+        if (isDisponible()) {
+            return "disponible";
+        }
+        return "prestado";
+    }
+}
+```
+
+Todas las clases que implementan `Prestable` tienen `estado()` sin escribir nada, y cada una puede
+sobrescribirlo. Sirve sobre todo para añadir un método a una interfaz que ya usan muchas clases sin
+obligarlas a cambiar.
+
+Si una clase implementa dos interfaces que dan un método `default` con la misma cabecera, no compila
+hasta que la clase escribe el suyo, porque Java no sabe cuál elegir. Y una interfaz también puede tener
+métodos `static`: `List.of` es uno.
+
+Aun así, una interfaz sigue sin tener atributos: un método `default` solo puede usar los otros métodos y
+las constantes.
+
+</Explica>
+
+## Ordenar: Comparable
+
+<Explica concepto="comparable">
+
+`Collections.sort(lista)` ordena una lista de textos o de números. Con una lista de libros no compila:
+Java no sabe qué libro va antes. Para que lo sepa, `Libro` implementa la interfaz `Comparable<Libro>`,
+que tiene un solo método:
+
+```java
+public class Libro implements Prestable, Comparable<Libro> {
+    // lo de antes
+
+    @Override
+    public int compareTo(Libro otro) {
+        return titulo.compareTo(otro.titulo);
+    }
+}
+```
+
+`a.compareTo(b)` devuelve un número negativo si `a` va antes que `b`, cero si van en el mismo sitio y
+positivo si va después. Aquí se delega en el [[comparar-textos|`compareTo` de `String`]], que ordena
+por títulos (recuerda que las mayúsculas van antes que las minúsculas).
+
+```java
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Estanteria {
+    public static void main(String[] args) {
+        List<Libro> libros = new ArrayList<>();
+        libros.add(new Libro("Las islas del norte", "Ana Prieto"));
+        libros.add(new Libro("Agua quieta", "Teresa Gil"));
+        libros.add(new Libro("Cartas al río", "Marta Soler"));
+        Collections.sort(libros);
+        System.out.println(libros);
+    }
+}
+```
+
+```text
+[Agua quieta (Teresa Gil), Cartas al río (Marta Soler), Las islas del norte (Ana Prieto)]
+```
+
+Es el **orden natural** de la clase. También lo usan `TreeSet`, para ordenar sus elementos, y `TreeMap`,
+para ordenar sus claves: si se meten en ellos objetos que no son `Comparable`, compila, pero el programa
+se detiene con `ClassCastException` al añadir el primero.
+
+</Explica>
+
+## Otro orden: Comparator
+
+<Explica concepto="comparator">
+
+Un libro solo tiene un `compareTo`. Para ordenarlos de otra forma, por autor, sin tocar `Libro`, se
+escribe una clase aparte que implementa `Comparator<Libro>`, con un método que compara dos:
+
+```java
+import java.util.Comparator;
+
+public class PorAutor implements Comparator<Libro> {
+    @Override
+    public int compare(Libro a, Libro b) {
+        return a.getAutor().compareTo(b.getAutor());
+    }
+}
+```
+
+Y se le pasa un objeto suyo a quien ordena:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Catalogo {
+    public static void main(String[] args) {
+        List<Libro> libros = new ArrayList<>();
+        libros.add(new Libro("Las islas del norte", "Ana Prieto"));
+        libros.add(new Libro("Agua quieta", "Teresa Gil"));
+        libros.add(new Libro("Cartas al río", "Marta Soler"));
+        libros.sort(new PorAutor());
+        System.out.println(libros);
+    }
+}
+```
+
+```text
+[Las islas del norte (Ana Prieto), Cartas al río (Marta Soler), Agua quieta (Teresa Gil)]
+```
+
+`Collections.sort(libros, new PorAutor())` hace lo mismo, y `new TreeSet<>(new PorAutor())` crea un
+conjunto ordenado por autor. Cuidado con este último: para un `TreeSet`, dos elementos que el
+comparador da como iguales (cero) son el mismo, y solo guarda uno. El tema 14 escribe estos
+comparadores en una sola línea.
+
+</Explica>
+
+## ¿Clase abstracta o interfaz?
+
+<Explica concepto="abstracta-o-interfaz">
+
+Las dos dicen qué métodos tienen otras clases sin escribirlos todos. La diferencia está en qué se
+comparte:
+
+- Una **clase abstracta** es la superclase de una familia: las subclases "son un" tipo de ella y
+  heredan sus atributos y su código. Como solo se hereda de una clase, se elige bien.
+- Una **interfaz** es una capacidad que pueden tener clases sin nada más en común: "se puede prestar",
+  "se puede comparar". No tiene atributos, y una clase puede implementar varias.
+
+A menudo se usan las dos a la vez, como aquí: `Herramienta` es abstracta, guarda lo común de las
+herramientas e implementa `Prestable`, que también implementa `Libro`. Si dudas, empieza por la
+interfaz: obliga a menos.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Compila `Prestable p = new Libro("Agua quieta", "Teresa Gil");`? ¿Y `p.getAutor()`?
+2. Añade a `Prestable` el método `int diasMaximos();`. ¿Qué clases dejan de compilar? ¿Y si es un
+   método `default` que devuelve 7?
+3. Escribe un `Comparator<Herramienta>` que ordene las herramientas de más a menos préstamos.
+4. Se meten en un `TreeSet` ordenado con `PorAutor` dos libros distintos de Marta Soler. ¿Cuántos
+   elementos tiene el conjunto?
+5. Una aplicación de música tiene canciones y pódcast. Los dos se reproducen y tienen una duración, pero
+   no comparten nada más. ¿Usarías una clase abstracta o una interfaz? ¿Y si los dos tuvieran título,
+   duración y fecha, con el mismo código para mostrarlos?

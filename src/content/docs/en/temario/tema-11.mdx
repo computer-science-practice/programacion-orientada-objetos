@@ -1,0 +1,454 @@
+---
+title: 'Topic 11. Abstract classes and interfaces'
+description: 'Classes that cannot be instantiated and methods without a body, interfaces and how they are drawn in UML, an interface as a type with List and Map, default methods, sorting with Comparable and Comparator, and when to use each one.'
+sidebar:
+  label: '11. Abstract classes and interfaces'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+In topic 10, `Tool` had a `deposit()` method that returned 5 and that the power tool changed to 20. But
+in the neighbourhood there is no "plain" tool: they are all power tools or hand tools, and that 5 is
+really the deposit of hand tools, written in a place where it does not belong. Besides, the neighbours
+also want to lend each other books, which are not tools. This topic gives two ways of writing what
+several classes have in common without giving code that does not fit: abstract classes and interfaces.
+
+## Classes that cannot be instantiated
+
+<Explica concepto="clase-abstracta">
+
+An **abstract** class exists for other classes to inherit from it, and you cannot create objects of it.
+It is marked with `abstract`:
+
+```java
+public abstract class Tool {
+    // the attributes, constructor and methods of topic 9
+}
+```
+
+```java
+Tool t = new Tool("Thing");   // does not compile
+```
+
+Everything else stays the same. `Tool` has its constructor, which subclasses call with `super(name)`,
+and variables of type `Tool` still point to objects of its subclasses: the [[polimorfismo|polymorphism]]
+of topic 10 works just the same. The only thing forbidden is the object that made no sense.
+
+</Explica>
+
+## Methods without a body
+
+<Explica concepto="metodo-abstracto">
+
+An abstract class can declare a method without writing it: an **abstract method**. It only has the
+header, with `abstract` and a semicolon instead of the body:
+
+```java
+public abstract class Tool {
+    // as before, without the deposit() method of topic 10
+
+    public abstract int deposit();
+
+    public String receipt() {
+        return getName() + ": deposit of " + deposit() + " euros";
+    }
+}
+```
+
+`Tool` says that every tool has a deposit, but not how much: each subclass decides that, and it is
+obliged to write the method. The power tool already had its `deposit()`, which returns 20, and the hand
+tool now gets its own:
+
+```java
+public class HandTool extends Tool {
+    public HandTool(String name) {
+        super(name);
+    }
+
+    @Override
+    public int deposit() {
+        return 5;
+    }
+}
+```
+
+A subclass that does not write the abstract methods does not compile, unless it is abstract too:
+
+```java
+public class Wheelbarrow extends Tool {   // does not compile: deposit() is missing
+    public Wheelbarrow() {
+        super("Wheelbarrow");
+    }
+}
+```
+
+Look at `receipt()`: it is an ordinary method that calls an abstract one. It works because there will
+never be an object that is just a `Tool`, and [[enlace-dinamico|dynamic binding]] chooses the
+`deposit()` of the object's class:
+
+```java
+import java.util.ArrayList;
+
+public class Receipts {
+    public static void main(String[] args) {
+        ArrayList<Tool> tools = new ArrayList<>();
+        tools.add(new PowerTool("Drill", 750));
+        tools.add(new HandTool("Hammer"));
+        for (Tool t : tools) {
+            System.out.println(t.receipt());
+        }
+    }
+}
+```
+
+```text
+Drill: deposit of 20 euros
+Hammer: deposit of 5 euros
+```
+
+Some rules:
+
+- A class with any abstract method has to be abstract. Not the other way round: an abstract class may
+  have none.
+- An abstract method cannot be `private`, `static` or `final`, because all three prevent a subclass from
+  writing it.
+
+In UML, the name of an abstract class and its abstract methods are in italics (by hand, since italics do
+not show, `{abstract}` is added next to the name):
+
+<Diagrama nombre="tema-11/herramientas" pie="Tool is abstract and so is its deposit(): each subclass writes its own." />
+
+</Explica>
+
+## Interfaces
+
+<Explica concepto="interfaz">
+
+A book is not a tool: it has no watts or deposit, and it makes no sense for it to inherit from `Tool`.
+But it is lent and given back just the same, and the program that keeps track of loans would like to
+handle them together. What they have in common is not what they are, but something that **can be done**
+with them.
+
+An **interface** is a list of messages, without code and without attributes:
+
+```java
+public interface Lendable {
+    boolean lend();
+    void giveBack();
+    boolean isAvailable();
+}
+```
+
+Its methods are `public` and `abstract` without writing it. An interface has no constructor, you cannot
+create objects of it with `new`, and if it declares an attribute, it is a [[constante|constant]]
+(`public static final`, also without writing it).
+
+A class **implements** the interface with `implements`, and is then obliged to write all its methods.
+`Tool` already had them, so it is enough to say so:
+
+```java
+public abstract class Tool implements Lendable {
+    // as before
+}
+```
+
+And `Book` writes them its own way:
+
+```java
+public class Book implements Lendable {
+    private String title;
+    private String author;
+    private boolean available = true;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    @Override
+    public boolean lend() {
+        if (!available) {
+            return false;
+        }
+        available = false;
+        return true;
+    }
+
+    @Override
+    public void giveBack() {
+        available = true;
+    }
+
+    @Override
+    public boolean isAvailable() {
+        return available;
+    }
+
+    @Override
+    public String toString() {
+        return title + " (" + author + ")";
+    }
+}
+```
+
+`@Override` also works when writing a method of an interface. A very common mistake is forgetting the
+`public`: in the interface the methods are public, and writing them with less visibility does not
+compile, as when overriding:
+
+```java
+public class Bike implements Lendable {   // does not compile
+    boolean lend() {
+        return true;
+    }
+
+    public void giveBack() {
+    }
+
+    public boolean isAvailable() {
+        return true;
+    }
+}
+```
+
+A class can only inherit from one superclass, but it can implement as many interfaces as it likes,
+separated by commas, and inherit as well: `class A extends B implements C, D`.
+
+In UML, an interface is a box with `<<interface>>` above the name, and the class that implements it is
+joined to it with a **realization**: a dashed line with the hollow triangle of inheritance.
+
+<Diagrama nombre="tema-11/prestable" pie="Tool and Book implement Lendable without having anything else in common." />
+
+</Explica>
+
+## An interface as a type
+
+<Explica concepto="interfaz-como-tipo">
+
+Like a superclass, an interface is a type: a `Lendable` variable can point to any object of a class
+that implements it, and it only lets you send it the messages of the interface.
+
+```java
+import java.util.ArrayList;
+
+public class Loans {
+    public static void main(String[] args) {
+        ArrayList<Lendable> things = new ArrayList<>();
+        things.add(new HandTool("Hammer"));
+        things.add(new Book("Still Water", "Teresa Gil"));
+        things.get(1).lend();
+        int available = 0;
+        for (Lendable l : things) {
+            if (l.isAvailable()) {
+                available++;
+            }
+        }
+        System.out.println(available + " of " + things.size() + " available");
+    }
+}
+```
+
+```text
+1 of 2 available
+```
+
+Topic 8 left pending what `List` and `Map` were. They are interfaces of the Java library: `List` says
+what can be asked of a list (`add`, `get`, `size`…), and `ArrayList` is a class that implements it;
+there are others, such as `LinkedList`, that keep the elements in a different way. The same goes for
+`Map`, implemented by `HashMap` and `TreeMap`, and for `Set`, implemented by `HashSet` and `TreeSet`.
+
+That is why it is customary to declare variables and parameters with the interface, and to write the
+class only in the `new`:
+
+```java
+static int countLong(List<String> words) {
+    int count = 0;
+    for (String w : words) {
+        if (w.length() > 6) {
+            count++;
+        }
+    }
+    return count;
+}
+```
+
+```java
+List<String> tasks = new ArrayList<>();
+Map<String, Integer> count = new HashMap<>();
+```
+
+That way, `countLong` accepts any list, and changing `ArrayList` for another class only touches the line
+with the `new`. A case worth knowing: `List.of("a", "b")` creates a list that cannot be changed, and an
+`add` on it stops the program with an error, `UnsupportedOperationException`. Its type is `List`, and
+the compiler cannot know.
+
+</Explica>
+
+## Default methods
+
+<Explica concepto="metodo-default">
+
+Since Java 8, an interface can give the code of a method, marked with `default`, built from the others:
+
+```java
+public interface Lendable {
+    boolean lend();
+    void giveBack();
+    boolean isAvailable();
+
+    default String state() {
+        if (isAvailable()) {
+            return "available";
+        }
+        return "lent";
+    }
+}
+```
+
+Every class that implements `Lendable` has `state()` without writing anything, and each one can override
+it. It is mostly useful to add a method to an interface many classes already use without forcing them
+to change.
+
+If a class implements two interfaces that give a `default` method with the same header, it does not
+compile until the class writes its own, because Java does not know which one to choose. And an interface
+can also have `static` methods: `List.of` is one.
+
+Even so, an interface still has no attributes: a `default` method can only use the other methods and the
+constants.
+
+</Explica>
+
+## Sorting: Comparable
+
+<Explica concepto="comparable">
+
+`Collections.sort(list)` sorts a list of strings or numbers. With a list of books it does not compile:
+Java does not know which book goes first. For it to know, `Book` implements the interface
+`Comparable<Book>`, which has a single method:
+
+```java
+public class Book implements Lendable, Comparable<Book> {
+    // as before
+
+    @Override
+    public int compareTo(Book other) {
+        return title.compareTo(other.title);
+    }
+}
+```
+
+`a.compareTo(b)` returns a negative number if `a` goes before `b`, zero if they go in the same place and
+positive if it goes after. Here it delegates to [[comparar-textos|`String`'s `compareTo`]], which sorts by
+title (remember that capital letters go before lowercase ones).
+
+```java
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Shelf {
+    public static void main(String[] args) {
+        List<Book> books = new ArrayList<>();
+        books.add(new Book("The Northern Islands", "Ana Prieto"));
+        books.add(new Book("Still Water", "Teresa Gil"));
+        books.add(new Book("Letters to the River", "Marta Soler"));
+        Collections.sort(books);
+        System.out.println(books);
+    }
+}
+```
+
+```text
+[Letters to the River (Marta Soler), Still Water (Teresa Gil), The Northern Islands (Ana Prieto)]
+```
+
+This is the class's **natural order**. `TreeSet` also uses it, to sort its elements, and so does
+`TreeMap`, to sort its keys: if objects that are not `Comparable` are put in them, it compiles, but the
+program stops with `ClassCastException` when the first one is added.
+
+</Explica>
+
+## Another order: Comparator
+
+<Explica concepto="comparator">
+
+A book only has one `compareTo`. To sort them another way, by author, without touching `Book`, you write
+a separate class that implements `Comparator<Book>`, with a method that compares two:
+
+```java
+import java.util.Comparator;
+
+public class ByAuthor implements Comparator<Book> {
+    @Override
+    public int compare(Book a, Book b) {
+        return a.getAuthor().compareTo(b.getAuthor());
+    }
+}
+```
+
+And you pass an object of it to whoever sorts:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Catalogue {
+    public static void main(String[] args) {
+        List<Book> books = new ArrayList<>();
+        books.add(new Book("The Northern Islands", "Ana Prieto"));
+        books.add(new Book("Still Water", "Teresa Gil"));
+        books.add(new Book("Letters to the River", "Marta Soler"));
+        books.sort(new ByAuthor());
+        System.out.println(books);
+    }
+}
+```
+
+```text
+[The Northern Islands (Ana Prieto), Letters to the River (Marta Soler), Still Water (Teresa Gil)]
+```
+
+`Collections.sort(books, new ByAuthor())` does the same, and `new TreeSet<>(new ByAuthor())` creates a set
+sorted by author. Careful with the latter: for a `TreeSet`, two elements the comparator considers equal
+(zero) are the same, and it only keeps one. Topic 14 writes these comparators in a single line.
+
+</Explica>
+
+## Abstract class or interface?
+
+<Explica concepto="abstracta-o-interfaz">
+
+Both say what methods other classes have without writing them all. The difference is in what is
+shared:
+
+- An **abstract class** is the superclass of a family: the subclasses "are a" kind of it and inherit its
+  attributes and code. Since you only inherit from one class, choose it well.
+- An **interface** is a capability that classes with nothing else in common can have: "can be lent",
+  "can be compared". It has no attributes, and a class can implement several.
+
+They are often used together, as here: `Tool` is abstract, keeps what tools have in common and
+implements `Lendable`, which `Book` also implements. If in doubt, start with the interface: it demands
+less.
+
+</Explica>
+
+## Practice
+
+1. Does `Lendable l = new Book("Still Water", "Teresa Gil");` compile? And `l.getAuthor()`?
+2. Add the method `int maxDays();` to `Lendable`. Which classes stop compiling? And if it is a `default`
+   method that returns 7?
+3. Write a `Comparator<Tool>` that sorts tools from most to fewest loans.
+4. Two different books by Marta Soler are put in a `TreeSet` sorted with `ByAuthor`. How many elements
+   does the set have?
+5. A music app has songs and podcasts. Both can be played and have a length, but share nothing else.
+   Would you use an abstract class or an interface? And if both had a title, length and date, with the
+   same code to show them?

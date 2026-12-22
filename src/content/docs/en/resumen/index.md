@@ -26,7 +26,7 @@ A condensed version of each topic, for revision.
 
 9. [Inheritance](tema-9/)
 10. [Polymorphism](tema-10/)
-11. Abstract classes and interfaces
+11. [Abstract classes and interfaces](tema-11/)
 
 ## Robust programs
 

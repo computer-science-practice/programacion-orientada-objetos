@@ -1,0 +1,12 @@
+nombre: { es: "Clase abstracta", en: "Abstract class" }
+tipo: definicion
+definicion:
+  es: "Una clase marcada con abstract, que existe para que otras hereden de ella: no se pueden crear objetos suyos, pero tiene constructor y sirve como tipo de las variables."
+  en: "A class marked abstract, which exists for others to inherit from: you cannot create objects of it, but it has a constructor and works as a type for variables."
+ejemplo:
+  es: "Con public abstract class Herramienta, new Herramienta(\"Cosa\") no compila, y Herramienta h = new HerramientaManual(\"Martillo\"); sí."
+  en: "With public abstract class Tool, new Tool(\"Thing\") does not compile, and Tool t = new HandTool(\"Hammer\"); does."
+relacionados: [metodo-abstracto, herencia, abstracta-o-interfaz]
+errores:
+  - es: "Pensar que una clase abstracta no tiene constructor: lo tiene, y las subclases lo llaman con super(…)."
+    en: "Thinking an abstract class has no constructor: it has one, and subclasses call it with super(…)."

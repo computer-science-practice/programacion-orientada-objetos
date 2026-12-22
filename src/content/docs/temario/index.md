@@ -26,7 +26,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 9. [Herencia](tema-9/)
 10. [Polimorfismo](tema-10/)
-11. Clases abstractas e interfaces
+11. [Clases abstractas e interfaces](tema-11/)
 
 ## Programas sólidos
 

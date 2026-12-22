@@ -1,0 +1,13 @@
+nombre: { es: "Comparator", en: "Comparator" }
+tipo: definicion
+definicion:
+  es: "Interfaz con un método, compare(a, b), para ordenar con un criterio distinto del natural sin tocar la clase. Se pasa un objeto suyo a sort, a Collections.sort o al crear un TreeSet o TreeMap."
+  en: "An interface with one method, compare(a, b), to sort by a criterion other than the natural one without touching the class. An object of it is passed to sort, to Collections.sort or when creating a TreeSet or TreeMap."
+ejemplo:
+  es: "class PorAutor implements Comparator<Libro> y libros.sort(new PorAutor())."
+  en: "class ByAuthor implements Comparator<Book> and books.sort(new ByAuthor())."
+alias: { es: ["compare"], en: ["compare"] }
+relacionados: [comparable, interfaz]
+errores:
+  - es: "Olvidar que un TreeSet trata como el mismo elemento dos objetos que el comparador da como iguales: solo guarda uno."
+    en: "Forgetting that a TreeSet treats two objects the comparator considers equal as the same element: it only keeps one."

@@ -1,0 +1,19 @@
+# La superclase abstracta con un método abstracto que cada subclase escribe.
+entidades:
+  herramienta:
+    nombre: Herramienta|Tool
+    en: [0, 0]
+    abstracta: true
+    atributos: ['- nombre: String|- name: String', '- disponible: boolean|- available: boolean']
+    operaciones: [{ texto: '+ fianza(): int|+ deposit(): int', abstracto: true }, '+ recibo(): String|+ receipt(): String']
+  electrica:
+    nombre: HerramientaElectrica|PowerTool
+    en: [0, 1]
+    atributos: ['- vatios: int|- watts: int']
+    operaciones: ['+ fianza(): int|+ deposit(): int']
+  manual:
+    nombre: HerramientaManual|HandTool
+    en: [1, 1]
+    operaciones: ['+ fianza(): int|+ deposit(): int']
+jerarquias:
+  - { general: herramienta, especificas: [electrica, manual] }

@@ -1,0 +1,13 @@
+nombre: { es: "Comparable", en: "Comparable" }
+tipo: definicion
+definicion:
+  es: "Interfaz con un método, compareTo, que da el orden natural de una clase: negativo si el objeto va antes que el otro, cero si van en el mismo sitio y positivo si va después. La usan Collections.sort, TreeMap y TreeSet."
+  en: "An interface with one method, compareTo, which gives a class's natural order: negative if the object goes before the other, zero if they go in the same place and positive if it goes after. Collections.sort, TreeMap and TreeSet use it."
+ejemplo:
+  es: "class Libro implements Comparable<Libro> con compareTo(Libro otro) { return titulo.compareTo(otro.titulo); }."
+  en: "class Book implements Comparable<Book> with compareTo(Book other) { return title.compareTo(other.title); }."
+alias: { es: ["compareTo", "orden natural", "Collections.sort"], en: ["compareTo", "natural order", "Collections.sort"] }
+relacionados: [comparator, comparar-textos, interfaz]
+errores:
+  - es: "Meter en un TreeSet objetos que no son Comparable: compila, pero se detiene con ClassCastException."
+    en: "Putting objects that are not Comparable in a TreeSet: it compiles, but stops with ClassCastException."

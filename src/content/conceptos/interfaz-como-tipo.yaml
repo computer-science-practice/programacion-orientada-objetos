@@ -1,0 +1,13 @@
+nombre: { es: "Una interfaz como tipo", en: "An interface as a type" }
+tipo: regla
+definicion:
+  es: "Una variable o un parámetro de tipo interfaz acepta un objeto de cualquier clase que la implemente. Por eso se declaran con la interfaz (List, Map, Set) y la clase (ArrayList, HashMap…) solo aparece en el new."
+  en: "A variable or parameter of an interface type accepts an object of any class that implements it. That is why they are declared with the interface (List, Map, Set) and the class (ArrayList, HashMap…) only appears in the new."
+ejemplo:
+  es: "List<String> tareas = new ArrayList<>(); y un método static int contarLargas(List<String> palabras), que acepta cualquier lista."
+  en: "List<String> tasks = new ArrayList<>(); and a method static int countLong(List<String> words), which accepts any list."
+alias: { es: ["List", "Map", "Set"], en: ["List", "Map", "Set"] }
+relacionados: [interfaz, polimorfismo, lista, mapa, conjunto]
+errores:
+  - es: "Hacer add sobre una lista de List.of(…): compila, pero se detiene con UnsupportedOperationException."
+    en: "Calling add on a list from List.of(…): it compiles, but stops with UnsupportedOperationException."

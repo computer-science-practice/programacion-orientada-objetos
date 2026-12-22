@@ -1,0 +1,13 @@
+nombre: { es: "Interfaz", en: "Interface" }
+tipo: definicion
+definicion:
+  es: "Una lista de mensajes que una clase se compromete a responder al implementarla con implements. Sus métodos son public y abstract sin escribirlo, no tiene atributos (solo constantes) y una clase puede implementar varias. En UML, <<interface>> y una realización: línea discontinua con triángulo vacío."
+  en: "A list of messages a class commits to answering when it implements it with implements. Its methods are public and abstract without writing it, it has no attributes (only constants), and a class can implement several. In UML, <<interface>> and a realization: a dashed line with a hollow triangle."
+ejemplo:
+  es: "interface Prestable { boolean prestar(); void devolver(); boolean isDisponible(); }, que implementan Herramienta y Libro."
+  en: "interface Lendable { boolean lend(); void giveBack(); boolean isAvailable(); }, implemented by Tool and Book."
+alias: { es: ["implements", "realización"], en: ["implements", "realization"] }
+relacionados: [interfaz-como-tipo, metodo-default, abstracta-o-interfaz, metodo-abstracto]
+errores:
+  - es: "Escribir los métodos de la interfaz sin public en la clase: no compila."
+    en: "Writing the interface's methods without public in the class: it does not compile."

@@ -1,0 +1,13 @@
+nombre: { es: "Método por defecto", en: "Default method" }
+tipo: definicion
+definicion:
+  es: "Un método de una interfaz con código, marcado con default, construido con los otros métodos. Las clases que la implementan lo tienen sin escribirlo y pueden sobrescribirlo."
+  en: "An interface method with code, marked default, built from the other methods. Classes that implement the interface get it without writing it and can override it."
+ejemplo:
+  es: "default String estado() en Prestable, que devuelve \"disponible\" o \"prestado\" según isDisponible()."
+  en: "default String state() in Lendable, which returns \"available\" or \"lent\" depending on isAvailable()."
+alias: { es: ["default"], en: ["default"] }
+relacionados: [interfaz]
+errores:
+  - es: "Implementar dos interfaces con el mismo método default sin escribir el propio: no compila."
+    en: "Implementing two interfaces with the same default method without writing one's own: it does not compile."

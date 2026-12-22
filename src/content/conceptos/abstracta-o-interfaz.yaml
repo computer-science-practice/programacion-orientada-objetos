@@ -1,0 +1,9 @@
+nombre: { es: "¿Clase abstracta o interfaz?", en: "Abstract class or interface?" }
+tipo: metodo
+definicion:
+  es: "Clase abstracta para la superclase de una familia que comparte atributos y código (\"es un\"); interfaz para una capacidad que tienen clases sin nada más en común. Una clase hereda de una sola, pero implementa varias interfaces."
+  en: "An abstract class for the superclass of a family that shares attributes and code (\"is a\"); an interface for a capability that classes with nothing else in common have. A class inherits from only one, but implements several interfaces."
+ejemplo:
+  es: "Herramienta es abstracta y guarda lo común de las herramientas; Prestable es una interfaz que implementan Herramienta y Libro."
+  en: "Tool is abstract and keeps what tools have in common; Lendable is an interface implemented by Tool and Book."
+relacionados: [clase-abstracta, interfaz, cuando-heredar]

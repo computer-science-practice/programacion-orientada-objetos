@@ -1,0 +1,15 @@
+nombre: { es: "Método abstracto", en: "Abstract method" }
+tipo: definicion
+definicion:
+  es: "Un método con cabecera y sin cuerpo, marcado con abstract, que cada subclase está obligada a escribir. Solo puede estar en una clase abstracta, y no puede ser private, static ni final."
+  en: "A method with a header and no body, marked abstract, that every subclass must write. It can only be in an abstract class, and cannot be private, static or final."
+ejemplo:
+  es: "public abstract int fianza(); en Herramienta. Un método normal como recibo() puede llamarlo, y el enlace dinámico elige el de la subclase."
+  en: "public abstract int deposit(); in Tool. An ordinary method such as receipt() can call it, and dynamic binding chooses the subclass's."
+alias: { es: ["abstract"], en: ["abstract"] }
+relacionados: [clase-abstracta, sobrescritura, enlace-dinamico]
+errores:
+  - es: "Dejar una subclase sin escribir un método abstracto: no compila, salvo que sea también abstracta."
+    en: "Leaving a subclass without writing an abstract method: it does not compile, unless it is abstract too."
+  - es: "Escribir llaves vacías en lugar del punto y coma: eso es un método con cuerpo vacío, no abstracto."
+    en: "Writing empty braces instead of the semicolon: that is a method with an empty body, not an abstract one."
