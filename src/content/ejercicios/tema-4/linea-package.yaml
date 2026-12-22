@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paquete
+enunciado:
+  es: ¿Dónde se escribe `package comedor;` en la clase `Menu`?
+  en: Where is `package canteen;` written in the class `Menu`?
+opciones:
+- texto:
+    es: En un archivo aparte llamado `comedor.java`
+    en: In a separate file called `canteen.java`
+  porque:
+    es: Cada clase lo declara en su propio archivo.
+    en: Each class declares it in its own file.
+- texto:
+    es: En la primera línea del archivo `Menu.java`
+    en: On the first line of the file `Menu.java`
+  correcta: true
+  porque:
+    es: Va antes que los `import` y la clase.
+    en: It goes before the `import` lines and the class.
+- texto:
+    es: Dentro de la clase, como un atributo
+    en: Inside the class, like an attribute
+  porque:
+    es: No es parte de la clase, sino del archivo.
+    en: It is not part of the class but of the file.
+- texto:
+    es: Al final del archivo
+    en: At the end of the file
+  porque:
+    es: Tiene que ir al principio.
+    en: It has to go at the beginning.
+pistas:
+- es: Es lo primero que dice el archivo.
+  en: It is the first thing the file says.
+explicacion:
+  es: '`package comedor;` va en la primera línea del archivo, antes de los `import`. Dice a qué paquete
+    pertenece la clase, que está en la carpeta `comedor`.'
+  en: '`package canteen;` goes on the first line of the file, before the `import` lines. It says which
+    package the class belongs to, which is in the folder `canteen`.'

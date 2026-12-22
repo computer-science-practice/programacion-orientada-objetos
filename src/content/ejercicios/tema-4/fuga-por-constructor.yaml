@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Boletin.java\nclass Boletin {\n    private int[] notas;\n\n    public Boletin(int[] notas)\
+      \ {\n        this.notas = notas;\n    }\n\n    public int[] getNotas() {\n        return notas;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        int[] mias = {7, 8};\n        Boletin b = new Boletin(mias);\n        mias[0] = 1;\n\
+      \        System.out.println(b.getNotas()[0]);\n    }\n}\n"
+    en: "// Report.java\nclass Report {\n    private int[] marks;\n\n    public Report(int[] marks) {\n\
+      \        this.marks = marks;\n    }\n\n    public int[] getMarks() {\n        return marks;\n  \
+      \  }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n   \
+      \     int[] mine = {7, 8};\n        Report b = new Report(mine);\n        mine[0] = 1;\n       \
+      \ System.out.println(b.getMarks()[0]);\n    }\n}\n"
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: El constructor guarda el vector que recibe, no una copia.
+  en: The constructor stores the array it receives, not a copy.
+explicacion:
+  es: El constructor guarda la referencia al vector `mias`, así que el boletín y `main` comparten el vector.
+    Cambiar `mias[0]` después cambia las notas del boletín. Por eso también hay que copiar al guardar.
+  en: The constructor stores the reference to the array `mine`, so the report and `main` share the array.
+    Changing `mine[0]` afterwards changes the report's marks. That is why you also have to copy when storing.

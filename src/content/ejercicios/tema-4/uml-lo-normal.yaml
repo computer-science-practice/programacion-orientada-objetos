@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- visibilidad
+- encapsulacion
+enunciado:
+  es: En un diagrama de clases encapsulado, ¿qué es lo normal?
+  en: In an encapsulated class diagram, what is normal?
+opciones:
+- texto:
+    es: Atributos con `-` y operaciones con `+`
+    en: Attributes with `-` and operations with `+`
+  correcta: true
+  porque:
+    es: Datos privados y métodos públicos.
+    en: Private data and public methods.
+- texto:
+    es: Todo con `+`
+    en: Everything with `+`
+  porque:
+    es: Los datos quedarían al alcance de todos.
+    en: The data would be within everyone's reach.
+- texto:
+    es: Todo con `-`
+    en: Everything with `-`
+  porque:
+    es: Nadie podría usar la clase.
+    en: Nobody could use the class.
+- texto:
+    es: Atributos con `+` y operaciones con `-`
+    en: Attributes with `+` and operations with `-`
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+pistas:
+- es: ¿Qué se esconde y qué se ofrece?
+  en: What is hidden and what is offered?
+explicacion:
+  es: Lo normal es que los atributos sean privados (`-`) y las operaciones públicas (`+`). Alguna operación
+    auxiliar puede ser privada.
+  en: Normally the attributes are private (`-`) and the operations public (`+`). Some helper operation
+    may be private.

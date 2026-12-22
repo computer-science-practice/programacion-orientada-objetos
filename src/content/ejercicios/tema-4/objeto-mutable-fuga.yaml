@@ -1,0 +1,60 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copia-defensiva
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Tapon.java\nclass Tapon {\n    private boolean cerrado = true;\n\n    public void abrir()\
+      \ {\n        cerrado = false;\n    }\n\n    public boolean isCerrado() {\n        return cerrado;\n\
+      \    }\n}\n\n// Botella.java\nclass Botella {\n    private Tapon tapon = new Tapon();\n\n    public\
+      \ Tapon getTapon() {\n        return tapon;\n    }\n\n    public boolean isCerrada() {\n       \
+      \ return tapon.isCerrado();\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Botella b = new Botella();\n        b.getTapon().abrir();\n\
+      \        System.out.println(b.isCerrada());\n    }\n}\n"
+    en: "// Cap.java\nclass Cap {\n    private boolean closed = true;\n\n    public void open() {\n  \
+      \      closed = false;\n    }\n\n    public boolean isClosed() {\n        return closed;\n    }\n\
+      }\n\n// Bottle.java\nclass Bottle {\n    private Cap cap = new Cap();\n\n    public Cap getCap()\
+      \ {\n        return cap;\n    }\n\n    public boolean isClosed() {\n        return cap.isClosed();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Bottle b = new Bottle();\n        b.getCap().open();\n        System.out.println(b.isClosed());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: El consultor deja salir el tapón, y se abre por fuera.
+    en: The getter lets the cap out, and it is opened from outside.
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  porque:
+    es: El tapón se crea al crear la botella.
+    en: The cap is created when the bottle is created.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: El tapón que se abre es el mismo que guarda la botella.
+    en: The cap that is opened is the same one the bottle stores.
+- texto:
+    es: No compila, porque `tapon` es privado
+    en: It does not compile, because `cap` is private
+  porque:
+    es: Se usa a través de un método público.
+    en: It is used through a public method.
+pistas:
+- es: ¿`getTapon()` devuelve una copia o el tapón de la botella?
+  en: Does `getCap()` return a copy or the bottle's cap?
+explicacion:
+  es: Igual que con los vectores, devolver la referencia a un objeto que puede cambiar deja que otros
+    lo cambien sin pasar por la botella. Habría que devolver una copia, o no ofrecer el tapón y dar métodos
+    como `abrir()` en la propia botella.
+  en: Just as with arrays, returning the reference to an object that can change lets others change it
+    without going through the bottle. You would have to return a copy, or not hand out the cap and offer
+    methods such as `open()` on the bottle itself.

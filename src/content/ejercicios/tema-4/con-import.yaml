@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- paquete
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "import java.util.Arrays;\n\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        int[] v = {3, 1, 2};\n        int[] copia = Arrays.copyOf(v, v.length);\n        copia[0]\
+      \ = 9;\n        System.out.println(v[0] + \" \" + copia[0]);\n    }\n}\n"
+    en: "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n\
+      \        int[] v = {3, 1, 2};\n        int[] copy = Arrays.copyOf(v, v.length);\n        copy[0]\
+      \ = 9;\n        System.out.println(v[0] + \" \" + copy[0]);\n    }\n}\n"
+respuestas:
+  es:
+  - 3 9
+  en:
+  - 3 9
+pistas:
+- es: '`copyOf` crea un vector nuevo con los mismos valores.'
+  en: '`copyOf` creates a new array with the same values.'
+explicacion:
+  es: Con el `import`, `Arrays` se usa por su nombre corto. `copyOf` devuelve otro vector con los mismos
+    valores, así que cambiar la copia no cambia `v`.
+  en: With the `import`, `Arrays` is used by its short name. `copyOf` returns another array with the same
+    values, so changing the copy does not change `v`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- visibilidad
+enunciado:
+  es: En un diagrama de clases, ¿qué significa el `-` delante de un atributo?
+  en: In a class diagram, what does the `-` in front of an attribute mean?
+opciones:
+- texto:
+    es: 'Que es privado: solo lo usa su propia clase'
+    en: 'That it is private: only its own class uses it'
+  correcta: true
+  porque:
+    es: Es el símbolo de `private`.
+    en: It is the symbol for `private`.
+- texto:
+    es: Que el atributo está desactivado
+    en: That the attribute is switched off
+  porque:
+    es: No existe esa idea en UML.
+    en: There is no such idea in UML.
+- texto:
+    es: 'Que es público: lo usa cualquier clase'
+    en: 'That it is public: any class uses it'
+  porque:
+    es: El público se marca con `+`.
+    en: Public is marked with `+`.
+- texto:
+    es: Que se puede restar a otros atributos
+    en: That it can be subtracted from other attributes
+  porque:
+    es: No tiene que ver con la resta.
+    en: It has nothing to do with subtraction.
+pistas:
+- es: 'Hay cuatro símbolos: `-`, `~`, `#` y `+`.'
+  en: 'There are four symbols: `-`, `~`, `#` and `+`.'
+explicacion:
+  es: En UML, `-` es privado (solo la propia clase), `~` es de paquete, `#` protegido y `+` público.
+  en: In UML, `-` is private (only the class itself), `~` is package, `#` protected and `+` public.

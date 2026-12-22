@@ -15,3 +15,4 @@ fails. Every program has been compiled and run with Java 21.
 1. [Why objects](tema-1/) · [exam](tema-1/examen/)
 2. [From C to Java](tema-2/) · [exam](tema-2/examen/)
 3. [Classes and objects](tema-3/) · [exam](tema-3/examen/)
+4. [Encapsulation](tema-4/) · [exam](tema-4/examen/)

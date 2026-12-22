@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- visibilidad
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int contenido;\n\n    public Botella(int contenido)\
+      \ {\n        this.contenido = contenido;\n    }\n\n    public void pasarA(Botella otra, int litros)\
+      \ {\n        if (litros <= contenido) {\n            contenido -= litros;\n            otra.contenido\
+      \ += litros;\n        }\n    }\n\n    public int getContenido() {\n        return contenido;\n \
+      \   }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Botella a = new Botella(5);\n        Botella b = new Botella(0);\n        a.pasarA(b,\
+      \ 4);\n        a.pasarA(b, 2);\n        System.out.println(a.getContenido() + \" \" + b.getContenido());\n\
+      \    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int contents;\n\n    public Bottle(int contents)\
+      \ {\n        this.contents = contents;\n    }\n\n    public void pourInto(Bottle other, int litres)\
+      \ {\n        if (litres <= contents) {\n            contents -= litres;\n            other.contents\
+      \ += litres;\n        }\n    }\n\n    public int getContents() {\n        return contents;\n   \
+      \ }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n    \
+      \    Bottle a = new Bottle(5);\n        Bottle b = new Bottle(0);\n        a.pourInto(b, 4);\n \
+      \       a.pourInto(b, 2);\n        System.out.println(a.getContents() + \" \" + b.getContents());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 1 4
+  en:
+  - 1 4
+pistas:
+- es: La segunda vez, ¿le quedan 2 litros a `a`?
+  en: The second time, does `a` have 2 litres left?
+explicacion:
+  es: '`pasarA` está en `Botella`, así que puede cambiar el contenido privado de `otra`. La primera vez
+    pasan 4 litros (`a` 1, `b` 4); la segunda, 2 no caben en lo que queda y no pasa nada.'
+  en: '`pourInto` is in `Bottle`, so it can change `other`''s private contents. The first time 4 litres
+    go across (`a` 1, `b` 4); the second time, 2 do not fit in what is left and nothing happens.'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- visibilidad
+enunciado:
+  es: '¿Cómo se escribe en Java el atributo `- grados: int` de este diagrama?'
+  en: 'How is the attribute `- degrees: int` of this diagram written in Java?'
+figura:
+  diagrama:
+    entidades:
+      termo:
+        nombre: Termo|Flask
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- grados: int|- degrees: int'
+        operaciones:
+        - '+ calentar(): void|+ heat(): void'
+opciones:
+- texto:
+    es: '`private int grados;`'
+    en: '`private int degrees;`'
+  correcta: true
+  porque:
+    es: '`-` es `private`, y el tipo va delante.'
+    en: '`-` is `private`, and the type goes in front.'
+- texto:
+    es: '`public int grados;`'
+    en: '`public int degrees;`'
+  porque:
+    es: '`public` es `+`.'
+    en: '`public` is `+`.'
+- texto:
+    es: '`int grados;`'
+    en: '`int degrees;`'
+  porque:
+    es: Sin nada sería de paquete, `~`.
+    en: With nothing it would be package, `~`.
+- texto:
+    es: '`- int grados;`'
+    en: '`- int degrees;`'
+  porque:
+    es: El `-` es de UML; en Java se escribe `private`.
+    en: The `-` is UML; in Java you write `private`.
+pistas:
+- es: Cada símbolo de UML tiene una palabra en Java.
+  en: Each UML symbol has a word in Java.
+explicacion:
+  es: En Java, `-` se escribe `private`, `+` se escribe `public`, `#` es `protected` y `~` no lleva nada.
+    El tipo va delante del nombre.
+  en: In Java, `-` is written `private`, `+` is written `public`, `#` is `protected` and `~` has nothing.
+    The type goes in front of the name.

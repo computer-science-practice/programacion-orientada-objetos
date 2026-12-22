@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Boletin.java\nclass Boletin {\n    private int[] notas;\n\n    public Boletin(int[] notas)\
+      \ {\n        this.notas = java.util.Arrays.copyOf(notas, notas.length);\n    }\n\n    public int[]\
+      \ getNotas() {\n        return java.util.Arrays.copyOf(notas, notas.length);\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        int[] mias = {7,\
+      \ 8};\n        Boletin b = new Boletin(mias);\n        System.out.println(b.getNotas() == b.getNotas());\n\
+      \    }\n}\n"
+    en: "// Report.java\nclass Report {\n    private int[] marks;\n\n    public Report(int[] marks) {\n\
+      \        this.marks = java.util.Arrays.copyOf(marks, marks.length);\n    }\n\n    public int[] getMarks()\
+      \ {\n        return java.util.Arrays.copyOf(marks, marks.length);\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        int[] mine = {7, 8};\n   \
+      \     Report b = new Report(mine);\n        System.out.println(b.getMarks() == b.getMarks());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 'false'
+  en:
+  - 'false'
+pistas:
+- es: Cada llamada al consultor, ¿qué devuelve?
+  en: What does each call to the getter return?
+explicacion:
+  es: Cada llamada a `getNotas()` crea una copia nueva, así que las dos son vectores distintos y `==`
+    da `false`, aunque tengan los mismos valores.
+  en: Each call to `getMarks()` creates a new copy, so the two are different arrays and `==` gives `false`,
+    even though they have the same values.

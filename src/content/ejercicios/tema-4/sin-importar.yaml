@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paquete
+enunciado:
+  es: ¿Cuál de estas clases se puede usar sin escribir ningún `import`?
+  en: Which of these classes can be used without writing any `import`?
+opciones:
+- texto:
+    es: 'Ninguna: todas necesitan `import`'
+    en: 'None: they all need `import`'
+  porque:
+    es: Las de `java.lang` no lo necesitan.
+    en: Those in `java.lang` do not need it.
+- texto:
+    es: '`java.util.Arrays` usada como `Arrays`'
+    en: '`java.util.Arrays` used as `Arrays`'
+  porque:
+    es: 'Está en `java.util`: hace falta `import java.util.Arrays;`.'
+    en: 'It is in `java.util`: you need `import java.util.Arrays;`.'
+- texto:
+    es: '`String`'
+    en: '`String`'
+  correcta: true
+  porque:
+    es: Está en `java.lang`, que no se importa.
+    en: It is in `java.lang`, which is not imported.
+- texto:
+    es: Una clase `Menu` del paquete `comedor`, desde otro paquete
+    en: A class `Menu` from the package `canteen`, from another package
+  porque:
+    es: Desde otro paquete hay que importarla.
+    en: From another package it has to be imported.
+pistas:
+- es: Hay un paquete que Java importa solo.
+  en: There is a package Java imports on its own.
+explicacion:
+  es: Las clases de `java.lang`, como `String` o `System`, se usan sin `import`. Las de otros paquetes,
+    como `Arrays` de `java.util`, se importan o se escriben con el nombre completo.
+  en: The classes in `java.lang`, such as `String` or `System`, are used without `import`. Those in other
+    packages, such as `Arrays` from `java.util`, are imported or written with their full name.

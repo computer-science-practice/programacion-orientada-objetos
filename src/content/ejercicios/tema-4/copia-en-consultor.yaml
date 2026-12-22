@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Boletin.java\nclass Boletin {\n    private int[] notas;\n\n    public Boletin(int[] notas)\
+      \ {\n        this.notas = java.util.Arrays.copyOf(notas, notas.length);\n    }\n\n    public int[]\
+      \ getNotas() {\n        return java.util.Arrays.copyOf(notas, notas.length);\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        int[] mias = {7,\
+      \ 8};\n        Boletin b = new Boletin(mias);\n        int[] v = b.getNotas();\n        v[0] = 0;\n\
+      \        System.out.println(b.getNotas()[0]);\n    }\n}\n"
+    en: "// Report.java\nclass Report {\n    private int[] marks;\n\n    public Report(int[] marks) {\n\
+      \        this.marks = java.util.Arrays.copyOf(marks, marks.length);\n    }\n\n    public int[] getMarks()\
+      \ {\n        return java.util.Arrays.copyOf(marks, marks.length);\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        int[] mine = {7, 8};\n   \
+      \     Report b = new Report(mine);\n        int[] v = b.getMarks();\n        v[0] = 0;\n       \
+      \ System.out.println(b.getMarks()[0]);\n    }\n}\n"
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: ¿Qué vector cambia `v[0] = 0`?
+  en: Which array does `v[0] = 0` change?
+explicacion:
+  es: El consultor devuelve una copia, así que `v` es otro vector. Cambiarlo no toca las notas del boletín,
+    que siguen empezando por 7.
+  en: The getter returns a copy, so `v` is another array. Changing it does not touch the report's marks,
+    which still start with 7.

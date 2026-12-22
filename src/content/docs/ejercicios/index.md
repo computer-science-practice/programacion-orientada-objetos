@@ -15,3 +15,4 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 1. [Por qué objetos](tema-1/) · [examen](tema-1/examen/)
 2. [De C a Java](tema-2/) · [examen](tema-2/examen/)
 3. [Clases y objetos](tema-3/) · [examen](tema-3/examen/)
+4. [Encapsulación](tema-4/) · [examen](tema-4/examen/)

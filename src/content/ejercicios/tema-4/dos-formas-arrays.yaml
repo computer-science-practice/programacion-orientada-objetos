@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- paquete
+enunciado:
+  es: ¿De qué dos formas se puede usar `copyOf` de la clase `Arrays`, que está en `java.util`?
+  en: In which two ways can `copyOf` from the class `Arrays`, which is in `java.util`, be used?
+opciones:
+- texto:
+    es: Solo con `import`; el nombre completo no compila
+    en: Only with `import`; the full name does not compile
+  porque:
+    es: El nombre completo siempre vale.
+    en: The full name always works.
+- texto:
+    es: Importándola, o con `java.util.Arrays.copyOf(…)`
+    en: Importing it, or with `java.util.Arrays.copyOf(…)`
+  correcta: true
+  porque:
+    es: Se importa o se usa el nombre completo.
+    en: You import it or use the full name.
+- texto:
+    es: Copiando la clase `Arrays` a la carpeta del programa
+    en: Copying the class `Arrays` into the program's folder
+  porque:
+    es: Las clases de Java ya vienen con él.
+    en: Java's classes come with it.
+- texto:
+    es: Sin hacer nada, porque `Arrays` está en `java.lang`
+    en: Doing nothing, because `Arrays` is in `java.lang`
+  porque:
+    es: Está en `java.util`.
+    en: It is in `java.util`.
+pistas:
+- es: Hay una forma corta y otra larga.
+  en: There is a short form and a long one.
+explicacion:
+  es: Una clase de otro paquete se usa con su nombre completo (`java.util.Arrays`) o se importa al principio
+    del archivo y desde ahí basta con `Arrays`.
+  en: A class from another package is used with its full name (`java.util.Arrays`) or imported at the
+    top of the file, after which `Arrays` is enough.

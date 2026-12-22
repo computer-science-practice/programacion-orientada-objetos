@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- invariante-de-clase
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int capacidad;\n    private int contenido;\n\n\
+      \    public Botella(int capacidad) {\n        this.capacidad = capacidad;\n    }\n\n    public int\
+      \ echar(int litros) {\n        int cabe = capacidad - contenido;\n        if (litros > cabe) {\n\
+      \            contenido = capacidad;\n            return litros - cabe;\n        }\n        contenido\
+      \ += litros;\n        return 0;\n    }\n\n    public int getContenido() {\n        return contenido;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Botella b = new Botella(5);\n        int sobra = b.echar(4);\n        System.out.print(b.echar(3)\
+      \ + \" \");\n        System.out.print(sobra + \" \");\n        System.out.print(b.echar(3) + \"\
+      \ \");\n        System.out.println(b.getContenido());\n    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int capacity;\n    private int contents;\n\n    public\
+      \ Bottle(int capacity) {\n        this.capacity = capacity;\n    }\n\n    public int pour(int litres)\
+      \ {\n        int fits = capacity - contents;\n        if (litres > fits) {\n            contents\
+      \ = capacity;\n            return litres - fits;\n        }\n        contents += litres;\n     \
+      \   return 0;\n    }\n\n    public int getContents() {\n        return contents;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Bottle b\
+      \ = new Bottle(5);\n        int leftOver = b.pour(4);\n        System.out.print(b.pour(3) + \" \"\
+      );\n        System.out.print(leftOver + \" \");\n        System.out.print(b.pour(3) + \" \");\n\
+      \        System.out.println(b.getContents());\n    }\n}\n"
+respuestas:
+  es:
+  - 2 0 3 5
+  en:
+  - 2 0 3 5
+pistas:
+- es: '`echar` llena hasta la capacidad y devuelve lo que no cabe.'
+  en: '`pour` fills up to the capacity and returns what does not fit.'
+explicacion:
+  es: Primero caben los 4 (`sobra` = 0). Después caben 1 de 3 y sobran 2. Se escriben 2 y 0. La botella
+    ya está llena, así que de los 3 siguientes sobran 3. El contenido es 5.
+  en: First the 4 fit (`leftOver` = 0). Then 1 of 3 fits and 2 are left over. 2 and 0 are printed. The
+    bottle is now full, so all 3 of the next ones are left over. The contents are 5.

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: alta
+conceptos:
+- visibilidad
+enunciado:
+  es: '¿Verdadero o falso? En UML, `#` marca lo protegido: lo usan las clases del paquete y las subclases.'
+  en: 'True or false? In UML, `#` marks protected: classes in the package and subclasses use it.'
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Hay cuatro niveles de visibilidad.
+  en: There are four visibility levels.
+explicacion:
+  es: '`#` es `protected`: el mismo paquete y las subclases, que se explican en el tema 9. Los otros son
+    `-` (privado), `~` (paquete) y `+` (público).'
+  en: '`#` is `protected`: the same package and subclasses, which are explained in topic 9. The others
+    are `-` (private), `~` (package) and `+` (public).'

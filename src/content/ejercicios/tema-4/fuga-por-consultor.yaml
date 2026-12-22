@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Boletin.java\nclass Boletin {\n    private int[] notas;\n\n    public Boletin(int[] notas)\
+      \ {\n        this.notas = notas;\n    }\n\n    public int[] getNotas() {\n        return notas;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        int[] mias = {7, 8};\n        Boletin b = new Boletin(mias);\n        int[] v = b.getNotas();\n\
+      \        v[0] = 0;\n        System.out.println(b.getNotas()[0]);\n    }\n}\n"
+    en: "// Report.java\nclass Report {\n    private int[] marks;\n\n    public Report(int[] marks) {\n\
+      \        this.marks = marks;\n    }\n\n    public int[] getMarks() {\n        return marks;\n  \
+      \  }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n   \
+      \     int[] mine = {7, 8};\n        Report b = new Report(mine);\n        int[] v = b.getMarks();\n\
+      \        v[0] = 0;\n        System.out.println(b.getMarks()[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  correcta: true
+  porque:
+    es: El consultor devuelve la referencia al vector privado, y se ha cambiado por fuera.
+    en: The getter returns the reference to the private array, and it has been changed from outside.
+- texto:
+    es: No compila, porque `notas` es privado
+    en: It does not compile, because `marks` is private
+  porque:
+    es: No se usa `notas`, sino lo que devuelve un método público.
+    en: '`marks` is not used, but what a public method returns.'
+- texto:
+    es: Escribe `7`
+    en: Prints `7`
+  porque:
+    es: Lo sería si el consultor devolviera una copia.
+    en: It would be if the getter returned a copy.
+- texto:
+    es: Escribe `8`
+    en: Prints `8`
+  porque:
+    es: Se escribe la posición 0.
+    en: Position 0 is printed.
+pistas:
+- es: ¿Cuántos vectores de notas hay en memoria?
+  en: How many arrays of marks are there in memory?
+explicacion:
+  es: '`getNotas()` devuelve la referencia al mismo vector que guarda el boletín, así que cambiar `v[0]`
+    cambia sus notas. El atributo es privado, pero el vector no está protegido.'
+  en: '`getMarks()` returns the reference to the same array the report stores, so changing `v[0]` changes
+    its marks. The attribute is private, but the array is not protected.'

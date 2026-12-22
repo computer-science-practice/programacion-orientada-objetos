@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- invariante-de-clase
+- interfaz-publica
+enunciado:
+  es: Una clase `Fecha` con día y mes debe ser siempre una fecha válida. Tiene `setDia(d)` y `setMes(m)`,
+    que comprueban cada uno su parte. ¿Qué problema queda?
+  en: A `Date` class with day and month must always be a valid date. It has `setDay(d)` and `setMonth(m)`,
+    each checking its own part. What problem remains?
+opciones:
+- texto:
+    es: Que no se puede tener más de un modificador por clase
+    en: That a class cannot have more than one setter
+  porque:
+    es: No existe ese límite.
+    en: There is no such limit.
+- texto:
+    es: 'Ninguno: si cada parte se comprueba, la fecha es válida'
+    en: 'None: if each part is checked, the date is valid'
+  porque:
+    es: La regla depende de las dos partes juntas.
+    en: The rule depends on both parts together.
+- texto:
+    es: Que los modificadores deberían ser privados por norma
+    en: That setters should always be private
+  porque:
+    es: 'No es una norma: depende de la regla.'
+    en: 'That is not a rule: it depends on the invariant.'
+- texto:
+    es: Al cambiarla por partes se puede pasar por el 31 de febrero
+    en: Changing it part by part can go through 31 February
+  correcta: true
+  porque:
+    es: Del 31 de enero al 28 de febrero, si se cambia el mes primero, se pasa por el 31 de febrero.
+    en: From 31 January to 28 February, changing the month first goes through 31 February.
+pistas:
+- es: ¿Qué pasa al cambiar del 31 de enero al 28 de febrero?
+  en: What happens when changing from 31 January to 28 February?
+explicacion:
+  es: Cuando la regla une varias partes, cambiarlas por separado puede dejar el objeto en un estado inválido.
+    Es mejor un método que cambie la fecha entera, como `cambiar(dia, mes)`, que compruebe las dos partes
+    a la vez.
+  en: When the rule links several parts, changing them separately can leave the object in an invalid state.
+    A method that changes the whole date at once, such as `change(day, month)`, checking both parts together,
+    is better.

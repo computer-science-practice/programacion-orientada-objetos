@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- encapsulacion
+- copia-defensiva
+enunciado:
+  es: ¿Verdadero o falso? Si todos los atributos de una clase son privados, la clase está bien encapsulada.
+  en: True or false? If all of a class's attributes are private, the class is well encapsulated.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Piensa en un `setX` sin comprobar o en un consultor que devuelve un vector.
+  en: Think of an unchecked `setX` or a getter that returns an array.
+explicacion:
+  es: Hacer privados los atributos es necesario, pero no suficiente. Un modificador sin reglas o un consultor
+    que deja salir un vector privado dejan romper la invariante desde fuera.
+  en: Making the attributes private is necessary, but not enough. A setter with no rules or a getter that
+    lets a private array out let the invariant be broken from outside.

@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Entrada.java\nclass Entrada {\n    private int aforo;\n    private int vendidas;\n\n    public\
+      \ Entrada(int aforo) {\n        this.aforo = aforo;\n    }\n\n    public boolean vender(int n) {\n\
+      \        if (n <= 0 || vendidas + n > aforo) {\n            return false;\n        }\n        vendidas\
+      \ += n;\n        return true;\n    }\n\n    public int getVendidas() {\n        return vendidas;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Entrada e = new Entrada(10);\n        int bien = 0;\n        int[] pedidos = {3, 8,\
+      \ 5, 0, 2};\n        for (int p : pedidos) {\n            if (e.vender(p)) {\n                bien++;\n\
+      \            }\n        }\n        System.out.println(bien + \" \" + e.getVendidas());\n    }\n\
+      }\n"
+    en: "// Ticket.java\nclass Ticket {\n    private int capacity;\n    private int sold;\n\n    public\
+      \ Ticket(int capacity) {\n        this.capacity = capacity;\n    }\n\n    public boolean sell(int\
+      \ n) {\n        if (n <= 0 || sold + n > capacity) {\n            return false;\n        }\n   \
+      \     sold += n;\n        return true;\n    }\n\n    public int getSold() {\n        return sold;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Ticket e = new Ticket(10);\n        int ok = 0;\n        int[] pedidos = {3, 8, 5, 0, 2};\n\
+      \        for (int p : pedidos) {\n            if (e.sell(p)) {\n                ok++;\n        \
+      \    }\n        }\n        System.out.println(ok + \" \" + e.getSold());\n    }\n}\n"
+respuestas:
+  es:
+  - 3 10
+  en:
+  - 3 10
+pistas:
+- es: Sigue las vendidas después de cada pedido.
+  en: Track the tickets sold after each order.
+explicacion:
+  es: 3 cabe (3 vendidas). 8 no cabe (11 > 10). 5 cabe (8). 0 no es positivo. 2 cabe justo (10). Se han
+    hecho bien 3 ventas, y hay 10 entradas vendidas.
+  en: 3 fits (3 sold). 8 does not fit (11 > 10). 5 fits (8). 0 is not positive. 2 just fits (10). 3 sales
+    went through, and 10 tickets are sold.

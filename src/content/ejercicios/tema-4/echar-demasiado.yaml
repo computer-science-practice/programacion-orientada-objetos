@@ -1,0 +1,37 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int capacidad;\n    private int contenido;\n\n\
+      \    public Botella(int capacidad) {\n        this.capacidad = capacidad;\n    }\n\n    public int\
+      \ getContenido() {\n        return contenido;\n    }\n\n    public boolean echar(int litros) {\n\
+      \        if (litros < 0 || contenido + litros > capacidad) {\n            return false;\n      \
+      \  }\n        contenido += litros;\n        return true;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Botella b = new Botella(5);\n\
+      \        boolean cabe = b.echar(8);\n        System.out.println(cabe + \" \" + b.getContenido());\n\
+      \    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int capacity;\n    private int contents;\n\n    public\
+      \ Bottle(int capacity) {\n        this.capacity = capacity;\n    }\n\n    public int getContents()\
+      \ {\n        return contents;\n    }\n\n    public boolean pour(int litres) {\n        if (litres\
+      \ < 0 || contents + litres > capacity) {\n            return false;\n        }\n        contents\
+      \ += litres;\n        return true;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Bottle b = new Bottle(5);\n        boolean cabe = b.pour(8);\n\
+      \        System.out.println(cabe + \" \" + b.getContents());\n    }\n}\n"
+respuestas:
+  es:
+  - false 0
+  en:
+  - false 0
+pistas:
+- es: Si no cabe, ¿cambia el contenido?
+  en: If it does not fit, do the contents change?
+explicacion:
+  es: '`echar(8)` rompería la regla (8 no cabe en 5), así que no hace nada y devuelve `false`. El contenido
+    sigue a 0.'
+  en: '`pour(8)` would break the rule (8 does not fit in 5), so it does nothing and returns `false`. The
+    contents stay at 0.'

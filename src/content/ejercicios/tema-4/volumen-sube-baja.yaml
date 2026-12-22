@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- getter-y-setter
+- invariante-de-clase
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Altavoz.java\nclass Altavoz {\n    private int volumen;\n\n    public int getVolumen() {\n\
+      \        return volumen;\n    }\n\n    public void setVolumen(int volumen) {\n        if (volumen\
+      \ < 0) {\n            volumen = 0;\n        }\n        if (volumen > 10) {\n            volumen\
+      \ = 10;\n        }\n        this.volumen = volumen;\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Altavoz a = new Altavoz();\n\
+      \        a.setVolumen(-3);\n        System.out.print(a.getVolumen() + \" \");\n        a.setVolumen(a.getVolumen()\
+      \ + 3);\n        System.out.println(a.getVolumen());\n    }\n}\n"
+    en: "// Speaker.java\nclass Speaker {\n    private int volume;\n\n    public int getVolume() {\n \
+      \       return volume;\n    }\n\n    public void setVolume(int volume) {\n        if (volume < 0)\
+      \ {\n            volume = 0;\n        }\n        if (volume > 10) {\n            volume = 10;\n\
+      \        }\n        this.volume = volume;\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Speaker a = new Speaker();\n        a.setVolume(-3);\n\
+      \        System.out.print(a.getVolume() + \" \");\n        a.setVolume(a.getVolume() + 3);\n   \
+      \     System.out.println(a.getVolume());\n    }\n}\n"
+respuestas:
+  es:
+  - 0 3
+  en:
+  - 0 3
+pistas:
+- es: El modificador ajusta los valores fuera de 0 a 10.
+  en: The setter adjusts values outside 0 to 10.
+explicacion:
+  es: '`setVolumen(-3)` se ajusta a 0. Después se pide `0 + 3`, que es válido: 3.'
+  en: '`setVolume(-3)` is adjusted to 0. Then `0 + 3` is requested, which is valid: 3.'

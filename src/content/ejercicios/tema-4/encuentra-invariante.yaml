@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: ¿Qué invariante protege esta clase?
+  en: Which invariant does this class protect?
+figura:
+  java:
+    es: "class Entrada {\n    private int aforo;\n    private int vendidas;\n\n    public Entrada(int\
+      \ aforo) {\n        if (aforo < 1) {\n            aforo = 1;\n        }\n        this.aforo = aforo;\n\
+      \    }\n\n    public boolean vender(int n) {\n        if (n <= 0 || vendidas + n > aforo) {\n  \
+      \          return false;\n        }\n        vendidas += n;\n        return true;\n    }\n\n   \
+      \ public int getVendidas() {\n        return vendidas;\n    }\n}\n"
+    en: "class Ticket {\n    private int capacity;\n    private int sold;\n\n    public Ticket(int capacity)\
+      \ {\n        if (capacity < 1) {\n            capacity = 1;\n        }\n        this.capacity =\
+      \ capacity;\n    }\n\n    public boolean sell(int n) {\n        if (n <= 0 || sold + n > capacity)\
+      \ {\n            return false;\n        }\n        sold += n;\n        return true;\n    }\n\n \
+      \   public int getSold() {\n        return sold;\n    }\n}\n"
+opciones:
+- texto:
+    es: Las vendidas siempre son mayores que el aforo
+    en: The tickets sold are always greater than the capacity
+  porque:
+    es: Es lo que impide `vender`.
+    en: That is what `sell` prevents.
+- texto:
+    es: Solo se puede vender una entrada cada vez
+    en: Only one ticket can be sold at a time
+  porque:
+    es: '`vender(n)` admite varias si caben.'
+    en: '`sell(n)` accepts several if they fit.'
+- texto:
+    es: Las vendidas están siempre entre 0 y el aforo
+    en: The tickets sold are always between 0 and the capacity
+  correcta: true
+  porque:
+    es: El constructor y `vender` la cuidan.
+    en: The constructor and `sell` look after it.
+- texto:
+    es: El aforo cambia cada vez que se vende
+    en: The capacity changes each time tickets are sold
+  porque:
+    es: El aforo no cambia nunca después del constructor.
+    en: The capacity never changes after the constructor.
+pistas:
+- es: Mira qué comprueba el constructor y qué comprueba `vender`.
+  en: Look at what the constructor checks and what `sell` checks.
+explicacion:
+  es: El constructor asegura un aforo de al menos 1 y empieza con 0 vendidas. `vender` rechaza cantidades
+    no positivas o que se pasan del aforo. Así siempre se cumple `0 <= vendidas <= aforo`.
+  en: The constructor ensures a capacity of at least 1 and starts with 0 sold. `sell` rejects non-positive
+    amounts or ones that exceed the capacity. So `0 <= sold <= capacity` always holds.

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- visibilidad
+enunciado:
+  es: ¿Verdadero o falso? Un método de `Botella` no puede usar el atributo privado `contenido` de otra
+    botella distinta de `this`.
+  en: True or false? A method of `Bottle` cannot use the private attribute `contents` of a bottle other
+    than `this`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿La visibilidad es por clase o por objeto?
+  en: Is visibility per class or per object?
+explicacion:
+  es: 'La visibilidad es por clase, no por objeto: dentro de `Botella` se pueden usar los atributos privados
+    de cualquier botella, no solo los de `this`.'
+  en: 'Visibility is per class, not per object: inside `Bottle` you can use the private attributes of
+    any bottle, not just those of `this`.'

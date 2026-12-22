@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Boletin.java\nclass Boletin {\n    private int[] notas;\n\n    public Boletin(int[] notas)\
+      \ {\n        this.notas = java.util.Arrays.copyOf(notas, notas.length);\n    }\n\n    public int[]\
+      \ getNotas() {\n        return java.util.Arrays.copyOf(notas, notas.length);\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        int[] mias = {7,\
+      \ 8};\n        Boletin b = new Boletin(mias);\n        mias[0] = 1;\n        int[] otra = b.getNotas();\n\
+      \        otra[0] = 2;\n        System.out.println(b.getNotas()[0] + \" \" + b.getNotas()[0]);\n\
+      \    }\n}\n"
+    en: "// Report.java\nclass Report {\n    private int[] marks;\n\n    public Report(int[] marks) {\n\
+      \        this.marks = java.util.Arrays.copyOf(marks, marks.length);\n    }\n\n    public int[] getMarks()\
+      \ {\n        return java.util.Arrays.copyOf(marks, marks.length);\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        int[] mine = {7, 8};\n   \
+      \     Report b = new Report(mine);\n        mine[0] = 1;\n        int[] other = b.getMarks();\n\
+      \        other[0] = 2;\n        System.out.println(b.getMarks()[0] + \" \" + b.getMarks()[0]);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 7 7
+  en:
+  - 7 7
+pistas:
+- es: El boletín copia al guardar y al devolver.
+  en: The report copies when storing and when returning.
+explicacion:
+  es: El constructor guarda su propia copia, así que cambiar `mias` no le afecta. El consultor devuelve
+    copias, así que cambiar `otra` tampoco. Las notas del boletín siguen empezando por 7.
+  en: The constructor stores its own copy, so changing `mine` does not affect it. The getter returns copies,
+    so changing `other` does not either. The report's marks still start with 7.

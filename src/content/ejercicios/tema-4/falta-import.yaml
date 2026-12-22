@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- paquete
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {3,\
+      \ 1, 2};\n        int[] copia = Arrays.copyOf(v, v.length);\n        String s = \"fin\";\n     \
+      \   System.out.println(copia[0] + s);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {3, 1, 2};\n\
+      \        int[] copy = Arrays.copyOf(v, v.length);\n        String s = \"fin\";\n        System.out.println(copy[0]\
+      \ + s);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `int[] v = {3, 1, 2};`
+    en: The line `int[] v = {3, 1, 2};`
+  porque:
+    es: Crear un vector así es correcto.
+    en: Creating an array like this is valid.
+- texto:
+    es: La línea `String s = "fin";`
+    en: The line `String s = "fin";`
+  porque:
+    es: '`String` está en `java.lang`, que no se importa.'
+    en: '`String` is in `java.lang`, which is not imported.'
+- texto:
+    es: La línea `int[] copia = Arrays.copyOf(v, v.length);`
+    en: The line `int[] copy = Arrays.copyOf(v, v.length);`
+  correcta: true
+  porque:
+    es: '`Arrays` está en `java.util` y no se ha importado.'
+    en: '`Arrays` is in `java.util` and has not been imported.'
+- texto:
+    es: La línea `System.out.println(copia[0] + s);`
+    en: The line `System.out.println(copy[0] + s);`
+  porque:
+    es: '`System` está en `java.lang`.'
+    en: '`System` is in `java.lang`.'
+pistas:
+- es: ¿En qué paquete está cada clase que se usa?
+  en: Which package is each class used in?
+explicacion:
+  es: Para usar `Arrays` hay que escribir `import java.util.Arrays;` al principio, o el nombre completo
+    `java.util.Arrays.copyOf(…)`. `String` y `System` están en `java.lang`, que no se importa.
+  en: To use `Arrays` you have to write `import java.util.Arrays;` at the top, or the full name `java.util.Arrays.copyOf(…)`.
+    `String` and `System` are in `java.lang`, which is not imported.

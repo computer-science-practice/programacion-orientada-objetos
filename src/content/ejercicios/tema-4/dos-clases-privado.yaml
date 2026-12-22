@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- visibilidad
+enunciado:
+  es: ¿Qué líneas no compilan? Marca todas.
+  en: Which lines do not compile? Mark all of them.
+figura:
+  java:
+    es: "// Etiqueta.java\nclass Etiqueta {\n    private String texto = \"frágil\";\n\n    public String\
+      \ leer() {\n        return texto;\n    }\n}\n\n// Caja.java\nclass Caja {\n    private int contenido;\n\
+      \    private Etiqueta etiqueta = new Etiqueta();\n\n    public void poner(int n) {\n        contenido\
+      \ += n;\n        System.out.println(etiqueta.texto);\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Caja c = new Caja();\n    \
+      \    c.poner(3);\n        System.out.println(c.contenido);\n    }\n}\n"
+    en: "// Label.java\nclass Label {\n    private String text = \"fragile\";\n\n    public String read()\
+      \ {\n        return text;\n    }\n}\n\n// Box.java\nclass Box {\n    private int contents;\n   \
+      \ private Label label = new Label();\n\n    public void put(int n) {\n        contents += n;\n \
+      \       System.out.println(label.text);\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Box c = new Box();\n        c.put(3);\n        System.out.println(c.contents);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(c.contenido);`
+    en: The line `System.out.println(c.contents);`
+  correcta: true
+  porque:
+    es: '`contenido` es privado de `Caja`, y se usa desde `Principal`.'
+    en: '`contents` is private to `Box`, and it is used from `Principal`.'
+- texto:
+    es: La línea `contenido += n;`
+    en: The line `contents += n;`
+  porque:
+    es: 'Está dentro de `Caja`: puede usar su atributo.'
+    en: 'It is inside `Box`: it can use its attribute.'
+- texto:
+    es: La línea `System.out.println(etiqueta.texto);`
+    en: The line `System.out.println(label.text);`
+  correcta: true
+  porque:
+    es: '`texto` es privado de `Etiqueta`, y se usa desde `Caja`.'
+    en: '`text` is private to `Label`, and it is used from `Box`.'
+- texto:
+    es: La línea `return texto;`
+    en: The line `return text;`
+  porque:
+    es: Está dentro de `Etiqueta`.
+    en: It is inside `Label`.
+pistas:
+- es: Para cada atributo privado, ¿desde qué clase se usa?
+  en: For each private attribute, which class is it used from?
+explicacion:
+  es: Lo privado solo se usa dentro de su clase. `Caja` no puede leer el `texto` de una `Etiqueta` (debería
+    llamar a `leer()`), y `Principal` no puede leer el `contenido` de una `Caja`.
+  en: What is private is only used inside its class. `Box` cannot read a `Label`'s `text` (it should call
+    `read()`), and `Main` cannot read a `Box`'s `contents`.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- visibilidad
+enunciado:
+  es: En UML, ¿qué visibilidad marca `~`, y cómo se escribe en Java?
+  en: In UML, which visibility does `~` mark, and how is it written in Java?
+opciones:
+- texto:
+    es: 'Privada: con `private`'
+    en: 'Private: with `private`'
+  porque:
+    es: Lo privado se marca con `-`.
+    en: Private is marked with `-`.
+- texto:
+    es: 'De paquete: sin modificador'
+    en: 'Package: no modifier'
+  correcta: true
+  porque:
+    es: Lo usan las clases del mismo paquete.
+    en: Classes in the same package use it.
+- texto:
+    es: 'Pública: con `public`'
+    en: 'Public: with `public`'
+  porque:
+    es: Lo público se marca con `+`.
+    en: Public is marked with `+`.
+- texto:
+    es: 'Protegida: con `protected`'
+    en: 'Protected: with `protected`'
+  porque:
+    es: Lo protegido se marca con `#`.
+    en: Protected is marked with `#`.
+pistas:
+- es: Es la que tienen los atributos que no llevan nada delante.
+  en: It is the one attributes with nothing in front have.
+explicacion:
+  es: '`~` es la visibilidad de paquete: en Java, sin modificador. Lo pueden usar las clases del mismo
+    paquete, pero no las de otros.'
+  en: '`~` is package visibility: in Java, no modifier. Classes in the same package can use it, but not
+    those in other packages.'

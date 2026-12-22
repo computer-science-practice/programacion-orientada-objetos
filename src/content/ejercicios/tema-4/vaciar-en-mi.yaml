@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- visibilidad
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int contenido;\n\n    public Botella(int contenido)\
+      \ {\n        this.contenido = contenido;\n    }\n\n    public void juntar(Botella otra) {\n    \
+      \    this.contenido += otra.contenido;\n        otra.contenido = 0;\n    }\n\n    public int getContenido()\
+      \ {\n        return contenido;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Botella a = new Botella(3);\n        Botella b = new\
+      \ Botella(4);\n        a.juntar(b);\n        System.out.println(a.getContenido() + \" \" + b.getContenido());\n\
+      \    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int contents;\n\n    public Bottle(int contents)\
+      \ {\n        this.contents = contents;\n    }\n\n    public void merge(Bottle other) {\n       \
+      \ this.contents += other.contents;\n        other.contents = 0;\n    }\n\n    public int getContents()\
+      \ {\n        return contents;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Bottle a = new Bottle(3);\n        Bottle b = new Bottle(4);\n\
+      \        a.merge(b);\n        System.out.println(a.getContents() + \" \" + b.getContents());\n \
+      \   }\n}\n"
+respuestas:
+  es:
+  - 7 0
+  en:
+  - 7 0
+pistas:
+- es: Dentro de `juntar`, ¿se puede tocar el contenido privado de `otra`?
+  en: Inside `merge`, can `other`'s private contents be touched?
+explicacion:
+  es: '`juntar` está en `Botella`, así que puede leer y cambiar el atributo privado de cualquier botella.
+    `a` suma el contenido de `b` (3 + 4 = 7) y deja `b` a 0.'
+  en: '`merge` is in `Bottle`, so it can read and change any bottle''s private attribute. `a` adds `b`''s
+    contents (3 + 4 = 7) and leaves `b` at 0.'

@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- copia-defensiva
+- paquete
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        int[] v = {5,\
+      \ 6};\n        int[] copia = java.util.Arrays.copyOf(v, 4);\n        System.out.println(copia.length\
+      \ + \" \" + copia[3]);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        int[] v = {5, 6};\n\
+      \        int[] copy = java.util.Arrays.copyOf(v, 4);\n        System.out.println(copy.length + \"\
+      \ \" + copy[3]);\n    }\n}\n"
+respuestas:
+  es:
+  - 4 0
+  en:
+  - 4 0
+pistas:
+- es: El segundo número es el tamaño de la copia.
+  en: The second number is the size of the copy.
+explicacion:
+  es: '`copyOf(v, 4)` crea un vector de 4 elementos y copia los de `v`. Los que no tienen de dónde copiarse
+    quedan a 0, como en cualquier vector nuevo.'
+  en: '`copyOf(v, 4)` creates an array of 4 elements and copies `v`''s ones. Those with nothing to copy
+    from stay at 0, as in any new array.'

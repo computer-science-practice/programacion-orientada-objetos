@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- getter-y-setter
+- invariante-de-clase
+enunciado:
+  es: Una clase `Ascensor` (pisos 0 a 8) tiene `public void setPiso(int piso) { this.piso = piso; }`.
+    ¿Qué problema tiene?
+  en: An `Lift` class (floors 0 to 8) has `public void setFloor(int floor) { this.floor = floor; }`. What
+    is wrong with it?
+opciones:
+- texto:
+    es: 'Ninguno: los modificadores no comprueban nada'
+    en: 'None: setters check nothing'
+  porque:
+    es: Justo deben comprobar las reglas.
+    en: They should check the rules.
+- texto:
+    es: Debería llamarse `isPiso`
+    en: It should be called `isFloor`
+  porque:
+    es: '`is` es para los que devuelven `boolean`.'
+    en: '`is` is for those that return `boolean`.'
+- texto:
+    es: No compila, porque falta `return`
+    en: It does not compile, because `return` is missing
+  porque:
+    es: Un método `void` no devuelve nada.
+    en: A `void` method returns nothing.
+- texto:
+    es: Deja poner un piso que no existe, como el 12
+    en: It lets you set a floor that does not exist, such as 12
+  correcta: true
+  porque:
+    es: Un modificador tiene que comprobar la regla.
+    en: A setter has to check the rule.
+pistas:
+- es: ¿Qué pasa con `setPiso(12)`?
+  en: What happens with `setFloor(12)`?
+explicacion:
+  es: Un modificador sin comprobaciones deja cualquier valor. Debe comprobar la regla (piso entre 0 y
+    8) y, si se rompe, no hacer nada y devolver `false`, o ajustar al valor válido más cercano.
+  en: A setter with no checks lets any value in. It should check the rule (floor between 0 and 8) and,
+    if it is broken, do nothing and return `false`, or adjust to the nearest valid value.

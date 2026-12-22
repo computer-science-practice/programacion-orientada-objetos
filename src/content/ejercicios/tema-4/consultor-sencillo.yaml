@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- getter-y-setter
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int capacidad;\n    private int contenido;\n\n\
+      \    public Botella(int capacidad) {\n        this.capacidad = capacidad;\n    }\n\n    public int\
+      \ getContenido() {\n        return contenido;\n    }\n\n    public boolean echar(int litros) {\n\
+      \        if (litros < 0 || contenido + litros > capacidad) {\n            return false;\n      \
+      \  }\n        contenido += litros;\n        return true;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Botella b = new Botella(5);\n\
+      \        b.echar(3);\n        System.out.println(b.getContenido());\n    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int capacity;\n    private int contents;\n\n    public\
+      \ Bottle(int capacity) {\n        this.capacity = capacity;\n    }\n\n    public int getContents()\
+      \ {\n        return contents;\n    }\n\n    public boolean pour(int litres) {\n        if (litres\
+      \ < 0 || contents + litres > capacity) {\n            return false;\n        }\n        contents\
+      \ += litres;\n        return true;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Bottle b = new Bottle(5);\n        b.pour(3);\n        System.out.println(b.getContents());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: '`echar(3)` cabe en una botella de 5.'
+  en: '`pour(3)` fits in a bottle of 5.'
+explicacion:
+  es: La botella empieza vacía. `echar(3)` cabe, así que el contenido pasa a 3, y `getContenido()` lo
+    devuelve.
+  en: The bottle starts empty. `pour(3)` fits, so the contents become 3, and `getContents()` returns it.

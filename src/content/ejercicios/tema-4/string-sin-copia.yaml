@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- copia-defensiva
+enunciado:
+  es: Una clase tiene un atributo privado `String nombre` y su consultor lo devuelve tal cual. ¿Hace falta
+    una copia defensiva?
+  en: A class has a private attribute `String name` and its getter returns it as it is. Is a defensive
+    copy needed?
+opciones:
+- texto:
+    es: Sí, porque `String` es privado
+    en: Yes, because `String` is private
+  porque:
+    es: '`String` es una clase pública.'
+    en: '`String` is a public class.'
+- texto:
+    es: 'Sí: cualquier referencia que sale de la clase necesita una copia'
+    en: 'Yes: every reference that leaves the class needs a copy'
+  porque:
+    es: No con objetos que no cambian.
+    en: Not with objects that do not change.
+- texto:
+    es: No, porque los `String` no son referencias
+    en: No, because `String` values are not references
+  porque:
+    es: Sí son referencias; lo que pasa es que no cambian.
+    en: They are references; it is just that they do not change.
+- texto:
+    es: 'No: un `String` no se puede cambiar, así que nadie puede estropearlo por fuera'
+    en: 'No: a `String` cannot be changed, so nobody can spoil it from outside'
+  correcta: true
+  porque:
+    es: Las copias solo hacen falta con objetos que cambian, como los vectores.
+    en: Copies are only needed with objects that change, such as arrays.
+pistas:
+- es: ¿Puede alguien cambiar los caracteres de un `String`?
+  en: Can anyone change the characters of a `String`?
+explicacion:
+  es: La copia defensiva protege de que otra clase cambie un objeto que la clase guarda. Un `String` no
+    cambia nunca (sus métodos devuelven textos nuevos), así que se puede devolver sin copiar.
+  en: A defensive copy protects against another class changing an object the class stores. A `String`
+    never changes (its methods return new texts), so it can be returned without copying.

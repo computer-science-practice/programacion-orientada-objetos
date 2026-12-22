@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- interfaz-publica
+- getter-y-setter
+enunciado:
+  es: Una clase `TarjetaPrepago` tiene un saldo privado. ¿Qué interfaz pública es mejor?
+  en: A class `PrepaidCard` has a private balance. Which public interface is better?
+opciones:
+- texto:
+    es: '`getSaldo()` y `setSaldo(nuevo)`, sin comprobar nada'
+    en: '`getBalance()` and `setBalance(newOne)`, checking nothing'
+  porque:
+    es: Cualquiera podría poner un saldo negativo.
+    en: Anyone could set a negative balance.
+- texto:
+    es: Un atributo `saldo` público, sin métodos
+    en: A public `balance` attribute, with no methods
+  porque:
+    es: Sin encapsular, nadie protege la regla.
+    en: Without encapsulation, nobody protects the rule.
+- texto:
+    es: '`recargar(cantidad)` y `pagar(importe)`, que comprueban las reglas'
+    en: '`topUp(amount)` and `pay(price)`, which check the rules'
+  correcta: true
+  porque:
+    es: Hablan del problema y protegen el saldo.
+    en: They talk about the problem and protect the balance.
+- texto:
+    es: '`cambiarAtributo(nombre, valor)`, que vale para cualquier atributo'
+    en: '`changeAttribute(name, value)`, which works for any attribute'
+  porque:
+    es: No dice nada del problema y no protege nada.
+    en: It says nothing about the problem and protects nothing.
+pistas:
+- es: ¿Qué se hace con una tarjeta prepago?
+  en: What do you do with a prepaid card?
+explicacion:
+  es: 'La interfaz pública debe hablar del problema: con una tarjeta se recarga y se paga. Esos métodos
+    comprueban que no se paga más de lo que hay. Un `setSaldo` sin reglas deja romper la invariante.'
+  en: 'The public interface should talk about the problem: with a card you top up and pay. Those methods
+    check that you do not pay more than there is. An unchecked `setBalance` lets the invariant be broken.'

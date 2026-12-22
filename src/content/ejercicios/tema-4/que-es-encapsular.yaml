@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encapsulacion
+enunciado:
+  es: ¿Qué es encapsular una clase?
+  en: What is encapsulating a class?
+opciones:
+- texto:
+    es: Escribir un consultor y un modificador para cada atributo
+    en: Writing a getter and a setter for each attribute
+  porque:
+    es: Así cualquiera puede cambiar los datos sin reglas.
+    en: That way anyone can change the data without rules.
+- texto:
+    es: Hacer públicos todos sus atributos para que sea fácil usarla
+    en: Making all its attributes public so it is easy to use
+  porque:
+    es: Es justo lo contrario.
+    en: That is exactly the opposite.
+- texto:
+    es: Hacer privados sus atributos y ofrecer métodos públicos que los usan bien
+    en: Making its attributes private and offering public methods that use them correctly
+  correcta: true
+  porque:
+    es: Así solo el objeto cambia sus datos.
+    en: That way only the object changes its data.
+- texto:
+    es: Meter todas sus clases en un solo archivo
+    en: Putting all its classes in a single file
+  porque:
+    es: Cada clase va en su archivo; no tiene que ver.
+    en: Each class goes in its own file; that is unrelated.
+pistas:
+- es: ¿Quién debería cambiar los datos de un objeto?
+  en: Who should change an object's data?
+explicacion:
+  es: Encapsular es esconder los datos (atributos privados) y dejar que los usen solo los métodos públicos
+    de la clase, que respetan sus reglas.
+  en: Encapsulating is hiding the data (private attributes) and letting only the class's public methods,
+    which respect its rules, use it.

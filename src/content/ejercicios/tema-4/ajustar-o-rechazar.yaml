@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- invariante-de-clase
+- getter-y-setter
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Dial.java\nclass Dial {\n    private int posicion;\n\n    public boolean girar(int nueva)\
+      \ {\n        if (nueva < 0 || nueva > 9) {\n            return false;\n        }\n        posicion\
+      \ = nueva;\n        return true;\n    }\n\n    public void ponerEn(int nueva) {\n        if (nueva\
+      \ < 0) {\n            nueva = 0;\n        } else if (nueva > 9) {\n            nueva = 9;\n    \
+      \    }\n        posicion = nueva;\n    }\n\n    public int getPosicion() {\n        return posicion;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Dial d = new Dial();\n        d.ponerEn(12);\n        System.out.print(d.girar(15)\
+      \ + \" \");\n        System.out.print(d.getPosicion() + \" \");\n        d.girar(-1);\n        System.out.println(d.getPosicion());\n\
+      \    }\n}\n"
+    en: "// Dial.java\nclass Dial {\n    private int position;\n\n    public boolean turn(int nueva) {\n\
+      \        if (nueva < 0 || nueva > 9) {\n            return false;\n        }\n        position =\
+      \ nueva;\n        return true;\n    }\n\n    public void setTo(int nueva) {\n        if (nueva <\
+      \ 0) {\n            nueva = 0;\n        } else if (nueva > 9) {\n            nueva = 9;\n      \
+      \  }\n        position = nueva;\n    }\n\n    public int getPosition() {\n        return position;\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Dial d = new Dial();\n        d.setTo(12);\n        System.out.print(d.turn(15) + \" \"\
+      );\n        System.out.print(d.getPosition() + \" \");\n        d.turn(-1);\n        System.out.println(d.getPosition());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - false 9 9
+  en:
+  - false 9 9
+pistas:
+- es: Un método ajusta al valor válido más cercano; el otro rechaza.
+  en: One method adjusts to the nearest valid value; the other rejects.
+explicacion:
+  es: '`ponerEn(12)` ajusta a 9. `girar(15)` rechaza el valor y devuelve `false`, sin cambiar nada: sigue
+    en 9. `girar(-1)` también se rechaza. Son las dos formas de mantener la invariante antes de las excepciones.'
+  en: '`setTo(12)` adjusts to 9. `turn(15)` rejects the value and returns `false`, changing nothing: it
+    stays at 9. `turn(-1)` is rejected too. These are the two ways of keeping the invariant before exceptions.'

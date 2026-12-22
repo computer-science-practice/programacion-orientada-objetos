@@ -1,0 +1,38 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- invariante-de-clase
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int capacidad;\n    private int contenido;\n\n\
+      \    public Botella(int capacidad) {\n        this.capacidad = capacidad;\n    }\n\n    public int\
+      \ getContenido() {\n        return contenido;\n    }\n\n    public boolean echar(int litros) {\n\
+      \        if (litros < 0 || contenido + litros > capacidad) {\n            return false;\n      \
+      \  }\n        contenido += litros;\n        return true;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Botella b = new Botella(6);\n\
+      \        b.echar(4);\n        b.echar(3);\n        b.echar(-2);\n        System.out.println(b.getContenido());\n\
+      \    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int capacity;\n    private int contents;\n\n    public\
+      \ Bottle(int capacity) {\n        this.capacity = capacity;\n    }\n\n    public int getContents()\
+      \ {\n        return contents;\n    }\n\n    public boolean pour(int litres) {\n        if (litres\
+      \ < 0 || contents + litres > capacity) {\n            return false;\n        }\n        contents\
+      \ += litres;\n        return true;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Bottle b = new Bottle(6);\n        b.pour(4);\n        b.pour(3);\n\
+      \        b.pour(-2);\n        System.out.println(b.getContents());\n    }\n}\n"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: 'Sigue cada llamada: ¿cuáles caben?'
+  en: 'Follow each call: which ones fit?'
+explicacion:
+  es: '`echar(4)` cabe (4). `echar(3)` no cabe (7 > 6) y no hace nada. `echar(-2)` es negativo y tampoco.
+    Queda 4.'
+  en: '`pour(4)` fits (4). `pour(3)` does not fit (7 > 6) and does nothing. `pour(-2)` is negative, so
+    it does nothing either. That leaves 4.'

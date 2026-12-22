@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paquete
+enunciado:
+  es: ¿Qué es un paquete en Java?
+  en: What is a package in Java?
+opciones:
+- texto:
+    es: Un objeto que contiene otros objetos
+    en: An object that contains other objects
+  porque:
+    es: Los paquetes agrupan clases, no objetos.
+    en: Packages group classes, not objects.
+- texto:
+    es: Un método que agrupa varias llamadas
+    en: A method that groups several calls
+  porque:
+    es: No es un método.
+    en: It is not a method.
+- texto:
+    es: Un grupo de clases que van juntas en una carpeta
+    en: A group of classes that go together in a folder
+  correcta: true
+  porque:
+    es: Se declara con `package` en la primera línea.
+    en: It is declared with `package` on the first line.
+- texto:
+    es: Un archivo comprimido con el programa
+    en: A compressed file with the program
+  porque:
+    es: No es un formato de archivo.
+    en: It is not a file format.
+pistas:
+- es: Piensa en cómo se organizan muchas clases.
+  en: Think about how many classes are organised.
+explicacion:
+  es: Un paquete agrupa clases relacionadas en una carpeta. Cada clase lo declara con `package nombre;`
+    en su primera línea, y para usar clases de otro paquete se importan.
+  en: A package groups related classes in a folder. Each class declares it with `package name;` on its
+    first line, and to use classes from another package you import them.

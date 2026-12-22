@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copia-defensiva
+enunciado:
+  es: Una clase guarda un vector en un atributo privado. ¿Por qué su consultor debería devolver una copia
+    del vector?
+  en: A class stores an array in a private attribute. Why should its getter return a copy of the array?
+opciones:
+- texto:
+    es: Porque Java no deja devolver un vector
+    en: Because Java does not allow returning an array
+  porque:
+    es: Sí se puede devolver un vector.
+    en: An array can be returned.
+- texto:
+    es: Porque devolver la referencia gasta más memoria que la copia
+    en: Because returning the reference uses more memory than the copy
+  porque:
+    es: 'Es al revés: la copia gasta más.'
+    en: 'It is the other way round: the copy uses more.'
+- texto:
+    es: Porque otra clase podría cambiar sus elementos
+    en: Because another class could change its elements
+  correcta: true
+  porque:
+    es: '`private` protege la variable, no el vector.'
+    en: '`private` protects the variable, not the array.'
+- texto:
+    es: Porque un vector privado no se puede leer
+    en: Because a private array cannot be read
+  porque:
+    es: Dentro de la clase sí se lee.
+    en: Inside the class it can be read.
+pistas:
+- es: ¿Qué protege exactamente `private`?
+  en: What exactly does `private` protect?
+explicacion:
+  es: Un atributo privado protege la variable, no el vector al que apunta. Si el consultor devuelve la
+    referencia, otra clase puede cambiar los elementos sin pasar por los métodos de la clase. Con una
+    copia, eso no pasa.
+  en: A private attribute protects the variable, not the array it points to. If the getter returns the
+    reference, another class can change the elements without going through the class's methods. With a
+    copy, that does not happen.

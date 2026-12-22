@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz-publica
+- representacion-oculta
+enunciado:
+  es: ¿Cuál de estos cambios en una clase obliga a cambiar otras clases que la usan?
+  en: Which of these changes to a class forces other classes that use it to change?
+opciones:
+- texto:
+    es: Cambiar el nombre de un método público
+    en: Renaming a public method
+  correcta: true
+  porque:
+    es: Quien lo llamaba con el nombre antiguo deja de compilar.
+    en: Whoever called it by the old name stops compiling.
+- texto:
+    es: Cambiar el tipo de un atributo privado
+    en: Changing the type of a private attribute
+  porque:
+    es: Nadie de fuera lo usaba.
+    en: Nobody outside used it.
+- texto:
+    es: Añadir un método privado auxiliar
+    en: Adding a private helper method
+  porque:
+    es: Nadie de fuera lo ve.
+    en: Nobody outside sees it.
+- texto:
+    es: Cambiar cómo calcula un método público su resultado, sin cambiar lo que devuelve
+    en: Changing how a public method works out its result, without changing what it returns
+  porque:
+    es: La interfaz y su significado siguen igual.
+    en: The interface and its meaning stay the same.
+pistas:
+- es: ¿De qué dependen las demás clases?
+  en: What do the other classes depend on?
+explicacion:
+  es: Las demás clases solo dependen de la interfaz pública. Lo privado (atributos, métodos auxiliares,
+    cómo se calcula algo) se puede cambiar libremente; un método público con otro nombre rompe a quien
+    lo usaba.
+  en: The other classes only depend on the public interface. What is private (attributes, helper methods,
+    how something is calculated) can change freely; a public method with a new name breaks whoever used
+    it.

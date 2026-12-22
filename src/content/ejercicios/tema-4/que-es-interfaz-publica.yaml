@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz-publica
+enunciado:
+  es: ¿Qué es la interfaz pública de una clase?
+  en: What is a class's public interface?
+opciones:
+- texto:
+    es: Sus constructores y métodos públicos
+    en: Its public constructors and methods
+  correcta: true
+  porque:
+    es: Es lo que pueden usar las demás clases.
+    en: It is what the other classes can use.
+- texto:
+    es: Los métodos privados que ayudan a los demás
+    en: The private methods that help the others
+  porque:
+    es: Los privados son parte de lo oculto.
+    en: Private methods are part of what is hidden.
+- texto:
+    es: Todos sus atributos
+    en: All its attributes
+  porque:
+    es: Los atributos deberían ser privados.
+    en: The attributes should be private.
+- texto:
+    es: El archivo `.class` que genera `javac`
+    en: The `.class` file that `javac` produces
+  porque:
+    es: Eso es el bytecode.
+    en: That is the bytecode.
+pistas:
+- es: Piensa en lo que ve quien usa la clase desde fuera.
+  en: Think about what someone using the class from outside sees.
+explicacion:
+  es: 'La interfaz pública son los constructores y métodos públicos: lo único de lo que depende quien
+    usa la clase. Lo demás se puede cambiar sin que nadie se entere.'
+  en: 'The public interface is the public constructors and methods: the only thing users of the class
+    depend on. Everything else can change without anyone noticing.'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- visibilidad
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int contenido;\n\n    public Botella(int contenido)\
+      \ {\n        this.contenido = contenido;\n    }\n\n    public boolean masLlenaQue(Botella otra)\
+      \ {\n        return contenido > otra.contenido;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Botella a = new Botella(4);\n       \
+      \ Botella b = new Botella(2);\n        System.out.println(a.masLlenaQue(b));\n    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int contents;\n\n    public Bottle(int contents)\
+      \ {\n        this.contents = contents;\n    }\n\n    public boolean fullerThan(Bottle other) {\n\
+      \        return contents > other.contents;\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Bottle a = new Bottle(4);\n        Bottle b = new Bottle(2);\n\
+      \        System.out.println(a.fullerThan(b));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  porque:
+    es: 4 es mayor que 2.
+    en: 4 is greater than 2.
+- texto:
+    es: No compila, porque `otra.contenido` es privado
+    en: It does not compile, because `other.contents` is private
+  porque:
+    es: Es privado de la clase, y se usa dentro de la clase.
+    en: It is private to the class, and it is used inside the class.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: No hay ninguna referencia a `null`.
+    en: There is no reference to `null`.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  correcta: true
+  porque:
+    es: Dentro de `Botella` se puede usar el atributo privado de otra botella.
+    en: Inside `Bottle` you can use another bottle's private attribute.
+pistas:
+- es: La visibilidad, ¿es por clase o por objeto?
+  en: Is visibility per class or per object?
+explicacion:
+  es: '`private` significa "solo dentro de esta clase", no "solo para este objeto". `masLlenaQue` está
+    en `Botella`, así que puede leer `otra.contenido`.'
+  en: '`private` means "only inside this class", not "only for this object". `fullerThan` is in `Bottle`,
+    so it can read `other.contents`.'

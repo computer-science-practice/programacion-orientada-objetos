@@ -1,0 +1,38 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- representacion-oculta
+- encapsulacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Duracion.java\nclass Duracion {\n    private int segundos;\n\n    public Duracion(int minutos,\
+      \ int segundos) {\n        this.segundos = minutos * 60 + segundos;\n    }\n\n    public int getMinutos()\
+      \ {\n        return segundos / 60;\n    }\n\n    public int getSegundos() {\n        return segundos\
+      \ % 60;\n    }\n\n    public void sumar(int s) {\n        if (s > 0) {\n            segundos +=\
+      \ s;\n        }\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Duracion d = new Duracion(1, 50);\n        d.sumar(15);\n     \
+      \   System.out.println(d.getMinutos() + \":\" + d.getSegundos());\n    }\n}\n"
+    en: "// Duration.java\nclass Duration {\n    private int seconds;\n\n    public Duration(int minutos,\
+      \ int seconds) {\n        this.seconds = minutos * 60 + seconds;\n    }\n\n    public int getMinutes()\
+      \ {\n        return seconds / 60;\n    }\n\n    public int getSeconds() {\n        return seconds\
+      \ % 60;\n    }\n\n    public void add(int s) {\n        if (s > 0) {\n            seconds += s;\n\
+      \        }\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Duration d = new Duration(1, 50);\n        d.add(15);\n        System.out.println(d.getMinutes()\
+      \ + \":\" + d.getSeconds());\n    }\n}\n"
+respuestas:
+  es:
+  - '2:5'
+  en:
+  - '2:5'
+pistas:
+- es: Por dentro solo se guardan segundos.
+  en: Inside, only seconds are stored.
+explicacion:
+  es: La clase guarda solo los segundos totales (110, y luego 125), aunque se crea y se consulta con minutos
+    y segundos. 125 segundos son 2 minutos y 5 segundos. Quien usa la clase no sabe cómo se guarda.
+  en: The class only stores the total seconds (110, then 125), although it is created and queried with
+    minutes and seconds. 125 seconds are 2 minutes and 5 seconds. Whoever uses the class does not know
+    how it is stored.

@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- representacion-oculta
+- getter-y-setter
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Termometro.java\nclass Termometro {\n    private int decimas;\n\n    public Termometro(int\
+      \ decimas) {\n        this.decimas = decimas;\n    }\n\n    public double getGrados() {\n      \
+      \  return decimas / 10.0;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Termometro t = new Termometro(215);\n        System.out.println(t.getGrados());\n\
+      \    }\n}\n"
+    en: "// Thermometer.java\nclass Thermometer {\n    private int tenths;\n\n    public Thermometer(int\
+      \ tenths) {\n        this.tenths = tenths;\n    }\n\n    public double getDegrees() {\n        return\
+      \ tenths / 10.0;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Thermometer t = new Thermometer(215);\n        System.out.println(t.getDegrees());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '21.5'
+  en:
+  - '21.5'
+pistas:
+- es: El consultor no devuelve el atributo tal cual.
+  en: The getter does not return the attribute as it is.
+explicacion:
+  es: 'Por dentro se guardan décimas de grado (215), pero el consultor devuelve grados: 215 / 10.0 = 21.5.
+    Quien usa la clase no sabe cómo se guarda la temperatura.'
+  en: 'Inside, tenths of a degree are stored (215), but the getter returns degrees: 215 / 10.0 = 21.5.
+    Whoever uses the class does not know how the temperature is stored.'

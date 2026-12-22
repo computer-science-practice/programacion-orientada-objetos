@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: ¿Qué escribe este programa, y qué tiene de malo la clase?
+  en: What does this program print, and what is wrong with the class?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int capacidad;\n    private int contenido;\n\n\
+      \    public Botella(int capacidad, int contenido) {\n        this.capacidad = capacidad;\n     \
+      \   this.contenido = contenido;\n    }\n\n    public int getContenido() {\n        return contenido;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Botella b = new Botella(5, 9);\n        System.out.println(b.getContenido());\n   \
+      \ }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int capacity;\n    private int contents;\n\n    public\
+      \ Bottle(int capacity, int contents) {\n        this.capacity = capacity;\n        this.contents\
+      \ = contents;\n    }\n\n    public int getContents() {\n        return contents;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Bottle b\
+      \ = new Bottle(5, 9);\n        System.out.println(b.getContents());\n    }\n}\n"
+opciones:
+- texto:
+    es: 'Escribe `9`: el constructor no comprueba la regla'
+    en: 'Prints `9`: the constructor does not check the rule'
+  correcta: true
+  porque:
+    es: La invariante tiene que cumplirse desde el constructor.
+    en: The invariant has to hold from the constructor on.
+- texto:
+    es: 'Escribe `5`: el constructor ajusta el contenido a la capacidad'
+    en: 'Prints `5`: the constructor adjusts the contents to the capacity'
+  porque:
+    es: Este constructor no comprueba nada.
+    en: This constructor checks nothing.
+- texto:
+    es: No compila, porque 9 es mayor que 5
+    en: It does not compile, because 9 is greater than 5
+  porque:
+    es: El compilador no conoce la regla.
+    en: The compiler does not know the rule.
+- texto:
+    es: 'Escribe `0`: el constructor no guarda el contenido'
+    en: 'Prints `0`: the constructor does not store the contents'
+  porque:
+    es: Sí lo guarda, con `this.contenido`.
+    en: It does store it, with `this.contents`.
+pistas:
+- es: ¿Comprueba algo el constructor?
+  en: Does the constructor check anything?
+explicacion:
+  es: 'Comprobar la regla en los métodos y no en el constructor es un error típico: el objeto puede nacer
+    roto. El constructor debe establecer la invariante (aquí, contenido entre 0 y la capacidad).'
+  en: 'Checking the rule in the methods but not in the constructor is a typical mistake: the object can
+    be born broken. The constructor must establish the invariant (here, contents between 0 and the capacity).'

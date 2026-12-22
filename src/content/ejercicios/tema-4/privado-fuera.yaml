@@ -1,0 +1,59 @@
+tipo: test
+dificultad: baja
+conceptos:
+- visibilidad
+- encapsulacion
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int capacidad;\n    private int contenido;\n\n\
+      \    public Botella(int capacidad) {\n        this.capacidad = capacidad;\n    }\n\n    public int\
+      \ getContenido() {\n        return contenido;\n    }\n\n    public boolean echar(int litros) {\n\
+      \        if (litros < 0 || contenido + litros > capacidad) {\n            return false;\n      \
+      \  }\n        contenido += litros;\n        return true;\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Botella b = new Botella(5);\n\
+      \        b.echar(2);\n        b.contenido = 4;\n        System.out.println(b.getContenido());\n\
+      \    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int capacity;\n    private int contents;\n\n    public\
+      \ Bottle(int capacity) {\n        this.capacity = capacity;\n    }\n\n    public int getContents()\
+      \ {\n        return contents;\n    }\n\n    public boolean pour(int litres) {\n        if (litres\
+      \ < 0 || contents + litres > capacity) {\n            return false;\n        }\n        contents\
+      \ += litres;\n        return true;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Bottle b = new Bottle(5);\n        b.pour(2);\n        b.contents\
+      \ = 4;\n        System.out.println(b.getContents());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `b.echar(2);`
+    en: The line `b.pour(2);`
+  porque:
+    es: '`echar` es público.'
+    en: '`pour` is public.'
+- texto:
+    es: La línea `Botella b = new Botella(5);`
+    en: The line `Bottle b = new Bottle(5);`
+  porque:
+    es: El constructor es público.
+    en: The constructor is public.
+- texto:
+    es: La línea `b.contenido = 4;`
+    en: The line `b.contents = 4;`
+  correcta: true
+  porque:
+    es: '`contenido` es privado de `Botella`.'
+    en: '`contents` is private to `Bottle`.'
+- texto:
+    es: La línea `System.out.println(b.getContenido());`
+    en: The line `System.out.println(b.getContents());`
+  porque:
+    es: '`getContenido` es público.'
+    en: '`getContents` is public.'
+pistas:
+- es: ¿Desde qué clase se usa cada cosa?
+  en: Which class is each thing used from?
+explicacion:
+  es: Un atributo privado solo se puede usar dentro de su clase. `Principal` no puede tocar `contenido`;
+    tiene que pedírselo a la botella con sus métodos públicos.
+  en: A private attribute can only be used inside its class. `Main` cannot touch `contents`; it has to
+    ask the bottle through its public methods.

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Verdadero o falso? Basta con que el consultor devuelva una copia del vector; el constructor puede
+    guardar el vector que recibe tal cual.
+  en: True or false? It is enough for the getter to return a copy of the array; the constructor can store
+    the array it receives as it is.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién más tiene la referencia al vector que recibe el constructor?
+  en: Who else has the reference to the array the constructor receives?
+explicacion:
+  es: Si el constructor guarda la referencia que recibe, quien lo llamó la sigue teniendo y puede cambiar
+    los elementos más tarde. Hay que copiar al guardar y al devolver.
+  en: If the constructor stores the reference it receives, whoever called it still has it and can change
+    the elements later. You have to copy when storing and when returning.

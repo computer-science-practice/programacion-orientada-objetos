@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: ¿Qué es una invariante de clase?
+  en: What is a class invariant?
+opciones:
+- texto:
+    es: Una variable que no puede ser `null`
+    en: A variable that cannot be `null`
+  porque:
+    es: Puede ser una invariante, pero la idea es más general.
+    en: That can be an invariant, but the idea is more general.
+- texto:
+    es: Un atributo que no cambia nunca de valor
+    en: An attribute whose value never changes
+  porque:
+    es: Los atributos pueden cambiar; la regla es lo que se mantiene.
+    en: Attributes can change; the rule is what is kept.
+- texto:
+    es: Un método que se ejecuta siempre al final
+    en: A method that always runs at the end
+  porque:
+    es: No es un método.
+    en: It is not a method.
+- texto:
+    es: Una regla que cumple siempre todo objeto de la clase
+    en: A rule that every object of the class always satisfies
+  correcta: true
+  porque:
+    es: Por ejemplo, que el contenido nunca pase de la capacidad.
+    en: For example, that the contents never exceed the capacity.
+pistas:
+- es: Piensa en "el saldo de una tarjeta prepago nunca es negativo".
+  en: Think of "a prepaid card's balance is never negative".
+explicacion:
+  es: Una invariante es una regla sobre los datos que todo objeto cumple siempre, desde que se crea. El
+    constructor la establece y cada método público la mantiene.
+  en: An invariant is a rule about the data that every object always satisfies, from the moment it is
+    created. The constructor establishes it and every public method keeps it.

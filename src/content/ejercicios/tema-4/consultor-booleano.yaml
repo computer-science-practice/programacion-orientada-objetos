@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- getter-y-setter
+enunciado:
+  es: Una clase `Botella` tiene un atributo privado `boolean llena`. ¿Cómo se suele llamar su consultor?
+  en: A class `Bottle` has a private attribute `boolean full`. What is its getter usually called?
+opciones:
+- texto:
+    es: '`isLlena()`'
+    en: '`isFull()`'
+  correcta: true
+  porque:
+    es: Los consultores de un `boolean` empiezan por `is`.
+    en: Getters for a `boolean` start with `is`.
+- texto:
+    es: '`llena()`'
+    en: '`full()`'
+  porque:
+    es: No sigue la convención de nombres.
+    en: It does not follow the naming convention.
+- texto:
+    es: '`setLlena()`'
+    en: '`setFull()`'
+  porque:
+    es: '`set` es para los modificadores.'
+    en: '`set` is for setters.'
+- texto:
+    es: '`getLlena()`'
+    en: '`getFull()`'
+  porque:
+    es: Compila, pero lo normal con un `boolean` es `is`.
+    en: It compiles, but the usual form for a `boolean` is `is`.
+pistas:
+- es: '`get` es para la mayoría de tipos; para `boolean` hay otra palabra.'
+  en: '`get` is for most types; for `boolean` there is another word.'
+explicacion:
+  es: Por convención, un consultor se llama `getX()`, salvo si devuelve un `boolean`, que se llama `isX()`.
+    Los modificadores se llaman `setX(…)`.
+  en: By convention, a getter is called `getX()`, except when it returns a `boolean`, which is called
+    `isX()`. Setters are called `setX(…)`.

@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Boletin.java\nclass Boletin {\n    private int[] notas = new int[2];\n\n    public void setNotas(int[]\
+      \ nuevas) {\n        notas = nuevas;\n    }\n\n    public int[] getNotas() {\n        return java.util.Arrays.copyOf(notas,\
+      \ notas.length);\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
+      \ main(String[] args) {\n        Boletin b = new Boletin();\n        int[] nuevas = {6, 9};\n  \
+      \      b.setNotas(nuevas);\n        nuevas[0] = 0;\n        System.out.println(b.getNotas()[0]);\n\
+      \    }\n}\n"
+    en: "// Report.java\nclass Report {\n    private int[] marks = new int[2];\n\n    public void setMarks(int[]\
+      \ newOnes) {\n        marks = newOnes;\n    }\n\n    public int[] getMarks() {\n        return java.util.Arrays.copyOf(marks,\
+      \ marks.length);\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Report b = new Report();\n        int[] newOnes = {6, 9};\n        b.setMarks(newOnes);\n\
+      \        newOnes[0] = 0;\n        System.out.println(b.getMarks()[0]);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  correcta: true
+  porque:
+    es: El modificador guarda la referencia sin copiar, así que el vector se comparte.
+    en: The setter stores the reference without copying, so the array is shared.
+- texto:
+    es: No compila, porque `notas` es privado
+    en: It does not compile, because `marks` is private
+  porque:
+    es: '`main` no usa `notas`, sino métodos públicos.'
+    en: '`main` does not use `marks`, but public methods.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: No hay ningún `null` ni posición fuera de límites.
+    en: There is no `null` and no position out of bounds.
+- texto:
+    es: Escribe `6`
+    en: Prints `6`
+  porque:
+    es: Lo sería si `setNotas` guardara una copia.
+    en: It would be if `setMarks` stored a copy.
+pistas:
+- es: El consultor copia; ¿y el modificador?
+  en: The getter copies; what about the setter?
+explicacion:
+  es: 'Copiar en el consultor no basta: `setNotas` guarda la referencia a `nuevas`, así que el boletín
+    y `main` comparten el vector. Cambiar `nuevas[0]` cambia las notas guardadas.'
+  en: 'Copying in the getter is not enough: `setMarks` stores the reference to `newOnes`, so the report
+    and `main` share the array. Changing `newOnes[0]` changes the stored marks.'

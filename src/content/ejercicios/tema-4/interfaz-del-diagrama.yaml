@@ -1,0 +1,59 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz-publica
+- visibilidad
+enunciado:
+  es: ¿Cuál es la interfaz pública de esta clase?
+  en: What is the public interface of this class?
+figura:
+  diagrama:
+    entidades:
+      pedido:
+        nombre: Pedido|Order
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- cliente: String|- customer: String'
+        - '- platos: int|- dishes: int'
+        - '- iva: double|- vat: double'
+        operaciones:
+        - '+ Pedido(cliente: String)|+ Order(customer: String)'
+        - '+ anadir(plato: String): void|+ add(dish: String): void'
+        - '+ total(): double|+ total(): double'
+        - '- calcularIva(): double|- calculateVat(): double'
+opciones:
+- texto:
+    es: Todo lo que aparece en la caja, atributos incluidos
+    en: Everything in the box, attributes included
+  porque:
+    es: Lo privado no forma parte de la interfaz pública.
+    en: What is private is not part of the public interface.
+- texto:
+    es: Los atributos `cliente`, `platos` e `iva`, que guardan el pedido
+    en: The attributes `customer`, `dishes` and `vat`, which store the order
+  porque:
+    es: Son privados.
+    en: They are private.
+- texto:
+    es: '`anadir(plato)`, `total()` y `calcularIva()`'
+    en: '`add(dish)`, `total()` and `calculateVat()`'
+  porque:
+    es: '`calcularIva` es privado, y falta el constructor.'
+    en: '`calculateVat` is private, and the constructor is missing.'
+- texto:
+    es: El constructor `Pedido(cliente)`, `anadir(plato)` y `total()`
+    en: The constructor `Order(customer)`, `add(dish)` and `total()`
+  correcta: true
+  porque:
+    es: Son lo que lleva `+`.
+    en: They are what has `+`.
+pistas:
+- es: Busca lo que lleva `+`, incluidos los constructores.
+  en: Look for what has `+`, including the constructors.
+explicacion:
+  es: 'La interfaz pública son los constructores y métodos públicos: lo que otras clases pueden usar.
+    Los atributos y `calcularIva` son privados: se pueden cambiar sin afectar a nadie.'
+  en: 'The public interface is the public constructors and methods: what other classes can use. The attributes
+    and `calculateVat` are private: they can change without affecting anyone.'

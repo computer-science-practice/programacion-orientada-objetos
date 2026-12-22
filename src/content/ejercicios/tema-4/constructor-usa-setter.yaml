@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- invariante-de-clase
+- getter-y-setter
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Termostato.java\nclass Termostato {\n    private int grados;\n\n    public Termostato(int\
+      \ grados) {\n        setGrados(grados);\n    }\n\n    public void setGrados(int grados) {\n    \
+      \    if (grados < 15) {\n            grados = 15;\n        } else if (grados > 30) {\n         \
+      \   grados = 30;\n        }\n        this.grados = grados;\n    }\n\n    public int getGrados()\
+      \ {\n        return grados;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public\
+      \ static void main(String[] args) {\n        Termostato a = new Termostato(40);\n        Termostato\
+      \ b = new Termostato(4);\n        System.out.println(a.getGrados() + \" \" + b.getGrados());\n \
+      \   }\n}\n"
+    en: "// Thermostat.java\nclass Thermostat {\n    private int degrees;\n\n    public Thermostat(int\
+      \ degrees) {\n        setDegrees(degrees);\n    }\n\n    public void setDegrees(int degrees) {\n\
+      \        if (degrees < 15) {\n            degrees = 15;\n        } else if (degrees > 30) {\n  \
+      \          degrees = 30;\n        }\n        this.degrees = degrees;\n    }\n\n    public int getDegrees()\
+      \ {\n        return degrees;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Thermostat a = new Thermostat(40);\n        Thermostat b = new\
+      \ Thermostat(4);\n        System.out.println(a.getDegrees() + \" \" + b.getDegrees());\n    }\n\
+      }\n"
+respuestas:
+  es:
+  - 30 15
+  en:
+  - 30 15
+pistas:
+- es: El constructor no guarda el valor directamente.
+  en: The constructor does not store the value directly.
+explicacion:
+  es: 'El constructor llama al modificador, que ajusta los valores fuera de 15 a 30. Así la regla se comprueba
+    en un solo sitio y el objeto nace bien: 40 pasa a 30 y 4 pasa a 15.'
+  en: 'The constructor calls the setter, which adjusts values outside 15 to 30. That way the rule is checked
+    in one place and the object is born right: 40 becomes 30 and 4 becomes 15.'

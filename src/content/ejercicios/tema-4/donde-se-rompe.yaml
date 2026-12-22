@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: La clase `Monedero` debe cumplir que el dinero nunca es negativo. ¿Qué método la rompe?
+  en: The `Purse` class must keep its money never negative. Which method breaks that?
+figura:
+  java:
+    es: "class Monedero {\n    private int dinero;\n\n    public void meter(int n) {\n        if (n >\
+      \ 0) {\n            dinero += n;\n        }\n    }\n\n    public boolean sacar(int n) {\n      \
+      \  if (n <= 0) {\n            return false;\n        }\n        dinero -= n;\n        return true;\n\
+      \    }\n\n    public void vaciar() {\n        dinero = 0;\n    }\n\n    public int getDinero() {\n\
+      \        return dinero;\n    }\n}\n"
+    en: "class Purse {\n    private int money;\n\n    public void putIn(int n) {\n        if (n > 0) {\n\
+      \            money += n;\n        }\n    }\n\n    public boolean takeOut(int n) {\n        if (n\
+      \ <= 0) {\n            return false;\n        }\n        money -= n;\n        return true;\n   \
+      \ }\n\n    public void empty() {\n        money = 0;\n    }\n\n    public int getMoney() {\n   \
+      \     return money;\n    }\n}\n"
+opciones:
+- texto:
+    es: '`vaciar`, porque deja el dinero a 0'
+    en: '`empty`, because it leaves the money at 0'
+  porque:
+    es: 0 no es negativo.
+    en: 0 is not negative.
+- texto:
+    es: '`sacar`, porque no comprueba que haya bastante dinero'
+    en: '`takeOut`, because it does not check there is enough money'
+  correcta: true
+  porque:
+    es: Con 10 euros, `sacar(50)` deja -40.
+    en: With 10 euros, `takeOut(50)` leaves -40.
+- texto:
+    es: '`meter`, porque no devuelve nada'
+    en: '`putIn`, because it returns nothing'
+  porque:
+    es: 'Ignora lo negativo: no rompe la regla.'
+    en: 'It ignores negative amounts: it does not break the rule.'
+- texto:
+    es: 'Ninguno: la clase cumple siempre la regla'
+    en: 'None: the class always keeps the rule'
+  porque:
+    es: Mira qué pasa al sacar más de lo que hay.
+    en: Look at what happens when taking out more than there is.
+pistas:
+- es: Prueba cada método con un número muy grande.
+  en: Try each method with a very large number.
+explicacion:
+  es: '`sacar` solo rechaza cantidades no positivas; no comprueba que `n` no pase del dinero que hay.
+    Con `sacar(50)` y 10 euros, el dinero queda en -40 y se rompe la invariante. Debería rechazar también
+    `n > dinero`.'
+  en: '`takeOut` only rejects non-positive amounts; it does not check that `n` does not exceed the money
+    there is. With `takeOut(50)` and 10 euros, the money ends up at -40 and the invariant is broken. It
+    should also reject `n > money`.'

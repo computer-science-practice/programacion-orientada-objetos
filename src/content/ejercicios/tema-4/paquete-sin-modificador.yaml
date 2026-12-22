@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- visibilidad
+- paquete
+enunciado:
+  es: La clase `Menu` del paquete `comedor` tiene un atributo `int precio;` sin modificador. ¿Quién puede
+    usarlo?
+  en: The class `Menu` in the package `canteen` has an attribute `int price;` with no modifier. Who can
+    use it?
+opciones:
+- texto:
+    es: Las clases del paquete `comedor`
+    en: The classes in the package `canteen`
+  correcta: true
+  porque:
+    es: Sin modificador, la visibilidad es de paquete.
+    en: With no modifier, visibility is package.
+- texto:
+    es: Solo `Menu`
+    en: Only `Menu`
+  porque:
+    es: Eso sería con `private`.
+    en: That would be with `private`.
+- texto:
+    es: Ninguna clase, ni siquiera `Menu`
+    en: No class, not even `Menu`
+  porque:
+    es: Su propia clase siempre lo puede usar.
+    en: Its own class can always use it.
+- texto:
+    es: Cualquier clase de cualquier paquete
+    en: Any class in any package
+  porque:
+    es: Eso sería con `public`.
+    en: That would be with `public`.
+pistas:
+- es: ¿Qué símbolo de UML corresponde a no poner nada?
+  en: Which UML symbol corresponds to writing nothing?
+explicacion:
+  es: 'Sin modificador, un atributo tiene visibilidad de paquete (`~` en UML): lo usan todas las clases
+    de `comedor`, pero no las de otros paquetes, aunque importen `Menu`.'
+  en: 'With no modifier, an attribute has package visibility (`~` in UML): all the classes in `canteen`
+    use it, but not those in other packages, even if they import `Menu`.'

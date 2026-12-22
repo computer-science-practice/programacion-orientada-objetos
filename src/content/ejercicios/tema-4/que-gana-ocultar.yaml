@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- representacion-oculta
+enunciado:
+  es: Una clase guarda un precio en euros y pasa a guardarlo en céntimos, sin cambiar sus métodos públicos.
+    ¿Qué otras clases hay que cambiar?
+  en: A class stores a price in euros and switches to storing it in cents, without changing its public
+    methods. Which other classes must change?
+opciones:
+- texto:
+    es: Todas las que usan precios
+    en: All those that use prices
+  porque:
+    es: No ven cómo se guarda el precio.
+    en: They do not see how the price is stored.
+- texto:
+    es: Las del mismo paquete
+    en: Those in the same package
+  porque:
+    es: 'El atributo era privado: nadie lo usaba.'
+    en: 'The attribute was private: nobody used it.'
+- texto:
+    es: Las que crean objetos de esa clase
+    en: Those that create objects of that class
+  porque:
+    es: El constructor público sigue igual.
+    en: The public constructor is the same.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Solo dependen de la interfaz pública, que no ha cambiado.
+    en: They only depend on the public interface, which has not changed.
+pistas:
+- es: ¿Qué parte de la clase ven las demás?
+  en: Which part of the class do the others see?
+explicacion:
+  es: Como el atributo es privado y la interfaz pública no cambia, el resto del programa no se entera
+    del cambio de representación. Es una de las grandes ventajas de encapsular.
+  en: Since the attribute is private and the public interface does not change, the rest of the program
+    does not notice the change of representation. It is one of the big advantages of encapsulating.

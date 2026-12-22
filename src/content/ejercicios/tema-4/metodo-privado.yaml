@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- visibilidad
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Termostato.java\nclass Termostato {\n    private int grados = 20;\n\n    public void subir()\
+      \ {\n        grados++;\n        ajustar();\n    }\n\n    private void ajustar() {\n        if (grados\
+      \ > 30) {\n            grados = 30;\n        }\n    }\n\n    public int getGrados() {\n        return\
+      \ grados;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[]\
+      \ args) {\n        Termostato t = new Termostato();\n        t.subir();\n        t.ajustar();\n\
+      \        System.out.println(t.getGrados());\n    }\n}\n"
+    en: "// Thermostat.java\nclass Thermostat {\n    private int degrees = 20;\n\n    public void raise()\
+      \ {\n        degrees++;\n        adjust();\n    }\n\n    private void adjust() {\n        if (degrees\
+      \ > 30) {\n            degrees = 30;\n        }\n    }\n\n    public int getDegrees() {\n      \
+      \  return degrees;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        Thermostat t = new Thermostat();\n        t.raise();\n        t.adjust();\n \
+      \       System.out.println(t.getDegrees());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `t.subir();`
+    en: The line `t.raise();`
+  porque:
+    es: '`subir` es público.'
+    en: '`raise` is public.'
+- texto:
+    es: La línea `ajustar();`
+    en: The line `adjust();`
+  porque:
+    es: Dentro de la clase se puede llamar a un método privado.
+    en: Inside the class a private method can be called.
+- texto:
+    es: La línea `private int grados = 20;`
+    en: The line `private int degrees = 20;`
+  porque:
+    es: Un atributo puede empezar con un valor.
+    en: An attribute can start with a value.
+- texto:
+    es: La línea `t.ajustar();`
+    en: The line `t.adjust();`
+  correcta: true
+  porque:
+    es: '`ajustar` es un método privado de `Termostato`.'
+    en: '`adjust` is a private method of `Thermostat`.'
+pistas:
+- es: ¿Desde dónde se llama a `ajustar` en cada línea?
+  en: Where is `adjust` called from on each line?
+explicacion:
+  es: 'Un método privado es una ayuda interna: lo pueden usar los métodos de su clase, como `subir`, pero
+    no otras clases. `Principal` no puede llamarlo.'
+  en: 'A private method is an internal helper: its class''s methods, such as `raise`, can use it, but
+    other classes cannot. `Main` cannot call it.'

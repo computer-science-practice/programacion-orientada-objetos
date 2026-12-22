@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- getter-y-setter
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Botella.java\nclass Botella {\n    private int contenido;\n\n    public boolean isVacia()\
+      \ {\n        return contenido == 0;\n    }\n\n    public void echar(int litros) {\n        if (litros\
+      \ > 0) {\n            contenido += litros;\n        }\n    }\n}\n\n// Principal.java\npublic class\
+      \ Principal {\n    public static void main(String[] args) {\n        Botella b = new Botella();\n\
+      \        System.out.print(b.isVacia() + \" \");\n        b.echar(2);\n        System.out.println(b.isVacia());\n\
+      \    }\n}\n"
+    en: "// Bottle.java\nclass Bottle {\n    private int contents;\n\n    public boolean isEmpty() {\n\
+      \        return contents == 0;\n    }\n\n    public void pour(int litres) {\n        if (litres\
+      \ > 0) {\n            contents += litres;\n        }\n    }\n}\n\n// Main.java\npublic class Main\
+      \ {\n    public static void main(String[] args) {\n        Bottle b = new Bottle();\n        System.out.print(b.isEmpty()\
+      \ + \" \");\n        b.pour(2);\n        System.out.println(b.isEmpty());\n    }\n}\n"
+respuestas:
+  es:
+  - true false
+  en:
+  - true false
+pistas:
+- es: Un consultor no tiene por qué devolver un atributo tal cual.
+  en: A getter does not have to return an attribute as it is.
+explicacion:
+  es: '`isVacia()` calcula su respuesta con el atributo: al principio el contenido es 0 (`true`), y después
+    de echar 2 litros ya no (`false`).'
+  en: '`isEmpty()` works out its answer from the attribute: at first the contents are 0 (`true`), and
+    after pouring 2 litres they are not (`false`).'

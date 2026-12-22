@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- invariante-de-clase
+enunciado:
+  es: ¿Quién tiene que dejar cumplida la invariante de una clase cuando se crea un objeto?
+  en: Who has to leave a class's invariant satisfied when an object is created?
+opciones:
+- texto:
+    es: La clase que crea el objeto
+    en: The class that creates the object
+  porque:
+    es: No debería depender de que los demás lo hagan bien.
+    en: It should not depend on others doing it right.
+- texto:
+    es: 'Nadie: la invariante solo se mira al final'
+    en: 'Nobody: the invariant is only checked at the end'
+  porque:
+    es: Se cumple siempre, desde el principio.
+    en: It always holds, from the start.
+- texto:
+    es: El primer método al que se llame
+    en: The first method that is called
+  porque:
+    es: El objeto ya tiene que cumplirla antes.
+    en: The object must satisfy it before that.
+- texto:
+    es: El constructor
+    en: The constructor
+  correcta: true
+  porque:
+    es: Es el primero que da valores a los atributos.
+    en: It is the first to give the attributes values.
+pistas:
+- es: Desde cuándo se tiene que cumplir la regla?
+  en: From when does the rule have to hold?
+explicacion:
+  es: El constructor establece la invariante y cada método público la mantiene. Si el constructor acepta
+    datos que la rompen, el objeto nace mal.
+  en: The constructor establishes the invariant and every public method keeps it. If the constructor accepts
+    data that breaks it, the object is born wrong.
