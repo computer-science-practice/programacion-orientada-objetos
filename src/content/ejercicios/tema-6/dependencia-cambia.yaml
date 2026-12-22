@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia
+enunciado:
+  es: Si cambia la clase `Pedido`, ¿puede tener que cambiar una clase `Ticket` que solo la usa como parámetro?
+  en: If the class `Order` changes, may a class `Receipt` that only uses it as a parameter have to change?
+opciones:
+- texto:
+    es: 'Sí: depende de ella, aunque no guarde ningún pedido'
+    en: 'Yes: it depends on it, even though it stores no order'
+  correcta: true
+  porque:
+    es: Es lo que dice una dependencia.
+    en: That is what a dependency says.
+- texto:
+    es: Solo si `Ticket` es `static`
+    en: Only if `Receipt` is `static`
+  porque:
+    es: '`static` no tiene que ver.'
+    en: '`static` is unrelated.'
+- texto:
+    es: 'No: sin atributo no hay ninguna relación'
+    en: 'No: without an attribute there is no relationship'
+  porque:
+    es: Hay una dependencia.
+    en: There is a dependency.
+- texto:
+    es: Solo si las dos clases están en el mismo paquete
+    en: Only if both classes are in the same package
+  porque:
+    es: El paquete no cambia la dependencia.
+    en: The package does not change the dependency.
+pistas:
+- es: ¿Qué significa depender?
+  en: What does depending mean?
+explicacion:
+  es: Una dependencia dice que si `Pedido` cambia, `Ticket` puede tener que cambiar, aunque sus objetos
+    no estén enlazados.
+  en: A dependency says that if `Order` changes, `Receipt` may have to change, even though their objects
+    are not linked.

@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- multiplicidad-en-java
+- constructor
+enunciado:
+  es: Según el diagrama, ¿qué constructor debería tener `Curso`?
+  en: According to the diagram, what constructor should `Course` have?
+figura:
+  diagrama:
+    entidades:
+      curso:
+        nombre: Curso|Course
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+      profesor:
+        nombre: Profesor|Teacher
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+    relaciones:
+    - de: curso
+      a: profesor
+      m:
+      - 0..*
+      - '1'
+      roles:
+      - ''
+      - profesor|teacher
+      flecha: a
+opciones:
+- texto:
+    es: '`Profesor(Curso curso)`'
+    en: '`Teacher(Course course)`'
+  porque:
+    es: La flecha va hacia `Profesor`.
+    en: The arrow goes towards `Teacher`.
+- texto:
+    es: '`Curso(Profesor[] profesores)`'
+    en: '`Course(Teacher[] teachers)`'
+  porque:
+    es: Solo hay uno.
+    en: There is only one.
+- texto:
+    es: '`Curso(String nombre, Profesor profesor)`'
+    en: '`Course(String name, Teacher teacher)`'
+  correcta: true
+  porque:
+    es: El `1` obliga a tener profesor desde el principio.
+    en: The `1` requires a teacher from the start.
+- texto:
+    es: '`Curso(String nombre)` y un `setProfesor`'
+    en: '`Course(String name)` and a `setTeacher`'
+  porque:
+    es: Habría cursos sin profesor un rato.
+    en: There would be courses without a teacher for a while.
+pistas:
+- es: ¿Puede existir un curso sin profesor?
+  en: Can a course exist without a teacher?
+explicacion:
+  es: Con multiplicidad `1`, el profesor se pide en el constructor para que ningún curso nazca sin él.
+  en: With multiplicity `1`, the teacher is requested in the constructor so that no course is born without
+    one.

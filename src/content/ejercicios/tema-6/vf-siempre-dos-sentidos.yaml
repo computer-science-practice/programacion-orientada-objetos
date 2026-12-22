@@ -1,0 +1,32 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-bidireccional
+- navegabilidad
+enunciado:
+  es: ¿Verdadero o falso? Es buena idea hacer navegables en los dos sentidos todas las asociaciones, por
+    si alguna vez hace falta.
+  en: True or false? It is a good idea to make every association navigable both ways, in case it is ever
+    needed.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué cuesta cada sentido?
+  en: What does each direction cost?
+explicacion:
+  es: Cada sentido es un atributo que hay que mantener de acuerdo con el otro. Una asociación se hace
+    navegable en los dos sentidos solo cuando el programa lo necesita.
+  en: Each direction is an attribute that must be kept in step with the other. An association is made
+    navigable both ways only when the program needs it.

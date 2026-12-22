@@ -1,0 +1,46 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- delegacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Direccion.java\nclass Direccion {\n    private String ciudad;\n\n    public Direccion(String\
+      \ ciudad) {\n        this.ciudad = ciudad;\n    }\n\n    public String getCiudad() {\n        return\
+      \ ciudad;\n    }\n}\n\n// Cliente.java\nclass Cliente {\n    private Direccion direccion;\n\n  \
+      \  public Cliente(Direccion direccion) {\n        this.direccion = direccion;\n    }\n\n    public\
+      \ void setDireccion(Direccion direccion) {\n        this.direccion = direccion;\n    }\n\n    public\
+      \ String getCiudad() {\n        return direccion.getCiudad();\n    }\n}\n\n// Envio.java\nclass\
+      \ Envio {\n    private Cliente cliente;\n\n    public Envio(Cliente cliente) {\n        this.cliente\
+      \ = cliente;\n    }\n\n    public String ciudadDeEnvio() {\n        return cliente.getCiudad();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Cliente c = new Cliente(new Direccion(\"Lugo\"));\n        Envio e = new Envio(c);\n\
+      \        String antes = e.ciudadDeEnvio();\n        c.setDireccion(new Direccion(\"Soria\"));\n\
+      \        System.out.println(antes + \" \" + e.ciudadDeEnvio());\n    }\n}\n"
+    en: "// Address.java\nclass Address {\n    private String city;\n\n    public Address(String city)\
+      \ {\n        this.city = city;\n    }\n\n    public String getCity() {\n        return city;\n \
+      \   }\n}\n\n// Customer.java\nclass Customer {\n    private Address address;\n\n    public Customer(Address\
+      \ address) {\n        this.address = address;\n    }\n\n    public void setAddress(Address address)\
+      \ {\n        this.address = address;\n    }\n\n    public String getCity() {\n        return address.getCity();\n\
+      \    }\n}\n\n// Shipment.java\nclass Shipment {\n    private Customer customer;\n\n    public Shipment(Customer\
+      \ customer) {\n        this.customer = customer;\n    }\n\n    public String destination() {\n \
+      \       return customer.getCity();\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Customer c = new Customer(new Address(\"Lugo\"));\n      \
+      \  Shipment e = new Shipment(c);\n        String antes = e.destination();\n        c.setAddress(new\
+      \ Address(\"Soria\"));\n        System.out.println(antes + \" \" + e.destination());\n    }\n}\n"
+respuestas:
+  es:
+  - Lugo Soria
+  en:
+  - Lugo Soria
+pistas:
+- es: Cada objeto pide la ciudad al siguiente.
+  en: Each object asks the next one for the city.
+explicacion:
+  es: 'El envío delega en el cliente y el cliente en su dirección. Nadie copia la ciudad, así que tras
+    cambiar la dirección el envío ya da la nueva: `Lugo Soria`. Quien usa `Envio` no sabe que existe `Direccion`.'
+  en: 'The shipment delegates to the customer and the customer to its address. Nobody copies the city,
+    so after the address changes the shipment already gives the new one: `Lugo Soria`. Whoever uses `Shipment`
+    does not know `Address` exists.'

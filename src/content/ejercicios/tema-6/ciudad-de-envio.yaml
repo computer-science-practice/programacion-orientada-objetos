@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- delegacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Cliente.java\nclass Cliente {\n    private String ciudad;\n\n    public Cliente(String ciudad)\
+      \ {\n        this.ciudad = ciudad;\n    }\n\n    public String getCiudad() {\n        return ciudad;\n\
+      \    }\n}\n\n// Envio.java\nclass Envio {\n    private Cliente cliente;\n\n    public Envio(Cliente\
+      \ cliente) {\n        this.cliente = cliente;\n    }\n\n    public String ciudadDeEnvio() {\n  \
+      \      return cliente.getCiudad();\n    }\n}\n\n// Principal.java\npublic class Principal {\n  \
+      \  public static void main(String[] args) {\n        Envio e = new Envio(new Cliente(\"Huelva\"\
+      ));\n        System.out.println(e.ciudadDeEnvio());\n    }\n}\n"
+    en: "// Customer.java\nclass Customer {\n    private String city;\n\n    public Customer(String city)\
+      \ {\n        this.city = city;\n    }\n\n    public String getCity() {\n        return city;\n \
+      \   }\n}\n\n// Shipment.java\nclass Shipment {\n    private Customer customer;\n\n    public Shipment(Customer\
+      \ customer) {\n        this.customer = customer;\n    }\n\n    public String destination() {\n \
+      \       return customer.getCity();\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Shipment e = new Shipment(new Customer(\"Huelva\"));\n   \
+      \     System.out.println(e.destination());\n    }\n}\n"
+respuestas:
+  es:
+  - Huelva
+  en:
+  - Huelva
+pistas:
+- es: 'El envío no guarda la ciudad: ¿a quién se la pide?'
+  en: 'The shipment does not store the city: whom does it ask?'
+explicacion:
+  es: '`ciudadDeEnvio` delega en el cliente: el envío no sabe la ciudad, pero sabe a quién preguntársela.'
+  en: '`destination` delegates to the customer: the shipment does not know the city, but knows whom to
+    ask.'

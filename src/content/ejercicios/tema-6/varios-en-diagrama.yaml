@@ -1,0 +1,68 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicidad-en-java
+enunciado:
+  es: ¿Qué atributos necesita `Lista` según el diagrama?
+  en: What attributes does `Playlist` need according to the diagram?
+figura:
+  diagrama:
+    entidades:
+      lista:
+        nombre: Lista|Playlist
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+      cancion:
+        nombre: Cancion|Song
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- titulo: String|- title: String'
+    relaciones:
+    - de: lista
+      a: cancion
+      m:
+      - 0..*
+      - 0..*
+      roles:
+      - ''
+      - canciones|songs
+      flecha: a
+opciones:
+- texto:
+    es: '`private Lista[] listas` y `private int numListas`'
+    en: '`private Playlist[] playlists` and `private int numPlaylists`'
+  porque:
+    es: Guardaría listas, no canciones.
+    en: It would store playlists, not songs.
+- texto:
+    es: '`private Cancion[] canciones` y `private int numCanciones`'
+    en: '`private Song[] songs` and `private int numSongs`'
+  correcta: true
+  porque:
+    es: Un vector y un contador para el `0..*`.
+    en: An array and a counter for `0..*`.
+- texto:
+    es: 'Ninguno: es `Cancion` quien guarda en un atributo su lista'
+    en: 'None: it is `Song` that stores its playlist in an attribute'
+  porque:
+    es: La flecha apunta a `Cancion`.
+    en: The arrow points to `Song`.
+- texto:
+    es: Un único atributo `private Cancion cancion`
+    en: A single attribute `private Song song`
+  porque:
+    es: Solo cabría una canción.
+    en: Only one song would fit.
+pistas:
+- es: ¿Hacia dónde va la flecha y cuántas puede haber?
+  en: Which way does the arrow go and how many can there be?
+explicacion:
+  es: 'Desde la lista se llega a sus canciones, que pueden ser muchas: un vector `canciones` con un contador
+    de cuántas hay.'
+  en: 'From the playlist you reach its songs, which can be many: an array `songs` with a counter of how
+    many there are.'

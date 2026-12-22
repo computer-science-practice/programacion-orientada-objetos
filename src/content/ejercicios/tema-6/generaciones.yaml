@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- asociacion
+- 'null'
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Persona.java\nclass Persona {\n    private String nombre;\n    private Persona madre;\n\n\
+      \    public Persona(String nombre, Persona madre) {\n        this.nombre = nombre;\n        this.madre\
+      \ = madre;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ Persona getMadre() {\n        return madre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Persona carmen = new Persona(\"Carmen\"\
+      , null);\n        Persona lola = new Persona(\"Lola\", carmen);\n        Persona irene = new Persona(\"\
+      Irene\", lola);\n        int generaciones = 0;\n        Persona p = irene;\n        while (p !=\
+      \ null) {\n            generaciones++;\n            p = p.getMadre();\n        }\n        System.out.println(generaciones);\n\
+      \    }\n}\n"
+    en: "// Person.java\nclass Person {\n    private String name;\n    private Person mother;\n\n    public\
+      \ Person(String name, Person mother) {\n        this.name = name;\n        this.mother = mother;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public Person getMother()\
+      \ {\n        return mother;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Person carmen = new Person(\"Carmen\", null);\n        Person lola\
+      \ = new Person(\"Lola\", carmen);\n        Person irene = new Person(\"Irene\", lola);\n       \
+      \ int generations = 0;\n        Person p = irene;\n        while (p != null) {\n            generations++;\n\
+      \            p = p.getMother();\n        }\n        System.out.println(generations);\n    }\n}\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: El bucle sube de madre en madre hasta encontrar `null`.
+  en: The loop climbs from mother to mother until it finds `null`.
+explicacion:
+  es: '`p` pasa por Irene, Lola y Carmen. La madre de Carmen es `null`, y el bucle termina tras contar
+    3.'
+  en: '`p` goes through Irene, Lola and Carmen. Carmen''s mother is `null`, and the loop ends after counting
+    3.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- navegabilidad
+enunciado:
+  es: ¿Qué indica una asociación dibujada sin ninguna flecha?
+  en: What does an association drawn without any arrows indicate?
+opciones:
+- texto:
+    es: Que la navegabilidad no se ha decidido todavía
+    en: That the navigability has not been decided yet
+  correcta: true
+  porque:
+    es: Es lo habitual al empezar un diseño.
+    en: It is usual at the start of a design.
+- texto:
+    es: Que es una dependencia
+    en: That it is a dependency
+  porque:
+    es: Una dependencia es una línea discontinua.
+    en: A dependency is a dashed line.
+- texto:
+    es: Que no se puede navegar en ningún sentido
+    en: That it cannot be navigated in either direction
+  porque:
+    es: Entonces no serviría de nada.
+    en: Then it would be of no use.
+- texto:
+    es: Que las dos clases son la misma
+    en: That both classes are the same
+  porque:
+    es: Eso sería una asociación reflexiva.
+    en: That would be a reflexive association.
+pistas:
+- es: Las flechas se ponen cuando se decide quién guarda a quién.
+  en: The arrows are added when it is decided who stores whom.
+explicacion:
+  es: Sin flechas, la navegabilidad está por decidir, y muchos lo leen como "en los dos sentidos". Al
+    programar hay que decidir qué sentidos hacen falta.
+  en: Without arrows, the navigability is still to be decided, and many read it as "both ways". When programming
+    you have to decide which directions are needed.

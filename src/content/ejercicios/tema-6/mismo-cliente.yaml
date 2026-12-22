@@ -1,0 +1,49 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- asociacion
+- alias
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Cliente.java\nclass Cliente {\n    private String nombre;\n    private String ciudad;\n\n\
+      \    public Cliente(String nombre, String ciudad) {\n        this.nombre = nombre;\n        this.ciudad\
+      \ = ciudad;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ String getCiudad() {\n        return ciudad;\n    }\n\n    public void setCiudad(String ciudad)\
+      \ {\n        this.ciudad = ciudad;\n    }\n}\n\n// Pedido.java\nclass Pedido {\n    private int\
+      \ numero;\n    private Cliente cliente;\n\n    public Pedido(int numero, Cliente cliente) {\n  \
+      \      this.numero = numero;\n        this.cliente = cliente;\n    }\n\n    public int getNumero()\
+      \ {\n        return numero;\n    }\n\n    public Cliente getCliente() {\n        return cliente;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Cliente a = new Cliente(\"Eva\", \"Sevilla\");\n        Cliente b = new Cliente(\"\
+      Eva\", \"Sevilla\");\n        Pedido p1 = new Pedido(1, a);\n        Pedido p2 = new Pedido(2, a);\n\
+      \        Pedido p3 = new Pedido(3, b);\n        System.out.println((p1.getCliente() == p2.getCliente())\
+      \ + \" \" + (p1.getCliente() == p3.getCliente()));\n    }\n}\n"
+    en: "// Customer.java\nclass Customer {\n    private String name;\n    private String city;\n\n  \
+      \  public Customer(String name, String city) {\n        this.name = name;\n        this.city = city;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getCity()\
+      \ {\n        return city;\n    }\n\n    public void setCity(String city) {\n        this.city =\
+      \ city;\n    }\n}\n\n// Order.java\nclass Order {\n    private int number;\n    private Customer\
+      \ customer;\n\n    public Order(int number, Customer customer) {\n        this.number = number;\n\
+      \        this.customer = customer;\n    }\n\n    public int getNumber() {\n        return number;\n\
+      \    }\n\n    public Customer getCustomer() {\n        return customer;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Customer a = new Customer(\"\
+      Eva\", \"Sevilla\");\n        Customer b = new Customer(\"Eva\", \"Sevilla\");\n        Order p1\
+      \ = new Order(1, a);\n        Order p2 = new Order(2, a);\n        Order p3 = new Order(3, b);\n\
+      \        System.out.println((p1.getCustomer() == p2.getCustomer()) + \" \" + (p1.getCustomer() ==\
+      \ p3.getCustomer()));\n    }\n}\n"
+respuestas:
+  es:
+  - true false
+  en:
+  - true false
+pistas:
+- es: '`==` compara si son el mismo objeto.'
+  en: '`==` compares whether they are the same object.'
+explicacion:
+  es: '`p1` y `p2` apuntan al mismo cliente: `true`. `p3` apunta a otro objeto que tiene los mismos datos,
+    y `==` da `false`.'
+  en: '`p1` and `p2` point to the same customer: `true`. `p3` points to another object with the same data,
+    and `==` gives `false`.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: ¿Qué exige una asociación navegable en los dos sentidos?
+  en: What does an association navigable both ways require?
+opciones:
+- texto:
+    es: Que cada lado guarde al otro, y que los dos lados estén de acuerdo
+    en: That each side stores the other, and that both sides agree
+  correcta: true
+  porque:
+    es: Es la misma relación contada dos veces.
+    en: It is the same relationship told twice.
+- texto:
+    es: Que una de las dos clases sea `static`
+    en: That one of the two classes be `static`
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: 'Nada especial: Java la recorre en los dos sentidos solo'
+    en: 'Nothing special: Java goes both ways on its own'
+  porque:
+    es: Cada sentido es un atributo que hay que guardar.
+    en: Each direction is an attribute that must be stored.
+- texto:
+    es: Que las dos clases tengan los mismos atributos
+    en: That both classes have the same attributes
+  porque:
+    es: Solo hace falta un atributo hacia la otra.
+    en: Only an attribute towards the other is needed.
+pistas:
+- es: ¿Cuántas referencias cuentan la misma relación?
+  en: How many references tell the same relationship?
+explicacion:
+  es: 'En los dos sentidos, cada clase guarda a la otra: dos referencias que cuentan lo mismo y que tienen
+    que estar siempre de acuerdo.'
+  en: 'Both ways, each class stores the other: two references that tell the same thing and must always
+    agree.'

@@ -1,0 +1,32 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia
+- asociacion
+enunciado:
+  es: ¿Verdadero o falso? Si un método de `Factura` recibe un `Pedido` como parámetro, hay una asociación
+    entre `Factura` y `Pedido`.
+  en: True or false? If a method of `Invoice` receives an `Order` as a parameter, there is an association
+    between `Invoice` and `Order`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Lo guarda en un atributo?
+  en: Does it store it in an attribute?
+explicacion:
+  es: Recibirlo como parámetro y usarlo es una dependencia. Solo habría asociación si `Factura` guardara
+    el pedido en un atributo.
+  en: Receiving it as a parameter and using it is a dependency. There would only be an association if
+    `Invoice` stored the order in an attribute.

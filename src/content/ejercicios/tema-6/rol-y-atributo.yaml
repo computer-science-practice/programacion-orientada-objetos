@@ -1,0 +1,68 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion
+enunciado:
+  es: ¿Qué atributo tiene `Cuenta` según el diagrama?
+  en: What attribute does `Account` have according to the diagram?
+figura:
+  diagrama:
+    entidades:
+      cuenta:
+        nombre: Cuenta|Account
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- saldo: double|- balance: double'
+      persona:
+        nombre: Persona|Person
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+    relaciones:
+    - de: cuenta
+      a: persona
+      m:
+      - 0..*
+      - '1'
+      roles:
+      - ''
+      - titular|holder
+      flecha: a
+opciones:
+- texto:
+    es: '`private Cuenta titular;`'
+    en: '`private Account holder;`'
+  porque:
+    es: El tipo es la clase a la que se llega.
+    en: The type is the class that is reached.
+- texto:
+    es: '`private Persona persona;`'
+    en: '`private Person person;`'
+  porque:
+    es: Funcionaría, pero el diagrama da un rol.
+    en: It would work, but the diagram gives a role.
+- texto:
+    es: '`private Persona titular;`'
+    en: '`private Person holder;`'
+  correcta: true
+  porque:
+    es: El atributo se llama como el rol.
+    en: The attribute is named after the role.
+- texto:
+    es: '`private String titular;`'
+    en: '`private String holder;`'
+  porque:
+    es: Guardaría un texto, no a la persona.
+    en: It would store a text, not the person.
+pistas:
+- es: El nombre junto al extremo de `Persona` es el rol.
+  en: The name next to the `Person` end is the role.
+explicacion:
+  es: 'La flecha dice que `Cuenta` guarda la persona, y el rol da el nombre del atributo: `titular`. El
+    tipo es `Persona`.'
+  en: 'The arrow says `Account` stores the person, and the role gives the attribute''s name: `holder`.
+    The type is `Person`.'

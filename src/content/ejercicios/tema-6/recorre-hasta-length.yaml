@@ -1,0 +1,71 @@
+tipo: test
+dificultad: alta
+conceptos:
+- multiplicidad-en-java
+- 'null'
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Equipo.java\nclass Equipo {\n    public static final int MAX_JUGADORES = 3;\n\n    private\
+      \ String nombre;\n    private Jugador[] jugadores = new Jugador[MAX_JUGADORES];\n    private int\
+      \ numJugadores;\n\n    public Equipo(String nombre) {\n        this.nombre = nombre;\n    }\n\n\
+      \    public String getNombre() {\n        return nombre;\n    }\n\n    public int getNumJugadores()\
+      \ {\n        return numJugadores;\n    }\n\n    public Jugador getJugador(int i) {\n        return\
+      \ jugadores[i];\n    }\n\n    void fichar(Jugador j) {\n        if (numJugadores < MAX_JUGADORES)\
+      \ {\n            jugadores[numJugadores] = j;\n            numJugadores++;\n        }\n    }\n}\n\
+      \n// Jugador.java\nclass Jugador {\n    private String nombre;\n    private Equipo equipo;\n\n \
+      \   public Jugador(String nombre, Equipo equipo) {\n        this.nombre = nombre;\n        this.equipo\
+      \ = equipo;\n        equipo.fichar(this);\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n\n    public Equipo getEquipo() {\n        return equipo;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Equipo rayo = new\
+      \ Equipo(\"Rayo\");\n        new Jugador(\"Ana\", rayo);\n        for (int i = 0; i < Equipo.MAX_JUGADORES;\
+      \ i++) {\n            System.out.println(rayo.getJugador(i).getNombre());\n        }\n    }\n}\n"
+    en: "// Team.java\nclass Team {\n    public static final int MAX_PLAYERS = 3;\n\n    private String\
+      \ name;\n    private Player[] players = new Player[MAX_PLAYERS];\n    private int numPlayers;\n\n\
+      \    public Team(String name) {\n        this.name = name;\n    }\n\n    public String getName()\
+      \ {\n        return name;\n    }\n\n    public int getNumPlayers() {\n        return numPlayers;\n\
+      \    }\n\n    public Player getPlayer(int i) {\n        return players[i];\n    }\n\n    void sign(Player\
+      \ j) {\n        if (numPlayers < MAX_PLAYERS) {\n            players[numPlayers] = j;\n        \
+      \    numPlayers++;\n        }\n    }\n}\n\n// Player.java\nclass Player {\n    private String name;\n\
+      \    private Team team;\n\n    public Player(String name, Team team) {\n        this.name = name;\n\
+      \        this.team = team;\n        team.sign(this);\n    }\n\n    public String getName() {\n \
+      \       return name;\n    }\n\n    public Team getTeam() {\n        return team;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Team rayo\
+      \ = new Team(\"Rayo\");\n        new Player(\"Ana\", rayo);\n        for (int i = 0; i < Team.MAX_PLAYERS;\
+      \ i++) {\n            System.out.println(rayo.getPlayer(i).getName());\n        }\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Ana` y después se detiene con un error
+    en: Prints `Ana` and then stops with an error
+  correcta: true
+  porque:
+    es: 'La posición 1 está vacía: vale `null`.'
+    en: 'Position 1 is empty: it holds `null`.'
+- texto:
+    es: Escribe `Ana` y termina
+    en: Prints `Ana` and ends
+  porque:
+    es: El bucle no se para en el número de jugadores.
+    en: The loop does not stop at the number of players.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`MAX_JUGADORES` es una constante pública.'
+    en: '`MAX_PLAYERS` is a public constant.'
+- texto:
+    es: 'Escribe tres líneas: `Ana`, `null` y `null`'
+    en: 'Prints three lines: `Ana`, `null` and `null`'
+  porque:
+    es: No se puede pedir el nombre a `null`.
+    en: You cannot ask `null` for a name.
+pistas:
+- es: ¿Hasta dónde hay jugadores en el vector?
+  en: How far are there players in the array?
+explicacion:
+  es: El bucle llega hasta la capacidad, no hasta los que hay. La posición 1 vale `null`, y pedirle el
+    nombre detiene el programa. Hay que recorrer hasta `getNumJugadores()`.
+  en: The loop goes up to the capacity, not up to how many there are. Position 1 holds `null`, and asking
+    it for the name stops the program. You have to loop up to `getNumPlayers()`.

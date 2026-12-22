@@ -1,0 +1,47 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- dependencia
+- delegacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Cliente.java\nclass Cliente {\n    private String nombre;\n    private String ciudad;\n\n\
+      \    public Cliente(String nombre, String ciudad) {\n        this.nombre = nombre;\n        this.ciudad\
+      \ = ciudad;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ String getCiudad() {\n        return ciudad;\n    }\n\n    public void setCiudad(String ciudad)\
+      \ {\n        this.ciudad = ciudad;\n    }\n}\n\n// Pedido.java\nclass Pedido {\n    private int\
+      \ numero;\n    private Cliente cliente;\n\n    public Pedido(int numero, Cliente cliente) {\n  \
+      \      this.numero = numero;\n        this.cliente = cliente;\n    }\n\n    public int getNumero()\
+      \ {\n        return numero;\n    }\n\n    public Cliente getCliente() {\n        return cliente;\n\
+      \    }\n}\n\n// Aviso.java\nclass Aviso {\n    public static String texto(Pedido p) {\n        return\
+      \ \"Pedido \" + p.getNumero() + \" para \" + p.getCliente().getNombre();\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Pedido p = new Pedido(7,\
+      \ new Cliente(\"Eva\", \"Sevilla\"));\n        System.out.println(Aviso.texto(p));\n    }\n}\n"
+    en: "// Customer.java\nclass Customer {\n    private String name;\n    private String city;\n\n  \
+      \  public Customer(String name, String city) {\n        this.name = name;\n        this.city = city;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getCity()\
+      \ {\n        return city;\n    }\n\n    public void setCity(String city) {\n        this.city =\
+      \ city;\n    }\n}\n\n// Order.java\nclass Order {\n    private int number;\n    private Customer\
+      \ customer;\n\n    public Order(int number, Customer customer) {\n        this.number = number;\n\
+      \        this.customer = customer;\n    }\n\n    public int getNumber() {\n        return number;\n\
+      \    }\n\n    public Customer getCustomer() {\n        return customer;\n    }\n}\n\n// Notice.java\n\
+      class Notice {\n    public static String text(Order p) {\n        return \"Order \" + p.getNumber()\
+      \ + \" to \" + p.getCustomer().getName();\n    }\n}\n\n// Main.java\npublic class Main {\n    public\
+      \ static void main(String[] args) {\n        Order p = new Order(7, new Customer(\"Eva\", \"Sevilla\"\
+      ));\n        System.out.println(Notice.text(p));\n    }\n}\n"
+respuestas:
+  es:
+  - Pedido 7 para Eva
+  en:
+  - Order 7 to Eva
+pistas:
+- es: '`Aviso` usa el pedido que recibe y no lo guarda.'
+  en: '`Notice` uses the order it receives and does not store it.'
+explicacion:
+  es: '`Aviso` depende de `Pedido`: lo recibe como parámetro, le pide su número y su cliente, y se olvida
+    de él. Escribe `Pedido 7 para Eva`.'
+  en: '`Notice` depends on `Order`: it receives it as a parameter, asks for its number and its customer,
+    and forgets it. It prints `Order 7 to Eva`.'

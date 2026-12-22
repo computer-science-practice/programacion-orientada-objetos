@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia
+- asociacion
+enunciado:
+  es: ¿Cuál de estos usos de `Pedido` dentro de la clase `Almacen` es una asociación?
+  en: Which of these uses of `Order` inside the class `Warehouse` is an association?
+opciones:
+- texto:
+    es: Un método `Pedido siguiente()`
+    en: A method `Order next()`
+  porque:
+    es: 'Es lo que devuelve: dependencia.'
+    en: 'It is the return type: dependency.'
+- texto:
+    es: Un método `void enviar(Pedido p)`
+    en: A method `void send(Order o)`
+  porque:
+    es: 'Es un parámetro: dependencia.'
+    en: 'It is a parameter: dependency.'
+- texto:
+    es: Un atributo `private Pedido pendiente;`
+    en: An attribute `private Order pending;`
+  correcta: true
+  porque:
+    es: Lo guarda en un atributo.
+    en: It stores it in an attribute.
+- texto:
+    es: Una variable local `Pedido p = new Pedido(...)` dentro de un método
+    en: A local variable `Order o = new Order(...)` inside a method
+  porque:
+    es: 'Es local: dependencia.'
+    en: 'It is local: dependency.'
+pistas:
+- es: Solo una de las opciones guarda el pedido.
+  en: Only one of the options stores the order.
+explicacion:
+  es: 'Solo el atributo enlaza los objetos: es una asociación. Usar `Pedido` como parámetro, variable
+    local o tipo devuelto es una dependencia.'
+  en: 'Only the attribute links the objects: it is an association. Using `Order` as a parameter, local
+    variable or return type is a dependency.'

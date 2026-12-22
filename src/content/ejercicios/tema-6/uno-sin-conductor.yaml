@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- multiplicidad-en-java
+- 'null'
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Conductor.java\nclass Conductor {\n    private String nombre;\n\n    public Conductor(String\
+      \ nombre) {\n        this.nombre = nombre;\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n}\n\n// Coche.java\nclass Coche {\n    private String matricula;\n    private\
+      \ Conductor conductor;\n\n    public Coche(String matricula) {\n        this.matricula = matricula;\n\
+      \    }\n\n    public Conductor getConductor() {\n        return conductor;\n    }\n\n    public\
+      \ void setConductor(Conductor conductor) {\n        this.conductor = conductor;\n    }\n\n    public\
+      \ String quienConduce() {\n        if (conductor == null) {\n            return \"Nadie\";\n   \
+      \     }\n        return conductor.getNombre();\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Coche[] coches = {new Coche(\"1234 BCD\"\
+      ), new Coche(\"5678 FGH\")};\n        coches[0].setConductor(new Conductor(\"Rosa\"));\n       \
+      \ for (Coche c : coches) {\n            System.out.println(c.getConductor().getNombre());\n    \
+      \    }\n    }\n}\n"
+    en: "// Driver.java\nclass Driver {\n    private String name;\n\n    public Driver(String name) {\n\
+      \        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      }\n\n// Car.java\nclass Car {\n    private String plate;\n    private Driver driver;\n\n    public\
+      \ Car(String plate) {\n        this.plate = plate;\n    }\n\n    public Driver getDriver() {\n \
+      \       return driver;\n    }\n\n    public void setDriver(Driver driver) {\n        this.driver\
+      \ = driver;\n    }\n\n    public String whoDrives() {\n        if (driver == null) {\n         \
+      \   return \"Nobody\";\n        }\n        return driver.getName();\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Car[] cars = {new Car(\"\
+      1234 BCD\"), new Car(\"5678 FGH\")};\n        cars[0].setDriver(new Driver(\"Rosa\"));\n       \
+      \ for (Car c : cars) {\n            System.out.println(c.getDriver().getName());\n        }\n  \
+      \  }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Rosa` en una línea y `Nadie` en la siguiente
+    en: Prints `Rosa` on one line and `Nobody` on the next
+  porque:
+    es: No se llama a `quienConduce`.
+    en: '`whoDrives` is not called.'
+- texto:
+    es: Escribe `Rosa` en una línea y `null` en la siguiente
+    en: Prints `Rosa` on one line and `null` on the next
+  porque:
+    es: No se puede pedir el nombre a `null`.
+    en: You cannot ask `null` for a name.
+- texto:
+    es: No compila, porque un coche no tiene conductor
+    en: It does not compile, because one car has no driver
+  porque:
+    es: El compilador no sabe cuál tiene conductor.
+    en: The compiler does not know which has a driver.
+- texto:
+    es: Escribe `Rosa` y después se detiene con un error
+    en: Prints `Rosa` and then stops with an error
+  correcta: true
+  porque:
+    es: El segundo coche no tiene conductor.
+    en: The second car has no driver.
+pistas:
+- es: Mira el segundo coche.
+  en: Look at the second car.
+explicacion:
+  es: El primer coche escribe `Rosa`. El segundo tiene el conductor a `null`, y pedirle `getNombre()`
+    detiene el programa. Habría que comprobar el `null` o usar `quienConduce`.
+  en: The first car prints `Rosa`. The second has its driver at `null`, and asking it for `getName()`
+    stops the program. You would have to check for `null` or use `whoDrives`.

@@ -45,7 +45,7 @@ orden.
 
 ### Relaciones entre objetos
 
-6. [Asociaciones](temario/tema-6/) · [resumen](resumen/tema-6/)
+6. [Asociaciones](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. [Agregación, composición y clases asociativas](temario/tema-7/) · [resumen](resumen/tema-7/)
 8. [Colecciones y genéricos](temario/tema-8/) · [resumen](resumen/tema-8/)
 

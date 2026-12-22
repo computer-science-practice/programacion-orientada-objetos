@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- navegabilidad
+- asociacion-bidireccional
+enunciado:
+  es: Una tienda necesita saber el cliente de cada pedido y también listar los pedidos de un cliente,
+    muchas veces al día. ¿Qué navegabilidad conviene?
+  en: A shop needs to know each order's customer and also list a customer's orders, many times a day.
+    Which navigability fits?
+opciones:
+- texto:
+    es: Sin flechas, para no tener que decidir
+    en: No arrows, to avoid deciding
+  porque:
+    es: Al programar hay que decidir.
+    en: When programming it must be decided.
+- texto:
+    es: En los dos sentidos, actualizando los dos lados en un solo método
+    en: Both ways, updating both sides in a single method
+  correcta: true
+  porque:
+    es: Se usan los dos sentidos, y deben estar de acuerdo.
+    en: Both directions are used, and they must agree.
+- texto:
+    es: Solo de `Cliente` a `Pedido`
+    en: Only from `Customer` to `Order`
+  porque:
+    es: Entonces no se sabría el cliente de un pedido.
+    en: Then an order's customer would not be known.
+- texto:
+    es: Solo de `Pedido` a `Cliente`, y recorrer todos los pedidos cada vez
+    en: Only from `Order` to `Customer`, going through all orders each time
+  porque:
+    es: Funciona, pero se recorre todo muchas veces.
+    en: It works, but everything is gone through many times.
+pistas:
+- es: Los dos sentidos hacen falta de verdad.
+  en: Both directions are really needed.
+explicacion:
+  es: Cuando el programa necesita los dos sentidos, cada clase guarda a la otra y un solo método se encarga
+    de mantener los dos lados de acuerdo, como el constructor del pedido.
+  en: When the program needs both directions, each class stores the other and a single method takes care
+    of keeping both sides in agreement, such as the order's constructor.

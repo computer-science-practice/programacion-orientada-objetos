@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia
+enunciado:
+  es: Una clase `Factura` tiene solo el método `static double total(Pedido p, double iva)`. ¿Qué relación
+    tiene con `Pedido`?
+  en: A class `Invoice` has only the method `static double total(Order o, double vat)`. What relationship
+    does it have with `Order`?
+opciones:
+- texto:
+    es: Ninguna, porque el método es `static`
+    en: None, because the method is `static`
+  porque:
+    es: '`static` no quita que la use.'
+    en: '`static` does not stop it from using it.'
+- texto:
+    es: Una asociación de `Factura` a `Pedido`
+    en: An association from `Invoice` to `Order`
+  porque:
+    es: Haría falta un atributo de tipo `Pedido`.
+    en: An attribute of type `Order` would be needed.
+- texto:
+    es: Una asociación en los dos sentidos
+    en: An association both ways
+  porque:
+    es: Ninguna de las dos guarda a la otra.
+    en: Neither stores the other.
+- texto:
+    es: Una dependencia
+    en: A dependency
+  correcta: true
+  porque:
+    es: Recibe el pedido como parámetro y no lo guarda.
+    en: It receives the order as a parameter and does not store it.
+pistas:
+- es: ¿Hay algún atributo de tipo `Pedido`?
+  en: Is there any attribute of type `Order`?
+explicacion:
+  es: '`Factura` usa un pedido que recibe como parámetro y se olvida de él: es una dependencia, que se
+    dibuja con línea discontinua.'
+  en: '`Invoice` uses an order it receives as a parameter and forgets it: it is a dependency, drawn with
+    a dashed line.'

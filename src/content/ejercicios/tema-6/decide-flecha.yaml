@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- navegabilidad
+enunciado:
+  es: Un programa de música solo necesita saber el disco de cada canción, nunca las canciones de un disco.
+    ¿Qué navegabilidad conviene?
+  en: A music program only needs to know each song's album, never an album's songs. Which navigability
+    fits?
+opciones:
+- texto:
+    es: 'Ninguna: sin flechas'
+    en: 'None: no arrows'
+  porque:
+    es: Al programar hay que decidir.
+    en: When programming it must be decided.
+- texto:
+    es: En los dos sentidos, por si acaso
+    en: Both ways, just in case
+  porque:
+    es: Cada sentido es un atributo que mantener.
+    en: Each direction is an attribute to maintain.
+- texto:
+    es: Solo de `Cancion` a `Disco`
+    en: Only from `Song` to `Album`
+  correcta: true
+  porque:
+    es: Un solo atributo, en `Cancion`.
+    en: A single attribute, in `Song`.
+- texto:
+    es: Solo de `Disco` a `Cancion`
+    en: Only from `Album` to `Song`
+  porque:
+    es: Es el sentido que no se necesita.
+    en: It is the direction that is not needed.
+pistas:
+- es: Cada sentido es un atributo que guardar y mantener.
+  en: Each direction is an attribute to store and maintain.
+explicacion:
+  es: Se navega solo en los sentidos que hacen falta de verdad. Aquí basta con un atributo `disco` en
+    `Cancion`.
+  en: You navigate only in the directions that are really needed. Here an `album` attribute in `Song`
+    is enough.

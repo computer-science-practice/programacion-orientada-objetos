@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion
+enunciado:
+  es: Un `Pedido` guarda en un atributo `String ciudadCliente` la ciudad del cliente al crearse, en lugar
+    de una referencia al cliente. ¿Qué problema tiene?
+  en: An `Order` stores in a `String customerCity` attribute the customer's city when it is created, instead
+    of a reference to the customer. What problem does it have?
+opciones:
+- texto:
+    es: Ocupa menos memoria y por eso es mejor
+    en: It takes less memory and so it is better
+  porque:
+    es: El problema es que se queda vieja.
+    en: The problem is that it goes stale.
+- texto:
+    es: Si el cliente se muda, el pedido sigue con la ciudad antigua
+    en: If the customer moves, the order keeps the old city
+  correcta: true
+  porque:
+    es: 'Es una copia: no se entera de los cambios.'
+    en: 'It is a copy: it does not see changes.'
+- texto:
+    es: No compila, porque un atributo no puede ser `String`
+    en: It does not compile, because an attribute cannot be `String`
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: 'Ninguno: es la forma de programar una asociación'
+    en: 'None: it is the way to program an association'
+  porque:
+    es: Una asociación guarda una referencia.
+    en: An association stores a reference.
+pistas:
+- es: ¿Qué pasa con la copia cuando cambia el original?
+  en: What happens to the copy when the original changes?
+explicacion:
+  es: Una asociación guarda una referencia, no una copia de los datos del otro objeto. Así cualquier cambio
+    del cliente se ve desde todos sus pedidos.
+  en: An association stores a reference, not a copy of the other object's data. That way any change to
+    the customer is seen from all of its orders.

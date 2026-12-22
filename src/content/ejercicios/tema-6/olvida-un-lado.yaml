@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Equipo.java\nclass Equipo {\n    private Jugador[] jugadores = new Jugador[3];\n    private\
+      \ int numJugadores;\n\n    public int getNumJugadores() {\n        return numJugadores;\n    }\n\
+      \n    void fichar(Jugador j) {\n        jugadores[numJugadores] = j;\n        numJugadores++;\n\
+      \    }\n}\n\n// Jugador.java\nclass Jugador {\n    private String nombre;\n    private Equipo equipo;\n\
+      \n    public Jugador(String nombre, Equipo equipo) {\n        this.nombre = nombre;\n        this.equipo\
+      \ = equipo;\n    }\n\n    public Equipo getEquipo() {\n        return equipo;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Equipo e = new Equipo();\n\
+      \        Jugador j = new Jugador(\"Ana\", e);\n        System.out.println(e.getNumJugadores() +\
+      \ \" \" + (j.getEquipo() == e));\n    }\n}\n"
+    en: "// Team.java\nclass Team {\n    private Player[] players = new Player[3];\n    private int numPlayers;\n\
+      \n    public int getNumPlayers() {\n        return numPlayers;\n    }\n\n    void sign(Player j)\
+      \ {\n        players[numPlayers] = j;\n        numPlayers++;\n    }\n}\n\n// Player.java\nclass\
+      \ Player {\n    private String name;\n    private Team team;\n\n    public Player(String name, Team\
+      \ team) {\n        this.name = name;\n        this.team = team;\n    }\n\n    public Team getTeam()\
+      \ {\n        return team;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Team e = new Team();\n        Player j = new Player(\"Ana\", e);\n\
+      \        System.out.println(e.getNumPlayers() + \" \" + (j.getTeam() == e));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `0 false`
+    en: Prints `0 false`
+  porque:
+    es: El constructor sí guarda el equipo.
+    en: The constructor does store the team.
+- texto:
+    es: Escribe `1 true`
+    en: Prints `1 true`
+  porque:
+    es: Nadie llama a `fichar`.
+    en: Nobody calls `sign`.
+- texto:
+    es: Escribe `0 true`
+    en: Prints `0 true`
+  correcta: true
+  porque:
+    es: La jugadora guarda el equipo, pero nadie la añade a él.
+    en: The player stores the team, but nobody adds her to it.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: 'Compila: el error es de diseño.'
+    en: 'It compiles: the mistake is in the design.'
+pistas:
+- es: ¿Quién llama a `fichar`?
+  en: Who calls `sign`?
+explicacion:
+  es: 'El constructor de `Jugador` solo actualiza su lado. El equipo no sabe nada de Ana: los dos lados
+    no están de acuerdo. Falta `equipo.fichar(this)` en el constructor.'
+  en: '`Player`''s constructor only updates its side. The team knows nothing about Ana: the two sides
+    do not agree. `team.sign(this)` is missing in the constructor.'

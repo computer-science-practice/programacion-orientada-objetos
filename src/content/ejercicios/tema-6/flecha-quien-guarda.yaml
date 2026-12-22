@@ -1,0 +1,68 @@
+tipo: test
+dificultad: baja
+conceptos:
+- navegabilidad
+enunciado:
+  es: Según el diagrama, ¿qué clase tiene un atributo de la otra?
+  en: According to the diagram, which class has an attribute of the other?
+figura:
+  diagrama:
+    entidades:
+      cancion:
+        nombre: Cancion|Song
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- titulo: String|- title: String'
+      disco:
+        nombre: Disco|Album
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+    relaciones:
+    - de: cancion
+      a: disco
+      m:
+      - 0..*
+      - '1'
+      roles:
+      - ''
+      - disco|album
+      flecha: a
+opciones:
+- texto:
+    es: 'Ninguna: la flecha es una dependencia'
+    en: 'Neither: the arrow is a dependency'
+  porque:
+    es: Una dependencia es discontinua.
+    en: A dependency is dashed.
+- texto:
+    es: '`Disco` tiene un atributo de tipo `Cancion`'
+    en: '`Album` has an attribute of type `Song`'
+  porque:
+    es: Entonces la flecha apuntaría a `Cancion`.
+    en: Then the arrow would point to `Song`.
+- texto:
+    es: Cada una tiene un atributo de la otra
+    en: Each has an attribute of the other
+  porque:
+    es: Haría falta flecha en los dos extremos.
+    en: Arrows at both ends would be needed.
+- texto:
+    es: '`Cancion` tiene un atributo de tipo `Disco`'
+    en: '`Song` has an attribute of type `Album`'
+  correcta: true
+  porque:
+    es: La flecha apunta a la clase a la que se llega.
+    en: The arrow points to the class that can be reached.
+pistas:
+- es: ¿Hacia dónde se puede navegar?
+  en: Which way can you navigate?
+explicacion:
+  es: 'La flecha va de `Cancion` a `Disco`: desde una canción se llega a su disco, así que `Cancion` guarda
+    un atributo `disco`. `Disco` no sabe nada de sus canciones.'
+  en: 'The arrow goes from `Song` to `Album`: from a song you reach its album, so `Song` stores an `album`
+    attribute. `Album` knows nothing about its songs.'

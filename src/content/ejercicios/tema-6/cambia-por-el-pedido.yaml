@@ -1,0 +1,67 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Cliente.java\nclass Cliente {\n    private String nombre;\n    private String ciudad;\n\n\
+      \    public Cliente(String nombre, String ciudad) {\n        this.nombre = nombre;\n        this.ciudad\
+      \ = ciudad;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ String getCiudad() {\n        return ciudad;\n    }\n\n    public void setCiudad(String ciudad)\
+      \ {\n        this.ciudad = ciudad;\n    }\n}\n\n// Pedido.java\nclass Pedido {\n    private int\
+      \ numero;\n    private Cliente cliente;\n\n    public Pedido(int numero, Cliente cliente) {\n  \
+      \      this.numero = numero;\n        this.cliente = cliente;\n    }\n\n    public int getNumero()\
+      \ {\n        return numero;\n    }\n\n    public Cliente getCliente() {\n        return cliente;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Cliente eva = new Cliente(\"Eva\", \"Sevilla\");\n        Pedido p = new Pedido(1,\
+      \ eva);\n        p.getCliente().setCiudad(\"Bilbao\");\n        System.out.println(eva.getCiudad());\n\
+      \    }\n}\n"
+    en: "// Customer.java\nclass Customer {\n    private String name;\n    private String city;\n\n  \
+      \  public Customer(String name, String city) {\n        this.name = name;\n        this.city = city;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getCity()\
+      \ {\n        return city;\n    }\n\n    public void setCity(String city) {\n        this.city =\
+      \ city;\n    }\n}\n\n// Order.java\nclass Order {\n    private int number;\n    private Customer\
+      \ customer;\n\n    public Order(int number, Customer customer) {\n        this.number = number;\n\
+      \        this.customer = customer;\n    }\n\n    public int getNumber() {\n        return number;\n\
+      \    }\n\n    public Customer getCustomer() {\n        return customer;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Customer eva = new Customer(\"\
+      Eva\", \"Sevilla\");\n        Order p = new Order(1, eva);\n        p.getCustomer().setCity(\"Bilbao\"\
+      );\n        System.out.println(eva.getCity());\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila, porque `cliente` es `private`
+    en: It does not compile, because `customer` is `private`
+  porque:
+    es: Se usa un método público.
+    en: A public method is used.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: El pedido tiene cliente.
+    en: The order has a customer.
+- texto:
+    es: Escribe `Sevilla`
+    en: Prints `Sevilla`
+  porque:
+    es: 'No hay ninguna copia: se cambia la propia Eva.'
+    en: 'There is no copy: Eva herself is changed.'
+- texto:
+    es: Escribe `Bilbao`
+    en: Prints `Bilbao`
+  correcta: true
+  porque:
+    es: '`getCliente()` devuelve la referencia a Eva.'
+    en: '`getCustomer()` returns the reference to Eva.'
+pistas:
+- es: ¿Devuelve `getCliente()` una copia?
+  en: Does `getCustomer()` return a copy?
+explicacion:
+  es: '`getCliente()` devuelve la referencia que guarda el pedido, que es la misma que `eva`. Cambiar
+    la ciudad a través del pedido cambia a Eva.'
+  en: '`getCustomer()` returns the reference the order stores, which is the same as `eva`. Changing the
+    city through the order changes Eva.'

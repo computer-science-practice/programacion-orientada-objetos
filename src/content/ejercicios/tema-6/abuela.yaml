@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Persona.java\nclass Persona {\n    private String nombre;\n    private Persona madre;\n\n\
+      \    public Persona(String nombre, Persona madre) {\n        this.nombre = nombre;\n        this.madre\
+      \ = madre;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ Persona getMadre() {\n        return madre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Persona carmen = new Persona(\"Carmen\"\
+      , null);\n        Persona lola = new Persona(\"Lola\", carmen);\n        Persona irene = new Persona(\"\
+      Irene\", lola);\n        System.out.println(irene.getMadre().getMadre().getNombre());\n    }\n}\n"
+    en: "// Person.java\nclass Person {\n    private String name;\n    private Person mother;\n\n    public\
+      \ Person(String name, Person mother) {\n        this.name = name;\n        this.mother = mother;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public Person getMother()\
+      \ {\n        return mother;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Person carmen = new Person(\"Carmen\", null);\n        Person lola\
+      \ = new Person(\"Lola\", carmen);\n        Person irene = new Person(\"Irene\", lola);\n       \
+      \ System.out.println(irene.getMother().getMother().getName());\n    }\n}\n"
+respuestas:
+  es:
+  - Carmen
+  en:
+  - Carmen
+pistas:
+- es: La madre de la madre.
+  en: The mother's mother.
+explicacion:
+  es: 'Es una asociación reflexiva: cada persona guarda a su madre, otra persona. La madre de Irene es
+    Lola, y la de Lola, Carmen.'
+  en: 'It is a reflexive association: each person stores their mother, another person. Irene''s mother
+    is Lola, and Lola''s is Carmen.'

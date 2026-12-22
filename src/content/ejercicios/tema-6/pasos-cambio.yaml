@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: Con la asociación en los dos sentidos entre `Equipo` y `Jugador`, ¿qué tiene que hacer un método
+    `cambiarEquipo(Equipo nuevo)`?
+  en: With the two-way association between `Team` and `Player`, what does a method `changeTeam(Team newTeam)`
+    have to do?
+opciones:
+- texto:
+    es: Quitarlo del equipo antiguo, cambiar su atributo y ficharlo en el nuevo
+    en: Remove it from the old team, change its attribute, sign it to the new one
+  correcta: true
+  porque:
+    es: Los tres pasos, juntos.
+    en: The three steps, together.
+- texto:
+    es: Solo añadir el jugador al vector del nuevo equipo
+    en: Only add the player to the new team's array
+  porque:
+    es: Estaría en dos equipos y su atributo diría otro.
+    en: They would be in two teams and their attribute would say another.
+- texto:
+    es: Solo cambiar el atributo `equipo` del jugador por el nuevo
+    en: Only change the player's `team` attribute to the new one
+  porque:
+    es: El equipo antiguo lo seguiría teniendo.
+    en: The old team would still have them.
+- texto:
+    es: Crear un jugador nuevo con el nuevo equipo
+    en: Create a new player with the new team
+  porque:
+    es: El antiguo seguiría en su equipo.
+    en: The old one would remain in its team.
+pistas:
+- es: Hay tres referencias que cambian.
+  en: There are three references that change.
+explicacion:
+  es: 'Las dos referencias tienen que seguir de acuerdo: hay que quitar al jugador del vector del equipo
+    antiguo, cambiar su atributo y añadirlo al vector del nuevo. Por eso cuesta mantener los dos sentidos.'
+  en: 'The two references must stay in agreement: you have to remove the player from the old team''s array,
+    change its attribute and add it to the new team''s array. That is why keeping both directions is costly.'

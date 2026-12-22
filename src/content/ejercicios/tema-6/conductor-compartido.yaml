@@ -1,0 +1,46 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- asociacion
+- referencia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Conductor.java\nclass Conductor {\n    private String nombre;\n\n    public Conductor(String\
+      \ nombre) {\n        this.nombre = nombre;\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n}\n\n// Coche.java\nclass Coche {\n    private String matricula;\n    private\
+      \ Conductor conductor;\n\n    public Coche(String matricula) {\n        this.matricula = matricula;\n\
+      \    }\n\n    public Conductor getConductor() {\n        return conductor;\n    }\n\n    public\
+      \ void setConductor(Conductor conductor) {\n        this.conductor = conductor;\n    }\n\n    public\
+      \ String quienConduce() {\n        if (conductor == null) {\n            return \"Nadie\";\n   \
+      \     }\n        return conductor.getNombre();\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Conductor rosa = new Conductor(\"Rosa\"\
+      );\n        Coche a = new Coche(\"1234 BCD\");\n        Coche b = new Coche(\"5678 FGH\");\n   \
+      \     a.setConductor(rosa);\n        b.setConductor(a.getConductor());\n        System.out.println(a.quienConduce()\
+      \ + \" \" + b.quienConduce());\n    }\n}\n"
+    en: "// Driver.java\nclass Driver {\n    private String name;\n\n    public Driver(String name) {\n\
+      \        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      }\n\n// Car.java\nclass Car {\n    private String plate;\n    private Driver driver;\n\n    public\
+      \ Car(String plate) {\n        this.plate = plate;\n    }\n\n    public Driver getDriver() {\n \
+      \       return driver;\n    }\n\n    public void setDriver(Driver driver) {\n        this.driver\
+      \ = driver;\n    }\n\n    public String whoDrives() {\n        if (driver == null) {\n         \
+      \   return \"Nobody\";\n        }\n        return driver.getName();\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Driver rosa = new Driver(\"\
+      Rosa\");\n        Car a = new Car(\"1234 BCD\");\n        Car b = new Car(\"5678 FGH\");\n     \
+      \   a.setDriver(rosa);\n        b.setDriver(a.getDriver());\n        System.out.println(a.whoDrives()\
+      \ + \" \" + b.whoDrives());\n    }\n}\n"
+respuestas:
+  es:
+  - Rosa Rosa
+  en:
+  - Rosa Rosa
+pistas:
+- es: ¿Qué devuelve `a.getConductor()`?
+  en: What does `a.getDriver()` return?
+explicacion:
+  es: '`a.getConductor()` devuelve la referencia a Rosa, que se guarda también en `b`. Los dos coches
+    apuntan al mismo conductor.'
+  en: '`a.getDriver()` returns the reference to Rosa, which is also stored in `b`. Both cars point to
+    the same driver.'

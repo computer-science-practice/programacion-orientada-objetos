@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- navegabilidad
+enunciado:
+  es: ¿Verdadero o falso? Si la flecha va de `Pedido` a `Cliente`, desde un cliente se puede llegar a
+    sus pedidos.
+  en: True or false? If the arrow goes from `Order` to `Customer`, you can reach a customer's orders from
+    the customer.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué clase guarda la referencia?
+  en: Which class stores the reference?
+explicacion:
+  es: Con la flecha hacia `Cliente`, solo `Pedido` guarda una referencia. `Cliente` no tiene ningún atributo
+    con sus pedidos, así que desde él no se llega a ellos.
+  en: With the arrow towards `Customer`, only `Order` stores a reference. `Customer` has no attribute
+    with its orders, so they cannot be reached from it.

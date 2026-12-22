@@ -1,0 +1,32 @@
+tipo: test
+dificultad: alta
+conceptos:
+- multiplicidad-en-java
+- constructor
+enunciado:
+  es: ¿Verdadero o falso? Si `Pedido` pide el cliente en su constructor, la multiplicidad `1` queda garantizada
+    aunque alguien escriba `new Pedido(1, null)`.
+  en: True or false? If `Order` requests the customer in its constructor, multiplicity `1` is guaranteed
+    even if someone writes `new Order(1, null)`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué guarda el constructor si le pasan `null`?
+  en: What does the constructor store if it is passed `null`?
+explicacion:
+  es: 'El `1` solo se cumple si nadie pasa `null` al constructor: es una precondición. El tema 12 explica
+    cómo hacer que el constructor la compruebe.'
+  en: 'The `1` only holds if nobody passes `null` to the constructor: it is a precondition. Topic 12 explains
+    how to make the constructor check it.'

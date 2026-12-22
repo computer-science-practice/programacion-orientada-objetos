@@ -17,3 +17,7 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 3. [Clases y objetos](tema-3/) · [examen](tema-3/examen/)
 4. [Encapsulación](tema-4/) · [examen](tema-4/examen/)
 5. [Lo que pertenece a la clase](tema-5/) · [examen](tema-5/examen/)
+
+## Relaciones entre objetos
+
+6. [Asociaciones](tema-6/) · [examen](tema-6/examen/)

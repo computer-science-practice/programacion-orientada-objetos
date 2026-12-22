@@ -1,0 +1,42 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- multiplicidad-en-java
+- vector-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Plantilla.java\nclass Plantilla {\n    private String[] nombres = new String[5];\n    private\
+      \ int num;\n\n    public void anadir(String n) {\n        nombres[num] = n;\n        num++;\n  \
+      \  }\n\n    public void quitar(int i) {\n        for (int k = i; k < num - 1; k++) {\n         \
+      \   nombres[k] = nombres[k + 1];\n        }\n        num--;\n        nombres[num] = null;\n    }\n\
+      \n    public int getNum() {\n        return num;\n    }\n\n    public String primero() {\n     \
+      \   return nombres[0];\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Plantilla p = new Plantilla();\n        p.anadir(\"Ana\");\n\
+      \        p.anadir(\"Luis\");\n        p.anadir(\"Marta\");\n        p.quitar(0);\n        System.out.println(p.getNum()\
+      \ + \" \" + p.primero());\n    }\n}\n"
+    en: "// Squad.java\nclass Squad {\n    private String[] names = new String[5];\n    private int num;\n\
+      \n    public void add(String n) {\n        names[num] = n;\n        num++;\n    }\n\n    public\
+      \ void remove(int i) {\n        for (int k = i; k < num - 1; k++) {\n            names[k] = names[k\
+      \ + 1];\n        }\n        num--;\n        names[num] = null;\n    }\n\n    public int getNum()\
+      \ {\n        return num;\n    }\n\n    public String first() {\n        return names[0];\n    }\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Squad\
+      \ p = new Squad();\n        p.add(\"Ana\");\n        p.add(\"Luis\");\n        p.add(\"Marta\");\n\
+      \        p.remove(0);\n        System.out.println(p.getNum() + \" \" + p.first());\n    }\n}\n"
+respuestas:
+  es:
+  - 2 Luis
+  en:
+  - 2 Luis
+pistas:
+- es: Al quitar, los de detrás se mueven una posición hacia delante.
+  en: When removing, the ones behind move one position forward.
+explicacion:
+  es: '`quitar(0)` mueve Luis a la posición 0 y Marta a la 1, deja vacía la última y resta 1 al contador:
+    quedan 2, y el primero es Luis. Es lo que tendría que hacer el equipo antiguo cuando un jugador cambia
+    de equipo.'
+  en: '`remove(0)` moves Luis to position 0 and Marta to 1, empties the last one and subtracts 1 from
+    the counter: 2 remain, and the first is Luis. It is what the old team would have to do when a player
+    changes team.'

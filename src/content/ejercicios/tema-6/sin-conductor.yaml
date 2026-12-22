@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- multiplicidad-en-java
+- 'null'
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Conductor.java\nclass Conductor {\n    private String nombre;\n\n    public Conductor(String\
+      \ nombre) {\n        this.nombre = nombre;\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n}\n\n// Coche.java\nclass Coche {\n    private String matricula;\n    private\
+      \ Conductor conductor;\n\n    public Coche(String matricula) {\n        this.matricula = matricula;\n\
+      \    }\n\n    public Conductor getConductor() {\n        return conductor;\n    }\n\n    public\
+      \ void setConductor(Conductor conductor) {\n        this.conductor = conductor;\n    }\n\n    public\
+      \ String quienConduce() {\n        if (conductor == null) {\n            return \"Nadie\";\n   \
+      \     }\n        return conductor.getNombre();\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Coche c = new Coche(\"1234 BCD\");\n\
+      \        System.out.println(c.getConductor());\n    }\n}\n"
+    en: "// Driver.java\nclass Driver {\n    private String name;\n\n    public Driver(String name) {\n\
+      \        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\
+      }\n\n// Car.java\nclass Car {\n    private String plate;\n    private Driver driver;\n\n    public\
+      \ Car(String plate) {\n        this.plate = plate;\n    }\n\n    public Driver getDriver() {\n \
+      \       return driver;\n    }\n\n    public void setDriver(Driver driver) {\n        this.driver\
+      \ = driver;\n    }\n\n    public String whoDrives() {\n        if (driver == null) {\n         \
+      \   return \"Nobody\";\n        }\n        return driver.getName();\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Car c = new Car(\"1234\
+      \ BCD\");\n        System.out.println(c.getDriver());\n    }\n}\n"
+respuestas:
+  es:
+  - 'null'
+  en:
+  - 'null'
+pistas:
+- es: Nadie le ha dado un conductor.
+  en: Nobody has given it a driver.
+explicacion:
+  es: El atributo `conductor` empieza a `null`, que en una asociación `0..1` significa "ninguno".
+  en: The `driver` attribute starts at `null`, which in a `0..1` association means "none".

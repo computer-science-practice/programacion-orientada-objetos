@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicidad-en-java
+enunciado:
+  es: Cada pedido tiene exactamente `1` cliente. ¿Cómo se refleja en el código de `Pedido`?
+  en: Each order has exactly `1` customer. How is this reflected in the code of `Order`?
+opciones:
+- texto:
+    es: El cliente se pide en el constructor y nunca es `null`
+    en: The customer is requested in the constructor and is never `null`
+  correcta: true
+  porque:
+    es: Así ningún pedido nace sin cliente.
+    en: That way no order is born without a customer.
+- texto:
+    es: Con un vector de clientes de tamaño 1
+    en: With an array of customers of size 1
+  porque:
+    es: Basta un atributo de tipo `Cliente`.
+    en: An attribute of type `Customer` is enough.
+- texto:
+    es: El cliente se da con un modificador cuando haga falta
+    en: The customer is given with a setter when needed
+  porque:
+    es: Hasta entonces el pedido no tendría cliente.
+    en: Until then the order would have no customer.
+- texto:
+    es: Con un atributo `static` de tipo `Cliente`
+    en: With a `static` attribute of type `Customer`
+  porque:
+    es: Sería el mismo cliente para todos.
+    en: It would be the same customer for all.
+pistas:
+- es: ¿Puede existir un pedido sin cliente?
+  en: Can an order exist without a customer?
+explicacion:
+  es: 'Multiplicidad `1`: un atributo que nunca es `null`. Se pide en el constructor para que ningún objeto
+    nazca sin él.'
+  en: 'Multiplicity `1`: an attribute that is never `null`. It is requested in the constructor so that
+    no object is born without it.'

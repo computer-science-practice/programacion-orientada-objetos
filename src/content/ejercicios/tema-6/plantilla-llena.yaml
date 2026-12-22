@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-bidireccional
+- multiplicidad-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Equipo.java\nclass Equipo {\n    public static final int MAX_JUGADORES = 3;\n\n    private\
+      \ String nombre;\n    private Jugador[] jugadores = new Jugador[MAX_JUGADORES];\n    private int\
+      \ numJugadores;\n\n    public Equipo(String nombre) {\n        this.nombre = nombre;\n    }\n\n\
+      \    public String getNombre() {\n        return nombre;\n    }\n\n    public int getNumJugadores()\
+      \ {\n        return numJugadores;\n    }\n\n    public Jugador getJugador(int i) {\n        return\
+      \ jugadores[i];\n    }\n\n    void fichar(Jugador j) {\n        if (numJugadores < MAX_JUGADORES)\
+      \ {\n            jugadores[numJugadores] = j;\n            numJugadores++;\n        }\n    }\n}\n\
+      \n// Jugador.java\nclass Jugador {\n    private String nombre;\n    private Equipo equipo;\n\n \
+      \   public Jugador(String nombre, Equipo equipo) {\n        this.nombre = nombre;\n        this.equipo\
+      \ = equipo;\n        equipo.fichar(this);\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n\n    public Equipo getEquipo() {\n        return equipo;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Equipo rayo = new\
+      \ Equipo(\"Rayo\");\n        new Jugador(\"Ana\", rayo);\n        new Jugador(\"Luis\", rayo);\n\
+      \        new Jugador(\"Marta\", rayo);\n        Jugador pablo = new Jugador(\"Pablo\", rayo);\n\
+      \        System.out.println(rayo.getNumJugadores() + \" \" + pablo.getEquipo().getNombre());\n \
+      \   }\n}\n"
+    en: "// Team.java\nclass Team {\n    public static final int MAX_PLAYERS = 3;\n\n    private String\
+      \ name;\n    private Player[] players = new Player[MAX_PLAYERS];\n    private int numPlayers;\n\n\
+      \    public Team(String name) {\n        this.name = name;\n    }\n\n    public String getName()\
+      \ {\n        return name;\n    }\n\n    public int getNumPlayers() {\n        return numPlayers;\n\
+      \    }\n\n    public Player getPlayer(int i) {\n        return players[i];\n    }\n\n    void sign(Player\
+      \ j) {\n        if (numPlayers < MAX_PLAYERS) {\n            players[numPlayers] = j;\n        \
+      \    numPlayers++;\n        }\n    }\n}\n\n// Player.java\nclass Player {\n    private String name;\n\
+      \    private Team team;\n\n    public Player(String name, Team team) {\n        this.name = name;\n\
+      \        this.team = team;\n        team.sign(this);\n    }\n\n    public String getName() {\n \
+      \       return name;\n    }\n\n    public Team getTeam() {\n        return team;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Team rayo\
+      \ = new Team(\"Rayo\");\n        new Player(\"Ana\", rayo);\n        new Player(\"Luis\", rayo);\n\
+      \        new Player(\"Marta\", rayo);\n        Player pablo = new Player(\"Pablo\", rayo);\n   \
+      \     System.out.println(rayo.getNumPlayers() + \" \" + pablo.getTeam().getName());\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: '`fichar` comprueba que haya sitio.'
+    en: '`sign` checks there is room.'
+- texto:
+    es: Escribe `3 null`
+    en: Prints `3 null`
+  porque:
+    es: El constructor guarda el equipo antes de ficharlo.
+    en: The constructor stores the team before signing.
+- texto:
+    es: Escribe `3 Rayo`
+    en: Prints `3 Rayo`
+  correcta: true
+  porque:
+    es: El equipo no admite a Pablo, pero Pablo sí guarda el equipo.
+    en: The team does not accept Pablo, but Pablo does store the team.
+- texto:
+    es: Escribe `4 Rayo`
+    en: Prints `4 Rayo`
+  porque:
+    es: '`fichar` no añade más de `MAX_JUGADORES`.'
+    en: '`sign` does not add more than `MAX_PLAYERS`.'
+pistas:
+- es: '`MAX_JUGADORES` vale 3. ¿Qué hace cada lado con Pablo?'
+  en: '`MAX_PLAYERS` is 3. What does each side do with Pablo?'
+explicacion:
+  es: 'El equipo está lleno y `fichar` no añade a Pablo, pero Pablo ya ha guardado el equipo. Los dos
+    lados no están de acuerdo: el tema 12 enseña a impedir que Pablo llegue a crearse.'
+  en: 'The team is full and `sign` does not add Pablo, but Pablo has already stored the team. The two
+    sides do not agree: topic 12 teaches how to stop Pablo from being created at all.'

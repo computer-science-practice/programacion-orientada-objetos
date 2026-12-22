@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- delegacion
+- encapsulacion
+enunciado:
+  es: En muchos sitios del programa aparece `envio.getCliente().getCiudad()`. ¿Qué es mejor?
+  en: '`shipment.getCustomer().getCity()` appears in many places in the program. What is better?'
+opciones:
+- texto:
+    es: 'Dejarlo así: cuanto más larga la cadena, más claro'
+    en: 'Leaving it: the longer the chain, the clearer'
+  porque:
+    es: Las cadenas largas son un aviso.
+    en: Long chains are a warning sign.
+- texto:
+    es: Hacer público el atributo `cliente` de `Envio`
+    en: Making `Shipment`'s `customer` attribute public
+  porque:
+    es: Rompe la encapsulación y no acorta nada.
+    en: It breaks encapsulation and shortens nothing.
+- texto:
+    es: Añadir a `Envio` un método `ciudadDeEnvio()` que se lo pida al cliente
+    en: Adding a method `destination()` to `Shipment` that asks the customer
+  correcta: true
+  porque:
+    es: Si cambia de dónde sale la ciudad, solo se toca un sitio.
+    en: If where the city comes from changes, only one place is touched.
+- texto:
+    es: Copiar la ciudad del cliente en un atributo de `Envio`
+    en: Copying the customer's city into an attribute of `Shipment`
+  porque:
+    es: Si el cliente se muda, la copia queda vieja.
+    en: If the customer moves, the copy goes stale.
+pistas:
+- es: ¿Quién debería saber de dónde sale la ciudad de un envío?
+  en: Who should know where a shipment's city comes from?
+explicacion:
+  es: Es mejor que el envío lo resuelva delegando en su cliente. Quien lo usa le pide lo que quiere, en
+    lugar de pedirle sus datos y recorrerlos.
+  en: It is better for the shipment to work it out by delegating to its customer. Whoever uses it asks
+    for what they want, instead of asking for its data and going through it.

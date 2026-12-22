@@ -1,0 +1,80 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia
+- asociacion
+enunciado:
+  es: Según el diagrama, ¿qué clase tiene un atributo de tipo `Pedido`?
+  en: According to the diagram, which class has an attribute of type `Order`?
+figura:
+  diagrama:
+    entidades:
+      ticket:
+        nombre: Ticket|Receipt
+        en:
+        - 0
+        - 0
+        operaciones:
+        - texto: '+ imprimir(p: Pedido): String|+ print(o: Order): String'
+          estatico: true
+      pedido:
+        nombre: Pedido|Order
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- numero: int|- number: int'
+      cliente:
+        nombre: Cliente|Customer
+        en:
+        - 1
+        - 1
+        atributos:
+        - '- nombre: String|- name: String'
+    relaciones:
+    - de: ticket
+      a: pedido
+      tipo: dependencia
+    - de: pedido
+      a: cliente
+      m:
+      - 0..*
+      - '1'
+      roles:
+      - ''
+      - cliente|customer
+      flecha: a
+opciones:
+- texto:
+    es: '`Ticket` y `Cliente`'
+    en: '`Receipt` and `Customer`'
+  porque:
+    es: Ninguna de las dos lo guarda.
+    en: Neither of them stores it.
+- texto:
+    es: '`Ticket`'
+    en: '`Receipt`'
+  porque:
+    es: 'La línea discontinua es una dependencia: no lo guarda.'
+    en: 'The dashed line is a dependency: it does not store it.'
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Una flecha sale de `Pedido` y la otra es una dependencia.
+    en: One arrow leaves `Order` and the other is a dependency.
+- texto:
+    es: '`Cliente`'
+    en: '`Customer`'
+  porque:
+    es: La flecha va de `Pedido` a `Cliente`.
+    en: The arrow goes from `Order` to `Customer`.
+pistas:
+- es: Fíjate en el tipo de cada línea y hacia dónde apunta.
+  en: Look at the type of each line and where it points.
+explicacion:
+  es: '`Pedido` guarda un `Cliente`, pero nadie guarda un `Pedido`: `Ticket` solo lo usa como parámetro,
+    que es una dependencia.'
+  en: '`Order` stores a `Customer`, but nobody stores an `Order`: `Receipt` only uses it as a parameter,
+    which is a dependency.'

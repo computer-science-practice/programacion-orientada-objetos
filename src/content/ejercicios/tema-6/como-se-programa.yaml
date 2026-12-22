@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion
+enunciado:
+  es: ¿Cómo se programa en Java que cada pedido es de un cliente?
+  en: How do you program in Java that each order belongs to a customer?
+opciones:
+- texto:
+    es: Copiando en `Pedido` el nombre y la ciudad del cliente
+    en: Copying the customer's name and city into `Order`
+  porque:
+    es: Sería una copia, que no se entera de los cambios.
+    en: That would be a copy, which does not see changes.
+- texto:
+    es: Con un atributo de tipo `Cliente` en `Pedido`
+    en: With an attribute of type `Customer` in `Order`
+  correcta: true
+  porque:
+    es: Guarda una referencia al cliente.
+    en: It stores a reference to the customer.
+- texto:
+    es: Escribiendo `Pedido extends Cliente`
+    en: Writing `Order extends Customer`
+  porque:
+    es: Un pedido no es un tipo de cliente.
+    en: An order is not a kind of customer.
+- texto:
+    es: Con una clase `PedidoCliente` que una las dos
+    en: With a class `OrderCustomer` joining both
+  porque:
+    es: 'No hace falta: basta un atributo.'
+    en: 'It is not needed: an attribute is enough.'
+pistas:
+- es: Un objeto se relaciona con otro guardándolo.
+  en: One object relates to another by storing it.
+explicacion:
+  es: 'Una asociación se programa con un atributo que guarda una referencia al otro objeto: `private Cliente
+    cliente;` en `Pedido`.'
+  en: 'An association is programmed with an attribute that stores a reference to the other object: `private
+    Customer customer;` in `Order`.'

@@ -1,0 +1,63 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia
+enunciado:
+  es: ¿Qué indica la línea discontinua de este diagrama?
+  en: What does the dashed line in this diagram indicate?
+figura:
+  diagrama:
+    entidades:
+      ticket:
+        nombre: Ticket|Receipt
+        en:
+        - 0
+        - 0
+        operaciones:
+        - texto: '+ imprimir(p: Pedido): String|+ print(o: Order): String'
+          estatico: true
+      pedido:
+        nombre: Pedido|Order
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- numero: int|- number: int'
+    relaciones:
+    - de: ticket
+      a: pedido
+      tipo: dependencia
+opciones:
+- texto:
+    es: Que `Pedido` es un tipo de `Ticket`
+    en: That `Order` is a kind of `Receipt`
+  porque:
+    es: No es una herencia.
+    en: It is not inheritance.
+- texto:
+    es: Que `Ticket` tiene un atributo `Pedido`
+    en: That `Receipt` has an `Order` attribute
+  porque:
+    es: Eso sería una línea continua.
+    en: That would be a solid line.
+- texto:
+    es: Que `Ticket` usa `Pedido` sin guardarlo
+    en: That `Receipt` uses `Order` without storing it
+  correcta: true
+  porque:
+    es: Es una dependencia.
+    en: It is a dependency.
+- texto:
+    es: Que la relación está por decidir
+    en: That the relationship is to be decided
+  porque:
+    es: Por decidir está la navegabilidad sin flechas.
+    en: What is undecided is navigability without arrows.
+pistas:
+- es: Fíjate en dónde aparece `Pedido` dentro de `Ticket`.
+  en: Look at where `Order` appears inside `Receipt`.
+explicacion:
+  es: 'Una línea discontinua con flecha es una dependencia: `Ticket` recibe un `Pedido` como parámetro
+    y lo usa, pero no tiene ningún atributo de ese tipo.'
+  en: 'A dashed line with an arrow is a dependency: `Receipt` receives an `Order` as a parameter and uses
+    it, but has no attribute of that type.'

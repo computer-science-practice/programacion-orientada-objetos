@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion
+- 'null'
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "// Persona.java\nclass Persona {\n    private String nombre;\n    private Persona madre;\n\n\
+      \    public Persona(String nombre, Persona madre) {\n        this.nombre = nombre;\n        this.madre\
+      \ = madre;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ Persona getMadre() {\n        return madre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Persona carmen = new Persona(\"Carmen\"\
+      , null);\n        Persona lola = new Persona(\"Lola\", carmen);\n        System.out.println(lola.getMadre().getNombre());\n\
+      \        System.out.println(lola.getMadre().getMadre().getNombre());\n    }\n}\n"
+    en: "// Person.java\nclass Person {\n    private String name;\n    private Person mother;\n\n    public\
+      \ Person(String name, Person mother) {\n        this.name = name;\n        this.mother = mother;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public Person getMother()\
+      \ {\n        return mother;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Person carmen = new Person(\"Carmen\", null);\n        Person lola\
+      \ = new Person(\"Lola\", carmen);\n        System.out.println(lola.getMother().getName());\n   \
+      \     System.out.println(lola.getMother().getMother().getName());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Carmen` y después se detiene con un error
+    en: Prints `Carmen` and then stops with an error
+  correcta: true
+  porque:
+    es: La madre de Carmen es `null`.
+    en: Carmen's mother is `null`.
+- texto:
+    es: Escribe `Carmen` en una línea y `null` en otra
+    en: Prints `Carmen` on one line and `null` on another
+  porque:
+    es: No se puede pedir el nombre a `null`.
+    en: You cannot ask `null` for a name.
+- texto:
+    es: 'Nada: falla ya en la primera línea'
+    en: 'Nothing: it already fails on the first line'
+  porque:
+    es: La primera línea funciona.
+    en: The first line works.
+- texto:
+    es: No compila, porque Carmen no tiene madre
+    en: It does not compile, because Carmen has no mother
+  porque:
+    es: El compilador no sabe qué atributos son `null`.
+    en: The compiler does not know which attributes are `null`.
+pistas:
+- es: Sigue la cadena de madres en la segunda línea.
+  en: Follow the chain of mothers on the second line.
+explicacion:
+  es: La primera línea llega a Carmen. En la segunda, `getMadre()` de Carmen devuelve `null`, y pedirle
+    `getNombre()` detiene el programa. En una asociación reflexiva, la cadena acaba siempre en un `null`.
+  en: The first line reaches Carmen. On the second, Carmen's `getMother()` returns `null`, and asking
+    it for `getName()` stops the program. In a reflexive association, the chain always ends in a `null`.

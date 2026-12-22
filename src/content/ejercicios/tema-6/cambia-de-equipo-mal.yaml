@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Equipo.java\nclass Equipo {\n    private Jugador[] jugadores = new Jugador[3];\n    private\
+      \ int numJugadores;\n\n    public int getNumJugadores() {\n        return numJugadores;\n    }\n\
+      \n    void fichar(Jugador j) {\n        jugadores[numJugadores] = j;\n        numJugadores++;\n\
+      \    }\n}\n\n// Jugador.java\nclass Jugador {\n    private Equipo equipo;\n\n    public Jugador(Equipo\
+      \ equipo) {\n        this.equipo = equipo;\n        equipo.fichar(this);\n    }\n\n    public Equipo\
+      \ getEquipo() {\n        return equipo;\n    }\n\n    public void setEquipo(Equipo nuevo) {\n  \
+      \      equipo = nuevo;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Equipo rayo = new Equipo();\n        Equipo sol = new Equipo();\n\
+      \        Jugador j = new Jugador(rayo);\n        j.setEquipo(sol);\n        System.out.println(rayo.getNumJugadores()\
+      \ + \" \" + sol.getNumJugadores() + \" \" + (j.getEquipo() == sol));\n    }\n}\n"
+    en: "// Team.java\nclass Team {\n    private Player[] players = new Player[3];\n    private int numPlayers;\n\
+      \n    public int getNumPlayers() {\n        return numPlayers;\n    }\n\n    void sign(Player j)\
+      \ {\n        players[numPlayers] = j;\n        numPlayers++;\n    }\n}\n\n// Player.java\nclass\
+      \ Player {\n    private Team team;\n\n    public Player(Team team) {\n        this.team = team;\n\
+      \        team.sign(this);\n    }\n\n    public Team getTeam() {\n        return team;\n    }\n\n\
+      \    public void setTeam(Team newTeam) {\n        team = newTeam;\n    }\n}\n\n// Main.java\npublic\
+      \ class Main {\n    public static void main(String[] args) {\n        Team rayo = new Team();\n\
+      \        Team sol = new Team();\n        Player j = new Player(rayo);\n        j.setTeam(sol);\n\
+      \        System.out.println(rayo.getNumPlayers() + \" \" + sol.getNumPlayers() + \" \" + (j.getTeam()\
+      \ == sol));\n    }\n}\n"
+respuestas:
+  es:
+  - 1 0 true
+  en:
+  - 1 0 true
+pistas:
+- es: '`setEquipo` cambia un solo lado.'
+  en: '`setTeam` changes only one side.'
+explicacion:
+  es: El jugador dice ser del segundo equipo, pero sigue en la plantilla del primero (1) y el segundo
+    no lo tiene (0). Para cambiar de equipo hay que quitarlo del antiguo, cambiar el atributo y añadirlo
+    al nuevo, todo junto.
+  en: The player says they belong to the second team, but they are still in the first team's squad (1)
+    and the second does not have them (0). To change team you have to remove them from the old one, change
+    the attribute and add them to the new one, all together.

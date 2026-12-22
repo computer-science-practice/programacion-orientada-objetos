@@ -1,0 +1,51 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Equipo.java\nclass Equipo {\n    public static final int MAX_JUGADORES = 3;\n\n    private\
+      \ String nombre;\n    private Jugador[] jugadores = new Jugador[MAX_JUGADORES];\n    private int\
+      \ numJugadores;\n\n    public Equipo(String nombre) {\n        this.nombre = nombre;\n    }\n\n\
+      \    public String getNombre() {\n        return nombre;\n    }\n\n    public int getNumJugadores()\
+      \ {\n        return numJugadores;\n    }\n\n    public Jugador getJugador(int i) {\n        return\
+      \ jugadores[i];\n    }\n\n    void fichar(Jugador j) {\n        if (numJugadores < MAX_JUGADORES)\
+      \ {\n            jugadores[numJugadores] = j;\n            numJugadores++;\n        }\n    }\n}\n\
+      \n// Jugador.java\nclass Jugador {\n    private String nombre;\n    private Equipo equipo;\n\n \
+      \   public Jugador(String nombre, Equipo equipo) {\n        this.nombre = nombre;\n        this.equipo\
+      \ = equipo;\n        equipo.fichar(this);\n    }\n\n    public String getNombre() {\n        return\
+      \ nombre;\n    }\n\n    public Equipo getEquipo() {\n        return equipo;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Equipo rayo = new\
+      \ Equipo(\"Rayo\");\n        Jugador ana = new Jugador(\"Ana\", rayo);\n        new Jugador(\"Luis\"\
+      , rayo);\n        new Jugador(\"Marta\", rayo);\n        System.out.println(ana.getEquipo().getJugador(1).getNombre()\
+      \ + \" \" + ana.getEquipo().getNumJugadores());\n    }\n}\n"
+    en: "// Team.java\nclass Team {\n    public static final int MAX_PLAYERS = 3;\n\n    private String\
+      \ name;\n    private Player[] players = new Player[MAX_PLAYERS];\n    private int numPlayers;\n\n\
+      \    public Team(String name) {\n        this.name = name;\n    }\n\n    public String getName()\
+      \ {\n        return name;\n    }\n\n    public int getNumPlayers() {\n        return numPlayers;\n\
+      \    }\n\n    public Player getPlayer(int i) {\n        return players[i];\n    }\n\n    void sign(Player\
+      \ j) {\n        if (numPlayers < MAX_PLAYERS) {\n            players[numPlayers] = j;\n        \
+      \    numPlayers++;\n        }\n    }\n}\n\n// Player.java\nclass Player {\n    private String name;\n\
+      \    private Team team;\n\n    public Player(String name, Team team) {\n        this.name = name;\n\
+      \        this.team = team;\n        team.sign(this);\n    }\n\n    public String getName() {\n \
+      \       return name;\n    }\n\n    public Team getTeam() {\n        return team;\n    }\n}\n\n//\
+      \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Team rayo\
+      \ = new Team(\"Rayo\");\n        Player ana = new Player(\"Ana\", rayo);\n        new Player(\"\
+      Luis\", rayo);\n        new Player(\"Marta\", rayo);\n        System.out.println(ana.getTeam().getPlayer(1).getName()\
+      \ + \" \" + ana.getTeam().getNumPlayers());\n    }\n}\n"
+respuestas:
+  es:
+  - Luis 3
+  en:
+  - Luis 3
+pistas:
+- es: Desde Ana se llega a su equipo, y desde el equipo a todos.
+  en: From Ana you reach her team, and from the team everyone.
+explicacion:
+  es: Con los dos sentidos, desde un jugador se llega a su equipo y de ahí a sus compañeros. En la posición
+    1 está Luis, y el equipo tiene 3 jugadores.
+  en: With both directions, from a player you reach their team and from there their teammates. Luis is
+    at position 1, and the team has 3 players.

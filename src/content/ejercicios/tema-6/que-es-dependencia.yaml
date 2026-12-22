@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia
+enunciado:
+  es: ¿Cuándo hay una dependencia entre dos clases, y no una asociación?
+  en: When is there a dependency between two classes, rather than an association?
+opciones:
+- texto:
+    es: Cuando una guarda la otra en un atributo `private`
+    en: When one stores the other in a `private` attribute
+  porque:
+    es: Eso es una asociación.
+    en: That is an association.
+- texto:
+    es: Cuando una tiene más métodos que la otra
+    en: When one has more methods than the other
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Cuando las dos clases están en el mismo paquete
+    en: When both classes are in the same package
+  porque:
+    es: El paquete no lo decide.
+    en: The package does not decide it.
+- texto:
+    es: Cuando una usa la otra, pero no la guarda en un atributo
+    en: When one uses the other but does not store it in an attribute
+  correcta: true
+  porque:
+    es: Por ejemplo, como parámetro o variable local.
+    en: For example, as a parameter or local variable.
+pistas:
+- es: ¿Se queda con el objeto o lo usa y se olvida?
+  en: Does it keep the object or use it and forget it?
+explicacion:
+  es: Hay dependencia cuando una clase usa otra como parámetro, variable local o tipo de lo que devuelve,
+    sin guardarla en un atributo.
+  en: There is a dependency when a class uses another as a parameter, local variable or return type, without
+    storing it in an attribute.

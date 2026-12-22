@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- delegacion
+- multiplicidad-en-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Alumno.java\nclass Alumno {\n    private double nota;\n\n    public Alumno(double nota) {\n\
+      \        this.nota = nota;\n    }\n\n    public boolean aprobado() {\n        return nota >= 5;\n\
+      \    }\n}\n\n// Grupo.java\nclass Grupo {\n    private Alumno[] alumnos = new Alumno[10];\n    private\
+      \ int numAlumnos;\n\n    public void apuntar(Alumno a) {\n        if (numAlumnos < alumnos.length)\
+      \ {\n            alumnos[numAlumnos] = a;\n            numAlumnos++;\n        }\n    }\n\n    public\
+      \ int aprobados() {\n        int cuenta = 0;\n        for (int i = 0; i < numAlumnos; i++) {\n \
+      \           if (alumnos[i].aprobado()) {\n                cuenta++;\n            }\n        }\n\
+      \        return cuenta;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        Grupo g = new Grupo();\n        g.apuntar(new Alumno(7.5));\n\
+      \        g.apuntar(new Alumno(4.9));\n        g.apuntar(new Alumno(5));\n        System.out.println(g.aprobados());\n\
+      \    }\n}\n"
+    en: "// Student.java\nclass Student {\n    private double mark;\n\n    public Student(double mark)\
+      \ {\n        this.mark = mark;\n    }\n\n    public boolean passed() {\n        return mark >= 5;\n\
+      \    }\n}\n\n// Group.java\nclass Group {\n    private Student[] students = new Student[10];\n \
+      \   private int numStudents;\n\n    public void enrol(Student a) {\n        if (numStudents < students.length)\
+      \ {\n            students[numStudents] = a;\n            numStudents++;\n        }\n    }\n\n  \
+      \  public int passedCount() {\n        int count = 0;\n        for (int i = 0; i < numStudents;\
+      \ i++) {\n            if (students[i].passed()) {\n                count++;\n            }\n   \
+      \     }\n        return count;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Group g = new Group();\n        g.enrol(new Student(7.5));\n\
+      \        g.enrol(new Student(4.9));\n        g.enrol(new Student(5));\n        System.out.println(g.passedCount());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: 'El grupo no mira las notas: pregunta a cada alumno.'
+  en: 'The group does not look at the marks: it asks each student.'
+explicacion:
+  es: El grupo delega en cada alumno la decisión de si está aprobado. 7,5 y 5 aprueban; 4,9 no. Son 2.
+  en: The group delegates to each student the decision of whether they passed. 7.5 and 5 pass; 4.9 does
+    not. That is 2.

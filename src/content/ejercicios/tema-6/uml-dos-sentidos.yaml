@@ -1,0 +1,69 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-bidireccional
+- multiplicidad-en-java
+enunciado:
+  es: ¿Qué atributos llevan las clases de este diagrama?
+  en: What attributes do the classes in this diagram have?
+figura:
+  diagrama:
+    entidades:
+      autor:
+        nombre: Autor|Author
+        en:
+        - 0
+        - 0
+        atributos:
+        - '- nombre: String|- name: String'
+      libro:
+        nombre: Libro|Book
+        en:
+        - 1
+        - 0
+        atributos:
+        - '- titulo: String|- title: String'
+    relaciones:
+    - de: autor
+      a: libro
+      m:
+      - '1'
+      - 0..*
+      roles:
+      - autor|author
+      - libros|books
+      flecha: ambas
+opciones:
+- texto:
+    es: '`Libro` un vector `autores` y `Autor` un atributo `libro`'
+    en: '`Book` an array `authors` and `Author` a `book` attribute'
+  porque:
+    es: Las multiplicidades están al revés.
+    en: The multiplicities are the wrong way round.
+- texto:
+    es: Solo `Libro` un atributo `autor`
+    en: Only `Book` an `author` attribute
+  porque:
+    es: Así solo se iría de libro a autor.
+    en: That way you would only go from book to author.
+- texto:
+    es: '`Autor` un atributo `libro` y `Libro` un atributo `autor`'
+    en: '`Author` a `book` attribute and `Book` an `author` attribute'
+  porque:
+    es: Un autor puede tener muchos libros.
+    en: An author can have many books.
+- texto:
+    es: '`Autor` un vector `libros` con su contador, y `Libro` un atributo `autor`'
+    en: '`Author` an array `books` with its counter, and `Book` an `author` attribute'
+  correcta: true
+  porque:
+    es: Flecha en los dos extremos.
+    en: Arrows at both ends.
+pistas:
+- es: Mira las flechas y qué multiplicidad tiene cada extremo.
+  en: Look at the arrows and the multiplicity of each end.
+explicacion:
+  es: Con flechas en los dos extremos, cada clase guarda la otra. Un autor tiene `0..*` libros (vector
+    con contador) y un libro tiene `1` autor (un atributo, pedido en el constructor).
+  en: With arrows at both ends, each class stores the other. An author has `0..*` books (array with counter)
+    and a book has `1` author (an attribute, requested in the constructor).

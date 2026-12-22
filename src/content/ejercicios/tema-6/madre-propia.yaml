@@ -1,0 +1,58 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-bidireccional
+- 'null'
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Persona.java\nclass Persona {\n    private String nombre;\n    private Persona madre;\n\n\
+      \    public Persona(String nombre, Persona madre) {\n        this.nombre = nombre;\n        this.madre\
+      \ = madre;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ Persona getMadre() {\n        return madre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Persona carmen = new Persona(\"Carmen\"\
+      , null);\n        Persona lola = new Persona(\"Lola\", carmen);\n        Persona ines = new Persona(\"\
+      Ines\", carmen);\n        System.out.println(lola.getMadre() == ines.getMadre());\n    }\n}\n"
+    en: "// Person.java\nclass Person {\n    private String name;\n    private Person mother;\n\n    public\
+      \ Person(String name, Person mother) {\n        this.name = name;\n        this.mother = mother;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public Person getMother()\
+      \ {\n        return mother;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Person carmen = new Person(\"Carmen\", null);\n        Person lola\
+      \ = new Person(\"Lola\", carmen);\n        Person ines = new Person(\"Ines\", carmen);\n       \
+      \ System.out.println(lola.getMother() == ines.getMother());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  porque:
+    es: 'No hay dos Carmen: hay una sola.'
+    en: 'There are not two Carmens: there is only one.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Nadie pide nada a `null`.
+    en: Nobody asks `null` for anything.
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  correcta: true
+  porque:
+    es: Las dos guardan una referencia a la misma persona.
+    en: Both store a reference to the same person.
+- texto:
+    es: No compila, porque `Persona` no puede guardar otra `Persona`
+    en: It does not compile, because `Person` cannot store another `Person`
+  porque:
+    es: Es una asociación reflexiva, que es correcta.
+    en: It is a reflexive association, which is valid.
+pistas:
+- es: ¿Cuántos objetos `Carmen` hay?
+  en: How many `Carmen` objects are there?
+explicacion:
+  es: Lola e Ines guardan en `madre` la misma referencia, así que `==` da `true`. Una clase puede tener
+    atributos de su mismo tipo.
+  en: Lola and Ines store the same reference in `mother`, so `==` gives `true`. A class can have attributes
+    of its own type.

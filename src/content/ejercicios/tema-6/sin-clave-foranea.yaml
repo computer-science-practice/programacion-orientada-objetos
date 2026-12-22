@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion
+enunciado:
+  es: En una base de datos, la tabla de pedidos guarda el código del cliente. ¿Qué lo sustituye en Java?
+  en: In a database, the orders table stores the customer's code. What replaces it in Java?
+opciones:
+- texto:
+    es: Un vector con todos los clientes
+    en: An array with all the customers
+  porque:
+    es: El pedido solo necesita el suyo.
+    en: The order only needs its own.
+- texto:
+    es: 'Nada: Java no permite relacionar objetos'
+    en: 'Nothing: Java does not allow objects to be related'
+  porque:
+    es: Las asociaciones son atributos.
+    en: Associations are attributes.
+- texto:
+    es: Una referencia al objeto cliente
+    en: A reference to the customer object
+  correcta: true
+  porque:
+    es: Lleva directamente al cliente.
+    en: It leads straight to the customer.
+- texto:
+    es: Un atributo `int` con el código del cliente
+    en: An `int` attribute with the customer's code
+  porque:
+    es: Haría falta buscar el cliente con ese código.
+    en: The customer would have to be looked up with that code.
+pistas:
+- es: ¿Para qué servía la clave foránea?
+  en: What was the foreign key for?
+explicacion:
+  es: 'En objetos no hace falta ningún identificador: el atributo guarda una referencia que ya lleva al
+    cliente.'
+  en: 'With objects no identifier is needed: the attribute stores a reference that already leads to the
+    customer.'

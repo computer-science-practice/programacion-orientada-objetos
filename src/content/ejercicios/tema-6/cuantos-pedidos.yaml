@@ -1,0 +1,52 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- navegabilidad
+- asociacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Cliente.java\nclass Cliente {\n    private String nombre;\n    private String ciudad;\n\n\
+      \    public Cliente(String nombre, String ciudad) {\n        this.nombre = nombre;\n        this.ciudad\
+      \ = ciudad;\n    }\n\n    public String getNombre() {\n        return nombre;\n    }\n\n    public\
+      \ String getCiudad() {\n        return ciudad;\n    }\n\n    public void setCiudad(String ciudad)\
+      \ {\n        this.ciudad = ciudad;\n    }\n}\n\n// Pedido.java\nclass Pedido {\n    private int\
+      \ numero;\n    private Cliente cliente;\n\n    public Pedido(int numero, Cliente cliente) {\n  \
+      \      this.numero = numero;\n        this.cliente = cliente;\n    }\n\n    public int getNumero()\
+      \ {\n        return numero;\n    }\n\n    public Cliente getCliente() {\n        return cliente;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Cliente eva = new Cliente(\"Eva\", \"Sevilla\");\n        Cliente leo = new Cliente(\"\
+      Leo\", \"Jaen\");\n        Pedido[] pedidos = {new Pedido(1, eva), new Pedido(2, leo), new Pedido(3,\
+      \ eva)};\n        int cuenta = 0;\n        for (Pedido p : pedidos) {\n            if (p.getCliente()\
+      \ == eva) {\n                cuenta++;\n            }\n        }\n        System.out.println(cuenta);\n\
+      \    }\n}\n"
+    en: "// Customer.java\nclass Customer {\n    private String name;\n    private String city;\n\n  \
+      \  public Customer(String name, String city) {\n        this.name = name;\n        this.city = city;\n\
+      \    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String getCity()\
+      \ {\n        return city;\n    }\n\n    public void setCity(String city) {\n        this.city =\
+      \ city;\n    }\n}\n\n// Order.java\nclass Order {\n    private int number;\n    private Customer\
+      \ customer;\n\n    public Order(int number, Customer customer) {\n        this.number = number;\n\
+      \        this.customer = customer;\n    }\n\n    public int getNumber() {\n        return number;\n\
+      \    }\n\n    public Customer getCustomer() {\n        return customer;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Customer eva = new Customer(\"\
+      Eva\", \"Sevilla\");\n        Customer leo = new Customer(\"Leo\", \"Jaen\");\n        Order[] orders\
+      \ = {new Order(1, eva), new Order(2, leo), new Order(3, eva)};\n        int count = 0;\n       \
+      \ for (Order p : orders) {\n            if (p.getCustomer() == eva) {\n                count++;\n\
+      \            }\n        }\n        System.out.println(count);\n    }\n}\n"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: 'Desde un cliente no se llega a sus pedidos: hay que mirarlos todos.'
+  en: 'From a customer you cannot reach their orders: you have to look at all of them.'
+explicacion:
+  es: 'La asociación solo va de `Pedido` a `Cliente`. Para saber cuántos pedidos tiene Eva hay que recorrer
+    todos los pedidos y comparar su cliente con `==`: hay 2. Si esto hiciera falta a menudo, convendría
+    navegar también en el otro sentido.'
+  en: 'The association only goes from `Order` to `Customer`. To know how many orders Eva has you have
+    to go through all the orders and compare their customer with `==`: there are 2. If this were needed
+    often, it would be worth navigating the other way too.'

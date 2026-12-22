@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicidad-en-java
+- vector-en-java
+enunciado:
+  es: Un equipo tiene entre 0 y 25 jugadores, y desde el equipo se llega a ellos. ¿Cómo se guardan en
+    este tema?
+  en: A team has between 0 and 25 players, and they can be reached from the team. How are they stored
+    in this topic?
+opciones:
+- texto:
+    es: En un único atributo `Jugador`
+    en: In a single `Player` attribute
+  porque:
+    es: Solo cabría uno.
+    en: Only one would fit.
+- texto:
+    es: En 25 atributos `jugador1`, `jugador2`…
+    en: In 25 attributes `player1`, `player2`…
+  porque:
+    es: Imposible de recorrer con un bucle.
+    en: Impossible to go through with a loop.
+- texto:
+    es: En un vector de 25 jugadores con un contador de cuántos hay
+    en: In an array of 25 players with a counter of how many there are
+  correcta: true
+  porque:
+    es: Como las tablas de Fundamentos de la Programación.
+    en: Like the tables in Programming Fundamentals.
+- texto:
+    es: En un `String` con los nombres separados por comas
+    en: In a `String` with the names separated by commas
+  porque:
+    es: Perdería los objetos jugador.
+    en: It would lose the player objects.
+pistas:
+- es: Varias referencias del mismo tipo.
+  en: Several references of the same type.
+explicacion:
+  es: Para varias referencias, hasta el tema 8 se usa un vector con un contador de cuántas hay. El tema
+    8 lo cambia por una lista.
+  en: For several references, until topic 8 an array with a counter of how many there are is used. Topic
+    8 replaces it with a list.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- asociacion-bidireccional
+- visibilidad
+enunciado:
+  es: En el equipo, `fichar` no es `public`, sino de paquete. ¿Por qué?
+  en: In the team, `sign` is not `public` but package-level. Why?
+opciones:
+- texto:
+    es: Para que vaya más rápido
+    en: So that it runs faster
+  porque:
+    es: La visibilidad no cambia la velocidad.
+    en: Visibility does not change speed.
+- texto:
+    es: Para que solo se pueda llamar desde `main`
+    en: So that it can only be called from `main`
+  porque:
+    es: '`main` puede estar en cualquier paquete.'
+    en: '`main` can be in any package.'
+- texto:
+    es: Porque los métodos `void` no pueden ser públicos
+    en: Because `void` methods cannot be public
+  porque:
+    es: Sí pueden.
+    en: They can.
+- texto:
+    es: Para que nadie de fuera añada un jugador de otro equipo
+    en: So that no outsider adds a player from another team
+  correcta: true
+  porque:
+    es: Solo el constructor de `Jugador`, del mismo paquete, lo llama.
+    en: Only `Player`'s constructor, in the same package, calls it.
+pistas:
+- es: ¿Qué pasaría si cualquiera pudiera llamar a `fichar`?
+  en: What would happen if anyone could call `sign`?
+explicacion:
+  es: Si `fichar` fuera pública, alguien podría añadir al equipo un jugador cuyo atributo dice que es
+    de otro equipo. Dejándola de paquete, solo la usa el constructor de `Jugador`, que actualiza los dos
+    lados a la vez.
+  en: If `sign` were public, someone could add to the team a player whose attribute says they belong to
+    another team. Keeping it package-level, only `Player`'s constructor uses it, updating both sides at
+    once.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicidad-en-java
+- 'null'
+enunciado:
+  es: Un coche tiene `0..1` conductores. ¿Cómo se programa?
+  en: A car has `0..1` drivers. How is this programmed?
+opciones:
+- texto:
+    es: Con un vector de conductores y un contador
+    en: With an array of drivers and a counter
+  porque:
+    es: Eso es para varios.
+    en: That is for several.
+- texto:
+    es: Con un atributo `Conductor` pedido en el constructor
+    en: With a `Driver` attribute requested in the constructor
+  porque:
+    es: Obligaría a tener conductor.
+    en: It would force having a driver.
+- texto:
+    es: Con un atributo `boolean tieneConductor`
+    en: With a `boolean hasDriver` attribute
+  porque:
+    es: No diría quién es el conductor.
+    en: It would not say who the driver is.
+- texto:
+    es: Con un atributo `Conductor` que puede ser `null`
+    en: With a `Driver` attribute that can be `null`
+  correcta: true
+  porque:
+    es: '`null` es como se dice "ninguno".'
+    en: '`null` is how you say "none".'
+pistas:
+- es: ¿Cómo se dice "ninguno" con una referencia?
+  en: How do you say "none" with a reference?
+explicacion:
+  es: '`0..1` se programa con un atributo que puede ser `null`. Antes de enviarle un mensaje hay que comprobar
+    que no lo es.'
+  en: '`0..1` is programmed with an attribute that can be `null`. Before sending it a message you have
+    to check that it is not.'

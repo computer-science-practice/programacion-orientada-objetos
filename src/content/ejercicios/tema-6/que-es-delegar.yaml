@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- delegacion
+enunciado:
+  es: ¿Qué es delegar?
+  en: What is delegating?
+opciones:
+- texto:
+    es: Llamar a un método `static` de otra clase
+    en: Calling a `static` method of another class
+  porque:
+    es: No tiene que ver con `static`.
+    en: It has nothing to do with `static`.
+- texto:
+    es: Que un objeto pida a otro que haga una parte del trabajo que sabe hacer
+    en: That an object asks another to do a part of the work it knows how to do
+  correcta: true
+  porque:
+    es: Como una mascota que pide el teléfono a su dueño.
+    en: Like a pet asking its owner for the phone number.
+- texto:
+    es: Hacer públicos los atributos para que los demás los usen
+    en: Making the attributes public so others can use them
+  porque:
+    es: Rompe la encapsulación.
+    en: It breaks encapsulation.
+- texto:
+    es: Copiar en una clase los métodos de otra para no depender de ella
+    en: Copying another class's methods into a class so as not to depend on it
+  porque:
+    es: Es justo lo contrario.
+    en: It is the opposite.
+pistas:
+- es: Pedir en lugar de preguntar.
+  en: Ask instead of query.
+explicacion:
+  es: 'Un objeto delega cuando no sabe hacer algo, pero sabe a quién pedírselo: le envía un mensaje al
+    objeto que tiene los datos.'
+  en: 'An object delegates when it does not know how to do something but knows whom to ask: it sends a
+    message to the object that has the data.'

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asociacion-bidireccional
+enunciado:
+  es: ¿Verdadero o falso? Una clase puede tener un atributo de su mismo tipo, como una `Persona` que guarda
+    a su madre, otra `Persona`.
+  en: True or false? A class can have an attribute of its own type, such as a `Person` that stores its
+    mother, another `Person`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Una asociación puede unir una clase consigo misma.
+  en: An association can join a class with itself.
+explicacion:
+  es: 'Es una asociación reflexiva, y se programa igual que las demás: un atributo de tipo `Persona` dentro
+    de `Persona`.'
+  en: 'It is a reflexive association, and it is programmed like the others: an attribute of type `Person`
+    inside `Person`.'

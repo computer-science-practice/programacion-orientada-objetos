@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asociacion-bidireccional
+- this
+enunciado:
+  es: En el constructor de `Jugador` aparece `equipo.fichar(this);`. ¿Qué es `this` ahí?
+  en: In `Player`'s constructor there is `team.sign(this);`. What is `this` there?
+opciones:
+- texto:
+    es: El último jugador del equipo
+    en: The team's last player
+  porque:
+    es: '`this` es siempre el objeto del método.'
+    en: '`this` is always the method''s object.'
+- texto:
+    es: Una copia del jugador
+    en: A copy of the player
+  porque:
+    es: Es una referencia al propio objeto, no una copia.
+    en: It is a reference to the object itself, not a copy.
+- texto:
+    es: El jugador que se está creando
+    en: The player being created
+  correcta: true
+  porque:
+    es: Se añade a sí mismo a su equipo.
+    en: It adds itself to its team.
+- texto:
+    es: El equipo al que se ficha
+    en: The team being joined
+  porque:
+    es: El equipo es `equipo`.
+    en: The team is `team`.
+pistas:
+- es: '`this` es el objeto sobre el que se trabaja.'
+  en: '`this` is the object being worked on.'
+explicacion:
+  es: En un constructor, `this` es el objeto que se está creando. Pasándolo a `fichar`, el jugador se
+    añade a su equipo y los dos lados quedan de acuerdo.
+  en: In a constructor, `this` is the object being created. By passing it to `sign`, the player adds itself
+    to its team and both sides agree.

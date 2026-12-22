@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- delegacion
+enunciado:
+  es: ¿De qué avisa una cadena de llamadas como `a.getB().getC().getD()`?
+  en: What does a chain of calls such as `a.getB().getC().getD()` warn about?
+opciones:
+- texto:
+    es: 'De nada: es la forma recomendada de usar asociaciones'
+    en: 'Nothing: it is the recommended way to use associations'
+  porque:
+    es: Es mejor delegar.
+    en: It is better to delegate.
+- texto:
+    es: De que el programa irá mucho más lento
+    en: That the program will run much slower
+  porque:
+    es: El problema no es la velocidad.
+    en: The problem is not speed.
+- texto:
+    es: De que quien la escribe sabe demasiado de las otras clases
+    en: That whoever writes it knows too much about the other classes
+  correcta: true
+  porque:
+    es: Si cambia una de ellas, hay que cambiarla.
+    en: If one of them changes, it must be changed.
+- texto:
+    es: De que alguna de las clases tiene un atributo `static`
+    en: That one of the classes has a `static` attribute
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿Qué pasa si `B` deja de tener un `C`?
+  en: What happens if `B` stops having a `C`?
+explicacion:
+  es: Una cadena larga hace que una clase dependa de cómo están hechas otras tres. Es mejor que cada objeto
+    pida a su vecino lo que necesita y que este delegue.
+  en: A long chain makes one class depend on how three others are built. It is better for each object
+    to ask its neighbour for what it needs and for that one to delegate.
