@@ -18,6 +18,7 @@ Website: https://computer-science-practice.github.io/programacion-orientada-obje
 | Exercises | Interactive practice with hints and explanations, and one exam per topic. |
 | Quick practice | Random exercises one at a time, from the topics and levels you choose. |
 | Final exam | Ten random questions from the topics you choose. |
+| Projects | Four half-done Java programs to download and complete, with their tests and a solution. |
 | Resources | How to install Java, and videos, open notes, external tools and courses. |
 | References | Where the material comes from, with the subject bibliography. |
 
@@ -62,6 +63,7 @@ src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
 src/content/ejercicios/  ← exercises (one YAML file each, in a folder per topic)
 src/figuras.js           ← exercise figures: Java programs and UML diagrams
+public/proyectos/        ← the project ZIPs (en/ for the English ones)
 astro.config.mjs         ← subject configuration
 ```
 

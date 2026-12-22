@@ -34,6 +34,8 @@ la guía docente de tu asignatura.
   Eliges los temas y el nivel, y lo dejas cuando quieras.
 - **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
   elijas, sin saber de cuál es cada una.
+- **[Proyectos](proyectos/)**: cuatro programas de Java a medias, uno por bloque, para descargar y
+  completar hasta que pasen sus pruebas. Cada uno trae una solución.
 - **[Recursos](recursos/)**: cómo instalar Java, y vídeos, apuntes abiertos y herramientas de fuera.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
