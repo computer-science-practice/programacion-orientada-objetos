@@ -20,8 +20,8 @@ figura:
       \ {\n        return contents;\n    }\n\n    public boolean pour(int litres) {\n        if (litres\
       \ < 0 || contents + litres > capacity) {\n            return false;\n        }\n        contents\
       \ += litres;\n        return true;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
-      \ void main(String[] args) {\n        Bottle b = new Bottle(5);\n        boolean cabe = b.pour(8);\n\
-      \        System.out.println(cabe + \" \" + b.getContents());\n    }\n}\n"
+      \ void main(String[] args) {\n        Bottle b = new Bottle(5);\n        boolean fits = b.pour(8);\n\
+      \        System.out.println(fits + \" \" + b.getContents());\n    }\n}\n"
 respuestas:
   es:
   - false 0

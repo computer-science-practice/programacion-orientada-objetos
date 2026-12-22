@@ -15,8 +15,8 @@ figura:
       \ s;\n        }\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void\
       \ main(String[] args) {\n        Duracion d = new Duracion(1, 50);\n        d.sumar(15);\n     \
       \   System.out.println(d.getMinutos() + \":\" + d.getSegundos());\n    }\n}\n"
-    en: "// Duration.java\nclass Duration {\n    private int seconds;\n\n    public Duration(int minutos,\
-      \ int seconds) {\n        this.seconds = minutos * 60 + seconds;\n    }\n\n    public int getMinutes()\
+    en: "// Duration.java\nclass Duration {\n    private int seconds;\n\n    public Duration(int minutes,\
+      \ int seconds) {\n        this.seconds = minutes * 60 + seconds;\n    }\n\n    public int getMinutes()\
       \ {\n        return seconds / 60;\n    }\n\n    public int getSeconds() {\n        return seconds\
       \ % 60;\n    }\n\n    public void add(int s) {\n        if (s > 0) {\n            seconds += s;\n\
       \        }\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\

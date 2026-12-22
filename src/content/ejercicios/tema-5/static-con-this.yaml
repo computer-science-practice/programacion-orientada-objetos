@@ -13,8 +13,8 @@ figura:
       \    this.cuenta = 0;\n    }\n}\n\n// Principal.java\npublic class Principal {\n    public static\
       \ void main(String[] args) {\n        Contador c = new Contador();\n        c.sumar();\n       \
       \ Contador.reiniciar();\n    }\n}\n"
-    en: "// Counter.java\nclass Counter {\n    int count;\n    static int reinicios;\n\n    void add()\
-      \ {\n        this.count++;\n    }\n\n    static void reset() {\n        reinicios++;\n        this.count\
+    en: "// Counter.java\nclass Counter {\n    int count;\n    static int resets;\n\n    void add() {\n\
+      \        this.count++;\n    }\n\n    static void reset() {\n        resets++;\n        this.count\
       \ = 0;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args)\
       \ {\n        Counter c = new Counter();\n        c.add();\n        Counter.reset();\n    }\n}\n"
 opciones:
@@ -39,10 +39,10 @@ opciones:
     en: The class method is called with the class name.
 - texto:
     es: La línea `reinicios++;`
-    en: The line `reinicios++;`
+    en: The line `resets++;`
   porque:
     es: '`reinicios` es `static`.'
-    en: '`reinicios` is `static`.'
+    en: '`resets` is `static`.'
 pistas:
 - es: ¿Sobre qué objeto trabaja `reiniciar`?
   en: Which object does `reset` work on?

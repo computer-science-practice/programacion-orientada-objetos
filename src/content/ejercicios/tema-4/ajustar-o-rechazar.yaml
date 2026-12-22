@@ -17,14 +17,14 @@ figura:
       \ {\n        Dial d = new Dial();\n        d.ponerEn(12);\n        System.out.print(d.girar(15)\
       \ + \" \");\n        System.out.print(d.getPosicion() + \" \");\n        d.girar(-1);\n        System.out.println(d.getPosicion());\n\
       \    }\n}\n"
-    en: "// Dial.java\nclass Dial {\n    private int position;\n\n    public boolean turn(int nueva) {\n\
-      \        if (nueva < 0 || nueva > 9) {\n            return false;\n        }\n        position =\
-      \ nueva;\n        return true;\n    }\n\n    public void setTo(int nueva) {\n        if (nueva <\
-      \ 0) {\n            nueva = 0;\n        } else if (nueva > 9) {\n            nueva = 9;\n      \
-      \  }\n        position = nueva;\n    }\n\n    public int getPosition() {\n        return position;\n\
-      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
-      \       Dial d = new Dial();\n        d.setTo(12);\n        System.out.print(d.turn(15) + \" \"\
-      );\n        System.out.print(d.getPosition() + \" \");\n        d.turn(-1);\n        System.out.println(d.getPosition());\n\
+    en: "// Dial.java\nclass Dial {\n    private int position;\n\n    public boolean turn(int newValue)\
+      \ {\n        if (newValue < 0 || newValue > 9) {\n            return false;\n        }\n       \
+      \ position = newValue;\n        return true;\n    }\n\n    public void setTo(int newValue) {\n \
+      \       if (newValue < 0) {\n            newValue = 0;\n        } else if (newValue > 9) {\n   \
+      \         newValue = 9;\n        }\n        position = newValue;\n    }\n\n    public int getPosition()\
+      \ {\n        return position;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static\
+      \ void main(String[] args) {\n        Dial d = new Dial();\n        d.setTo(12);\n        System.out.print(d.turn(15)\
+      \ + \" \");\n        System.out.print(d.getPosition() + \" \");\n        d.turn(-1);\n        System.out.println(d.getPosition());\n\
       \    }\n}\n"
 respuestas:
   es:

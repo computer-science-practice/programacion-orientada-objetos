@@ -30,9 +30,9 @@ figura:
       \  }\n\n    public int total() {\n        int sum = 0;\n        for (int i = 0; i < numDishes; i++)\
       \ {\n            sum += dishes[i].getPrice();\n        }\n        return sum;\n    }\n}\n\n// Main.java\n\
       public class Main {\n    public static void main(String[] args) {\n        Dish soup = new Dish(\"\
-      Soup\", 5);\n        Dish rice = new Dish(\"Rice\", 8);\n        Dish pescado = new Dish(\"Fish\"\
-      , 4);\n        Menu lunch = new Menu();\n        Menu dinner = new Menu();\n        lunch.add(soup);\n\
-      \        lunch.add(rice);\n        dinner.add(soup);\n        dinner.add(pescado);\n        System.out.println(lunch.total()\
+      Soup\", 5);\n        Dish rice = new Dish(\"Rice\", 8);\n        Dish fish = new Dish(\"Fish\",\
+      \ 4);\n        Menu lunch = new Menu();\n        Menu dinner = new Menu();\n        lunch.add(soup);\n\
+      \        lunch.add(rice);\n        dinner.add(soup);\n        dinner.add(fish);\n        System.out.println(lunch.total()\
       \ + \" \" + dinner.total());\n    }\n}\n"
 respuestas:
   es:

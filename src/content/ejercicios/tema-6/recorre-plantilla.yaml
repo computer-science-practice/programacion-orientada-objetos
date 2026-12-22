@@ -35,8 +35,8 @@ figura:
       \       return name;\n    }\n\n    public Team getTeam() {\n        return team;\n    }\n}\n\n//\
       \ Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Team rayo\
       \ = new Team(\"Rayo\");\n        new Player(\"Ana\", rayo);\n        new Player(\"Luis\", rayo);\n\
-      \        String nombres = \"\";\n        for (int i = 0; i < rayo.getNumPlayers(); i++) {\n    \
-      \        nombres += rayo.getPlayer(i).getName() + \" \";\n        }\n        System.out.println(nombres.trim());\n\
+      \        String names = \"\";\n        for (int i = 0; i < rayo.getNumPlayers(); i++) {\n      \
+      \      names += rayo.getPlayer(i).getName() + \" \";\n        }\n        System.out.println(names.trim());\n\
       \    }\n}\n"
 respuestas:
   es:

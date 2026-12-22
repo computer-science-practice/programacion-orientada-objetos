@@ -21,9 +21,9 @@ figura:
       \ n) {\n        if (n <= 0 || sold + n > capacity) {\n            return false;\n        }\n   \
       \     sold += n;\n        return true;\n    }\n\n    public int getSold() {\n        return sold;\n\
       \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
-      \       Ticket e = new Ticket(10);\n        int ok = 0;\n        int[] pedidos = {3, 8, 5, 0, 2};\n\
-      \        for (int p : pedidos) {\n            if (e.sell(p)) {\n                ok++;\n        \
-      \    }\n        }\n        System.out.println(ok + \" \" + e.getSold());\n    }\n}\n"
+      \       Ticket e = new Ticket(10);\n        int ok = 0;\n        int[] orders = {3, 8, 5, 0, 2};\n\
+      \        for (int p : orders) {\n            if (e.sell(p)) {\n                ok++;\n         \
+      \   }\n        }\n        System.out.println(ok + \" \" + e.getSold());\n    }\n}\n"
 respuestas:
   es:
   - 3 10

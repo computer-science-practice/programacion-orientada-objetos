@@ -11,8 +11,8 @@ figura:
     es: "public class Principal {\n    int veces = 3;\n    static int maximo = 5;\n\n    public static\
       \ void main(String[] args) {\n        System.out.println(maximo);\n        System.out.println(veces);\n\
       \    }\n}\n"
-    en: "public class Principal {\n    int times = 3;\n    static int maximo = 5;\n\n    public static\
-      \ void main(String[] args) {\n        System.out.println(maximo);\n        System.out.println(times);\n\
+    en: "public class Principal {\n    int times = 3;\n    static int maximum = 5;\n\n    public static\
+      \ void main(String[] args) {\n        System.out.println(maximum);\n        System.out.println(times);\n\
       \    }\n}\n"
 opciones:
 - texto:
@@ -24,10 +24,10 @@ opciones:
     en: '`times` is an instance attribute, and `main` is `static`.'
 - texto:
     es: La línea `System.out.println(maximo);`
-    en: The line `System.out.println(maximo);`
+    en: The line `System.out.println(maximum);`
   porque:
     es: '`maximo` es `static`: `main` puede usarlo.'
-    en: '`maximo` is `static`: `main` can use it.'
+    en: '`maximum` is `static`: `main` can use it.'
 - texto:
     es: La línea `int veces = 3;`
     en: The line `int times = 3;`
