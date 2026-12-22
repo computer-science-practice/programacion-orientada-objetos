@@ -1,0 +1,14 @@
+nombre: { es: "Tipo primitivo", en: "Primitive type" }
+tipo: definicion
+definicion:
+  es: "Uno de los ocho tipos básicos de Java (int, long, double, boolean, char, byte, short y float), con un tamaño fijo. Sus variables guardan el valor, no una referencia."
+  en: "One of Java's eight basic types (int, long, double, boolean, char, byte, short and float), with a fixed size. Their variables store the value, not a reference."
+ejemplo:
+  es: "int n = 5; double t = 21.5; boolean calor = t > 30;"
+  en: "int n = 5; double t = 21.5; boolean hot = t > 30;"
+relacionados: [conversion-entre-tipos, referencia, { id: fundamentos-programacion/tipo-de-dato, nombre: { es: "Tipo de dato", en: "Data type" } }]
+errores:
+  - es: "Usar un entero como condición, como en C: if (n) no compila; hay que escribir if (n != 0)."
+    en: "Using an integer as a condition, as in C: if (n) does not compile; you have to write if (n != 0)."
+  - es: "Leer una variable local a la que no se ha dado valor: no compila."
+    en: "Reading a local variable that has not been given a value: it does not compile."

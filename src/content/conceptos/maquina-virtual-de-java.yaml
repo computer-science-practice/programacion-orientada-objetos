@@ -1,0 +1,10 @@
+nombre: { es: "Máquina virtual de Java", en: "Java virtual machine" }
+tipo: definicion
+definicion:
+  es: "El programa que ejecuta el bytecode, el código en que javac compila Java. El mismo .class funciona en cualquier sistema que tenga una máquina virtual."
+  en: "The program that runs bytecode, the code javac compiles Java into. The same .class file works on any system that has a virtual machine."
+ejemplo:
+  es: "javac Hola.java crea Hola.class; java Hola lo ejecuta."
+  en: "javac Hello.java creates Hello.class; java Hello runs it."
+alias: { es: ["JVM", "bytecode", "javac"], en: ["JVM", "bytecode", "javac"] }
+relacionados: [programa-en-java, { id: fundamentos-programacion/compilacion, nombre: { es: "Compilación", en: "Compilation" } }]

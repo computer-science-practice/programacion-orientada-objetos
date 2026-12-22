@@ -1,0 +1,14 @@
+nombre: { es: "Programa en Java", en: "Java program" }
+tipo: definicion
+definicion:
+  es: "Un programa de Java es una o varias clases. Empieza en el método main, que se escribe siempre con la cabecera public static void main(String[] args)."
+  en: "A Java program is one or more classes. It starts at the main method, always written with the header public static void main(String[] args)."
+ejemplo:
+  es: "public class Hola { public static void main(String[] args) { System.out.println(\"Hola\"); } }, en el archivo Hola.java."
+  en: "public class Hello { public static void main(String[] args) { System.out.println(\"Hello\"); } }, in the file Hello.java."
+relacionados: [maquina-virtual-de-java, metodo, { id: fundamentos-programacion/programa-en-c, nombre: { es: "Programa en C", en: "C program" } }]
+errores:
+  - es: "Llamar al archivo distinto de la clase pública: public class Hola tiene que estar en Hola.java."
+    en: "Naming the file differently from the public class: public class Hello has to be in Hello.java."
+  - es: "Escribir una función fuera de la clase, como en C: en Java todo va dentro de una clase."
+    en: "Writing a function outside the class, as in C: in Java everything goes inside a class."

@@ -1,0 +1,13 @@
+nombre: { es: "Bucle for-each", en: "For-each loop" }
+tipo: definicion
+definicion:
+  es: "Un for que recorre todos los elementos de un vector sin usar la posición: for (double t : maximas) da a t el valor de cada elemento por orden."
+  en: "A for loop that goes through every element of an array without using the position: for (double t : highs) gives t the value of each element in order."
+ejemplo:
+  es: "for (int x : v) { suma = suma + x; } suma todos los elementos de v."
+  en: "for (int x : v) { sum = sum + x; } adds up all the elements of v."
+alias: { es: ["for mejorado"], en: ["enhanced for"] }
+relacionados: [vector-en-java, { id: fundamentos-programacion/recorrer-un-vector, nombre: { es: "Recorrer un vector", en: "Traversing an array" } }]
+errores:
+  - es: "Asignar a la variable del bucle para cambiar el vector: t = 0; cambia la copia, no el elemento. Para cambiar elementos se usa v[i]."
+    en: "Assigning to the loop variable to change the array: t = 0; changes the copy, not the element. To change elements you use v[i]."

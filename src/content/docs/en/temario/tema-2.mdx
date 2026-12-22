@@ -1,0 +1,436 @@
+---
+title: 'Topic 2. From C to Java'
+description: 'What changes when moving from C to Java: what a program looks like, the types, text, arrays, methods and the variables that store a reference instead of the data.'
+sidebar:
+  label: '2. From C to Java'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+This topic is a bridge. Anyone who has programmed in C already knows how to write variables,
+conditionals, loops and functions, and in Java they are written almost the same way. Here we only cover
+what changes, with an example that runs through the whole topic: a program that stores the highest
+temperatures of a week and works out the average, the highest one and how many days went over 30
+degrees.
+
+To revise what does not change, see the topics of
+[Programming Fundamentals](https://computer-science-practice.github.io/fundamentos-programacion/en/):
+[[fundamentos-programacion/condicional|conditionals]],
+[[fundamentos-programacion/bucle-while|loops]] and
+[[fundamentos-programacion/funcion|functions]].
+
+## A Java program
+
+<Explica concepto="programa-en-java">
+
+The shortest program that writes something on screen is this one:
+
+```java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}
+```
+
+```text
+Hello
+```
+
+The differences from C are easy to spot:
+
+- **Everything goes inside a class.** There are no loose functions: even `main` is inside `Hello`. The
+  file is named after the public class, `Hello.java`.
+- **`main` has a fixed header.** `public static void main(String[] args)` is always written like that.
+  For now it is a formula: what each word means is covered in topics 3 to 5.
+- **You write with `System.out.println`.** It writes what it receives and moves to a new line. Without
+  the new line, `System.out.print`.
+- **There is no `#include`** for the basics: `System.out` and text can be used without importing
+  anything.
+
+</Explica>
+
+<Explica concepto="maquina-virtual-de-java">
+
+A C program is compiled to the machine code of a particular processor. Java goes one step further:
+
+1. `javac Hello.java` compiles the program to **bytecode**, code for a machine that does not exist, and
+   stores it in `Hello.class`.
+2. `java Hello` starts the **Java virtual machine** (JVM), which reads that bytecode and runs it on
+   whatever computer is there.
+
+The same `Hello.class` works on Windows, macOS or Linux, as long as there is a virtual machine. Also,
+unlike C, the size of the types does not depend on the computer. Since Java 11,
+`java Hello.java` compiles and runs a one-file program in a single step.
+
+</Explica>
+
+## Types and variables
+
+<Explica concepto="tipo-primitivo">
+
+Java's basic types are called **primitive types**. They are almost those of C, with a fixed size:
+
+| Type | Stores | Example |
+|---|---|---|
+| `int` | 32-bit integers | `42` |
+| `long` | 64-bit integers | `3000000000L` |
+| `double` | 64-bit reals | `21.5` |
+| `boolean` | `true` or `false` | `true` |
+| `char` | one character | `'a'` |
+
+There are also `byte`, `short` and `float`, which are hardly used. The operations are those of C:
+`7 / 2` is `3` because both are integers, `7 % 2` is `1` and `7 / 2.0` is `3.5`, as in
+[[fundamentos-programacion/division-entera-y-resto|integer division]].
+
+</Explica>
+
+What changes is that Java is stricter, and many errors that went unnoticed in C do not compile here:
+
+- **`boolean` is not a number.** A condition has to be `true` or `false`; `if (n)` with an `int` does
+  not compile. You have to write `if (n != 0)`.
+- **A local variable without a value cannot be read.** In C it would hold any value; in Java, the compiler
+  complains.
+- **Information is not lost without saying so.**
+
+<Explica concepto="conversion-entre-tipos">
+
+Java converts on its own only to a wider type: an `int` fits in a `double`, so `double d = 5;` is correct and
+`d` is `5.0`. Not the other way round:
+
+```java
+double average = 21.5;
+int rounded = average;   // does not compile
+```
+
+The compiler warns that information may be lost. If you do want to lose it, you say so with an
+**explicit cast**, as in [[fundamentos-programacion/conversion-de-tipos|C]]:
+
+```java
+double average = 21.5;
+int truncated = (int) average;   // 21: the decimals are dropped, not rounded
+```
+
+</Explica>
+
+## Writing and text
+
+<Explica concepto="string">
+
+Text has its own type, `String`, and is not an array of `char` as in
+[[fundamentos-programacion/cadena-de-texto|C]]. There is no need to think about the size or the final
+character:
+
+```java
+public class Greeting {
+    public static void main(String[] args) {
+        String city = "Seville";
+        System.out.println("It is hot in " + city);
+        System.out.println(city.length());
+        System.out.println(city.charAt(0));
+    }
+}
+```
+
+```text
+It is hot in Seville
+7
+S
+```
+
+- `+` between a text and anything else **concatenates**: it joins both into a new text. That is how
+  values are written, without `%d` or `%f`.
+- `city.length()` gives the number of characters and `city.charAt(i)` the character at position `i`,
+  from 0. They are operations you ask the text to do: topic 3 explains that way of writing.
+
+Two texts are not compared with `==`, which does not do what it seems. Topic 3 explains why and how
+it is done.
+
+</Explica>
+
+`+` is evaluated from left to right, and that gives surprises when numbers and text are mixed:
+
+```java
+public class Sums {
+    public static void main(String[] args) {
+        System.out.println("Total: " + 3 + 4);
+        System.out.println(3 + 4 + " degrees");
+        System.out.println("Total: " + (3 + 4));
+    }
+}
+```
+
+```text
+Total: 34
+7 degrees
+Total: 7
+```
+
+In the first line, `"Total: " + 3` is already a text, and `4` is stuck onto that text. In the second,
+`3 + 4` is added before reaching the text. With brackets, the addition comes first.
+
+## Conditionals and loops
+
+`if`, `else`, `switch`, `while`, `do … while` and `for` are written as in C. The difference is that
+conditions are `boolean`; also, `switch` accepts text as well. A variable declared in the header of a `for` exists only inside the
+loop, just as in C99.
+
+## Arrays
+
+<Explica concepto="vector-en-java">
+
+An array is declared with the type followed by `[]` and created with `new`, which says how many
+elements it has:
+
+```java
+double[] highs = new double[7];
+```
+
+Or it is created with its values already given:
+
+```java
+double[] highs = {28.5, 31.0, 33.5, 29.0, 27.5, 30.5, 32.0};
+```
+
+What changes from [[fundamentos-programacion/vector|C]]:
+
+- **The array knows its size.** `highs.length` (without brackets) gives the number of elements, and
+  there is no need to pass it separately to functions.
+- **It starts with known values.** An array created with `new` has its elements set to `0`, `0.0`,
+  `false` or, if it stores text, `null`.
+- **You cannot go past its bounds.** Reading `highs[7]` does not give garbage: the program stops with
+  an error that says which position was asked for and how many there are. It is much easier to find
+  than C's [[fundamentos-programacion/fuera-de-rango|out-of-range access]].
+- **The size is decided when it is created**, and it can be a variable: `new double[days]`. After that
+  it does not change.
+
+A matrix is an array of arrays: `int[][] table = new int[3][4];` has 3 rows, `table.length`, and each
+row has 4 columns, `table[0].length`.
+
+</Explica>
+
+<Explica concepto="bucle-for-each">
+
+To go through a whole array without needing the position there is a shorter `for`, read as "for each
+`t` in `highs`":
+
+```java
+public class Week {
+    public static void main(String[] args) {
+        double[] highs = {28.5, 31.0, 33.5, 29.0, 27.5, 30.5, 32.0};
+        double sum = 0;
+        int hotDays = 0;
+        for (double t : highs) {
+            sum = sum + t;
+            if (t > 30) {
+                hotDays++;
+            }
+        }
+        System.out.println("Average: " + sum / highs.length);
+        System.out.println("Days over 30: " + hotDays);
+    }
+}
+```
+
+```text
+Average: 30.285714285714285
+Days over 30: 4
+```
+
+On each pass, `t` takes the value of the next element. It is for reading; to change the elements, or if
+you need to know which position you are at, you use the usual `for` with `highs[i]`.
+
+</Explica>
+
+## Methods
+
+<Explica concepto="metodo">
+
+In Java functions are called **methods** and they always go inside a class. Until classes are
+explained, they are written with `static` in front, just like `main`:
+
+```java
+public class Temperatures {
+    static double highest(double[] v) {
+        double max = v[0];
+        for (int i = 1; i < v.length; i++) {
+            if (v[i] > max) {
+                max = v[i];
+            }
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        double[] highs = {28.5, 31.0, 33.5, 29.0, 27.5, 30.5, 32.0};
+        System.out.println("The highest: " + highest(highs));
+    }
+}
+```
+
+```text
+The highest: 33.5
+```
+
+No prototypes are needed: a method can use another one written further down in the class.
+[[fundamentos-programacion/parametros-y-argumentos|Parameters]] of a primitive type are passed
+[[fundamentos-programacion/paso-por-valor|by value]], as in C: the method receives a copy and whatever
+it does with it does not change the caller's variable.
+
+</Explica>
+
+<Explica concepto="sobrecarga">
+
+Two methods of the same class can have the same name if their parameters differ in number or type.
+That is **overloading**: the compiler looks at the arguments of each call and picks the method that
+fits.
+
+```java
+public class Degrees {
+    static double average(double a, double b) {
+        return (a + b) / 2;
+    }
+
+    static double average(double a, double b, double c) {
+        return (a + b + c) / 3;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(average(30, 31));
+        System.out.println(average(30, 31, 35));
+    }
+}
+```
+
+```text
+30.5
+32.0
+```
+
+What counts are the parameters. Two methods with the same parameters that differ only in what they
+return do not compile, because a call could not tell which one to use. C has no overloading: each
+function needs a different name.
+
+</Explica>
+
+## Variables that store a reference
+
+This is the most important change in the topic, and the one used most in the rest of the course.
+
+<Explica concepto="referencia">
+
+A variable of a primitive type stores the value: `int n = 5;` stores a 5. An array variable **does not
+store the array**: it stores a **reference**, which says where it is. The array lives elsewhere, in an
+area of memory for arrays and objects. It is the same idea as a C
+[[fundamentos-programacion/puntero|pointer]], with two differences: you cannot do arithmetic with it or
+see the address, and Java makes sure it always points to something valid or to nothing.
+
+The types whose variables store references are called **reference types**: arrays, `String` and every
+class. The eight primitives are the only ones that store the value.
+
+</Explica>
+
+<Explica concepto="alias">
+
+Copying an array variable copies the reference, not the array. Both variables point to the same array,
+and each is an **alias** of the other: whatever is changed through one is seen through the other.
+
+```java
+public class TwoNames {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = a;
+        b[0] = 9;
+        System.out.println(a[0]);
+    }
+}
+```
+
+```text
+9
+```
+
+<Objetos nombre="tema-2/alias" pie="After b[0] = 9: a and b point to the same array." />
+
+For the same reason, `a == b` compares references: it is `true` if both point to the same array, even
+if there is another one with the same values. To get a real copy you have to create another array and
+copy the elements.
+
+</Explica>
+
+The same happens when calling a method. The parameter receives a copy of the reference, so the method
+works on the same array as the caller:
+
+```java
+public class Correct {
+    static void addOne(double[] v) {
+        for (int i = 0; i < v.length; i++) {
+            v[i] = v[i] + 1;
+        }
+    }
+
+    public static void main(String[] args) {
+        double[] highs = {28.5, 31.0};
+        addOne(highs);
+        System.out.println(highs[0]);
+    }
+}
+```
+
+```text
+29.5
+```
+
+In Java everything is passed by value, but when the value is a reference, the method can change what
+is at the other end. What it cannot do is change what the caller's variable points to: if
+`v = new double[3];` is written inside `addOne`, `v` points to another array and `highs` stays the
+same.
+
+An array written directly with `println` does not show its values, but something like `[D@1b6d3586`,
+which is its type and an internal code. To see the elements you have to go through it, or use
+`java.util.Arrays.toString(highs)`, which gives `[28.5, 31.0]`.
+
+<Explica concepto="null">
+
+A reference-type variable that points to nothing is **`null`**. That is what each element of a newly
+created array of texts holds. Asking `null` for anything (its `length`, an element) stops the program
+with an error, `NullPointerException`: it is the equivalent of C's
+[[fundamentos-programacion/puntero-nulo|null pointer]], but it always warns.
+
+</Explica>
+
+<Explica concepto="recolector-de-basura">
+
+Java has no `free`. When no variable points to an array or an object any more, nobody can use it
+again, and the virtual machine's **garbage collector** frees its memory when it sees fit. There is no
+need to remember to free, so the slips that caused [[fundamentos-programacion/fuga-de-memoria|memory leaks]]
+in C disappear, and so do accesses to memory already freed. In exchange, you do not know the exact moment each thing is freed.
+
+</Explica>
+
+## Summary of changes
+
+| In C | In Java |
+|---|---|
+| Loose functions and `main` | Everything inside a class; `main` with a fixed header |
+| `printf("%d\n", n)` | `System.out.println("n = " + n)` |
+| `int` as a condition | `boolean` |
+| `char text[20]` | `String` |
+| The array size, separately | `v.length` |
+| Going past the array gives garbage | The program stops with an error |
+| Pointers with `*` and `&` | References, without arithmetic |
+| `malloc` and `free` | `new` and the garbage collector |
+
+## Practice
+
+1. What does `System.out.println(1 + 2 + "3" + 4 + 5);` write?
+2. Does `int days = 7.0;` compile? And `double days = 7;`? If one does not compile, rewrite it so that
+   it does.
+3. Write a method that receives an array of integers and returns how many are even. Try it from
+   `main` with an array written by hand.
+4. After `int[] a = {5, 6}; int[] b = a; int[] c = {5, 6};`, what are `a == b` and `a == c`? Draw the
+   variables and the arrays.
+5. A method receives an array and does `v = new int[2]; v[0] = 7;`. Does the caller's array change?
+   And if it only did `v[0] = 7;`?

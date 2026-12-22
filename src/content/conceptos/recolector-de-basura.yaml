@@ -1,0 +1,13 @@
+nombre: { es: "Recolector de basura", en: "Garbage collector" }
+tipo: definicion
+definicion:
+  es: "La parte de la máquina virtual que libera la memoria de lo que ya no tiene ninguna referencia. En Java no hay free."
+  en: "The part of the virtual machine that frees the memory of whatever no reference points to any more. Java has no free."
+ejemplo:
+  es: "Tras v = new int[3]; el vector al que apuntaba v antes, si nadie más lo apunta, se libera solo."
+  en: "After v = new int[3]; the array v pointed to before, if nothing else points to it, is freed on its own."
+alias: { es: ["garbage collector"], en: ["garbage collection"] }
+relacionados: [referencia, { id: fundamentos-programacion/liberar-memoria, nombre: { es: "Liberar memoria", en: "Freeing memory" } }]
+errores:
+  - es: "Pensar que se libera en el momento en que deja de usarse: se libera cuando el recolector lo decide."
+    en: "Thinking it is freed the moment it stops being used: it is freed when the collector decides."

@@ -1,0 +1,13 @@
+nombre: { es: "Método", en: "Method" }
+tipo: definicion
+definicion:
+  es: "El nombre que tienen en Java las funciones. Siempre van dentro de una clase y no necesitan prototipo."
+  en: "What functions are called in Java. They always go inside a class and need no prototype."
+ejemplo:
+  es: "static double mayor(double[] v) { … } dentro de la clase Temperaturas, llamado desde main como mayor(maximas)."
+  en: "static double highest(double[] v) { … } inside the class Temperatures, called from main as highest(highs)."
+alias: { es: ["función"], en: ["function"] }
+relacionados: [sobrecarga, programa-en-java, { id: fundamentos-programacion/funcion, nombre: { es: "Función", en: "Function" } }]
+errores:
+  - es: "Pensar que un método puede cambiar una variable primitiva de quien lo llama: recibe una copia, como en C."
+    en: "Thinking a method can change a primitive variable of its caller: it receives a copy, as in C."

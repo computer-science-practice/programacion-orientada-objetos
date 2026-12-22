@@ -1,0 +1,13 @@
+nombre: { es: "null", en: "null" }
+tipo: definicion
+definicion:
+  es: "El valor de una referencia que no apunta a nada. Pedirle algo detiene el programa con un NullPointerException."
+  en: "The value of a reference that points to nothing. Asking it for anything stops the program with a NullPointerException."
+ejemplo:
+  es: "En String[] nombres = new String[3]; los tres elementos valen null."
+  en: "In String[] names = new String[3]; the three elements are null."
+alias: { es: ["NullPointerException", "referencia nula"], en: ["NullPointerException", "null reference"] }
+relacionados: [referencia, { id: fundamentos-programacion/puntero-nulo, nombre: { es: "Puntero nulo", en: "Null pointer" } }]
+errores:
+  - es: "Usar un elemento de un vector de textos recién creado como si tuviera un texto: vale null."
+    en: "Using an element of a newly created array of texts as if it held a text: it is null."

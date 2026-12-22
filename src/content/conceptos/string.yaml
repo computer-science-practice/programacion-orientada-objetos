@@ -1,0 +1,15 @@
+nombre: { es: "String", en: "String" }
+tipo: definicion
+definicion:
+  es: "El tipo de los textos en Java. Se unen con +, length() da su longitud y charAt(i) el carácter de la posición i, desde 0."
+  en: "Java's type for text. Texts are joined with +, length() gives their length and charAt(i) the character at position i, from 0."
+ejemplo:
+  es: "\"Total: \" + 3 + 4 da \"Total: 34\"; 3 + 4 + \" grados\" da \"7 grados\"."
+  en: "\"Total: \" + 3 + 4 gives \"Total: 34\"; 3 + 4 + \" degrees\" gives \"7 degrees\"."
+alias: { es: ["texto", "cadena", "concatenar"], en: ["text", "concatenation"] }
+relacionados: [referencia, { id: fundamentos-programacion/cadena-de-texto, nombre: { es: "Cadena de texto", en: "String" } }]
+errores:
+  - es: "Olvidar que + va de izquierda a derecha: en cuanto hay un texto, lo que sigue se concatena en lugar de sumarse."
+    en: "Forgetting that + goes from left to right: once there is a text, what follows is concatenated instead of added."
+  - es: "Comparar dos textos con ==."
+    en: "Comparing two texts with ==."

@@ -1,0 +1,13 @@
+nombre: { es: "Conversión entre tipos", en: "Type conversion" }
+tipo: regla
+definicion:
+  es: "Java convierte por su cuenta solo hacia un tipo más amplio, como de int a double. Para ir al revés hace falta una conversión explícita, (int) x, que quita los decimales."
+  en: "Java converts on its own only to a wider type, such as from int to double. Going the other way needs an explicit cast, (int) x, which drops the decimals."
+ejemplo:
+  es: "double d = 5; vale 5.0. int n = 21.5; no compila; int n = (int) 21.5; vale 21."
+  en: "double d = 5; is 5.0. int n = 21.5; does not compile; int n = (int) 21.5; is 21."
+alias: { es: ["casting", "conversión explícita"], en: ["casting", "cast"] }
+relacionados: [tipo-primitivo, { id: fundamentos-programacion/conversion-de-tipos, nombre: { es: "Conversión de tipos", en: "Type conversion" } }]
+errores:
+  - es: "Pensar que (int) redondea: (int) 2.9 vale 2."
+    en: "Thinking (int) rounds: (int) 2.9 is 2."

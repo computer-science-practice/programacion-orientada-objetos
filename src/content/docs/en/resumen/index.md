@@ -11,7 +11,7 @@ A condensed version of each topic, for revision.
 ## Objects and classes
 
 1. [Why objects](tema-1/)
-2. From C to Java
+2. [From C to Java](tema-2/)
 3. Classes and objects
 4. Encapsulation
 5. What belongs to the class

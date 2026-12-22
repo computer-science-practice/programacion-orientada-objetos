@@ -1,0 +1,15 @@
+nombre: { es: "Vector en Java", en: "Array in Java" }
+tipo: definicion
+definicion:
+  es: "Una serie de elementos del mismo tipo, creada con new o con sus valores entre llaves. Sabe su tamaño (v.length), empieza con valores conocidos y no deja salirse de sus límites."
+  en: "A series of elements of the same type, created with new or with its values in braces. It knows its size (v.length), starts with known values and does not let you go past its bounds."
+ejemplo:
+  es: "double[] maximas = new double[7]; crea siete elementos a 0.0; int[] v = {4, 8, 15}; tiene v.length igual a 3."
+  en: "double[] highs = new double[7]; creates seven elements set to 0.0; int[] v = {4, 8, 15}; has v.length equal to 3."
+alias: { es: ["array", "matriz", "length"], en: ["vector", "length"] }
+relacionados: [bucle-for-each, referencia, alias, { id: fundamentos-programacion/vector, nombre: { es: "Vector", en: "Array" } }]
+errores:
+  - es: "Escribir v.length() con paréntesis: en los vectores es v.length; los paréntesis son para length() de String."
+    en: "Writing v.length() with brackets: for arrays it is v.length; the brackets are for String's length()."
+  - es: "Leer v[v.length]: el último es v[v.length - 1], y fuera de los límites el programa se detiene con un error."
+    en: "Reading v[v.length]: the last one is v[v.length - 1], and out of bounds the program stops with an error."

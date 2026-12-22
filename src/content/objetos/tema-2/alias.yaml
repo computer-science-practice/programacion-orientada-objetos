@@ -1,0 +1,8 @@
+# Dos variables con la misma referencia: lo que se cambia por una se ve por la otra.
+pila:
+  - metodo: main
+    variables:
+      a: { ref: v1 }
+      b: { ref: v1 }
+objetos:
+  v1: { clase: 'int[]', elementos: [9, 2, 3] }

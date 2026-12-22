@@ -1,0 +1,13 @@
+nombre: { es: "Referencia", en: "Reference" }
+tipo: definicion
+definicion:
+  es: "Lo que guarda una variable de un tipo referencia (vectores, String y clases): no el dato, sino dónde está. Es como un puntero de C, sin aritmética."
+  en: "What a variable of a reference type (arrays, String and classes) stores: not the data, but where it is. It is like a C pointer, without arithmetic."
+ejemplo:
+  es: "int[] a = {1, 2, 3}; a guarda una referencia al vector, que vive aparte."
+  en: "int[] a = {1, 2, 3}; a stores a reference to the array, which lives elsewhere."
+alias: { es: ["tipo referencia"], en: ["reference type"] }
+relacionados: [alias, "null", tipo-primitivo, recolector-de-basura, { id: fundamentos-programacion/puntero, nombre: { es: "Puntero", en: "Pointer" } }]
+errores:
+  - es: "Pensar que al pasar un vector a un método se pasa una copia del vector: se pasa una copia de la referencia, y el método cambia el mismo vector."
+    en: "Thinking that passing an array to a method passes a copy of the array: it passes a copy of the reference, and the method changes the same array."

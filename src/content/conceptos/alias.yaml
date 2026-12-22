@@ -1,0 +1,14 @@
+nombre: { es: "Alias", en: "Alias" }
+tipo: definicion
+definicion:
+  es: "Dos variables con la misma referencia: apuntan al mismo vector u objeto, y lo que se cambia por una se ve por la otra."
+  en: "Two variables holding the same reference: they point to the same array or object, and what is changed through one is seen through the other."
+ejemplo:
+  es: "int[] b = a; b[0] = 9; hace que a[0] también valga 9."
+  en: "int[] b = a; b[0] = 9; makes a[0] equal 9 as well."
+relacionados: [referencia, { id: fundamentos-programacion/dos-punteros-un-dato, nombre: { es: "Dos punteros, un dato", en: "Two pointers, one value" } }]
+errores:
+  - es: "Creer que b = a copia el vector: copia la referencia. Para copiar hay que crear otro vector."
+    en: "Believing b = a copies the array: it copies the reference. To copy it you need to create another array."
+  - es: "Usar == para saber si dos vectores tienen los mismos valores: compara si son el mismo vector."
+    en: "Using == to find out whether two arrays have the same values: it compares whether they are the same array."

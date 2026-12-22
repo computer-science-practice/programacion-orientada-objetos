@@ -1,0 +1,432 @@
+---
+title: 'Tema 2. De C a Java'
+description: 'Lo que cambia al pasar de C a Java: cómo es un programa, los tipos, los textos, los vectores, los métodos y las variables que guardan una referencia en lugar del dato.'
+sidebar:
+  label: '2. De C a Java'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+Este tema es un puente. Quien ha programado en C ya sabe escribir variables, condicionales, bucles y
+funciones, y en Java se escriben casi igual. Aquí solo se cuenta lo que cambia, con un ejemplo que
+acompaña todo el tema: un programa que guarda las temperaturas máximas de una semana y saca la media,
+la más alta y cuántos días pasaron de 30 grados.
+
+Para repasar lo que no cambia, están los temas de
+[Fundamentos de la Programación](https://computer-science-practice.github.io/fundamentos-programacion/):
+[[fundamentos-programacion/condicional|condicionales]],
+[[fundamentos-programacion/bucle-while|bucles]] y
+[[fundamentos-programacion/funcion|funciones]].
+
+## Un programa en Java
+
+<Explica concepto="programa-en-java">
+
+El programa más corto que escribe algo en pantalla es este:
+
+```java
+public class Hola {
+    public static void main(String[] args) {
+        System.out.println("Hola");
+    }
+}
+```
+
+```text
+Hola
+```
+
+Las diferencias con C saltan a la vista:
+
+- **Todo va dentro de una clase.** No hay funciones sueltas: hasta `main` está dentro de `Hola`. El
+  archivo se llama como la clase pública, `Hola.java`.
+- **`main` tiene una cabecera fija.** `public static void main(String[] args)` se escribe siempre así.
+  Por ahora es una fórmula: qué significa cada palabra se verá en los temas 3 a 5.
+- **Se escribe con `System.out.println`.** Escribe lo que recibe y salta de línea. Sin saltar de línea,
+  `System.out.print`.
+- **No hay `#include`** para lo básico: `System.out` y los textos se pueden usar sin importar nada.
+
+</Explica>
+
+<Explica concepto="maquina-virtual-de-java">
+
+Un programa de C se compila a código máquina de un procesador concreto. Java da un paso más:
+
+1. `javac Hola.java` compila el programa a **bytecode**, un código para una máquina que no existe, y lo
+   guarda en `Hola.class`.
+2. `java Hola` arranca la **máquina virtual de Java** (JVM), que lee ese bytecode y lo ejecuta en el
+   ordenador que haya.
+
+El mismo `Hola.class` funciona en Windows, macOS o Linux, siempre que haya una máquina virtual. Además,
+a diferencia de C, el tamaño de los tipos no depende del ordenador. Desde Java 11, `java Hola.java`
+compila y ejecuta en un solo paso un programa de un archivo.
+
+</Explica>
+
+## Tipos y variables
+
+<Explica concepto="tipo-primitivo">
+
+Los tipos básicos de Java se llaman **tipos primitivos**. Son casi los de C, con un tamaño fijo:
+
+| Tipo | Guarda | Ejemplo |
+|---|---|---|
+| `int` | enteros de 32 bits | `42` |
+| `long` | enteros de 64 bits | `3000000000L` |
+| `double` | reales de 64 bits | `21.5` |
+| `boolean` | `true` o `false` | `true` |
+| `char` | un carácter | `'a'` |
+
+También existen `byte`, `short` y `float`, que casi no se usan. Las operaciones son las de C: `7 / 2`
+vale `3` porque los dos son enteros, `7 % 2` vale `1` y `7 / 2.0` vale `3.5`, como en
+[[fundamentos-programacion/division-entera-y-resto|la división entera]].
+
+</Explica>
+
+Lo que cambia es que Java es más estricto, y muchos errores que en C pasaban sin aviso aquí no
+compilan:
+
+- **`boolean` no es un número.** Una condición tiene que ser `true` o `false`; `if (n)` con un `int`
+  no compila. Hay que escribir `if (n != 0)`.
+- **Una variable local sin valor no se puede leer.** En C tendría un valor cualquiera; en Java, el compilador
+  se queja.
+- **No se pierde información sin decirlo.**
+
+<Explica concepto="conversion-entre-tipos">
+
+Java convierte por su cuenta solo hacia un tipo más amplio: un `int` cabe en un `double`, así que `double d = 5;` es
+correcto y `d` vale `5.0`. Al revés no:
+
+```java
+double media = 21.5;
+int redondeada = media;   // no compila
+```
+
+El compilador avisa de que se puede perder información. Si se quiere perder, se dice con una
+**conversión explícita**, como en [[fundamentos-programacion/conversion-de-tipos|C]]:
+
+```java
+double media = 21.5;
+int truncada = (int) media;   // 21: se quitan los decimales, no se redondea
+```
+
+</Explica>
+
+## Escribir y textos
+
+<Explica concepto="string">
+
+Los textos tienen su propio tipo, `String`, y no son vectores de `char` como en
+[[fundamentos-programacion/cadena-de-texto|C]]. No hace falta pensar en el tamaño ni en el carácter
+final:
+
+```java
+public class Saludo {
+    public static void main(String[] args) {
+        String ciudad = "Teruel";
+        System.out.println("Hace calor en " + ciudad);
+        System.out.println(ciudad.length());
+        System.out.println(ciudad.charAt(0));
+    }
+}
+```
+
+```text
+Hace calor en Teruel
+6
+T
+```
+
+- `+` entre un texto y cualquier otra cosa **concatena**: une los dos en un texto nuevo. Así se
+  escriben valores, sin `%d` ni `%f`.
+- `ciudad.length()` da el número de caracteres y `ciudad.charAt(i)` el carácter de la posición `i`,
+  desde 0. Son operaciones que se le piden al texto: el tema 3 explica esa forma de escribir.
+
+Dos textos no se comparan con `==`, que no hace lo que parece. El tema 3 explica por qué y cómo se
+hace.
+
+</Explica>
+
+`+` se evalúa de izquierda a derecha, y eso da sorpresas cuando se mezclan números y textos:
+
+```java
+public class Sumas {
+    public static void main(String[] args) {
+        System.out.println("Total: " + 3 + 4);
+        System.out.println(3 + 4 + " grados");
+        System.out.println("Total: " + (3 + 4));
+    }
+}
+```
+
+```text
+Total: 34
+7 grados
+Total: 7
+```
+
+En la primera línea, `"Total: " + 3` ya es un texto, y a ese texto se le pega `4`. En la segunda, `3 + 4`
+se suma antes de llegar al texto. Con paréntesis se suma primero.
+
+## Condicionales y bucles
+
+`if`, `else`, `switch`, `while`, `do … while` y `for` se escriben como en C. La diferencia es que las
+condiciones son `boolean`; además, `switch` admite también textos. Una variable declarada en la cabecera de un `for` solo existe
+dentro del bucle, igual que en C99.
+
+## Vectores
+
+<Explica concepto="vector-en-java">
+
+Un vector se declara con el tipo seguido de `[]` y se crea con `new`, que dice cuántos elementos
+tiene:
+
+```java
+double[] maximas = new double[7];
+```
+
+O se crea dando ya sus valores:
+
+```java
+double[] maximas = {28.5, 31.0, 33.5, 29.0, 27.5, 30.5, 32.0};
+```
+
+Cambia respecto a [[fundamentos-programacion/vector|C]]:
+
+- **El vector sabe su tamaño.** `maximas.length` (sin paréntesis) da el número de elementos, y no hace
+  falta pasarlo aparte a las funciones.
+- **Empieza con valores conocidos.** Un vector creado con `new` tiene sus elementos a `0`, `0.0`,
+  `false` o, si guarda textos, a `null`.
+- **No se sale de sus límites.** Leer `maximas[7]` no da basura: el programa se detiene con un error
+  que dice qué posición se pidió y cuántas hay. Es mucho más fácil de encontrar que el
+  [[fundamentos-programacion/fuera-de-rango|acceso fuera de rango]] de C.
+- **El tamaño se decide al crearlo**, y puede ser una variable: `new double[dias]`. Después no cambia.
+
+Una matriz es un vector de vectores: `int[][] tabla = new int[3][4];` tiene 3 filas, `tabla.length`, y
+cada fila 4 columnas, `tabla[0].length`.
+
+</Explica>
+
+<Explica concepto="bucle-for-each">
+
+Para recorrer un vector entero sin necesitar la posición hay un `for` más corto, que se lee "para cada
+`t` de `maximas`":
+
+```java
+public class Semana {
+    public static void main(String[] args) {
+        double[] maximas = {28.5, 31.0, 33.5, 29.0, 27.5, 30.5, 32.0};
+        double suma = 0;
+        int calurosos = 0;
+        for (double t : maximas) {
+            suma = suma + t;
+            if (t > 30) {
+                calurosos++;
+            }
+        }
+        System.out.println("Media: " + suma / maximas.length);
+        System.out.println("Días de más de 30: " + calurosos);
+    }
+}
+```
+
+```text
+Media: 30.285714285714285
+Días de más de 30: 4
+```
+
+En cada vuelta, `t` toma el valor del siguiente elemento. Sirve para leer; para cambiar los elementos,
+o si hace falta saber en qué posición se está, se usa el `for` de siempre con `maximas[i]`.
+
+</Explica>
+
+## Métodos
+
+<Explica concepto="metodo">
+
+En Java las funciones se llaman **métodos** y siempre van dentro de una clase. Mientras no se expliquen
+las clases, se escriben con `static` delante, igual que `main`:
+
+```java
+public class Temperaturas {
+    static double mayor(double[] v) {
+        double max = v[0];
+        for (int i = 1; i < v.length; i++) {
+            if (v[i] > max) {
+                max = v[i];
+            }
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        double[] maximas = {28.5, 31.0, 33.5, 29.0, 27.5, 30.5, 32.0};
+        System.out.println("La más alta: " + mayor(maximas));
+    }
+}
+```
+
+```text
+La más alta: 33.5
+```
+
+No hacen falta prototipos: un método puede usar otro que esté escrito más abajo en la clase. Los
+[[fundamentos-programacion/parametros-y-argumentos|parámetros]] de tipo primitivo se pasan
+[[fundamentos-programacion/paso-por-valor|por valor]], como en C: el método recibe una copia y lo que
+haga con ella no cambia la variable de quien llama.
+
+</Explica>
+
+<Explica concepto="sobrecarga">
+
+Dos métodos de la misma clase pueden llamarse igual si sus parámetros son distintos en número o en
+tipo. Es la **sobrecarga**: el compilador mira los argumentos de cada llamada y elige el método que
+encaja.
+
+```java
+public class Grados {
+    static double media(double a, double b) {
+        return (a + b) / 2;
+    }
+
+    static double media(double a, double b, double c) {
+        return (a + b + c) / 3;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(media(30, 31));
+        System.out.println(media(30, 31, 35));
+    }
+}
+```
+
+```text
+30.5
+32.0
+```
+
+Lo que cuenta son los parámetros. Dos métodos con los mismos parámetros que solo se diferencian en lo
+que devuelven no compilan, porque en una llamada no se sabría cuál usar. En C la sobrecarga no existe:
+cada función necesita un nombre distinto.
+
+</Explica>
+
+## Variables que guardan una referencia
+
+Este es el cambio más importante del tema, y el que más se usa en el resto de la asignatura.
+
+<Explica concepto="referencia">
+
+Una variable de tipo primitivo guarda el valor: `int n = 5;` guarda un 5. Una variable de vector **no
+guarda el vector**: guarda una **referencia**, que dice dónde está. El vector vive aparte, en una zona
+de la memoria para los vectores y los objetos. Es la misma idea que un
+[[fundamentos-programacion/puntero|puntero]] de C, con dos diferencias: no se puede hacer aritmética con
+ella ni ver la dirección, y Java se encarga de que siempre apunte a algo válido o a nada.
+
+Los tipos cuyas variables guardan referencias se llaman **tipos referencia**: los vectores, `String` y
+todas las clases. Los ocho primitivos son los únicos que guardan el valor.
+
+</Explica>
+
+<Explica concepto="alias">
+
+Al copiar una variable de vector se copia la referencia, no el vector. Las dos variables apuntan al
+mismo vector, y son **alias** el uno del otro: lo que se cambie por una se ve por la otra.
+
+```java
+public class DosNombres {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = a;
+        b[0] = 9;
+        System.out.println(a[0]);
+    }
+}
+```
+
+```text
+9
+```
+
+<Objetos nombre="tema-2/alias" pie="Después de b[0] = 9: a y b apuntan al mismo vector." />
+
+Por lo mismo, `a == b` compara referencias: es `true` si las dos apuntan al mismo vector, aunque haya
+otro con los mismos valores. Para tener una copia de verdad hay que crear otro vector y copiar los
+elementos.
+
+</Explica>
+
+Lo mismo pasa al llamar a un método. El parámetro recibe una copia de la referencia, así que el método
+trabaja sobre el mismo vector que quien llama:
+
+```java
+public class Corregir {
+    static void sumarUno(double[] v) {
+        for (int i = 0; i < v.length; i++) {
+            v[i] = v[i] + 1;
+        }
+    }
+
+    public static void main(String[] args) {
+        double[] maximas = {28.5, 31.0};
+        sumarUno(maximas);
+        System.out.println(maximas[0]);
+    }
+}
+```
+
+```text
+29.5
+```
+
+En Java todo se pasa por valor, pero cuando el valor es una referencia, el método puede cambiar lo que
+hay al otro lado. Lo que no puede es cambiar a qué apunta la variable de quien llama: si dentro de
+`sumarUno` se escribe `v = new double[3];`, `v` apunta a otro vector y `maximas` sigue igual.
+
+Un vector escrito directamente con `println` no enseña sus valores, sino algo como `[D@1b6d3586`, que
+es su tipo y un código interno. Para ver los elementos hay que recorrerlo, o usar
+`java.util.Arrays.toString(maximas)`, que da `[28.5, 31.0]`.
+
+<Explica concepto="null">
+
+Una variable de tipo referencia que no apunta a nada vale **`null`**. Es lo que tiene cada elemento de
+un vector de textos recién creado. Pedirle algo a `null` (su `length`, un elemento) detiene el
+programa con un error, `NullPointerException`: es el equivalente al
+[[fundamentos-programacion/puntero-nulo|puntero nulo]] de C, pero siempre avisa.
+
+</Explica>
+
+<Explica concepto="recolector-de-basura">
+
+En Java no hay `free`. Cuando ninguna variable apunta ya a un vector o a un objeto, nadie puede volver
+a usarlo, y el **recolector de basura** de la máquina virtual libera su memoria cuando le parece
+oportuno. No hay que acordarse de liberar, así que desaparecen los olvidos que en C daban
+[[fundamentos-programacion/fuga-de-memoria|fugas de memoria]] y los accesos a memoria ya liberada. A cambio, no se sabe en qué momento exacto se libera cada cosa.
+
+</Explica>
+
+## Resumen de cambios
+
+| En C | En Java |
+|---|---|
+| Funciones sueltas y `main` | Todo dentro de una clase; `main` con cabecera fija |
+| `printf("%d\n", n)` | `System.out.println("n = " + n)` |
+| `int` como condición | `boolean` |
+| `char texto[20]` | `String` |
+| El tamaño del vector, aparte | `v.length` |
+| Salirse del vector da basura | El programa se detiene con un error |
+| Punteros con `*` y `&` | Referencias, sin aritmética |
+| `malloc` y `free` | `new` y el recolector de basura |
+
+## Para practicar
+
+1. ¿Qué escribe `System.out.println(1 + 2 + "3" + 4 + 5);`?
+2. ¿Compila `int dias = 7.0;`? ¿Y `double dias = 7;`? Si alguna no compila, escríbela de forma que sí.
+3. Escribe un método que reciba un vector de enteros y devuelva cuántos son pares. Pruébalo desde
+   `main` con un vector escrito a mano.
+4. Tras `int[] a = {5, 6}; int[] b = a; int[] c = {5, 6};`, ¿cuánto valen `a == b` y `a == c`? Dibuja
+   las variables y los vectores.
+5. Un método recibe un vector y hace `v = new int[2]; v[0] = 7;`. ¿Cambia el vector de quien lo
+   llamó? ¿Y si solo hiciera `v[0] = 7;`?
