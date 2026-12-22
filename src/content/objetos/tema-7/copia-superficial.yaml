@@ -5,8 +5,8 @@ pila:
       sol: { ref: f1 }
       luna: { ref: f2 }
 objetos:
-  f1: { clase: Factura|Invoice, campos: { lineas|lines: { ref: v1 }, numLineas|numLines: 2 } }
-  f2: { clase: Factura|Invoice, campos: { lineas|lines: { ref: v1 }, numLineas|numLines: 2 } }
+  f1: { clase: Factura|Invoice, campos: { cliente|customer: '"Bar Sol"|"Sun Bar"', lineas|lines: { ref: v1 }, numLineas|numLines: 2 } }
+  f2: { clase: Factura|Invoice, campos: { cliente|customer: '"Bar Luna"|"Moon Bar"', lineas|lines: { ref: v1 }, numLineas|numLines: 2 } }
   v1: { clase: 'Linea[]|Line[]', elementos: [{ ref: l1 }, { ref: l2 }] }
-  l1: { clase: Linea|Line, campos: { concepto|item: '"Café"|"Coffee"', unidades|units: 30 } }
-  l2: { clase: Linea|Line, campos: { concepto|item: '"Tostada"|"Toast"', unidades|units: 10 } }
+  l1: { clase: Linea|Line, campos: { concepto|item: '"Café"|"Coffee"', unidades|units: 30, precio|price: 150 } }
+  l2: { clase: Linea|Line, campos: { concepto|item: '"Tostada"|"Toast"', unidades|units: 10, precio|price: 200 } }

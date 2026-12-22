@@ -235,7 +235,7 @@ public class Repeat {
 If the constructor had done `lines = other.lines;`, both invoices would share the same array with the
 same lines, and changing the units on Moon Bar's would also change Sun Bar's:
 
-<Objetos nombre="tema-7/copia-superficial" pie="What would happen with lines = other.lines: two invoices and a single array of lines, so the change to 30 coffees shows from both. Only the occupied positions of the array are drawn, the texts go inside each object and the customers and prices are left out." />
+<Objetos nombre="tema-7/copia-superficial" pie="What would happen with lines = other.lines: two invoices and a single array of lines, so the change to 30 coffees shows from both. Only the occupied positions of the array are drawn and the texts go inside each object." />
 
 Copying the references is a **shallow copy**, and it is fine for an aggregation: two playlists can
 share songs. A composition needs a **deep copy**: the new whole has new parts, copied one by one. It is
