@@ -1,0 +1,340 @@
+---
+title: 'Tema 5. Lo que pertenece a la clase'
+description: 'Atributos y métodos de clase (static), qué significa por fin la cabecera de main, valores que no cambian (final), constantes, objetos inmutables y enumeraciones.'
+sidebar:
+  label: '5. Lo que pertenece a la clase'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Hasta ahora cada dato pertenecía a un objeto: cada canción tenía su título y cada monedero, su saldo.
+Pero hay datos que no son de ningún objeto en concreto. El ejemplo de este tema es una cafetería que
+numera sus pedidos: el pedido 1, el 2, el 3… ¿Dónde se guarda por qué número va? No es de ningún
+pedido; es de todos a la vez.
+
+## Atributos de clase
+
+<Explica concepto="atributo-de-clase">
+
+Un atributo declarado con **`static`** pertenece a la clase, no a cada objeto. Hay uno solo, compartido
+por todos los objetos de la clase, y existe aunque no se haya creado ninguno:
+
+```java
+public class Pedido {
+    private static int siguiente = 1;
+
+    private int numero;
+    private String bebida;
+
+    public Pedido(String bebida) {
+        this.bebida = bebida;
+        numero = siguiente;
+        siguiente++;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public static int pedidosCreados() {
+        return siguiente - 1;
+    }
+}
+```
+
+```java
+public class Cafeteria {
+    public static void main(String[] args) {
+        Pedido a = new Pedido("Café con leche");
+        Pedido b = new Pedido("Té");
+        Pedido c = new Pedido("Zumo de naranja");
+        System.out.println(a.getNumero() + " " + b.getNumero() + " " + c.getNumero());
+        System.out.println(Pedido.pedidosCreados());
+    }
+}
+```
+
+```text
+1 2 3
+3
+```
+
+Cada pedido tiene su propio `numero`, pero `siguiente` es uno para todos: cada constructor lo lee y lo
+aumenta, y el siguiente pedido ve el valor nuevo. Si `siguiente` no fuera `static`, cada pedido
+tendría el suyo, empezaría a 1 y todos los pedidos serían el número 1.
+
+Los atributos que no son `static`, los de siempre, se llaman **atributos de instancia** para
+distinguirlos.
+
+</Explica>
+
+## Métodos de clase
+
+<Explica concepto="metodo-de-clase">
+
+Un método con `static`, como `pedidosCreados`, es un **método de clase**: no trabaja sobre ningún
+objeto. Se llama con el nombre de la clase, `Pedido.pedidosCreados()` (dentro de la propia clase basta con
+su nombre), y por eso:
+
+- Puede usar los atributos `static` de su clase.
+- No puede usar los atributos de instancia ni `this`, porque no hay ningún objeto del que tomarlos.
+
+```java
+public class Contador {
+    int veces;
+
+    public static void main(String[] args) {
+        veces++;   // no compila
+    }
+}
+```
+
+El compilador avisa de que `veces` no es `static` y no se puede usar desde un contexto `static`: ¿las
+`veces` de qué contador? Para usarlo, `main` tiene que crear un objeto y pedírselo:
+`Contador c = new Contador(); c.veces++;`.
+
+Los métodos `static` sirven para lo que no depende de ningún objeto. La clase `Math` de Java es toda
+así: `Math.max(3, 7)` da `7`, `Math.abs(-4)` da `4`, `Math.sqrt(16)` da `4.0`, `Math.pow(2, 10)` da
+`1024.0`, y `Math.PI` es el número π. Nadie crea objetos `Math`: se usan sus métodos directamente.
+Los métodos `static` del tema 2 eran eso mismo, métodos de la clase que tenía el `main`.
+
+</Explica>
+
+<Explica concepto="cabecera-de-main">
+
+Con esto ya se puede leer la fórmula del tema 2, `public static void main(String[] args)`, palabra por
+palabra:
+
+- `public`: la máquina virtual, que está fuera de la clase, tiene que poder llamarlo.
+- `static`: al empezar el programa todavía no existe ningún objeto, así que el primer método tiene que
+  ser de la clase.
+- `void`: no devuelve nada.
+- `String[] args`: recibe un vector de textos, con lo que se escriba detrás del nombre del programa al
+  ejecutarlo. Con `java Cafeteria uno dos`, `args` vale `{"uno", "dos"}`.
+
+</Explica>
+
+## Valores que no cambian
+
+<Explica concepto="final">
+
+Una variable declarada con **`final`** recibe un valor una vez y no puede cambiarlo:
+
+```java
+final int dias = 7;
+dias = 8;   // no compila
+```
+
+En un atributo, `final` quiere decir que se le da valor al crear el objeto, en su declaración o en el
+constructor, y que nunca vuelve a cambiar. El número de un pedido es así: se decide al crearlo y no
+tiene sentido cambiarlo. Escribiéndolo como `private final int numero;`, cualquier método que intente
+cambiarlo no compila, y un constructor que se olvide de darle valor, tampoco.
+
+`final` en una referencia fija la referencia, no el objeto. Un vector `final` no puede pasar a apuntar
+a otro, pero sus elementos sí se pueden cambiar:
+
+```java
+final int[] v = {1, 2};
+v[0] = 9;
+v = new int[3];   // no compila
+```
+
+La primera asignación es correcta: el vector cambia, pero `v` sigue apuntando al mismo.
+
+</Explica>
+
+<Explica concepto="constante">
+
+Un atributo `static final` es una **constante**: un solo valor para toda la clase que no cambia nunca.
+Por costumbre, su nombre va en mayúsculas, con las palabras separadas por guiones bajos:
+
+```java
+public class Barra {
+    public static final int MAX_PEDIDOS_ABIERTOS = 20;
+}
+```
+
+Se usa como `Barra.MAX_PEDIDOS_ABIERTOS`. Sustituye a los `#define` de C con una ventaja: tiene tipo, y
+el compilador lo comprueba. Al ser `final`, puede ser pública sin peligro si es de un tipo primitivo o de una clase inmutable. Una
+constante que apunta a un vector no es tan constante: nadie puede cambiar la referencia, pero
+cualquiera puede cambiar los elementos.
+
+</Explica>
+
+<Explica concepto="objeto-inmutable">
+
+Un **objeto inmutable** es el que no cambia después de crearse, como los `String` del tema 3. Una
+clase así tiene todos sus atributos `private` y `final`, no tiene modificadores, y sus operaciones
+devuelven un objeto nuevo en lugar de cambiar el que hay:
+
+```java
+public class Precio {
+    private final int centimos;
+
+    public Precio(int centimos) {
+        this.centimos = centimos;
+    }
+
+    public Precio mas(Precio otro) {
+        return new Precio(centimos + otro.centimos);
+    }
+
+    public Precio por(int veces) {
+        return new Precio(centimos * veces);
+    }
+
+    public String toString() {
+        int resto = centimos % 100;
+        return centimos / 100 + "," + (resto < 10 ? "0" : "") + resto + " €";
+    }
+}
+```
+
+```java
+public class Cuenta {
+    public static void main(String[] args) {
+        Precio cafe = new Precio(150);
+        Precio total = cafe.por(2).mas(new Precio(90));
+        System.out.println(cafe + " / " + total);
+    }
+}
+```
+
+```text
+1,50 € / 3,90 €
+```
+
+`cafe.por(2)` devuelve un precio nuevo, al que se le envía enseguida `mas(…)`; `cafe` sigue valiendo
+1,50 €. Los objetos inmutables se pueden compartir sin [[copia-defensiva|copias defensivas]], porque
+nadie puede cambiarlos, y son fáciles de entender: un precio vale lo mismo toda su vida. A cambio,
+cada operación crea un objeto nuevo.
+
+</Explica>
+
+## Enumeraciones
+
+<Explica concepto="enumeracion">
+
+Los tamaños de una bebida son tres: pequeño, mediano y grande. Guardarlos como un `int` (1, 2 y 3) o un
+`String` permite valores sin sentido, como el tamaño 7 o `"mediana"` mal escrito. Una
+**enumeración** es un tipo con una lista cerrada de valores:
+
+```java
+public enum Tamano {
+    PEQUENO, MEDIANO, GRANDE
+}
+```
+
+Va en su propio archivo, `Tamano.java`, y se usa así:
+
+```java
+public class Carta {
+    public static void main(String[] args) {
+        Tamano t = Tamano.MEDIANO;
+        System.out.println(t);
+        System.out.println(t.ordinal());
+        System.out.println(t == Tamano.MEDIANO);
+        System.out.println(java.util.Arrays.toString(Tamano.values()));
+        switch (t) {
+            case PEQUENO:
+                System.out.println("Vaso de cartón");
+                break;
+            default:
+                System.out.println("Vaso de cristal");
+        }
+    }
+}
+```
+
+```text
+MEDIANO
+1
+true
+[PEQUENO, MEDIANO, GRANDE]
+Vaso de cristal
+```
+
+- Una variable de tipo `Tamano` solo puede valer uno de los tres valores, o `null`. Cualquier otra cosa
+  no compila.
+- Al escribirla sale su nombre; `ordinal()` da su posición, desde 0, y `Tamano.values()` un vector con
+  todos, en orden.
+- Cada valor existe una sola vez, así que se pueden comparar con `==`.
+- En un `switch`, basta con el nombre del valor: `case PEQUENO`.
+
+Es lo mismo que el [[fundamentos-programacion/tipo-enumerado|tipo enumerado]] de C, pero más seguro:
+en C los valores son enteros y se mezclan con cualquier número.
+
+</Explica>
+
+<Explica concepto="enumeracion-con-atributos">
+
+En Java una enumeración es una clase con un número fijo de objetos, uno por valor. Por eso puede tener
+atributos, un constructor y métodos:
+
+```java
+public enum Tamano {
+    PEQUENO(250, 0), MEDIANO(350, 40), GRANDE(450, 80);
+
+    private final int mililitros;
+    private final int suplemento;   // en céntimos
+
+    Tamano(int mililitros, int suplemento) {
+        this.mililitros = mililitros;
+        this.suplemento = suplemento;
+    }
+
+    public int getMililitros() {
+        return mililitros;
+    }
+
+    public int getSuplemento() {
+        return suplemento;
+    }
+}
+```
+
+```java
+public class Tamanos {
+    public static void main(String[] args) {
+        for (Tamano t : Tamano.values()) {
+            System.out.println(t + ": " + t.getMililitros() + " ml, +" + t.getSuplemento() + " céntimos");
+        }
+    }
+}
+```
+
+```text
+PEQUENO: 250 ml, +0 céntimos
+MEDIANO: 350 ml, +40 céntimos
+GRANDE: 450 ml, +80 céntimos
+```
+
+Cada valor de la lista llama al constructor con sus datos. El constructor no puede ser público: nadie
+de fuera puede crear tamaños nuevos. La lista va al principio y termina en punto y coma cuando detrás
+hay más cosas.
+
+</Explica>
+
+## En el diagrama de clases
+
+El diagrama junta lo del tema; el pedido guarda además el tamaño de la bebida.
+
+<Diagrama nombre="tema-5/cafeteria" />
+
+- Lo que es `static` va **subrayado**: el atributo `siguiente` y la operación `pedidosCreados`.
+- Un atributo `final` lleva detrás `{readOnly}`: solo se puede leer.
+- Una enumeración es una caja con el estereotipo `<<enumeration>>` y sus valores en el lugar de los
+  atributos.
+
+## Para practicar
+
+1. Añade a `Pedido` un método `static` que diga cuántos pedidos se han hecho de una bebida concreta.
+   ¿Basta con un atributo `static`, o hace falta guardar algo más?
+2. ¿Compila un método `static` de `Pedido` que escriba `return numero;`? ¿Por qué?
+3. Escribe la clase inmutable `Distancia`, en metros, con las operaciones `mas(Distancia otra)` y
+   `enKilometros()`.
+4. Escribe una enumeración `DiaSemana` con un método `esFinDeSemana()`.
+5. Tras `final Pedido p = new Pedido("Té");`, ¿se puede hacer `p = new Pedido("Café");`? ¿Y cambiar
+   la bebida de `p` con un modificador?

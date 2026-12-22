@@ -14,7 +14,7 @@ Versión condensada de cada tema, pensada para repasar.
 2. [De C a Java](tema-2/)
 3. [Clases y objetos](tema-3/)
 4. [Encapsulación](tema-4/)
-5. Lo que pertenece a la clase
+5. [Lo que pertenece a la clase](tema-5/)
 
 ## Relaciones entre objetos
 

@@ -14,7 +14,7 @@ A condensed version of each topic, for revision.
 2. [From C to Java](tema-2/)
 3. [Classes and objects](tema-3/)
 4. [Encapsulation](tema-4/)
-5. What belongs to the class
+5. [What belongs to the class](tema-5/)
 
 ## Relationships between objects
 

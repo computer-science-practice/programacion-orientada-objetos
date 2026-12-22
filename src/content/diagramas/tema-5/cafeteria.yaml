@@ -1,0 +1,19 @@
+# Lo que pertenece a la clase (subrayado), un atributo final y una enumeración.
+entidades:
+  pedido:
+    nombre: Pedido|Order
+    en: [0, 0]
+    atributos:
+      - { texto: '- siguiente: int|- next: int', estatico: true }
+      - '- numero: int {readOnly}|- number: int {readOnly}'
+      - '- bebida: String|- drink: String'
+      - '- tamano: Tamano|- size: Size'
+    operaciones:
+      - '+ Pedido(bebida: String, tamano: Tamano)|+ Order(drink: String, size: Size)'
+      - '+ getNumero(): int|+ getNumber(): int'
+      - { texto: '+ pedidosCreados(): int|+ ordersCreated(): int', estatico: true }
+  tamano:
+    nombre: Tamano|Size
+    en: [1, 0]
+    estereotipo: enumeration
+    atributos: [PEQUENO|SMALL, MEDIANO|MEDIUM, GRANDE|LARGE]

@@ -1,0 +1,13 @@
+nombre: { es: "Enumeración", en: "Enumeration" }
+tipo: definicion
+definicion:
+  es: "Un tipo con una lista cerrada de valores, declarado con enum. Una variable de ese tipo solo puede tener uno de ellos (o null), y se comparan con ==."
+  en: "A type with a closed list of values, declared with enum. A variable of that type can only hold one of them (or null), and they are compared with ==."
+ejemplo:
+  es: "enum Tamano { PEQUENO, MEDIANO, GRANDE }; Tamano.MEDIANO.ordinal() vale 1 y Tamano.values() da los tres."
+  en: "enum Size { SMALL, MEDIUM, LARGE }; Size.MEDIUM.ordinal() is 1 and Size.values() gives all three."
+alias: { es: ["enum", "values", "ordinal"], en: ["enum", "values", "ordinal"] }
+relacionados: [enumeracion-con-atributos, { id: fundamentos-programacion/tipo-enumerado, nombre: { es: "Tipo enumerado", en: "Enumerated type" } }]
+errores:
+  - es: "Guardar con int o String algo que tiene unos pocos valores fijos: admite valores sin sentido."
+    en: "Storing with int or String something that has a few fixed values: it allows meaningless values."

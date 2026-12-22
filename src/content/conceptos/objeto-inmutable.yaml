@@ -1,0 +1,13 @@
+nombre: { es: "Objeto inmutable", en: "Immutable object" }
+tipo: definicion
+definicion:
+  es: "Un objeto que no cambia después de crearse: sus atributos son private y final, no hay modificadores y las operaciones devuelven un objeto nuevo."
+  en: "An object that does not change after it is created: its attributes are private and final, there are no setters and the operations return a new object."
+ejemplo:
+  es: "cafe.por(2) devuelve un Precio nuevo y cafe sigue valiendo lo mismo, como con los String."
+  en: "coffee.times(2) returns a new Price and coffee keeps its value, as with String."
+alias: { es: ["inmutable"], en: ["immutable"] }
+relacionados: [final, string-inmutable, copia-defensiva]
+errores:
+  - es: "Llamar a una operación de un objeto inmutable sin guardar el resultado y esperar que haya cambiado."
+    en: "Calling an operation of an immutable object without storing the result and expecting it to have changed."

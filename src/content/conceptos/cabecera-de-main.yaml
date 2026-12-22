@@ -1,0 +1,10 @@
+nombre: { es: "La cabecera de main", en: "The header of main" }
+tipo: definicion
+definicion:
+  es: "public para que la máquina virtual lo llame desde fuera, static porque al empezar no hay ningún objeto, void porque no devuelve nada y String[] args con lo que se escribe detrás del nombre del programa."
+  en: "public so that the virtual machine can call it from outside, static because no object exists at the start, void because it returns nothing and String[] args with whatever is written after the program's name."
+ejemplo:
+  es: "Con java Cafeteria uno dos, args vale {\"uno\", \"dos\"}."
+  en: "With java Cafe one two, args is {\"one\", \"two\"}."
+alias: { es: ["main", "args"], en: ["main", "args"] }
+relacionados: [programa-en-java, metodo-de-clase]

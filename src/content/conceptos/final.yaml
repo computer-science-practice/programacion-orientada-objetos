@@ -1,0 +1,14 @@
+nombre: { es: "final", en: "final" }
+tipo: definicion
+definicion:
+  es: "Una variable o un atributo final recibe un valor una vez y no puede cambiarlo. En una referencia, fija la referencia, no el objeto."
+  en: "A final variable or attribute gets a value once and cannot change it. On a reference, it fixes the reference, not the object."
+ejemplo:
+  es: "private final int numero; se da en el constructor y ningún método puede cambiarlo."
+  en: "private final int number; is set in the constructor and no method can change it."
+relacionados: [constante, objeto-inmutable]
+errores:
+  - es: "Creer que un vector final no se puede cambiar: sus elementos sí; lo que no puede es apuntar a otro vector."
+    en: "Believing a final array cannot be changed: its elements can; what it cannot do is point to another array."
+  - es: "Olvidar dar valor a un atributo final en algún constructor: no compila."
+    en: "Forgetting to give a final attribute a value in some constructor: it does not compile."

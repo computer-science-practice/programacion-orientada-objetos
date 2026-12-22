@@ -1,0 +1,15 @@
+nombre: { es: "Atributo de clase", en: "Class attribute" }
+tipo: definicion
+definicion:
+  es: "Un atributo declarado con static: pertenece a la clase y no a cada objeto. Hay uno solo, compartido por todos los objetos, y existe aunque no se haya creado ninguno."
+  en: "An attribute declared with static: it belongs to the class and not to each object. There is just one, shared by all the objects, and it exists even if none has been created."
+ejemplo:
+  es: "private static int siguiente = 1; en Pedido: cada constructor lo lee y lo aumenta para numerar los pedidos."
+  en: "private static int next = 1; in Order: each constructor reads it and increases it to number the orders."
+alias: { es: ["static", "atributo estático", "variable de clase"], en: ["static", "static attribute", "class variable"] }
+relacionados: [metodo-de-clase, atributo, constante]
+errores:
+  - es: "Olvidar static en un contador compartido: cada objeto tiene el suyo y todos empiezan igual."
+    en: "Forgetting static on a shared counter: each object has its own and they all start the same."
+  - es: "Poner static a un dato que es de cada objeto: todos los objetos comparten el mismo valor."
+    en: "Making a value that belongs to each object static: all the objects share the same value."

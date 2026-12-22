@@ -1,0 +1,12 @@
+nombre: { es: "Constante", en: "Constant" }
+tipo: definicion
+definicion:
+  es: "Un atributo static final: un solo valor para toda la clase que no cambia nunca. Su nombre va en mayúsculas con guiones bajos."
+  en: "A static final attribute: a single value for the whole class that never changes. Its name is in capitals with underscores."
+ejemplo:
+  es: "public static final int MAX_PEDIDOS_ABIERTOS = 20; usado como Barra.MAX_PEDIDOS_ABIERTOS."
+  en: "public static final int MAX_OPEN_ORDERS = 20; used as Bar.MAX_OPEN_ORDERS."
+errores:
+  - es: "Hacer pública una constante que apunta a un vector: cualquiera puede cambiar sus elementos."
+    en: "Making public a constant that points to an array: anyone can change its elements."
+relacionados: [final, atributo-de-clase, { id: fundamentos-programacion/constante, nombre: { es: "Constante en C", en: "Constant in C" } }]

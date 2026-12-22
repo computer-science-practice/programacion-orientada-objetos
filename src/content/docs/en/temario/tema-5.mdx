@@ -1,0 +1,341 @@
+---
+title: 'Topic 5. What belongs to the class'
+description: 'Class attributes and methods (static), what the header of main finally means, values that do not change (final), constants, immutable objects and enumerations.'
+sidebar:
+  label: '5. What belongs to the class'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+So far every value belonged to an object: each song had its title and each wallet its balance. But
+some values belong to no object in particular. This topic's example is a café that numbers its orders:
+order 1, 2, 3… Where is the current number kept? It belongs to no order; it belongs to all of them at
+once.
+
+## Class attributes
+
+<Explica concepto="atributo-de-clase">
+
+An attribute declared with **`static`** belongs to the class, not to each object. There is only one,
+shared by all the objects of the class, and it exists even if none has been created:
+
+```java
+public class Order {
+    private static int next = 1;
+
+    private int number;
+    private String drink;
+
+    public Order(String drink) {
+        this.drink = drink;
+        number = next;
+        next++;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public static int ordersCreated() {
+        return next - 1;
+    }
+}
+```
+
+```java
+public class Cafe {
+    public static void main(String[] args) {
+        Order a = new Order("Latte");
+        Order b = new Order("Tea");
+        Order c = new Order("Orange juice");
+        System.out.println(a.getNumber() + " " + b.getNumber() + " " + c.getNumber());
+        System.out.println(Order.ordersCreated());
+    }
+}
+```
+
+```text
+1 2 3
+3
+```
+
+Each order has its own `number`, but `next` is one for all: each constructor reads it and increases it,
+and the next order sees the new value. If `next` were not `static`, each order would have its own, it
+would start at 1 and every order would be number 1.
+
+Attributes that are not `static`, the usual ones, are called **instance attributes** to tell them
+apart.
+
+</Explica>
+
+## Class methods
+
+<Explica concepto="metodo-de-clase">
+
+A method with `static`, such as `ordersCreated`, is a **class method**: it works on no object. It is
+called with the class name, `Order.ordersCreated()` (inside the class itself its name is enough), and
+therefore:
+
+- It can use the `static` attributes of its class.
+- It cannot use instance attributes or `this`, because there is no object to take them from.
+
+```java
+public class Counter {
+    int times;
+
+    public static void main(String[] args) {
+        times++;   // does not compile
+    }
+}
+```
+
+The compiler warns that `times` is not `static` and cannot be used from a `static` context: the `times`
+of which counter? To use it, `main` has to create an object and ask it:
+`Counter c = new Counter(); c.times++;`.
+
+`static` methods are for whatever does not depend on any object. Java's `Math` class is entirely like
+that: `Math.max(3, 7)` gives `7`, `Math.abs(-4)` gives `4`, `Math.sqrt(16)` gives `4.0`,
+`Math.pow(2, 10)` gives `1024.0`, and `Math.PI` is the number π. Nobody creates `Math` objects: their
+methods are used directly. The `static` methods of topic 2 were just that, methods of the class that
+had `main`.
+
+</Explica>
+
+<Explica concepto="cabecera-de-main">
+
+With this the formula from topic 2, `public static void main(String[] args)`, can now be read word by
+word:
+
+- `public`: the virtual machine, which is outside the class, has to be able to call it.
+- `static`: when the program starts no object exists yet, so the first method has to belong to the
+  class.
+- `void`: it returns nothing.
+- `String[] args`: it receives an array of texts, with whatever is written after the program's name
+  when running it. With `java Cafe one two`, `args` is `{"one", "two"}`.
+
+</Explica>
+
+## Values that do not change
+
+<Explica concepto="final">
+
+A variable declared with **`final`** receives a value once and cannot change it:
+
+```java
+final int days = 7;
+days = 8;   // does not compile
+```
+
+On an attribute, `final` means it is given a value when the object is created, in its declaration or
+in the constructor, and never changes again. An order's number is like that: it is decided when the
+order is created and changing it makes no sense. Writing it as `private final int number;`, any method
+that tries to change it does not compile, and neither does a constructor that forgets to give it a
+value.
+
+`final` on a reference fixes the reference, not the object. A `final` array cannot be made to point to
+another one, but its elements can be changed:
+
+```java
+final int[] v = {1, 2};
+v[0] = 9;
+v = new int[3];   // does not compile
+```
+
+The first assignment is correct: the array changes, but `v` still points to the same one.
+
+</Explica>
+
+<Explica concepto="constante">
+
+A `static final` attribute is a **constant**: a single value for the whole class that never changes.
+By custom, its name is in capitals, with the words separated by underscores:
+
+```java
+public class Bar {
+    public static final int MAX_OPEN_ORDERS = 20;
+}
+```
+
+It is used as `Bar.MAX_OPEN_ORDERS`. It replaces C's `#define` with an advantage: it has a type, and
+the compiler checks it. Being `final`, it can be public safely if it is of a primitive type or an immutable class. A constant
+pointing to an array is not so constant: nobody can change the reference, but anyone can change the
+elements.
+
+</Explica>
+
+<Explica concepto="objeto-inmutable">
+
+An **immutable object** is one that does not change after it is created, like the `String` objects of
+topic 3. Such a class has all its attributes `private` and `final`, has no setters, and its operations
+return a new object instead of changing the existing one:
+
+```java
+public class Price {
+    private final int cents;
+
+    public Price(int cents) {
+        this.cents = cents;
+    }
+
+    public Price plus(Price other) {
+        return new Price(cents + other.cents);
+    }
+
+    public Price times(int count) {
+        return new Price(cents * count);
+    }
+
+    public String toString() {
+        int rest = cents % 100;
+        return "€" + cents / 100 + "." + (rest < 10 ? "0" : "") + rest;
+    }
+}
+```
+
+```java
+public class Bill {
+    public static void main(String[] args) {
+        Price coffee = new Price(150);
+        Price total = coffee.times(2).plus(new Price(90));
+        System.out.println(coffee + " / " + total);
+    }
+}
+```
+
+```text
+€1.50 / €3.90
+```
+
+`coffee.times(2)` returns a new price, which is immediately sent `plus(…)`; `coffee` is still worth
+€1.50. Immutable objects can be shared without [[copia-defensiva|defensive copies]], because nobody can
+change them, and they are easy to understand: a price is worth the same all its life. In exchange,
+each operation creates a new object.
+
+</Explica>
+
+## Enumerations
+
+<Explica concepto="enumeracion">
+
+A drink comes in three sizes: small, medium and large. Storing them as an `int` (1, 2 and 3) or a
+`String` allows meaningless values, such as size 7 or a misspelt `"meduim"`. An **enumeration** is a
+type with a closed list of values:
+
+```java
+public enum Size {
+    SMALL, MEDIUM, LARGE
+}
+```
+
+It goes in its own file, `Size.java`, and is used like this:
+
+```java
+public class Menu {
+    public static void main(String[] args) {
+        Size s = Size.MEDIUM;
+        System.out.println(s);
+        System.out.println(s.ordinal());
+        System.out.println(s == Size.MEDIUM);
+        System.out.println(java.util.Arrays.toString(Size.values()));
+        switch (s) {
+            case SMALL:
+                System.out.println("Paper cup");
+                break;
+            default:
+                System.out.println("Glass");
+        }
+    }
+}
+```
+
+```text
+MEDIUM
+1
+true
+[SMALL, MEDIUM, LARGE]
+Glass
+```
+
+- A variable of type `Size` can only hold one of the three values, or `null`. Anything else does not
+  compile.
+- Writing it shows its name; `ordinal()` gives its position, from 0, and `Size.values()` an array with
+  all of them, in order.
+- Each value exists only once, so they can be compared with `==`.
+- In a `switch`, the value's name is enough: `case SMALL`.
+
+It is the same as C's [[fundamentos-programacion/tipo-enumerado|enumerated type]], but safer: in C the
+values are integers and mix with any number.
+
+</Explica>
+
+<Explica concepto="enumeracion-con-atributos">
+
+In Java an enumeration is a class with a fixed number of objects, one per value. That is why it can
+have attributes, a constructor and methods:
+
+```java
+public enum Size {
+    SMALL(250, 0), MEDIUM(350, 40), LARGE(450, 80);
+
+    private final int millilitres;
+    private final int surcharge;   // in cents
+
+    Size(int millilitres, int surcharge) {
+        this.millilitres = millilitres;
+        this.surcharge = surcharge;
+    }
+
+    public int getMillilitres() {
+        return millilitres;
+    }
+
+    public int getSurcharge() {
+        return surcharge;
+    }
+}
+```
+
+```java
+public class Sizes {
+    public static void main(String[] args) {
+        for (Size s : Size.values()) {
+            System.out.println(s + ": " + s.getMillilitres() + " ml, +" + s.getSurcharge() + " cents");
+        }
+    }
+}
+```
+
+```text
+SMALL: 250 ml, +0 cents
+MEDIUM: 350 ml, +40 cents
+LARGE: 450 ml, +80 cents
+```
+
+Each value in the list calls the constructor with its data. The constructor cannot be public: nobody
+outside can create new sizes. The list goes first and ends with a semicolon when more things follow.
+
+</Explica>
+
+## In the class diagram
+
+The diagram puts the topic together; the order also stores the size of the drink.
+
+<Diagrama nombre="tema-5/cafeteria" />
+
+- Whatever is `static` is **underlined**: the attribute `next` and the operation `ordersCreated`.
+- A `final` attribute has `{readOnly}` after it: it can only be read.
+- An enumeration is a box with the stereotype `<<enumeration>>` and its values in place of the
+  attributes.
+
+## Practice
+
+1. Add to `Order` a `static` method that says how many orders have been made for a particular drink.
+   Is a `static` attribute enough, or does something else need storing?
+2. Does a `static` method of `Order` that writes `return number;` compile? Why?
+3. Write the immutable class `Distance`, in metres, with the operations `plus(Distance other)` and
+   `inKilometres()`.
+4. Write an enumeration `Weekday` with a method `isWeekend()`.
+5. After `final Order o = new Order("Tea");`, can you do `o = new Order("Coffee");`? And change the
+   drink of `o` with a setter?

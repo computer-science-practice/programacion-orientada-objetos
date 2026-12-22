@@ -1,0 +1,13 @@
+nombre: { es: "Método de clase", en: "Class method" }
+tipo: definicion
+definicion:
+  es: "Un método con static: no trabaja sobre ningún objeto y se llama con el nombre de la clase. Puede usar los atributos static, pero no los de instancia ni this."
+  en: "A method with static: it works on no object and is called with the class name. It can use static attributes, but not instance attributes or this."
+ejemplo:
+  es: "Pedido.pedidosCreados(), Math.max(3, 7) o Math.sqrt(16)."
+  en: "Order.ordersCreated(), Math.max(3, 7) or Math.sqrt(16)."
+alias: { es: ["método estático", "Math"], en: ["static method", "Math"] }
+relacionados: [atributo-de-clase, metodo-de-instancia, cabecera-de-main]
+errores:
+  - es: "Usar un atributo de instancia desde main: no compila, porque main es static y no hay objeto."
+    en: "Using an instance attribute from main: it does not compile, because main is static and there is no object."

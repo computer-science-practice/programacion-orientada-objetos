@@ -1,0 +1,12 @@
+nombre: { es: "Enumeración con atributos", en: "Enumeration with attributes" }
+tipo: definicion
+definicion:
+  es: "Una enumeración es una clase con un objeto por valor, así que puede tener atributos, un constructor (no público) y métodos. Cada valor de la lista llama al constructor con sus datos."
+  en: "An enumeration is a class with one object per value, so it can have attributes, a (non-public) constructor and methods. Each value in the list calls the constructor with its data."
+ejemplo:
+  es: "PEQUENO(250, 0), MEDIANO(350, 40), GRANDE(450, 80); con los atributos mililitros y suplemento."
+  en: "SMALL(250, 0), MEDIUM(350, 40), LARGE(450, 80); with the attributes millilitres and surcharge."
+relacionados: [enumeracion, constructor]
+errores:
+  - es: "Hacer público el constructor de una enumeración: no compila."
+    en: "Making an enumeration's constructor public: it does not compile."
