@@ -1,0 +1,126 @@
+---
+title: 'Projects'
+description: Four Java projects to download and complete, one per part of the course, with their tests and a solution.
+tableOfContents: false
+---
+
+The exercises check whether you have understood each idea; the projects, whether you can use them together in a real program. There is one per part of the course, and each one uses only its part and the earlier ones.
+
+Each project comes as a ZIP with two folders. `code` has the half-done program: the classes are already written, but some methods say "To do" and return just enough for everything to compile. Next to them there are tests that tell you what works and what does not. The job is to complete the methods until every test passes. `solution` has one solution, to compare with yours at the end.
+
+They are not graded or handed in: the tests tell you when you are done. To install Java and an IDE, see [Resources](../recursos/).
+
+## Project 1. Vending machine
+
+*Topics 1–5*
+
+A vending machine for drinks and snacks. It has a few slots, each one with a product, and it takes
+coins from 5 cents to 2 euros. The buyer puts coins in, picks a slot and, at the end, collects the
+change in as few coins as possible.
+
+- `Coin` is an enumeration with the value of each coin in cents. It is complete.
+- `Product` keeps the name, the price and the units left, and makes sure the price and the units
+  are always valid.
+- `Machine` keeps the products in an array of slots and tracks the buyer's balance. It also counts
+  the sales of all the machines together.
+
+It practises classes, encapsulation and invariants, arrays of objects, enumerations with
+attributes and what belongs to the class.
+
+**[Download the project](project-1.zip)** (ZIP, 19 tests)
+
+### How to test it
+
+The tests are in `Tests.java`, which is an ordinary program. From the `code` folder, type:
+
+```sh
+javac *.java
+java Tests
+```
+
+## Project 2. Library with members and loans
+
+*Topics 6–8*
+
+The program of a local library. It keeps the catalogue of books and the members, and records each
+loan: who takes which book, on what day and when they return it. A member can have up to three
+books at a time, for 14 days each, and if they are late with any of them they cannot take another
+until they return it.
+
+- `Book` and `Member` each know their open loans: the association goes both ways.
+- `Loan` is the association class between `Member` and `Book`, with the days of the loan.
+- `Library` brings it all together with collections: a map with the catalogue by ISBN, a list of
+  members and the history of loans. It makes the loans and the returns, and answers queries.
+
+It practises two-way associations, association classes, delegation and Java's collections:
+lists, maps and sets.
+
+**[Download the project](project-2.zip)** (ZIP, 22 tests)
+
+### How to test it
+
+The tests are in `Tests.java`, which is an ordinary program. From the `code` folder, type:
+
+```sh
+javac *.java
+java Tests
+```
+
+## Project 3. Rental fleet
+
+*Topics 9–11*
+
+A company rents out cars, vans and bikes, and some of them are electric. Each kind of vehicle has
+its price per day and needs a licence, but the price of a rental is worked out the same way for
+all of them, with a discount from a week on. The company wants to see its fleet sorted in
+several ways and to know what each customer can rent with their licence.
+
+- `Vehicle` is an abstract class with what they share. Two vehicles are the same if they have the
+  same plate, and they are sorted by plate.
+- `Car`, `Van` and `Bike` inherit from `Vehicle`; `ElectricCar` and `ElectricBike` inherit from
+  `Car` and `Bike`, and implement the `Electric` interface.
+- `Licence` lists the licences, `ByPrice` is a comparator and `Fleet` keeps the vehicles and answers the queries.
+
+It practises inheritance, overriding, `equals` and `hashCode`, polymorphism, abstract classes,
+interfaces with `default` methods, `Comparable` and `Comparator`.
+
+**[Download the project](project-3.zip)** (ZIP, 25 tests)
+
+### How to test it
+
+The tests are in `Tests.java`, which is an ordinary program. From the `code` folder, type:
+
+```sh
+javac *.java
+java Tests
+```
+
+## Project 4. Task manager
+
+*Topics 12–15*
+
+A terminal application to keep track of pending tasks. You give it orders such as
+`new high 3 Budget`, `done Budget` or `pending`, and it answers with messages and lists. It is
+built with the model-view-controller of topic 15, so the model can be tested on its own and the
+controller with a fake view.
+
+- `Task`, `Priority` and `TaskManager` are the model. What cannot be done, such as repeating a
+  title, throws `TaskException`, a checked exception. The queries use streams and `Optional`.
+- `View` is an interface; `ConsoleView` writes to the terminal and `TestView` keeps the messages for
+  the tests.
+- `Controller` reads the orders, calls the model and passes to the view what has to be shown.
+  `Main` puts the pieces together and runs a few sample orders.
+
+It practises custom exceptions, testing with JUnit, lambdas, streams and `Optional`, and the design
+of an application with a model, a view and a controller.
+
+**[Download the project](project-4.zip)** (ZIP, 19 tests)
+
+### How to test it
+
+The tests use JUnit (topic 13). From an IDE, open the folder and run the classes whose names end in `Test`. From the terminal, download the JUnit launcher (`junit-platform-console-standalone`, linked in [Resources](../recursos/)), put it in the folder as `junit.jar` and type, from there:
+
+```sh
+javac -cp junit.jar *.java
+java -jar junit.jar execute -cp . --scan-classpath
+```

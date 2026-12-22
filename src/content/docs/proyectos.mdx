@@ -1,0 +1,126 @@
+---
+title: 'Proyectos'
+description: Cuatro proyectos de Java para descargar y completar, uno por bloque de la asignatura, con sus pruebas y una solución.
+tableOfContents: false
+---
+
+Los ejercicios comprueban si has entendido cada idea; los proyectos, si sabes usarlas juntas en un programa de verdad. Hay uno por bloque de la asignatura, y cada uno usa solo lo de su bloque y los anteriores.
+
+Cada proyecto se descarga en un ZIP con dos carpetas. `codigo` tiene el programa a medias: las clases ya están escritas, pero algunos métodos dicen "Por hacer" y devuelven lo justo para que todo compile. Junto a ellas hay unas pruebas que dicen qué funciona y qué no. El trabajo es completar los métodos hasta que pasen todas. `solucion` tiene una solución, para compararla con la tuya al final.
+
+No llevan nota ni se entregan: las pruebas te dicen cuándo has terminado. Para instalar Java y un entorno de programación, mira [Recursos](../recursos/).
+
+## Proyecto 1. Máquina expendedora
+
+*Temas 1–5*
+
+Una máquina expendedora de bebidas y tentempiés. Tiene unos cuantos huecos, cada uno con un
+producto, y acepta monedas de 5 céntimos a 2 euros. Quien compra mete monedas, elige un hueco y,
+al final, recoge el cambio con las menos monedas posibles.
+
+- `Moneda` es una enumeración con el valor de cada moneda en céntimos. Está completa.
+- `Producto` guarda el nombre, el precio y las unidades que quedan, y cuida de que el precio y las
+  unidades sean siempre válidos.
+- `Maquina` guarda los productos en un vector de huecos y lleva el saldo de quien compra. Además,
+  cuenta las ventas de todas las máquinas juntas.
+
+Practica clases, encapsulación e invariantes, vectores de objetos, enumeraciones con atributos y
+lo que pertenece a la clase.
+
+**[Descargar el proyecto](proyecto-1.zip)** (ZIP, 19 pruebas)
+
+### Cómo se prueba
+
+Las pruebas están en `Pruebas.java`, que es un programa normal. Desde la carpeta `codigo`, escribe:
+
+```sh
+javac *.java
+java Pruebas
+```
+
+## Proyecto 2. Biblioteca con socios y préstamos
+
+*Temas 6–8*
+
+El programa de una biblioteca de barrio. Guarda el catálogo de libros y los socios, y apunta cada
+préstamo: quién se lleva qué libro, qué día y cuándo lo devuelve. Un socio puede tener a la vez
+hasta tres libros, durante 14 días cada uno, y si se retrasa con alguno no puede llevarse otro
+hasta que lo devuelva.
+
+- `Libro` y `Socio` saben cada uno de sus préstamos abiertos: la asociación es en los dos sentidos.
+- `Prestamo` es la clase asociativa entre `Socio` y `Libro`, con los días del préstamo.
+- `Biblioteca` reúne todo con colecciones: un mapa con el catálogo por ISBN, una lista de socios
+  y el historial de préstamos. Hace los préstamos y las devoluciones, y responde consultas.
+
+Practica asociaciones en los dos sentidos, clases asociativas, delegación y las colecciones de
+Java: listas, mapas y conjuntos.
+
+**[Descargar el proyecto](proyecto-2.zip)** (ZIP, 22 pruebas)
+
+### Cómo se prueba
+
+Las pruebas están en `Pruebas.java`, que es un programa normal. Desde la carpeta `codigo`, escribe:
+
+```sh
+javac *.java
+java Pruebas
+```
+
+## Proyecto 3. Flota de alquiler
+
+*Temas 9–11*
+
+Una empresa alquila coches, furgonetas y bicis, y algunos son eléctricos. Cada clase de vehículo
+tiene su precio por día y pide un carné, pero el precio de un alquiler se calcula igual para
+todos, con un descuento desde una semana. La empresa quiere ver su flota ordenada de varias
+maneras y saber qué puede alquilar cada cliente según su carné.
+
+- `Vehiculo` es una clase abstracta con lo común. Dos vehículos son el mismo si tienen la misma
+  matrícula, y se ordenan por matrícula.
+- `Coche`, `Furgoneta` y `Bici` heredan de `Vehiculo`; `CocheElectrico` y `BiciElectrica`, de
+  `Coche` y `Bici`, e implementan la interfaz `Electrico`.
+- `Permiso` enumera los carnés, `PorPrecio` es un comparador y `Flota` guarda los vehículos y responde las consultas.
+
+Practica herencia, sobrescritura, `equals` y `hashCode`, polimorfismo, clases abstractas,
+interfaces con métodos `default`, `Comparable` y `Comparator`.
+
+**[Descargar el proyecto](proyecto-3.zip)** (ZIP, 25 pruebas)
+
+### Cómo se prueba
+
+Las pruebas están en `Pruebas.java`, que es un programa normal. Desde la carpeta `codigo`, escribe:
+
+```sh
+javac *.java
+java Pruebas
+```
+
+## Proyecto 4. Gestor de tareas
+
+*Temas 12–15*
+
+Una aplicación de terminal para llevar las tareas pendientes. Se le dan órdenes como
+`nueva alta 3 Presupuesto`, `hecha Presupuesto` o `pendientes`, y responde con mensajes y
+listas. Está hecha con el modelo-vista-controlador del tema 15, así que el modelo se puede probar
+solo y el controlador, con una vista falsa.
+
+- `Tarea`, `Prioridad` y `GestorTareas` son el modelo. Lo que no se puede hacer, como repetir un
+  título, lanza `TareaException`, una excepción comprobada. Las consultas usan streams y `Optional`.
+- `Vista` es una interfaz; `VistaConsola` escribe en la terminal y `VistaDePrueba` guarda los mensajes
+  para las pruebas.
+- `Controlador` interpreta las órdenes, llama al modelo y le pasa a la vista lo que hay que enseñar.
+  `Principal` monta las piezas y ejecuta unas cuantas órdenes de ejemplo.
+
+Practica excepciones propias, pruebas con JUnit, lambdas, streams y `Optional`, y el diseño de una
+aplicación con modelo, vista y controlador.
+
+**[Descargar el proyecto](proyecto-4.zip)** (ZIP, 19 pruebas)
+
+### Cómo se prueba
+
+Las pruebas son de JUnit (tema 13). Desde un entorno de programación, abre la carpeta y ejecuta las clases que acaban en `Test`. Desde la terminal, descarga el lanzador de JUnit (`junit-platform-console-standalone`, enlazado en [Recursos](../recursos/)), déjalo en la carpeta con el nombre `junit.jar` y escribe, desde ella:
+
+```sh
+javac -cp junit.jar *.java
+java -jar junit.jar execute -cp . --scan-classpath
+```
