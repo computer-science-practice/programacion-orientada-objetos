@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaces-funcionales-de-java
+enunciado:
+  es: ¿Qué interfaz de `java.util.function` no recibe nada y devuelve un valor, como `() -> new ArrayList<>()`?
+  en: Which `java.util.function` interface receives nothing and returns a value, like `() -> new ArrayList<>()`?
+opciones:
+- texto:
+    es: '`Function<T, R>`'
+    en: '`Function<T, R>`'
+  porque:
+    es: Recibe un `T`.
+    en: It receives a `T`.
+- texto:
+    es: '`Predicate<T>`'
+    en: '`Predicate<T>`'
+  porque:
+    es: Recibe y devuelve `boolean`.
+    en: It receives and returns `boolean`.
+- texto:
+    es: '`Supplier<T>`'
+    en: '`Supplier<T>`'
+  correcta: true
+  porque:
+    es: Su método es `get`.
+    en: Its method is `get`.
+- texto:
+    es: '`Consumer<T>`'
+    en: '`Consumer<T>`'
+  porque:
+    es: Recibe y no devuelve.
+    en: It receives and does not return.
+pistas:
+- es: '"Supplier" es "proveedor".'
+  en: A supplier provides.
+explicacion:
+  es: '`Supplier<T>` no recibe nada y devuelve un `T` con su método `get`.'
+  en: '`Supplier<T>` receives nothing and returns a `T` with its method `get`.'

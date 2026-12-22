@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- captura-de-variables
+- streams-o-bucles
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        int total = 0;\n        jugadores.forEach(j -> total += j.getPuntos());\n        System.out.println(total);\n\
+      \    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    int total = 0;\n        players.forEach(j -> total += j.getPoints());\n        System.out.println(total);\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error al ejecutar la lambda
+    en: It stops with an error when running the lambda
+  porque:
+    es: El compilador ya lo detecta.
+    en: The compiler already detects it.
+- texto:
+    es: Escribe `0`, porque la lambda usa una copia
+    en: Prints `0`, because the lambda uses a copy
+  porque:
+    es: No llega a compilar.
+    en: It never compiles.
+- texto:
+    es: Escribe `71`, la suma de todos los puntos
+    en: Prints `71`, the sum of all the points
+  porque:
+    es: No llega a compilar.
+    en: It never compiles.
+- texto:
+    es: 'No compila: la lambda cambia `total`'
+    en: 'It does not compile: the lambda changes `total`'
+  correcta: true
+  porque:
+    es: Las capturadas no pueden cambiar.
+    en: Captured ones cannot change.
+pistas:
+- es: Una lambda no puede cambiar una variable local.
+  en: A lambda cannot change a local variable.
+explicacion:
+  es: 'Dentro de una lambda no se puede cambiar una variable local. Con un stream sale sin cambiar nada:
+    `jugadores.stream().mapToInt(Jugador::getPuntos).sum()`.'
+  en: 'Inside a lambda a local variable cannot be changed. With a stream it comes out without changing
+    anything: `players.stream().mapToInt(Player::getPoints).sum()`.'

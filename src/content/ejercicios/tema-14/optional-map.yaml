@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- optional
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    static Optional<Jugador> buscar(List<Jugador> lista, String nombre) {\n        return lista.stream().filter(j\
+      \ -> j.getNombre().equals(nombre)).findFirst();\n    }\n\n    public static void main(String[] args)\
+      \ {\n        List<Jugador> jugadores = List.of(\n                new Jugador(\"Leo\", 12, true),\n\
+      \                new Jugador(\"Ana\", 30, false),\n                new Jugador(\"Eva\", 8, true),\n\
+      \                new Jugador(\"Sara\", 21, true));\n        int a = buscar(jugadores, \"Tom\").map(Jugador::getPuntos).orElse(0);\n\
+      \        int b = buscar(jugadores, \"Eva\").map(Jugador::getPuntos).orElse(0);\n        System.out.println(a\
+      \ + b);\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ static Optional<Player> find(List<Player> list, String name) {\n        return list.stream().filter(j\
+      \ -> j.getName().equals(name)).findFirst();\n    }\n\n    public static void main(String[] args)\
+      \ {\n        List<Player> players = List.of(\n                new Player(\"Leo\", 12, true),\n \
+      \               new Player(\"Ana\", 30, false),\n                new Player(\"Eva\", 8, true),\n\
+      \                new Player(\"Sara\", 21, true));\n        int a = find(players, \"Tom\").map(Player::getPoints).orElse(0);\n\
+      \        int b = find(players, \"Eva\").map(Player::getPoints).orElse(0);\n        System.out.println(a\
+      \ + b);\n    }\n}\n"
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: ¿Qué da `map` sobre un `Optional` vacío?
+  en: What does `map` give on an empty `Optional`?
+explicacion:
+  es: 'Tom no está: `map` sobre un `Optional` vacío da otro vacío y `orElse` da 0. Eva sí está: `map`
+    la cambia por sus puntos, 8.'
+  en: 'Tom is not there: `map` on an empty `Optional` gives another empty one and `orElse` gives 0. Eva
+    is: `map` changes her for her points, 8.'

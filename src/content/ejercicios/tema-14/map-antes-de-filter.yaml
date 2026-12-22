@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- operaciones-de-un-stream
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        List<String> nombres = jugadores.stream()\n                .map(Jugador::getNombre)\n \
+      \               .filter(j -> j.isActivo())\n                .toList();\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    List<String> names = players.stream()\n                .map(Player::getName)\n            \
+      \    .filter(j -> j.isActive())\n                .toList();\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `.map(Jugador::getNombre)`
+    en: The line `.map(Player::getName)`
+  porque:
+    es: Cambia cada jugador por su nombre.
+    en: It changes each player for their name.
+- texto:
+    es: La línea `.filter(j -> j.isActivo())`
+    en: The line `.filter(j -> j.isActive())`
+  correcta: true
+  porque:
+    es: Tras `map`, cada elemento es un `String`.
+    en: After `map`, each element is a `String`.
+- texto:
+    es: La línea `.toList();`
+    en: The line `.toList();`
+  porque:
+    es: Da una lista de textos.
+    en: It gives a list of texts.
+- texto:
+    es: La línea `List<String> nombres = jugadores.stream()`
+    en: The line `List<String> names = players.stream()`
+  porque:
+    es: El tipo es correcto.
+    en: The type is valid.
+pistas:
+- es: ¿Qué hay en el stream después de `map`?
+  en: What is in the stream after `map`?
+explicacion:
+  es: Después de `map(Jugador::getNombre)`, el stream es de textos, y un `String` no tiene `isActivo`.
+    Hay que filtrar antes de cambiar cada jugador por su nombre.
+  en: After `map(Player::getName)`, the stream is of texts, and a `String` has no `isActive`. Filter before
+    changing each player for their name.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- referencia-a-metodo
+enunciado:
+  es: ¿Qué referencia a un método equivale a `j -> j.getNombre()`, con `j` un `Jugador`?
+  en: Which method reference is equivalent to `j -> j.getName()`, with `j` a `Player`?
+opciones:
+- texto:
+    es: '`Jugador::getNombre`'
+    en: '`Player::getName`'
+  correcta: true
+  porque:
+    es: La clase, `::` y el método.
+    en: The class, `::` and the method.
+- texto:
+    es: '`getNombre::Jugador`'
+    en: '`getName::Player`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`j::getNombre`'
+    en: '`j::getName`'
+  porque:
+    es: '`j` no existe fuera de la lambda.'
+    en: '`j` does not exist outside the lambda.'
+- texto:
+    es: '`Jugador.getNombre()`'
+    en: '`Player.getName()`'
+  porque:
+    es: Así sería una llamada `static`.
+    en: That would be a `static` call.
+pistas:
+- es: Primero la clase.
+  en: First the class.
+explicacion:
+  es: 'Cuando la lambda solo llama a un método del objeto que recibe, se escribe con la clase, `::` y
+    el método: `Jugador::getNombre`.'
+  en: 'When the lambda only calls a method of the object it receives, it is written with the class, `::`
+    and the method: `Player::getName`.'

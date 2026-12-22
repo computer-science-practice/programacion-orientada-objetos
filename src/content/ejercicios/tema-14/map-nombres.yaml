@@ -1,0 +1,45 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- stream
+- operaciones-de-un-stream
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        List<String> nombres = jugadores.stream().map(Jugador::getNombre).toList();\n        System.out.println(nombres);\n\
+      \    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    List<String> nombres = players.stream().map(Player::getName).toList();\n        System.out.println(nombres);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '[Leo, Ana, Eva, Sara]'
+  en:
+  - '[Leo, Ana, Eva, Sara]'
+pistas:
+- es: '`map` cambia cada jugador por su nombre, sin cambiar el orden.'
+  en: '`map` changes each player for their name, without changing the order.'
+explicacion:
+  es: '`map` cambia cada elemento con la función que recibe: cada jugador por su nombre. `toList` los
+    junta en el mismo orden.'
+  en: '`map` changes each element with the function it receives: each player for their name. `toList`
+    gathers them in the same order.'

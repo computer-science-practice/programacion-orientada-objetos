@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaces-funcionales-de-java
+enunciado:
+  es: ¿Qué recibe y qué devuelve un `Predicate<T>`?
+  en: What does a `Predicate<T>` receive and return?
+opciones:
+- texto:
+    es: Recibe un `T` y devuelve un `boolean`
+    en: Receives a `T` and returns a `boolean`
+  correcta: true
+  porque:
+    es: Es una condición.
+    en: It is a condition.
+- texto:
+    es: Recibe un `T` y devuelve otro valor
+    en: Receives a `T` and returns another value
+  porque:
+    es: Ese es `Function`.
+    en: That is `Function`.
+- texto:
+    es: Recibe un `T` y no devuelve nada
+    en: Receives a `T` and returns nothing
+  porque:
+    es: Ese es `Consumer`.
+    en: That is `Consumer`.
+- texto:
+    es: No recibe nada y devuelve un `T`
+    en: Receives nothing and returns a `T`
+  porque:
+    es: Ese es `Supplier`.
+    en: That is `Supplier`.
+pistas:
+- es: Se usa con `filter`.
+  en: It is used with `filter`.
+explicacion:
+  es: '`Predicate<T>` tiene el método `test`, que recibe un `T` y devuelve un `boolean`: es una condición,
+    como `j -> j.isActivo()`.'
+  en: '`Predicate<T>` has the method `test`, which receives a `T` and returns a `boolean`: it is a condition,
+    like `j -> j.isActive()`.'

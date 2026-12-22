@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lambda
+enunciado:
+  es: ¿Cuál de estas lambdas, con un solo parámetro `j`, está bien escrita?
+  en: Which of these lambdas, with a single parameter `j`, is well written?
+opciones:
+- texto:
+    es: '`j -> j.isActivo()`'
+    en: '`j -> j.isActive()`'
+  correcta: true
+  porque:
+    es: Con un parámetro, sin paréntesis.
+    en: With one parameter, no brackets.
+- texto:
+    es: '`j -> { j.isActivo() }`'
+    en: '`j -> { j.isActive() }`'
+  porque:
+    es: Con llaves hacen falta `return` y `;`.
+    en: With braces, `return` and `;` are needed.
+- texto:
+    es: '`-> j.isActivo()`'
+    en: '`-> j.isActive()`'
+  porque:
+    es: Falta el parámetro.
+    en: The parameter is missing.
+- texto:
+    es: '`j.isActivo() -> j`'
+    en: '`j.isActive() -> j`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+pistas:
+- es: Primero el parámetro, luego la flecha.
+  en: First the parameter, then the arrow.
+explicacion:
+  es: 'Con un solo parámetro, los paréntesis se pueden quitar: `j -> j.isActivo()`. Con llaves, habría
+    que escribir `{ return j.isActivo(); }`.'
+  en: 'With a single parameter, brackets can be dropped: `j -> j.isActive()`. With braces, you would have
+    to write `{ return j.isActive(); }`.'

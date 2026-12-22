@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- operaciones-de-un-stream
+enunciado:
+  es: ¿Qué significa que un stream es perezoso?
+  en: What does it mean that a stream is lazy?
+opciones:
+- texto:
+    es: Que tarda más que un bucle en dar el resultado
+    en: That it takes longer than a loop to give the result
+  porque:
+    es: No es por velocidad.
+    en: It is not about speed.
+- texto:
+    es: Que se puede usar más de una vez
+    en: That it can be used more than once
+  porque:
+    es: Se usa una sola vez.
+    en: It is used only once.
+- texto:
+    es: Que solo recorre la mitad de los elementos
+    en: That it only goes through half the elements
+  porque:
+    es: Recorre los que hagan falta.
+    en: It goes through those needed.
+- texto:
+    es: Que no recorre nada hasta una operación final
+    en: That it goes through nothing until a terminal operation
+  correcta: true
+  porque:
+    es: Solo recorre cuando se pide el resultado.
+    en: It only goes through when the result is asked for.
+pistas:
+- es: ¿Cuándo empieza a recorrer los elementos?
+  en: When does it start going through the elements?
+explicacion:
+  es: Las operaciones intermedias solo preparan la cadena; el stream recorre los elementos cuando llega
+    una operación final que pide el resultado.
+  en: Intermediate operations only prepare the chain; the stream goes through the elements when a terminal
+    operation asks for the result.

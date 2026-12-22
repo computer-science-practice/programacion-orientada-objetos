@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- captura-de-variables
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    static int minimo = 10;\n\n    public static void main(String[] args) {\n        List<Jugador>\
+      \ jugadores = List.of(\n                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"\
+      Ana\", 30, false),\n                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"\
+      Sara\", 21, true));\n        minimo = 20;\n        System.out.println(jugadores.stream().filter(j\
+      \ -> j.getPuntos() > minimo).count());\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ static int minimum = 10;\n\n    public static void main(String[] args) {\n        List<Player>\
+      \ players = List.of(\n                new Player(\"Leo\", 12, true),\n                new Player(\"\
+      Ana\", 30, false),\n                new Player(\"Eva\", 8, true),\n                new Player(\"\
+      Sara\", 21, true));\n        minimum = 20;\n        System.out.println(players.stream().filter(j\
+      \ -> j.getPoints() > minimum).count());\n    }\n}\n"
+opciones:
+- texto:
+    es: 'No compila: `minimo` cambia'
+    en: 'It does not compile: `minimum` changes'
+  porque:
+    es: Es un atributo, no una variable local.
+    en: It is an attribute, not a local variable.
+- texto:
+    es: Escribe `3`
+    en: Prints `3`
+  porque:
+    es: '`minimo` ya vale 20.'
+    en: '`minimum` is already 20.'
+- texto:
+    es: Escribe `2`
+    en: Prints `2`
+  correcta: true
+  porque:
+    es: Usa el valor de ese momento, 20.
+    en: It uses the value at that moment, 20.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Todo es correcto.
+    en: Everything is valid.
+pistas:
+- es: La limitación es para las variables locales.
+  en: The restriction is for local variables.
+explicacion:
+  es: 'Los atributos no tienen la limitación de las variables locales: la lambda usa `minimo`, que vale
+    20, y más de 20 puntos solo tienen Ana y Sara.'
+  en: 'Attributes do not have local variables'' restriction: the lambda uses `minimum`, which is 20, and
+    only Ana and Sara have more than 20 points.'

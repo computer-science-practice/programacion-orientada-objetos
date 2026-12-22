@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- lambda
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        List<Jugador> lista = new ArrayList<>(jugadores);\n        lista.sort((a, b) -> {\n   \
+      \         a.getPuntos() - b.getPuntos();\n        });\n        System.out.println(lista);\n    }\n\
+      }\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    List<Player> list = new ArrayList<>(players);\n        list.sort((a, b) -> {\n            a.getPoints()\
+      \ - b.getPoints();\n        });\n        System.out.println(list);\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error al ordenar la lista
+    en: It stops with an error when sorting the list
+  porque:
+    es: El compilador ya lo detecta.
+    en: The compiler already detects it.
+- texto:
+    es: 'No compila: con llaves hace falta `return`'
+    en: 'It does not compile: with braces `return` is needed'
+  correcta: true
+  porque:
+    es: Y cada línea, una instrucción.
+    en: And each line, a statement.
+- texto:
+    es: Escribe `[Eva, Leo, Sara, Ana]`
+    en: Prints `[Eva, Leo, Sara, Ana]`
+  porque:
+    es: No llega a compilar.
+    en: It never compiles.
+- texto:
+    es: Escribe `[Leo, Ana, Eva, Sara]`
+    en: Prints `[Leo, Ana, Eva, Sara]`
+  porque:
+    es: No llega a compilar.
+    en: It never compiles.
+pistas:
+- es: ¿Qué cambia al poner llaves?
+  en: What changes with braces?
+explicacion:
+  es: Sin llaves, lo que hay tras la flecha es lo que se devuelve. Con llaves es un bloque normal, y hay
+    que escribir `return a.getPuntos() - b.getPuntos();`.
+  en: Without braces, what follows the arrow is returned. With braces it is an ordinary block, and you
+    must write `return a.getPoints() - b.getPoints();`.

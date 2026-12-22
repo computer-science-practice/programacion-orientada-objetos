@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- interfaces-funcionales-de-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        Map<String, Integer>\
+      \ goles = new TreeMap<>();\n        goles.put(\"Leo\", 5);\n        goles.put(\"Ana\", 3);\n   \
+      \     goles.forEach((nombre, n) -> System.out.print(nombre + \":\" + n + \" \"));\n        System.out.println();\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        Map<String, Integer>\
+      \ goals = new TreeMap<>();\n        goals.put(\"Leo\", 5);\n        goals.put(\"Ana\", 3);\n   \
+      \     goals.forEach((nombre, n) -> System.out.print(nombre + \":\" + n + \" \"));\n        System.out.println();\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - Ana:3 Leo:5
+  en:
+  - Ana:3 Leo:5
+pistas:
+- es: El `forEach` de un mapa recibe cada clave con su valor. `TreeMap` ordena las claves.
+  en: A map's `forEach` receives each key with its value. `TreeMap` sorts the keys.
+explicacion:
+  es: 'El `forEach` de un mapa recibe dos parámetros, la clave y su valor. Un `TreeMap` recorre las claves
+    en orden: Ana y después Leo.'
+  en: 'A map''s `forEach` receives two parameters, the key and its value. A `TreeMap` goes through the
+    keys in order: Ana and then Leo.'

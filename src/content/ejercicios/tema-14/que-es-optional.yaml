@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- optional
+enunciado:
+  es: ¿Qué es un `Optional`?
+  en: What is an `Optional`?
+opciones:
+- texto:
+    es: Una excepción que no hace falta capturar
+    en: An exception that need not be caught
+  porque:
+    es: No es una excepción.
+    en: It is not an exception.
+- texto:
+    es: Un parámetro que se puede no pasar
+    en: A parameter that may be left out
+  porque:
+    es: No es para parámetros.
+    en: It is not for parameters.
+- texto:
+    es: Un atributo que puede ser `null`
+    en: An attribute that may be `null`
+  porque:
+    es: No es para atributos.
+    en: It is not for attributes.
+- texto:
+    es: Una caja que tiene un valor o está vacía
+    en: A box that holds a value or is empty
+  correcta: true
+  porque:
+    es: Obliga a pensar en los dos casos.
+    en: It forces you to think of both cases.
+pistas:
+- es: Lo devuelve `findFirst`.
+  en: '`findFirst` returns it.'
+explicacion:
+  es: Un `Optional` es una caja que tiene un valor o está vacía. Lo devuelven las operaciones que pueden
+    no tener resultado, en lugar de `null`.
+  en: An `Optional` is a box that holds a value or is empty. Operations that may have no result return
+    it, instead of `null`.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz-funcional
+enunciado:
+  es: ¿Qué es una interfaz funcional?
+  en: What is a functional interface?
+opciones:
+- texto:
+    es: Una clase con un solo método
+    en: A class with a single method
+  porque:
+    es: Es una interfaz.
+    en: It is an interface.
+- texto:
+    es: Una interfaz con un solo método abstracto
+    en: An interface with a single abstract method
+  correcta: true
+  porque:
+    es: Un objeto suyo es, en el fondo, una función.
+    en: An object of it is, at heart, a function.
+- texto:
+    es: Una interfaz que solo tiene métodos `static`
+    en: An interface with only `static` methods
+  porque:
+    es: Necesita uno abstracto.
+    en: It needs one abstract method.
+- texto:
+    es: Una interfaz sin ningún método
+    en: An interface with no methods
+  porque:
+    es: Necesita uno abstracto.
+    en: It needs one abstract method.
+pistas:
+- es: '`Comparator` es una.'
+  en: '`Comparator` is one.'
+explicacion:
+  es: Una interfaz funcional tiene un solo método abstracto, aunque tenga otros `default` o `static`.
+    Para ella se puede escribir una lambda.
+  en: A functional interface has a single abstract method, even if it has other `default` or `static`
+    ones. A lambda can be written for it.

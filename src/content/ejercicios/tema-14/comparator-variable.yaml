@@ -1,0 +1,45 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- lambda
+- interfaz-funcional
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        Comparator<Jugador> porPuntos = (a, b) -> a.getPuntos() - b.getPuntos();\n        System.out.println(porPuntos.compare(jugadores.get(0),\
+      \ jugadores.get(1)));\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    Comparator<Player> byPoints = (a, b) -> a.getPoints() - b.getPoints();\n        System.out.println(byPoints.compare(players.get(0),\
+      \ players.get(1)));\n    }\n}\n"
+respuestas:
+  es:
+  - '-18'
+  en:
+  - '-18'
+pistas:
+- es: La lambda es el `compare` del comparador guardado en la variable.
+  en: The lambda is the `compare` of the comparator stored in the variable.
+explicacion:
+  es: 'Una lambda es un objeto de la interfaz funcional, y se puede guardar. `compare` la ejecuta con
+    Leo (12) y Ana (30): 12 − 30 = −18.'
+  en: 'A lambda is an object of the functional interface, and it can be stored. `compare` runs it with
+    Leo (12) and Ana (30): 12 − 30 = −18.'

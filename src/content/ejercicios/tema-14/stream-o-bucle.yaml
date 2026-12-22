@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- streams-o-bucles
+enunciado:
+  es: ¿Para qué va mejor un bucle que un stream?
+  en: What is a loop better for than a stream?
+opciones:
+- texto:
+    es: Para contar los que cumplen una condición
+    en: To count those meeting a condition
+  porque:
+    es: '`filter` y `count`.'
+    en: '`filter` and `count`.'
+- texto:
+    es: Para sumar los valores de una lista
+    en: To add up a list's values
+  porque:
+    es: '`mapToInt` y `sum`.'
+    en: '`mapToInt` and `sum`.'
+- texto:
+    es: Para quedarse con los nombres ordenados
+    en: To keep the sorted names
+  porque:
+    es: '`map` y `sorted`.'
+    en: '`map` and `sorted`.'
+- texto:
+    es: Para cambiar cosas mientras se recorre
+    en: To change things while going through
+  correcta: true
+  porque:
+    es: El stream calcula sin cambiar.
+    en: The stream computes without changing.
+pistas:
+- es: Un stream calcula algo a partir de una colección.
+  en: A stream computes something from a collection.
+explicacion:
+  es: 'Un stream va bien para calcular algo a partir de una colección: filtrar, transformar, contar, sumar.
+    Un bucle va mejor para cambiar cosas al recorrer, usar la posición o salir a mitad.'
+  en: 'A stream suits computing something from a collection: filtering, transforming, counting, adding.
+    A loop is better for changing things while going through, using the position or leaving halfway.'

@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaces-funcionales-de-java
+- lambda
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        Supplier<List<String>>\
+      \ nueva = () -> new ArrayList<>();\n        System.out.println(nueva.get() == nueva.get());\n  \
+      \  }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        Supplier<List<String>>\
+      \ fresh = () -> new ArrayList<>();\n        System.out.println(fresh.get() == fresh.get());\n  \
+      \  }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Todo es correcto.
+    en: Everything is valid.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`Supplier` no recibe nada y devuelve un valor.'
+    en: '`Supplier` receives nothing and returns a value.'
+- texto:
+    es: Escribe `true`
+    en: Prints `true`
+  porque:
+    es: La lambda se ejecuta en cada `get`.
+    en: The lambda runs on each `get`.
+- texto:
+    es: Escribe `false`
+    en: Prints `false`
+  correcta: true
+  porque:
+    es: Cada `get` crea una lista.
+    en: Each `get` creates a list.
+pistas:
+- es: ¿Cuántas veces se ejecuta `new ArrayList<>()`?
+  en: How many times does `new ArrayList<>()` run?
+explicacion:
+  es: La lambda se ejecuta cada vez que se llama a `get`, y cada vez crea una lista nueva. Son dos objetos
+    distintos, y `==` da `false`.
+  en: The lambda runs each time `get` is called, and each time it creates a new list. They are two different
+    objects, and `==` gives `false`.

@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- referencia-a-metodo
+- operaciones-de-un-stream
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        List<String>\
+      \ textos = List.of(\"3\", \"4\", \"8\");\n        System.out.println(textos.stream().mapToInt(Integer::parseInt).sum());\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        List<String> textos\
+      \ = List.of(\"3\", \"4\", \"8\");\n        System.out.println(textos.stream().mapToInt(Integer::parseInt).sum());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '15'
+  en:
+  - '15'
+pistas:
+- es: '`Integer::parseInt` es un método `static` como referencia.'
+  en: '`Integer::parseInt` is a `static` method as a reference.'
+explicacion:
+  es: '`Integer::parseInt` equivale a `t -> Integer.parseInt(t)`: convierte cada texto en un número, y
+    `sum` los suma: 3 + 4 + 8 = 15.'
+  en: '`Integer::parseInt` is equivalent to `t -> Integer.parseInt(t)`: it converts each text into a number,
+    and `sum` adds them: 3 + 4 + 8 = 15.'

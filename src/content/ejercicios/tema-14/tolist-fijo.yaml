@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- stream
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        List<String> nombres = jugadores.stream().map(Jugador::getNombre).toList();\n        nombres.add(\"\
+      Tom\");\n        System.out.println(nombres);\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    List<String> names = players.stream().map(Player::getName).toList();\n        names.add(\"\
+      Tom\");\n        System.out.println(names);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `[Leo, Ana, Eva, Sara]`
+    en: Prints `[Leo, Ana, Eva, Sara]`
+  porque:
+    es: '`add` no se ignora: falla.'
+    en: '`add` is not ignored: it fails.'
+- texto:
+    es: Se detiene con un error al añadir
+    en: It stops with an error when adding
+  correcta: true
+  porque:
+    es: '`toList` da una lista que no se puede cambiar.'
+    en: '`toList` gives a list that cannot be changed.'
+- texto:
+    es: Escribe `[Leo, Ana, Eva, Sara, Tom]`
+    en: Prints `[Leo, Ana, Eva, Sara, Tom]`
+  porque:
+    es: La lista no admite cambios.
+    en: The list allows no changes.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El tipo es `List<String>`, que tiene `add`.
+    en: The type is `List<String>`, which has `add`.
+pistas:
+- es: Recuerda `List.of`.
+  en: Remember `List.of`.
+explicacion:
+  es: '`toList()` da una lista que no se puede cambiar, como `List.of`: `add` lanza una `UnsupportedOperationException`.
+    Si hace falta cambiarla, se copia con `new ArrayList<>(…)`.'
+  en: '`toList()` gives a list that cannot be changed, like `List.of`: `add` throws an `UnsupportedOperationException`.
+    If it must change, copy it with `new ArrayList<>(…)`.'

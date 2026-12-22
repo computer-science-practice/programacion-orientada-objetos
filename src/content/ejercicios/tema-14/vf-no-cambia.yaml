@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- stream
+enunciado:
+  es: ¿Verdadero o falso? Un stream con `filter` quita de la colección los elementos que no cumplen la
+    condición.
+  en: True or false? A stream with `filter` removes from the collection the elements that do not meet
+    the condition.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa con la colección original?
+  en: What happens to the original collection?
+explicacion:
+  es: 'Un stream no cambia la colección de la que sale: el resultado es nuevo. Para quitar elementos de
+    una colección está `removeIf`.'
+  en: 'A stream does not change the collection it comes from: the result is new. To remove elements from
+    a collection there is `removeIf`.'

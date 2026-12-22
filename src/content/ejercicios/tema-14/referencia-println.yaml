@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- referencia-a-metodo
+enunciado:
+  es: ¿Qué referencia a un método equivale a `x -> System.out.println(x)`?
+  en: Which method reference is equivalent to `x -> System.out.println(x)`?
+opciones:
+- texto:
+    es: '`System.out::println`'
+    en: '`System.out::println`'
+  correcta: true
+  porque:
+    es: Un método de un objeto concreto.
+    en: A method of a specific object.
+- texto:
+    es: '`x::println`'
+    en: '`x::println`'
+  porque:
+    es: '`println` no es de `x`.'
+    en: '`println` does not belong to `x`.'
+- texto:
+    es: '`System::println`'
+    en: '`System::println`'
+  porque:
+    es: '`println` es de `System.out`.'
+    en: '`println` belongs to `System.out`.'
+- texto:
+    es: '`System.out.println(::)`'
+    en: '`System.out.println(::)`'
+  porque:
+    es: No es la forma.
+    en: It is not the form.
+pistas:
+- es: ¿De qué objeto es `println`?
+  en: Which object does `println` belong to?
+explicacion:
+  es: '`System.out` es un objeto concreto, y `System.out::println` es su método `println` como referencia.
+    Se usa con `forEach`: `lista.forEach(System.out::println)`.'
+  en: '`System.out` is a specific object, and `System.out::println` is its `println` method as a reference.
+    It is used with `forEach`: `list.forEach(System.out::println)`.'

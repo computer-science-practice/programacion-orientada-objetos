@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz-funcional
+enunciado:
+  es: ¿Verdadero o falso? `Comparator` es una interfaz funcional aunque tenga muchos métodos, porque solo
+    uno de ellos es abstracto.
+  en: True or false? `Comparator` is a functional interface even though it has many methods, because only
+    one of them is abstract.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué cuenta, los métodos o los abstractos?
+  en: What counts, methods or abstract ones?
+explicacion:
+  es: Lo que cuenta es tener un solo método abstracto, `compare`. Los demás de `Comparator` son `default`
+    o `static`, y no hace falta escribirlos.
+  en: What counts is having a single abstract method, `compare`. `Comparator`'s others are `default` or
+    `static`, and they need not be written.

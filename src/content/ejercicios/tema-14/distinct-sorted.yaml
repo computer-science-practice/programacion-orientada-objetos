@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- operaciones-de-un-stream
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        System.out.println(List.of(\"\
+      b\", \"a\", \"c\", \"a\").stream().distinct().sorted().toList());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(List.of(\"\
+      b\", \"a\", \"c\", \"a\").stream().distinct().sorted().toList());\n    }\n}\n"
+respuestas:
+  es:
+  - '[a, b, c]'
+  en:
+  - '[a, b, c]'
+pistas:
+- es: '`distinct` quita repetidos; `sorted` ordena.'
+  en: '`distinct` removes repeats; `sorted` sorts.'
+explicacion:
+  es: '`distinct` quita la segunda `"a"` y `sorted` ordena lo que queda por el orden natural de los textos.'
+  en: '`distinct` removes the second `"a"` and `sorted` sorts what is left by the natural order of texts.'

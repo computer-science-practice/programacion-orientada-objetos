@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz-funcional
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "@FunctionalInterface\n// Operacion.java\ninterface Operacion {\n    int aplicar(int a, int b);\n\
+      \n    int deshacer(int a);\n}\n\n// Principal.java\npublic class Principal {\n    public static\
+      \ void main(String[] args) {\n        System.out.println(\"Hola\");\n    }\n}\n"
+    en: "@FunctionalInterface\n// Operation.java\ninterface Operation {\n    int apply(int a, int b);\n\
+      \n    int undo(int a);\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[]\
+      \ args) {\n        System.out.println(\"Hello\");\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `Hola`, porque nadie usa la interfaz
+    en: Prints `Hello`, as nobody uses the interface
+  porque:
+    es: Se comprueba igual.
+    en: It is checked anyway.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Es un error de compilación.
+    en: It is a compile error.
+- texto:
+    es: 'No compila: tiene dos métodos abstractos'
+    en: 'It does not compile: it has two abstract methods'
+  correcta: true
+  porque:
+    es: La marca lo comprueba.
+    en: The mark checks it.
+- texto:
+    es: Escribe `Hola`
+    en: Prints `Hello`
+  porque:
+    es: La interfaz no compila.
+    en: The interface does not compile.
+pistas:
+- es: ¿Qué comprueba `@FunctionalInterface`?
+  en: What does `@FunctionalInterface` check?
+explicacion:
+  es: '`@FunctionalInterface` pide al compilador que compruebe que la interfaz tiene un solo método abstracto.
+    Esta tiene dos, y no compila aunque nadie la use.'
+  en: '`@FunctionalInterface` asks the compiler to check the interface has a single abstract method. This
+    one has two, and it does not compile even though nobody uses it.'

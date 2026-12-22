@@ -34,3 +34,4 @@ fails. Every program has been compiled and run with Java 21.
 
 12. [Exceptions](tema-12/) · [exam](tema-12/examen/)
 13. [Unit testing](tema-13/) · [exam](tema-13/examen/)
+14. [Lambdas and streams](tema-14/) · [exam](tema-14/examen/)

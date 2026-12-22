@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- stream
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        List<Jugador> activos = jugadores.stream().filter(Jugador::isActivo).toList();\n      \
+      \  System.out.println(jugadores.size() + \" \" + activos.size());\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    List<Player> activos = players.stream().filter(Player::isActive).toList();\n        System.out.println(players.size()\
+      \ + \" \" + activos.size());\n    }\n}\n"
+respuestas:
+  es:
+  - 4 3
+  en:
+  - 4 3
+pistas:
+- es: ¿Quita `filter` algo de `jugadores`?
+  en: Does `filter` remove anything from `players`?
+explicacion:
+  es: 'El stream no cambia la colección: `jugadores` sigue con 4, y el resultado es una lista nueva con
+    los 3 activos.'
+  en: 'The stream does not change the collection: `players` still has 4, and the result is a new list
+    with the 3 active ones.'

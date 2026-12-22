@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- streams-o-bucles
+enunciado:
+  es: Hay que subir 5 puntos a cada jugador de una lista con un método `sumarPuntos`. ¿Qué conviene?
+  en: You must add 5 points to every player in a list with a method `addPoints`. What is best?
+opciones:
+- texto:
+    es: Un bucle que recorra la lista
+    en: A loop going through the list
+  correcta: true
+  porque:
+    es: Cambia cosas al recorrer.
+    en: It changes things while going through.
+- texto:
+    es: Un `Optional` con cada jugador
+    en: An `Optional` with each player
+  porque:
+    es: No hay nada que pueda faltar.
+    en: Nothing can be missing.
+- texto:
+    es: '`Comparator.comparing` por puntos'
+    en: '`Comparator.comparing` by points'
+  porque:
+    es: Ordena, no suma.
+    en: It sorts, it does not add.
+- texto:
+    es: Un stream con `filter`
+    en: A stream with `filter`
+  porque:
+    es: '`filter` elige, no cambia.'
+    en: '`filter` picks, it does not change.'
+pistas:
+- es: ¿Se calcula algo o se cambian los objetos?
+  en: Is something computed or are objects changed?
+explicacion:
+  es: Un stream va bien para calcular algo a partir de una colección. Para cambiar los objetos mientras
+    se recorre, va mejor un bucle.
+  en: A stream suits computing something from a collection. To change objects while going through, a loop
+    is better.

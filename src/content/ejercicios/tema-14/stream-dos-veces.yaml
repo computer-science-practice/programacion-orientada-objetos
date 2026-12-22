@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- stream
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        Stream<Jugador> flujo = jugadores.stream();\n        System.out.println(flujo.count());\n\
+      \        System.out.println(flujo.count());\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    Stream<Player> flow = players.stream();\n        System.out.println(flow.count());\n      \
+      \  System.out.println(flow.count());\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `4` y luego `0`, porque ya no queda nada
+    en: Prints `4` and then `0`, as nothing is left
+  porque:
+    es: 'No da cero: se detiene.'
+    en: 'It does not give zero: it stops.'
+- texto:
+    es: Escribe `4` y después se detiene con un error
+    en: Prints `4` and then stops with an error
+  correcta: true
+  porque:
+    es: Un stream se usa una sola vez.
+    en: A stream is used only once.
+- texto:
+    es: Escribe `4` dos veces, una por cada `count`
+    en: Prints `4` twice, one per `count`
+  porque:
+    es: El segundo `count` reutiliza el stream.
+    en: The second `count` reuses the stream.
+- texto:
+    es: 'No compila: un stream no se guarda en una variable'
+    en: 'It does not compile: a stream cannot go in a variable'
+  porque:
+    es: Sí se puede guardar.
+    en: It can be stored.
+pistas:
+- es: ¿Se puede recorrer dos veces el mismo stream?
+  en: Can the same stream be gone through twice?
+explicacion:
+  es: Un stream se usa una sola vez. El segundo `count` reutiliza el que ya se cerró y lanza una `IllegalStateException`.
+    Para recorrer otra vez, se pide otro con `stream()`.
+  en: A stream is used only once. The second `count` reuses the one already closed and throws an `IllegalStateException`.
+    To go through again, ask for another with `stream()`.

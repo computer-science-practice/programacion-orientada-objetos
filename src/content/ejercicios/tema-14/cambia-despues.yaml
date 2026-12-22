@@ -1,0 +1,66 @@
+tipo: test
+dificultad: alta
+conceptos:
+- captura-de-variables
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        int minimo = 10;\n        Predicate<Jugador> alto = j -> j.getPuntos() > minimo;\n    \
+      \    minimo = 20;\n        System.out.println(jugadores.stream().filter(alto).count());\n    }\n\
+      }\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    int minimum = 10;\n        Predicate<Player> high = j -> j.getPoints() > minimum;\n       \
+      \ minimum = 20;\n        System.out.println(players.stream().filter(high).count());\n    }\n}\n"
+opciones:
+- texto:
+    es: 'Escribe `3`: la lambda guarda el 10'
+    en: 'Prints `3`: the lambda keeps the 10'
+  porque:
+    es: No llega a compilar.
+    en: It never compiles.
+- texto:
+    es: Se detiene con un error al contar
+    en: It stops with an error when counting
+  porque:
+    es: El compilador ya lo detecta.
+    en: The compiler already detects it.
+- texto:
+    es: No compila
+    en: It does not compile
+  correcta: true
+  porque:
+    es: '`minimo` cambia, aunque sea después.'
+    en: '`minimum` changes, even if later.'
+- texto:
+    es: 'Escribe `2`: la lambda ve el 20'
+    en: 'Prints `2`: the lambda sees the 20'
+  porque:
+    es: No llega a compilar.
+    en: It never compiles.
+pistas:
+- es: ¿Importa que el cambio vaya después de la lambda?
+  en: Does it matter that the change comes after the lambda?
+explicacion:
+  es: Una variable local que usa una lambda no puede cambiar nunca, ni antes ni después. Si pudiera, la
+    copia de la lambda y la variable dejarían de estar de acuerdo.
+  en: A local variable a lambda uses can never change, neither before nor after. If it could, the lambda's
+    copy and the variable would stop agreeing.

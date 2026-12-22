@@ -1,0 +1,67 @@
+tipo: test
+dificultad: alta
+conceptos:
+- optional
+enunciado:
+  es: ¿Qué hace este programa?
+  en: What does this program do?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    static Optional<Jugador> buscar(List<Jugador> lista, String nombre) {\n        return lista.stream().filter(j\
+      \ -> j.getNombre().equals(nombre)).findFirst();\n    }\n\n    public static void main(String[] args)\
+      \ {\n        List<Jugador> jugadores = List.of(\n                new Jugador(\"Leo\", 12, true),\n\
+      \                new Jugador(\"Ana\", 30, false),\n                new Jugador(\"Eva\", 8, true),\n\
+      \                new Jugador(\"Sara\", 21, true));\n        System.out.println(buscar(jugadores,\
+      \ \"Tom\").get());\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ static Optional<Player> find(List<Player> list, String name) {\n        return list.stream().filter(j\
+      \ -> j.getName().equals(name)).findFirst();\n    }\n\n    public static void main(String[] args)\
+      \ {\n        List<Player> players = List.of(\n                new Player(\"Leo\", 12, true),\n \
+      \               new Player(\"Ana\", 30, false),\n                new Player(\"Eva\", 8, true),\n\
+      \                new Player(\"Sara\", 21, true));\n        System.out.println(find(players, \"Tom\"\
+      ).get());\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con `NoSuchElementException`
+    en: It stops with `NoSuchElementException`
+  correcta: true
+  porque:
+    es: No hay valor que dar.
+    en: There is no value to give.
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  porque:
+    es: '`Optional` evita el `null`.'
+    en: '`Optional` avoids `null`.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`get` existe en `Optional`.'
+    en: '`get` exists in `Optional`.'
+- texto:
+    es: Se detiene con `NullPointerException`
+    en: It stops with `NullPointerException`
+  porque:
+    es: No se envía nada a `null`.
+    en: Nothing is sent to `null`.
+pistas:
+- es: ¿Qué hace `get` con una caja vacía?
+  en: What does `get` do with an empty box?
+explicacion:
+  es: '`get` da el valor y lanza `NoSuchElementException` si no lo hay. Por eso conviene usar `orElse`,
+    `map` o `ifPresent`.'
+  en: '`get` gives the value and throws `NoSuchElementException` if there is none. That is why `orElse`,
+    `map` or `ifPresent` are better.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- optional
+enunciado:
+  es: ¿Dónde se usa `Optional`?
+  en: Where is `Optional` used?
+opciones:
+- texto:
+    es: En lo que devuelven los métodos que pueden no encontrar nada
+    en: In what methods that may find nothing return
+  correcta: true
+  porque:
+    es: Ni para atributos ni para parámetros.
+    en: Neither for attributes nor parameters.
+- texto:
+    es: En lugar de las excepciones comprobadas, siempre
+    en: Instead of checked exceptions, always
+  porque:
+    es: Cada cosa tiene su uso.
+    en: Each has its use.
+- texto:
+    es: En los parámetros que se pueden no pasar
+    en: In parameters that may be left out
+  porque:
+    es: No es para parámetros.
+    en: It is not for parameters.
+- texto:
+    es: En todos los atributos que pueden ser `null`
+    en: In all attributes that may be `null`
+  porque:
+    es: No es para atributos.
+    en: It is not for attributes.
+pistas:
+- es: Piensa en `findFirst`.
+  en: Think of `findFirst`.
+explicacion:
+  es: '`Optional` es para lo que devuelven los métodos que pueden no tener resultado: ni excepción ni
+    `null`, sino una caja vacía. No se usa para atributos ni parámetros.'
+  en: '`Optional` is for what methods that may have no result return: neither an exception nor `null`,
+    but an empty box. It is not used for attributes or parameters.'

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lambda
+enunciado:
+  es: ¿Qué símbolo separa los parámetros de una lambda de lo que hace?
+  en: Which symbol separates a lambda's parameters from what it does?
+respuestas:
+  es:
+  - ->
+  en:
+  - ->
+pistas:
+- es: Es una flecha.
+  en: It is an arrow.
+explicacion:
+  es: 'Una lambda se escribe con los parámetros, una flecha `->` y lo que hace: `(a, b) -> a.getAutor().compareTo(b.getAutor())`.'
+  en: 'A lambda is written with the parameters, an arrow `->` and what it does: `(a, b) -> a.getAuthor().compareTo(b.getAuthor())`.'

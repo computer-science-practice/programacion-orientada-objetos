@@ -1,0 +1,32 @@
+tipo: test
+dificultad: baja
+conceptos:
+- captura-de-variables
+enunciado:
+  es: ¿Verdadero o falso? Una lambda puede usar una variable local del método aunque esa variable cambie
+    de valor después.
+  en: True or false? A lambda can use a local variable of the method even if that variable changes value
+    later.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: La lambda recibe una copia del valor.
+  en: The lambda receives a copy of the value.
+explicacion:
+  es: Una lambda solo puede usar variables locales que no cambian nunca (`final` o, sin decirlo, que no
+    vuelven a recibir valor). Recibe una copia del valor, y la copia y la variable dejarían de estar de
+    acuerdo.
+  en: A lambda can only use local variables that never change (`final` or, without saying so, never assigned
+    again). It receives a copy of the value, and the copy and the variable would stop agreeing.

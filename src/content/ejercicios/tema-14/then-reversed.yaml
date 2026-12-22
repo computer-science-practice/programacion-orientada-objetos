@@ -1,0 +1,65 @@
+tipo: test
+dificultad: alta
+conceptos:
+- referencia-a-metodo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = new ArrayList<>(List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 12, true),\n                new Jugador(\"Sara\", 30, true)));\n\
+      \        jugadores.sort(Comparator.comparing(Jugador::getPuntos).thenComparing(Jugador::getNombre).reversed());\n\
+      \        System.out.println(jugadores);\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = new ArrayList<>(List.of(\n\
+      \                new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n\
+      \                new Player(\"Eva\", 12, true),\n                new Player(\"Sara\", 30, true)));\n\
+      \        players.sort(Comparator.comparing(Player::getPoints).thenComparing(Player::getName).reversed());\n\
+      \        System.out.println(players);\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `[Leo, Eva, Sara, Ana]`
+    en: Prints `[Leo, Eva, Sara, Ana]`
+  porque:
+    es: Los puntos también van al revés.
+    en: The points are reversed too.
+- texto:
+    es: Escribe `[Eva, Leo, Ana, Sara]`
+    en: Prints `[Eva, Leo, Ana, Sara]`
+  porque:
+    es: Ese es el orden antes de `reversed`.
+    en: That is the order before `reversed`.
+- texto:
+    es: Escribe `[Sara, Ana, Leo, Eva]`
+    en: Prints `[Sara, Ana, Leo, Eva]`
+  correcta: true
+  porque:
+    es: Todo al revés, también los nombres.
+    en: All reversed, names too.
+- texto:
+    es: Escribe `[Ana, Sara, Eva, Leo]`
+    en: Prints `[Ana, Sara, Eva, Leo]`
+  porque:
+    es: Los nombres también van al revés.
+    en: The names are reversed too.
+pistas:
+- es: Aquí `reversed` va al final. ¿A qué da la vuelta?
+  en: Here `reversed` goes last. What does it turn round?
+explicacion:
+  es: '`reversed` da la vuelta a todo el comparador anterior, con sus dos criterios: de más puntos a menos
+    y, en los empates, de la Z a la A.'
+  en: '`reversed` turns round the whole previous comparator, with both criteria: from most points to fewest
+    and, in ties, from Z to A.'

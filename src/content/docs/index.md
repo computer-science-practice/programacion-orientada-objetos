@@ -59,5 +59,5 @@ orden.
 
 12. [Excepciones](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
 13. [Pruebas unitarias](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
-14. [Lambdas y streams](temario/tema-14/) · [resumen](resumen/tema-14/)
+14. [Lambdas y streams](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. [Diseñar una aplicación](temario/tema-15/) · [resumen](resumen/tema-15/)

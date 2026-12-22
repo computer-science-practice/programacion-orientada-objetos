@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- interfaces-funcionales-de-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    static int contar(List<Jugador> lista, Predicate<Jugador> condicion) {\n        int n =\
+      \ 0;\n        for (Jugador j : lista) {\n            if (condicion.test(j)) {\n                n++;\n\
+      \            }\n        }\n        return n;\n    }\n\n    public static void main(String[] args)\
+      \ {\n        List<Jugador> jugadores = List.of(\n                new Jugador(\"Leo\", 12, true),\n\
+      \                new Jugador(\"Ana\", 30, false),\n                new Jugador(\"Eva\", 8, true),\n\
+      \                new Jugador(\"Sara\", 21, true));\n        System.out.println(contar(jugadores,\
+      \ j -> j.getPuntos() > 20) + \" \" + contar(jugadores, Jugador::isActivo));\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ static int count(List<Player> list, Predicate<Player> condition) {\n        int n = 0;\n     \
+      \   for (Player j : list) {\n            if (condition.test(j)) {\n                n++;\n      \
+      \      }\n        }\n        return n;\n    }\n\n    public static void main(String[] args) {\n\
+      \        List<Player> players = List.of(\n                new Player(\"Leo\", 12, true),\n     \
+      \           new Player(\"Ana\", 30, false),\n                new Player(\"Eva\", 8, true),\n   \
+      \             new Player(\"Sara\", 21, true));\n        System.out.println(count(players, j -> j.getPoints()\
+      \ > 20) + \" \" + count(players, Player::isActive));\n    }\n}\n"
+respuestas:
+  es:
+  - 2 3
+  en:
+  - 2 3
+pistas:
+- es: '`condicion.test(j)` ejecuta la condición que se haya pasado.'
+  en: '`condition.test(j)` runs whatever condition was passed.'
+explicacion:
+  es: 'El mismo método sirve para cualquier condición: más de 20 puntos la cumplen Ana y Sara (2), y activos
+    son Leo, Eva y Sara (3).'
+  en: 'The same method works for any condition: Ana and Sara have more than 20 points (2), and Leo, Eva
+    and Sara are active (3).'

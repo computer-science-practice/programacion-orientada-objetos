@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interfaz-funcional
+- lambda
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Operacion.java\ninterface Operacion {\n    int aplicar(int a, int b);\n\n    int deshacer(int\
+      \ a);\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Operacion suma = (a, b) -> a + b;\n        System.out.println(suma.aplicar(6, 3));\n\
+      \    }\n}\n"
+    en: "// Operation.java\ninterface Operation {\n    int apply(int a, int b);\n\n    int undo(int a);\n\
+      }\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n        Operation\
+      \ sum = (a, b) -> a + b;\n        System.out.println(sum.apply(6, 3));\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `int deshacer(int a);`
+    en: The line `int undo(int a);`
+  porque:
+    es: Es un método de interfaz correcto.
+    en: It is a valid interface method.
+- texto:
+    es: La línea `Operacion suma = (a, b) -> a + b;`
+    en: The line `Operation sum = (a, b) -> a + b;`
+  correcta: true
+  porque:
+    es: '`Operacion` no es funcional.'
+    en: '`Operation` is not functional.'
+- texto:
+    es: La línea `interface Operacion {`
+    en: The line `interface Operation {`
+  porque:
+    es: Una interfaz puede tener dos métodos.
+    en: An interface can have two methods.
+- texto:
+    es: La línea `System.out.println(suma.aplicar(6, 3));`
+    en: The line `System.out.println(sum.apply(6, 3));`
+  porque:
+    es: '`aplicar` existe.'
+    en: '`apply` exists.'
+pistas:
+- es: ¿Cuál de los dos métodos sería la lambda?
+  en: Which of the two methods would the lambda be?
+explicacion:
+  es: 'Sin `@FunctionalInterface`, la interfaz compila: es una interfaz normal con dos métodos. Pero no
+    es funcional, y una lambda no puede ser un objeto suyo: Java no sabría qué método es.'
+  en: 'Without `@FunctionalInterface`, the interface compiles: it is an ordinary interface with two methods.
+    But it is not functional, and a lambda cannot be an object of it: Java would not know which method
+    it is.'

@@ -34,3 +34,4 @@ línea falla. Todos los programas se han compilado y ejecutado con Java 21.
 
 12. [Excepciones](tema-12/) · [examen](tema-12/examen/)
 13. [Pruebas unitarias](tema-13/) · [examen](tema-13/examen/)
+14. [Lambdas y streams](tema-14/) · [examen](tema-14/examen/)

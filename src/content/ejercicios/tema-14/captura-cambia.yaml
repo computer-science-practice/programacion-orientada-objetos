@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- captura-de-variables
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        int minimo = 10;\n        minimo = 20;\n        Predicate<Jugador> alto = j -> j.getPuntos()\
+      \ > minimo;\n        System.out.println(jugadores.stream().filter(alto).count());\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    int minimum = 10;\n        minimum = 20;\n        Predicate<Player> high = j -> j.getPoints()\
+      \ > minimum;\n        System.out.println(players.stream().filter(high).count());\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `System.out.println(jugadores.stream().filter(alto).count());`
+    en: The line `System.out.println(players.stream().filter(high).count());`
+  porque:
+    es: '`alto` es un `Predicate` correcto.'
+    en: '`high` is a valid `Predicate`.'
+- texto:
+    es: La línea `minimo = 20;`
+    en: The line `minimum = 20;`
+  porque:
+    es: Cambiar la variable está permitido.
+    en: Changing the variable is allowed.
+- texto:
+    es: La línea `Predicate<Jugador> alto = j -> j.getPuntos() > minimo;`
+    en: The line `Predicate<Player> high = j -> j.getPoints() > minimum;`
+  correcta: true
+  porque:
+    es: La lambda usa una variable que cambia.
+    en: The lambda uses a variable that changes.
+- texto:
+    es: La línea `int minimo = 10;`
+    en: The line `int minimum = 10;`
+  porque:
+    es: Es una declaración correcta.
+    en: It is a valid declaration.
+pistas:
+- es: ¿Qué variables puede usar una lambda?
+  en: Which variables can a lambda use?
+explicacion:
+  es: '`minimo` recibe un valor dos veces, así que no es `final` sin decirlo, y la lambda no puede usarla.
+    El error está donde la lambda la usa.'
+  en: '`minimum` is assigned twice, so it is not effectively final, and the lambda cannot use it. The
+    error is where the lambda uses it.'

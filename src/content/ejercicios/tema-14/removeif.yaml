@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- interfaces-funcionales-de-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        List<Integer>\
+      \ puntos = new ArrayList<>(List.of(12, 30, 8, 21));\n        puntos.removeIf(p -> p < 10);\n   \
+      \     System.out.println(puntos);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        List<Integer> puntos\
+      \ = new ArrayList<>(List.of(12, 30, 8, 21));\n        puntos.removeIf(p -> p < 10);\n        System.out.println(puntos);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '[12, 30, 21]'
+  en:
+  - '[12, 30, 21]'
+pistas:
+- es: '`removeIf` quita los que cumplen la condición.'
+  en: '`removeIf` removes those meeting the condition.'
+explicacion:
+  es: '`removeIf` recibe un `Predicate` y quita de la lista los elementos que lo cumplen: el 8. Sí cambia
+    la lista, a diferencia de un stream.'
+  en: '`removeIf` receives a `Predicate` and removes from the list the elements that meet it: the 8. It
+    does change the list, unlike a stream.'

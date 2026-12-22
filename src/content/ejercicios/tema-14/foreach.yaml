@@ -1,0 +1,44 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- interfaces-funcionales-de-java
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n    private int puntos;\n    private\
+      \ boolean activo;\n\n    public Jugador(String nombre, int puntos, boolean activo) {\n        this.nombre\
+      \ = nombre;\n        this.puntos = puntos;\n        this.activo = activo;\n    }\n\n    public String\
+      \ getNombre() {\n        return nombre;\n    }\n\n    public int getPuntos() {\n        return puntos;\n\
+      \    }\n\n    public boolean isActivo() {\n        return activo;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return nombre;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        List<Jugador> jugadores = List.of(\n\
+      \                new Jugador(\"Leo\", 12, true),\n                new Jugador(\"Ana\", 30, false),\n\
+      \                new Jugador(\"Eva\", 8, true),\n                new Jugador(\"Sara\", 21, true));\n\
+      \        jugadores.forEach(j -> System.out.print(j.getNombre() + \" \"));\n        System.out.println();\n\
+      \    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n    private int points;\n    private\
+      \ boolean active;\n\n    public Player(String name, int points, boolean active) {\n        this.name\
+      \ = name;\n        this.points = points;\n        this.active = active;\n    }\n\n    public String\
+      \ getName() {\n        return name;\n    }\n\n    public int getPoints() {\n        return points;\n\
+      \    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    @Override\n    public\
+      \ String toString() {\n        return name;\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        List<Player> players = List.of(\n          \
+      \      new Player(\"Leo\", 12, true),\n                new Player(\"Ana\", 30, false),\n       \
+      \         new Player(\"Eva\", 8, true),\n                new Player(\"Sara\", 21, true));\n    \
+      \    players.forEach(j -> System.out.print(j.getName() + \" \"));\n        System.out.println();\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - Leo Ana Eva Sara
+  en:
+  - Leo Ana Eva Sara
+pistas:
+- es: '`forEach` hace algo con cada elemento, en orden.'
+  en: '`forEach` does something with each element, in order.'
+explicacion:
+  es: '`forEach` recibe un `Consumer` y lo ejecuta con cada elemento de la lista, en su orden: escribe
+    cada nombre seguido de un espacio.'
+  en: '`forEach` receives a `Consumer` and runs it with each element of the list, in order: it prints
+    each name followed by a space.'

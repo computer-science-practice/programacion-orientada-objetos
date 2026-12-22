@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- interfaz-funcional
+- lambda
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Operacion.java\ninterface Operacion {\n    int aplicar(int a, int b);\n}\n\n// Principal.java\n\
+      public class Principal {\n    static int calcular(Operacion op) {\n        return op.aplicar(6,\
+      \ 3);\n    }\n\n    public static void main(String[] args) {\n        Operacion suma = (a, b) ->\
+      \ a + b;\n        System.out.println(calcular(suma) + \" \" + calcular((a, b) -> a * b));\n    }\n\
+      }\n"
+    en: "// Operation.java\ninterface Operation {\n    int apply(int a, int b);\n}\n\n// Main.java\npublic\
+      \ class Main {\n    static int calculate(Operation op) {\n        return op.apply(6, 3);\n    }\n\
+      \n    public static void main(String[] args) {\n        Operation sum = (a, b) -> a + b;\n     \
+      \   System.out.println(calculate(sum) + \" \" + calculate((a, b) -> a * b));\n    }\n}\n"
+respuestas:
+  es:
+  - 9 18
+  en:
+  - 9 18
+pistas:
+- es: Cada lambda es un `aplicar` distinto.
+  en: Each lambda is a different `apply`.
+explicacion:
+  es: '`Operacion` tiene un solo método abstracto, así que es funcional y admite lambdas. `calcular` aplica
+    cada una a 6 y 3: 6 + 3 = 9 y 6 × 3 = 18.'
+  en: '`Operation` has a single abstract method, so it is functional and accepts lambdas. `calculate`
+    applies each to 6 and 3: 6 + 3 = 9 and 6 × 3 = 18.'

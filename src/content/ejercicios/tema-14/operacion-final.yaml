@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operaciones-de-un-stream
+enunciado:
+  es: ¿Cuál de estas operaciones de un stream es final?
+  en: Which of these stream operations is terminal?
+opciones:
+- texto:
+    es: '`map`'
+    en: '`map`'
+  porque:
+    es: Devuelve otro stream.
+    en: It returns another stream.
+- texto:
+    es: '`count`'
+    en: '`count`'
+  correcta: true
+  porque:
+    es: Da un resultado y cierra la cadena.
+    en: It gives a result and closes the chain.
+- texto:
+    es: '`sorted`'
+    en: '`sorted`'
+  porque:
+    es: Devuelve otro stream.
+    en: It returns another stream.
+- texto:
+    es: '`filter`'
+    en: '`filter`'
+  porque:
+    es: Devuelve otro stream.
+    en: It returns another stream.
+pistas:
+- es: ¿Cuál no devuelve un stream?
+  en: Which does not return a stream?
+explicacion:
+  es: Las intermedias (`filter`, `map`, `sorted`…) devuelven otro stream y se encadenan. Las finales (`count`,
+    `toList`, `forEach`…) dan el resultado.
+  en: Intermediate ones (`filter`, `map`, `sorted`…) return another stream and are chained. Terminal ones
+    (`count`, `toList`, `forEach`…) give the result.
