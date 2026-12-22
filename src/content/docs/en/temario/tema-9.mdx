@@ -1,0 +1,376 @@
+---
+title: 'Topic 9. Inheritance'
+description: 'How a class inherits from another: extends, the constructor of a subclass and super, protected, overriding methods, the Object class with toString, equals and hashCode, final in inheritance and when inheriting is a good idea.'
+sidebar:
+  label: '9. Inheritance'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Topic 1 started with an app for neighbours to lend each other tools, and with a change that was costly
+in C: power tools have to be serviced every ten loans. With what we have seen so far there would be two
+classes, `PowerTool` and `HandTool`, with almost everything repeated: the name, whether it is available,
+how many times it has been lent, lending and giving back. If tomorrow the way of lending changed, it
+would have to change in both. Inheritance avoids that repetition.
+
+## Inheriting from another class
+
+<Explica concepto="herencia">
+
+What is common is written once, in a general class:
+
+```java
+public class Tool {
+    private String name;
+    private boolean available = true;
+    private int loans;
+
+    public Tool(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public int getLoans() {
+        return loans;
+    }
+
+    public boolean lend() {
+        if (!available) {
+            return false;
+        }
+        available = false;
+        loans++;
+        return true;
+    }
+
+    public void giveBack() {
+        available = true;
+    }
+}
+```
+
+And each particular class says which one it **inherits** from with `extends`, and adds only its own:
+
+```java
+public class HandTool extends Tool {
+    public HandTool(String name) {
+        super(name);
+    }
+}
+```
+
+`HandTool` is a **subclass** of `Tool`, and `Tool` is its **superclass**. A `HandTool` object has all
+the attributes and methods of `Tool` without writing them again: it can be asked `lend()`, `giveBack()`
+or `getName()`.
+
+Inheritance is the "is a" relationship: a hand tool **is a** tool. It is the same
+[[diseno-bases-datos/herencia|inheritance]] as in Database Design, and it is drawn the same way, with a
+hollow triangle pointing to the superclass:
+
+<Diagrama nombre="tema-9/herramientas" />
+
+In Java, each class inherits from a single superclass, but a superclass can have as many subclasses as
+needed, and a subclass can in turn have subclasses.
+
+</Explica>
+
+## The constructor of a subclass
+
+<Explica concepto="constructor-de-una-subclase">
+
+Constructors are not inherited: each subclass writes its own. The first thing a subclass's constructor
+does is build the part that comes from the superclass, by calling one of its constructors with
+**`super(…)`**:
+
+```java
+public class PowerTool extends Tool {
+    public static final int LOANS_BETWEEN_SERVICES = 10;
+
+    private int watts;
+    private int sinceService;
+
+    public PowerTool(String name, int watts) {
+        super(name);
+        this.watts = watts;
+    }
+
+    public int getWatts() {
+        return watts;
+    }
+
+    public boolean needsService() {
+        return sinceService >= LOANS_BETWEEN_SERVICES;
+    }
+
+    public void service() {
+        sinceService = 0;
+    }
+}
+```
+
+`super(name)` runs `Tool`'s constructor, which stores the name. After that, `PowerTool`'s carries on
+with its own part. Like `this(…)` in topic 3, `super(…)` has to be the first thing in the constructor.
+
+If a constructor does not call `super(…)`, Java calls `super()`, with no arguments, on its own. If the
+superclass has no constructor without parameters, it does not compile:
+
+```java
+public class Ladder extends Tool {
+    private double metres;
+
+    public Ladder(double metres) {
+        this.metres = metres;
+    }   // does not compile
+}
+```
+
+`Tool` only has the constructor that receives the name, so `Ladder` has to call it: `super("Ladder");`.
+
+</Explica>
+
+## Private and protected
+
+<Explica concepto="protected">
+
+A `PowerTool` object has a `name` attribute, but `PowerTool`'s code cannot use it directly: it is
+`private` to `Tool`, and private things are only used inside their own class.
+
+```java
+public void rename(String newName) {
+    name = newName;   // does not compile
+}
+```
+
+There are two ways out:
+
+- **Use the superclass's public methods**, such as `getName()`. It is the normal thing: the superclass
+  goes on protecting its invariant.
+- **Declare the attribute or method `protected`**, which can be used from subclasses (and from the same
+  package). In UML it is marked with `#`.
+
+`protected` opens the class to every subclass written in the future, and any of them can break the
+invariant. That is why it is used with care: attributes, almost always `private`; some method,
+`protected`, when it only makes sense for subclasses.
+
+</Explica>
+
+## Overriding a method
+
+<Explica concepto="sobrescritura">
+
+A power tool lends differently: if it is due a service, it is not lent. To change an inherited method,
+the subclass writes it again with the same header. That is **overriding** it:
+
+```java
+@Override
+public boolean lend() {
+    if (needsService()) {
+        return false;
+    }
+    boolean lent = super.lend();
+    if (lent) {
+        sinceService++;
+    }
+    return lent;
+}
+```
+
+- **`super.lend()`** calls the superclass's version, which checks whether it is available and counts
+  the loan. That way nothing is repeated: the subclass adds the service and reuses the rest.
+- **`@Override`** tells the compiler that this method overrides another. If that is not true, for
+  example because the name is misspelt or the parameters do not match, it does not compile. It is not
+  compulsory, but it prevents errors that are hard to see.
+
+```java
+public class Test {
+    public static void main(String[] args) {
+        PowerTool drill = new PowerTool("Drill", 750);
+        for (int i = 0; i < 10; i++) {
+            drill.lend();
+            drill.giveBack();
+        }
+        System.out.println(drill.needsService());
+        System.out.println(drill.lend());
+        drill.service();
+        System.out.println(drill.lend());
+        System.out.println(drill.getName() + ": " + drill.getLoans() + " loans");
+    }
+}
+```
+
+```text
+true
+false
+true
+Drill: 11 loans
+```
+
+Overriding is not the same as [[sobrecarga|overloading]]: overloading is having several methods with
+the same name and different parameters; overriding is replacing in a subclass a method with the same
+header. A method with the same name but other parameters overrides nothing: it is another method, and
+with `@Override` it does not compile:
+
+```java
+@Override
+public boolean lend(int days) {
+    return lend();
+}   // does not compile
+```
+
+When overriding, the method cannot be less visible than the original: a `public` method is overridden
+by another `public` one.
+
+</Explica>
+
+## Object, the superclass of them all
+
+<Explica concepto="clase-object">
+
+A class without `extends` inherits from **`Object`**, the Java class at the very top of every
+hierarchy. That is why any object understands a few messages that nobody wrote:
+
+- **`toString()`** returns the object as text. `Object`'s version gives the class name and a code, such
+  as `Tool@1b6d3586`. `println` and concatenation with `+` call `toString`, and that is why, since topic
+  3, writing your own was enough for the object to print properly.
+- **`equals(Object o)`** says whether two objects are equal. `Object`'s version uses `==`: it is only
+  equal to itself.
+- **`hashCode()`** gives a number that `HashMap` and `HashSet` use to place the object.
+
+What was done in topic 3 with `toString` was overriding `Object`'s. That is why it had to be `public`:
+`Object`'s is.
+
+```java
+@Override
+public String toString() {
+    return getName() + (isAvailable() ? " (available)" : " (lent)");
+}
+```
+
+Written in `Tool`, all its subclasses inherit it.
+
+</Explica>
+
+<Explica concepto="equals-y-hashcode">
+
+In topic 8, `contains` did not find an equal task because `Task` had no `equals` of its own. Whether
+two objects are equal depends on what they represent:
+
+- Two **prices** of €1.50 are the same price. For objects that are a value, like the immutable ones of
+  topic 5, `equals` should compare their data.
+- Two **drills** with the same name are two drills. For objects that are something with an identity of
+  its own, `Object`'s `equals` is already the right one.
+
+`Price`'s `equals`, leaving out the methods it already had in topic 5:
+
+```java
+public final class Price {
+    private final int cents;
+
+    public Price(int cents) {
+        this.cents = cents;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Price)) {
+            return false;
+        }
+        Price other = (Price) o;
+        return cents == other.cents;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(cents);
+    }
+}
+```
+
+- The parameter is `Object`, as in `Object`'s. If it were `Price`, it would not override anything (and
+  `@Override` would warn about it).
+- `o instanceof Price` is `true` if `o` points to a `Price`, and `false` if it is of another class or is
+  `null`. `(Price) o` lets `o` be used as a `Price`. Topic 10 explains both in detail.
+
+Whoever overrides `equals` has to override `hashCode` too, with one rule: **two objects that are equal
+according to `equals` must give the same `hashCode`**. Otherwise, a `HashSet` or `HashMap` looks for the
+object in the wrong place and does not find it even though it is there.
+
+```java
+import java.util.HashSet;
+
+public class Equal {
+    public static void main(String[] args) {
+        Price a = new Price(150);
+        Price b = new Price(150);
+        HashSet<Price> seen = new HashSet<>();
+        seen.add(a);
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(seen.contains(b));
+    }
+}
+```
+
+```text
+false
+true
+true
+```
+
+</Explica>
+
+## final in inheritance
+
+<Explica concepto="final-en-la-herencia">
+
+`final`, from topic 5, has two more uses in inheritance:
+
+- A **`final` class** cannot have subclasses. `Price` is one: otherwise, a subclass could add an
+  attribute that changed and it would stop being immutable. `String` is `final` too.
+- A **`final` method** cannot be overridden. It is for what subclasses must not change, such as a method
+  that checks the invariant.
+
+Writing `class Discount extends Price` does not compile, and neither does overriding a `final` method.
+
+</Explica>
+
+## When to inherit
+
+<Explica concepto="cuando-heredar">
+
+Inheritance saves code, but it ties things together tightly: the subclass depends on how the superclass
+is built, and any change above affects all the ones below. Before using it:
+
+1. **Is it true that the subclass "is a" superclass?** A power tool is a tool. A
+   [[fundamentos-programacion/pila|stack]] is not a list: if `Stack` inherited from `ArrayList`, it would
+   have `get(i)` and `add(i, x)`, and anyone could skip the stack's order.
+2. **Does the subclass work anywhere the superclass works?** It must keep the superclass's promises.
+   Topic 10 shows why it matters: the rest of the program will use the subclasses as if they were the
+   superclass.
+3. **If you only want to reuse code, it is better to use another object.** A `Stack` that holds an
+   `ArrayList` inside and offers only `push`, `pop` and `top` reuses the list without inheriting its
+   methods. This is called preferring composition to inheritance.
+
+</Explica>
+
+## Practice
+
+1. Write the class `Ladder`, a subclass of `Tool`, with its height in metres. What does its constructor
+   have to do?
+2. A class `Car` has the method `public double price(int days)` and its subclass `Van` writes
+   `public double price(int days, int kilos)`. Does it override or overload? And if it writes
+   `double price(int days)` without `public`?
+3. Write `equals` and `hashCode` for topic 4's `Time` class.
+4. What does `System.out.println(new Tool("Saw"))` write if `Tool` has no `toString`? And with this
+   topic's `toString`?
+5. Should `Square` inherit from `Rectangle` if a rectangle has `setWidth` and `setHeight`? Think about
+   what happens to a square when only its width is changed.

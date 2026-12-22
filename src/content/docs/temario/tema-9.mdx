@@ -1,0 +1,379 @@
+---
+title: 'Tema 9. Herencia'
+description: 'Cómo una clase hereda de otra: extends, el constructor de una subclase y super, protected, sobrescribir métodos, la clase Object con toString, equals y hashCode, final en la herencia y cuándo conviene heredar.'
+sidebar:
+  label: '9. Herencia'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El tema 1 empezaba con una aplicación para prestarse herramientas entre vecinos, y con un cambio que
+costaba mucho en C: las herramientas eléctricas tienen que pasar una revisión cada diez préstamos. Con
+lo visto hasta ahora habría dos clases, `HerramientaElectrica` y `HerramientaManual`, con casi todo
+repetido: el nombre, si está disponible, cuántas veces se ha prestado, prestar y devolver. Si mañana
+cambia cómo se presta, habría que cambiarlo en las dos. La herencia evita esa repetición.
+
+## Heredar de otra clase
+
+<Explica concepto="herencia">
+
+Lo común se escribe una vez, en una clase general:
+
+```java
+public class Herramienta {
+    private String nombre;
+    private boolean disponible = true;
+    private int prestamos;
+
+    public Herramienta(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public int getPrestamos() {
+        return prestamos;
+    }
+
+    public boolean prestar() {
+        if (!disponible) {
+            return false;
+        }
+        disponible = false;
+        prestamos++;
+        return true;
+    }
+
+    public void devolver() {
+        disponible = true;
+    }
+}
+```
+
+Y cada clase particular dice de cuál **hereda** con `extends`, y añade solo lo suyo:
+
+```java
+public class HerramientaManual extends Herramienta {
+    public HerramientaManual(String nombre) {
+        super(nombre);
+    }
+}
+```
+
+`HerramientaManual` es una **subclase** de `Herramienta`, y `Herramienta` es su **superclase**. Un
+objeto `HerramientaManual` tiene todos los atributos y métodos de `Herramienta` sin escribirlos otra
+vez: se le puede pedir `prestar()`, `devolver()` o `getNombre()`.
+
+La herencia es la relación "es un": una herramienta manual **es una** herramienta. Es la misma
+[[diseno-bases-datos/herencia|herencia]] de Diseño de Bases de Datos, y se dibuja igual, con un
+triángulo vacío que apunta a la superclase:
+
+<Diagrama nombre="tema-9/herramientas" />
+
+En Java, cada clase hereda de una sola superclase, pero una superclase puede tener tantas subclases
+como haga falta, y una subclase puede tener a su vez subclases.
+
+</Explica>
+
+## El constructor de una subclase
+
+<Explica concepto="constructor-de-una-subclase">
+
+Los constructores no se heredan: cada subclase escribe los suyos. Lo primero que hace el constructor de
+una subclase es construir la parte que viene de la superclase, llamando a uno de sus constructores con
+**`super(…)`**:
+
+```java
+public class HerramientaElectrica extends Herramienta {
+    public static final int PRESTAMOS_ENTRE_REVISIONES = 10;
+
+    private int vatios;
+    private int desdeRevision;
+
+    public HerramientaElectrica(String nombre, int vatios) {
+        super(nombre);
+        this.vatios = vatios;
+    }
+
+    public int getVatios() {
+        return vatios;
+    }
+
+    public boolean necesitaRevision() {
+        return desdeRevision >= PRESTAMOS_ENTRE_REVISIONES;
+    }
+
+    public void revisar() {
+        desdeRevision = 0;
+    }
+}
+```
+
+`super(nombre)` ejecuta el constructor de `Herramienta`, que guarda el nombre. Después, el de
+`HerramientaElectrica` sigue con lo suyo. Como `this(…)` en el tema 3, `super(…)` tiene que ser lo
+primero del constructor.
+
+Si un constructor no llama a `super(…)`, Java llama por su cuenta a `super()`, sin argumentos. Si la
+superclase no tiene un constructor sin parámetros, no compila:
+
+```java
+public class Escalera extends Herramienta {
+    private double metros;
+
+    public Escalera(double metros) {
+        this.metros = metros;
+    }   // no compila
+}
+```
+
+`Herramienta` solo tiene el constructor que recibe el nombre, así que `Escalera` tiene que llamarlo:
+`super("Escalera");`.
+
+</Explica>
+
+## Lo privado y lo protegido
+
+<Explica concepto="protected">
+
+Un objeto `HerramientaElectrica` tiene un atributo `nombre`, pero el código de `HerramientaElectrica`
+no puede usarlo directamente: es `private` de `Herramienta`, y lo privado solo se usa dentro de su
+propia clase.
+
+```java
+public void renombrar(String nuevo) {
+    nombre = nuevo;   // no compila
+}
+```
+
+Hay dos salidas:
+
+- **Usar los métodos públicos de la superclase**, como `getNombre()`. Es lo normal: la superclase sigue
+  protegiendo su invariante.
+- **Declarar el atributo o el método `protected`**, que se puede usar desde las subclases (y desde el
+  mismo paquete). En UML se marca con `#`.
+
+`protected` abre la clase a todas las subclases que se escriban en el futuro, y cualquiera de ellas
+puede romper el invariante. Por eso se usa con cuidado: los atributos, casi siempre `private`; algún
+método, `protected`, cuando solo tiene sentido para las subclases.
+
+</Explica>
+
+## Sobrescribir un método
+
+<Explica concepto="sobrescritura">
+
+La herramienta eléctrica presta de otra manera: si le toca revisión, no se presta. Para cambiar un
+método heredado, la subclase lo vuelve a escribir con la misma cabecera. Es **sobrescribirlo**:
+
+```java
+@Override
+public boolean prestar() {
+    if (necesitaRevision()) {
+        return false;
+    }
+    boolean prestada = super.prestar();
+    if (prestada) {
+        desdeRevision++;
+    }
+    return prestada;
+}
+```
+
+- **`super.prestar()`** llama a la versión de la superclase, que comprueba si está disponible y cuenta
+  el préstamo. Así no se repite: la subclase añade la revisión y reutiliza el resto.
+- **`@Override`** le dice al compilador que este método sobrescribe otro. Si no es verdad, por ejemplo
+  porque el nombre está mal escrito o los parámetros no coinciden, no compila. No es obligatorio, pero
+  evita errores difíciles de ver.
+
+```java
+public class Prueba {
+    public static void main(String[] args) {
+        HerramientaElectrica taladro = new HerramientaElectrica("Taladro", 750);
+        for (int i = 0; i < 10; i++) {
+            taladro.prestar();
+            taladro.devolver();
+        }
+        System.out.println(taladro.necesitaRevision());
+        System.out.println(taladro.prestar());
+        taladro.revisar();
+        System.out.println(taladro.prestar());
+        System.out.println(taladro.getNombre() + ": " + taladro.getPrestamos() + " préstamos");
+    }
+}
+```
+
+```text
+true
+false
+true
+Taladro: 11 préstamos
+```
+
+Sobrescribir no es lo mismo que [[sobrecarga|sobrecargar]]: sobrecargar es tener varios métodos con el
+mismo nombre y parámetros distintos; sobrescribir es reemplazar en una subclase un método con la misma
+cabecera. Un método con el mismo nombre pero otros parámetros no sobrescribe nada: es otro método, y
+con `@Override` no compila:
+
+```java
+@Override
+public boolean prestar(int dias) {
+    return prestar();
+}   // no compila
+```
+
+Al sobrescribir, el método no puede ser menos visible que el original: un método `public` se
+sobrescribe con otro `public`.
+
+</Explica>
+
+## Object, la superclase de todas
+
+<Explica concepto="clase-object">
+
+Una clase sin `extends` hereda de **`Object`**, la clase de Java que está en lo más alto de todas las
+jerarquías. Por eso cualquier objeto entiende unos cuantos mensajes sin haberlos escrito nadie:
+
+- **`toString()`** devuelve el objeto en texto. La versión de `Object` da el nombre de la clase y un
+  código, como `Herramienta@1b6d3586`. `println` y la concatenación con `+` llaman a `toString`, y por
+  eso, desde el tema 3, basta con escribir uno propio para que el objeto se escriba bien.
+- **`equals(Object o)`** dice si dos objetos son iguales. La versión de `Object` usa `==`: solo es
+  igual a sí mismo.
+- **`hashCode()`** da un número que usan `HashMap` y `HashSet` para colocar el objeto.
+
+Lo que se hacía en el tema 3 con `toString` era sobrescribir el de `Object`. Por eso tenía que ser
+`public`: el de `Object` lo es.
+
+```java
+@Override
+public String toString() {
+    return getNombre() + (isDisponible() ? " (disponible)" : " (prestada)");
+}
+```
+
+Escrito en `Herramienta`, lo heredan todas sus subclases.
+
+</Explica>
+
+<Explica concepto="equals-y-hashcode">
+
+En el tema 8, `contains` no encontraba una tarea igual porque `Tarea` no tenía su propio `equals`. Que
+dos objetos sean iguales depende de lo que representen:
+
+- Dos **precios** de 1,50 € son el mismo precio. Para objetos que son un valor, como los inmutables
+  del tema 5, `equals` debe comparar sus datos.
+- Dos **taladros** con el mismo nombre son dos taladros. Para objetos que son algo con identidad
+  propia, el `equals` de `Object` ya es el correcto.
+
+El `equals` de `Precio`, sin los métodos que ya tenía en el tema 5:
+
+```java
+public final class Precio {
+    private final int centimos;
+
+    public Precio(int centimos) {
+        this.centimos = centimos;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Precio)) {
+            return false;
+        }
+        Precio otro = (Precio) o;
+        return centimos == otro.centimos;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(centimos);
+    }
+}
+```
+
+- El parámetro es `Object`, como en el de `Object`. Si fuera `Precio`, no sobrescribiría nada (y
+  `@Override` lo avisaría).
+- `o instanceof Precio` es `true` si `o` apunta a un `Precio`, y `false` si es de otra clase o es
+  `null`. `(Precio) o` deja usar `o` como un `Precio`. El tema 10 explica los dos con detalle.
+
+Quien sobrescribe `equals` tiene que sobrescribir también `hashCode`, con una regla: **dos objetos
+iguales según `equals` tienen que dar el mismo `hashCode`**. Si no, un `HashSet` o un `HashMap` buscan
+el objeto en un sitio equivocado y no lo encuentran aunque esté.
+
+```java
+import java.util.HashSet;
+
+public class Iguales {
+    public static void main(String[] args) {
+        Precio a = new Precio(150);
+        Precio b = new Precio(150);
+        HashSet<Precio> vistos = new HashSet<>();
+        vistos.add(a);
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(vistos.contains(b));
+    }
+}
+```
+
+```text
+false
+true
+true
+```
+
+</Explica>
+
+## final en la herencia
+
+<Explica concepto="final-en-la-herencia">
+
+`final`, del tema 5, tiene dos usos más en la herencia:
+
+- Una **clase `final`** no puede tener subclases. `Precio` lo es: si no, una subclase podría añadir un
+  atributo que cambiara y dejaría de ser inmutable. `String` también es `final`.
+- Un **método `final`** no se puede sobrescribir. Sirve para lo que las subclases no deben cambiar,
+  como un método que comprueba el invariante.
+
+Escribir `class Rebaja extends Precio` no compila, ni sobrescribir un método `final`.
+
+</Explica>
+
+## Cuándo heredar
+
+<Explica concepto="cuando-heredar">
+
+La herencia ahorra código, pero ata mucho: la subclase depende de cómo está hecha la superclase, y
+cualquier cambio arriba afecta a todas las de abajo. Antes de usarla:
+
+1. **¿Es verdad que la subclase "es una" superclase?** Una herramienta eléctrica es una herramienta.
+   Una [[fundamentos-programacion/pila|pila]] no es una lista: si `Pila` heredara de `ArrayList`,
+   tendría `get(i)` y `add(i, x)`, y cualquiera podría saltarse el orden de la pila.
+2. **¿Sirve la subclase en cualquier sitio donde sirve la superclase?** Debe cumplir lo que promete la
+   superclase. El tema 10 muestra por qué importa: el resto del programa usará las subclases como si
+   fueran la superclase.
+3. **Si solo se quiere reutilizar código, mejor usar otro objeto.** Una `Pila` que tiene dentro un
+   `ArrayList` y solo ofrece `apilar`, `desapilar` y `cima` reutiliza la lista sin heredar sus
+   métodos. A esto se le llama preferir la composición a la herencia.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe la clase `Escalera`, subclase de `Herramienta`, con su altura en metros. ¿Qué tiene que
+   hacer su constructor?
+2. Una clase `Coche` tiene el método `public double precio(int dias)` y su subclase `Furgoneta` escribe
+   `public double precio(int dias, int kilos)`. ¿Sobrescribe o sobrecarga? ¿Y si escribe
+   `double precio(int dias)` sin `public`?
+3. Escribe `equals` y `hashCode` para la clase `Hora` del tema 4.
+4. ¿Qué escribe `System.out.println(new Herramienta("Sierra"))` si `Herramienta` no tiene `toString`?
+   ¿Y con el `toString` de este tema?
+5. ¿Debería `Cuadrado` heredar de `Rectangulo` si un rectángulo tiene `setAncho` y `setAlto`? Piensa en
+   qué le pasa a un cuadrado al cambiarle solo el ancho.

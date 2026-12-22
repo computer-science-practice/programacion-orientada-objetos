@@ -24,7 +24,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 ## Inheritance
 
-9. Inheritance
+9. [Inheritance](tema-9/)
 10. Polymorphism
 11. Abstract classes and interfaces
 

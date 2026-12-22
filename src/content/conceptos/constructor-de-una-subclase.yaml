@@ -1,0 +1,13 @@
+nombre: { es: "Constructor de una subclase", en: "Subclass constructor" }
+tipo: regla
+definicion:
+  es: "Los constructores no se heredan. El de una subclase empieza llamando a uno de la superclase con super(…); si no lo hace, Java llama a super() sin argumentos, y si no existe, no compila."
+  en: "Constructors are not inherited. A subclass's constructor starts by calling one of the superclass's with super(…); if it does not, Java calls super() with no arguments, and if that does not exist, it does not compile."
+ejemplo:
+  es: "public HerramientaElectrica(String nombre, int vatios) { super(nombre); this.vatios = vatios; }"
+  en: "public PowerTool(String name, int watts) { super(name); this.watts = watts; }"
+alias: { es: ["super"], en: ["super"] }
+relacionados: [herencia, constructor]
+errores:
+  - es: "Olvidar super(…) cuando la superclase no tiene constructor sin parámetros."
+    en: "Forgetting super(…) when the superclass has no constructor without parameters."

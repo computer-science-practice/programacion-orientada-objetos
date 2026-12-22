@@ -1,0 +1,18 @@
+# La superclase con lo común y dos subclases; la eléctrica sobrescribe prestar.
+entidades:
+  herramienta:
+    nombre: Herramienta|Tool
+    en: [0, 0]
+    atributos: ['- nombre: String|- name: String', '- disponible: boolean|- available: boolean', '- prestamos: int|- loans: int']
+    operaciones: ['+ prestar(): boolean|+ lend(): boolean', '+ devolver()|+ giveBack()']
+  electrica:
+    nombre: HerramientaElectrica|PowerTool
+    en: [0, 1]
+    atributos: ['- vatios: int|- watts: int', '- desdeRevision: int|- sinceService: int']
+    operaciones: ['+ prestar(): boolean|+ lend(): boolean', '+ necesitaRevision(): boolean|+ needsService(): boolean', '+ revisar()|+ service()']
+  manual:
+    nombre: HerramientaManual|HandTool
+    en: [1, 1]
+    operaciones: []
+jerarquias:
+  - { general: herramienta, especificas: [electrica, manual] }

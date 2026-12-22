@@ -24,7 +24,7 @@ A condensed version of each topic, for revision.
 
 ## Inheritance
 
-9. Inheritance
+9. [Inheritance](tema-9/)
 10. Polymorphism
 11. Abstract classes and interfaces
 

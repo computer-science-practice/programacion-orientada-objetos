@@ -1,0 +1,9 @@
+nombre: { es: "final en la herencia", en: "final in inheritance" }
+tipo: definicion
+definicion:
+  es: "Una clase final no puede tener subclases, y un método final no se puede sobrescribir."
+  en: "A final class cannot have subclasses, and a final method cannot be overridden."
+ejemplo:
+  es: "public final class Precio: nadie puede hacer una subclase que lo vuelva modificable. String también es final."
+  en: "public final class Price: nobody can make a subclass that makes it changeable. String is final too."
+relacionados: [final, objeto-inmutable, herencia]

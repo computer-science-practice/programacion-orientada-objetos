@@ -1,0 +1,13 @@
+nombre: { es: "Cuándo heredar", en: "When to inherit" }
+tipo: metodo
+definicion:
+  es: "Se hereda si la subclase \"es una\" superclase y sirve en cualquier sitio donde sirve la superclase. Si solo se quiere reutilizar código, mejor tener el otro objeto dentro (composición)."
+  en: "Inherit if the subclass \"is a\" superclass and works anywhere the superclass works. If you only want to reuse code, it is better to hold the other object inside (composition)."
+ejemplo:
+  es: "Una Pila no debe heredar de ArrayList, porque tendría get(i) y add(i, x); mejor que tenga un ArrayList dentro."
+  en: "A Stack should not inherit from ArrayList, because it would have get(i) and add(i, x); better for it to hold an ArrayList inside."
+alias: { es: ["composición o herencia", "es un"], en: ["composition or inheritance", "is a"] }
+relacionados: [herencia, composicion]
+errores:
+  - es: "Heredar solo para aprovechar unos métodos, aunque la subclase no sea de verdad un caso de la superclase."
+    en: "Inheriting just to reuse some methods, even though the subclass is not really a case of the superclass."

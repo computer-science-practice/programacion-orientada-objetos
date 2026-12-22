@@ -24,7 +24,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 ## Herencia
 
-9. Herencia
+9. [Herencia](tema-9/)
 10. Polimorfismo
 11. Clases abstractas e interfaces
 

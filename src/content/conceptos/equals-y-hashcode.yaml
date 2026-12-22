@@ -1,0 +1,16 @@
+nombre: { es: "equals y hashCode", en: "equals and hashCode" }
+tipo: regla
+definicion:
+  es: "Para objetos que son un valor, equals(Object o) se sobrescribe para comparar los datos, y entonces también hashCode: dos objetos iguales según equals tienen que dar el mismo hashCode."
+  en: "For objects that are a value, equals(Object o) is overridden to compare the data, and then hashCode too: two objects equal according to equals must give the same hashCode."
+ejemplo:
+  es: "Dos Precio de 150 céntimos son iguales con equals y tienen el mismo hashCode, así que un HashSet encuentra uno buscando el otro."
+  en: "Two Price objects of 150 cents are equal with equals and have the same hashCode, so a HashSet finds one when looking for the other."
+relacionados: [clase-object, buscar-en-una-coleccion, mapa, conjunto, identidad-de-un-objeto]
+errores:
+  - es: "Escribir equals(Precio otro) en lugar de equals(Object o): no sobrescribe el de Object."
+    en: "Writing equals(Price other) instead of equals(Object o): it does not override Object's."
+  - es: "Sobrescribir equals sin hashCode: HashSet y HashMap no encuentran objetos que sí están."
+    en: "Overriding equals without hashCode: HashSet and HashMap fail to find objects that are there."
+  - es: "Comparar por datos objetos con identidad propia: dos taladros con el mismo nombre no son el mismo taladro."
+    en: "Comparing by data objects with an identity of their own: two drills with the same name are not the same drill."

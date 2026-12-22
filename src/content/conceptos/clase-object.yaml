@@ -1,0 +1,10 @@
+nombre: { es: "La clase Object", en: "The Object class" }
+tipo: definicion
+definicion:
+  es: "La superclase de todas las clases de Java. De ella vienen toString (Clase@código si no se sobrescribe), equals (que, si no se sobrescribe, es ==) y hashCode."
+  en: "The superclass of every Java class. From it come toString (Class@code if not overridden), equals (which, if not overridden, is ==) and hashCode."
+ejemplo:
+  es: "println(h) escribe Herramienta@1b6d3586 si Herramienta no sobrescribe toString."
+  en: "println(t) writes Tool@1b6d3586 if Tool does not override toString."
+alias: { es: ["Object", "toString"], en: ["Object", "toString"] }
+relacionados: [herencia, equals-y-hashcode, sobrescritura]

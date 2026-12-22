@@ -1,0 +1,15 @@
+nombre: { es: "Sobrescribir un método", en: "Overriding a method" }
+tipo: definicion
+definicion:
+  es: "Volver a escribir en una subclase un método heredado, con la misma cabecera. super.metodo() llama a la versión de la superclase, y @Override hace que el compilador compruebe que de verdad sobrescribe."
+  en: "Writing an inherited method again in a subclass, with the same header. super.method() calls the superclass's version, and @Override makes the compiler check that it really overrides."
+ejemplo:
+  es: "prestar() de HerramientaElectrica comprueba la revisión y después llama a super.prestar()."
+  en: "PowerTool's lend() checks the service and then calls super.lend()."
+alias: { es: ["@Override", "redefinir"], en: ["@Override", "redefine"] }
+relacionados: [herencia, sobrecarga, clase-object]
+errores:
+  - es: "Cambiar los parámetros creyendo que se sobrescribe: es un método nuevo (sobrecarga), y con @Override no compila."
+    en: "Changing the parameters believing it overrides: it is a new method (overloading), and with @Override it does not compile."
+  - es: "Sobrescribir con menos visibilidad, como un toString sin public: no compila."
+    en: "Overriding with less visibility, such as a toString without public: it does not compile."

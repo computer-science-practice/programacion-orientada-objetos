@@ -24,7 +24,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Herencia
 
-9. Herencia
+9. [Herencia](tema-9/)
 10. Polimorfismo
 11. Clases abstractas e interfaces
 

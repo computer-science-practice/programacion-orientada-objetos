@@ -1,0 +1,9 @@
+nombre: { es: "protected", en: "protected" }
+tipo: definicion
+definicion:
+  es: "Visibilidad para las subclases (y el mismo paquete). En UML, #. Abre la clase a cualquier subclase futura, así que los atributos suelen seguir siendo private."
+  en: "Visibility for subclasses (and the same package). In UML, #. It opens the class to any future subclass, so attributes usually stay private."
+ejemplo:
+  es: "Una subclase no puede escribir nombre = …; si nombre es private en la superclase; usa getNombre() o un método protected."
+  en: "A subclass cannot write name = …; if name is private in the superclass; it uses getName() or a protected method."
+relacionados: [visibilidad, herencia, encapsulacion]

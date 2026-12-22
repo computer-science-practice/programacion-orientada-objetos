@@ -1,0 +1,13 @@
+nombre: { es: "Herencia", en: "Inheritance" }
+tipo: definicion
+definicion:
+  es: "Una clase (subclase) hereda de otra (superclase) con extends: tiene todos sus atributos y métodos y añade los suyos. Es la relación \"es un\". En Java, una sola superclase."
+  en: "A class (subclass) inherits from another (superclass) with extends: it has all its attributes and methods and adds its own. It is the \"is a\" relationship. In Java, a single superclass."
+ejemplo:
+  es: "class HerramientaElectrica extends Herramienta: una herramienta eléctrica es una herramienta, y tiene además sus vatios."
+  en: "class PowerTool extends Tool: a power tool is a tool, and also has its watts."
+alias: { es: ["extends", "subclase", "superclase", "generalización"], en: ["extends", "subclass", "superclass", "generalisation"] }
+relacionados: [constructor-de-una-subclase, sobrescritura, cuando-heredar, clase-object, { id: diseno-bases-datos/herencia, nombre: { es: "Herencia en el diseño conceptual", en: "Inheritance in conceptual design" } }]
+errores:
+  - es: "Pensar que la subclase puede usar los atributos private de la superclase: los tiene, pero no puede tocarlos."
+    en: "Thinking the subclass can use the superclass's private attributes: it has them, but cannot touch them."
