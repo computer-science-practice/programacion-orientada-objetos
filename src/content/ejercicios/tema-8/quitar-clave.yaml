@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        HashMap<String,\
+      \ Integer> edades = new HashMap<>();\n        edades.put(\"Ana\", 20);\n        edades.put(\"Leo\"\
+      , 31);\n        edades.remove(\"Leo\");\n        System.out.println(edades.size() + \" \" + edades.get(\"\
+      Leo\") + \" \" + edades.containsKey(\"Leo\"));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer>\
+      \ ages = new HashMap<>();\n        ages.put(\"Ana\", 20);\n        ages.put(\"Leo\", 31);\n    \
+      \    ages.remove(\"Leo\");\n        System.out.println(ages.size() + \" \" + ages.get(\"Leo\") +\
+      \ \" \" + ages.containsKey(\"Leo\"));\n    }\n}\n"
+respuestas:
+  es:
+  - 1 null false
+  en:
+  - 1 null false
+pistas:
+- es: '`remove(clave)` quita la pareja entera.'
+  en: '`remove(key)` removes the whole pair.'
+explicacion:
+  es: '`remove("Leo")` quita esa pareja: queda 1, `get` devuelve `null` y `containsKey` da `false`.'
+  en: '`remove("Leo")` removes that pair: 1 remains, `get` returns `null` and `containsKey` gives `false`.'

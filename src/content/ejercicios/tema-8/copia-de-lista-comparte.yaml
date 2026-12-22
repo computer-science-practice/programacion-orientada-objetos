@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- lista
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Contador.java\nclass Contador {\n    private int valor;\n\n    public void sumar() {\n   \
+      \     valor++;\n    }\n\n    public int getValor() {\n        return valor;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Contador>\
+      \ a = new ArrayList<>();\n        a.add(new Contador());\n        ArrayList<Contador> b = new ArrayList<>(a);\n\
+      \        b.add(new Contador());\n        b.get(0).sumar();\n        b.get(0).sumar();\n        a.get(0).sumar();\n\
+      \        a.get(0).sumar();\n        a.get(0).sumar();\n        System.out.println(a.size() + \"\
+      \ \" + b.size() + \" \" + b.get(0).getValor());\n    }\n}\n"
+    en: "// Counter.java\nclass Counter {\n    private int value;\n\n    public void add() {\n       \
+      \ value++;\n    }\n\n    public int getValue() {\n        return value;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        ArrayList<Counter> a\
+      \ = new ArrayList<>();\n        a.add(new Counter());\n        ArrayList<Counter> b = new ArrayList<>(a);\n\
+      \        b.add(new Counter());\n        b.get(0).add();\n        b.get(0).add();\n        a.get(0).add();\n\
+      \        a.get(0).add();\n        a.get(0).add();\n        System.out.println(a.size() + \" \" +\
+      \ b.size() + \" \" + b.get(0).getValue());\n    }\n}\n"
+respuestas:
+  es:
+  - 1 2 5
+  en:
+  - 1 2 5
+pistas:
+- es: '`new ArrayList<>(a)` copia la lista, pero no los contadores.'
+  en: '`new ArrayList<>(a)` copies the list, but not the counters.'
+explicacion:
+  es: 'Las listas son distintas (1 y 2 elementos), pero la posición 0 de las dos apunta al mismo contador,
+    que se suma 5 veces. Es una copia superficial: basta si los elementos no cambian o se comparten a
+    propósito.'
+  en: 'The lists are different (1 and 2 elements), but position 0 of both points to the same counter,
+    which is incremented 5 times. It is a shallow copy: enough if the elements do not change or are shared
+    on purpose.'

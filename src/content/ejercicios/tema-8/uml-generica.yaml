@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-generica
+enunciado:
+  es: ¿Cómo empieza en Java la clase de este diagrama?
+  en: How does this diagram's class start in Java?
+figura:
+  diagrama:
+    entidades:
+      caja:
+        nombre: Caja|Box
+        en:
+        - 0
+        - 0
+        parametros: T
+        atributos:
+        - '- cosa: T|- thing: T'
+        operaciones:
+        - '+ guardar(cosa: T)|+ put(thing: T)'
+        - '+ sacar(): T|+ take(): T'
+opciones:
+- texto:
+    es: '`class Caja {` con un atributo `T cosa`'
+    en: '`class Box {` with an attribute `T thing`'
+  porque:
+    es: Sin declarar `T`, no compila.
+    en: Without declaring `T`, it does not compile.
+- texto:
+    es: '`class T<Caja> {`'
+    en: '`class T<Box> {`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`class Caja<T> {`'
+    en: '`class Box<T> {`'
+  correcta: true
+  porque:
+    es: El parámetro de tipo va detrás del nombre.
+    en: The type parameter goes after the name.
+- texto:
+    es: '`class Caja(T) {`'
+    en: '`class Box(T) {`'
+  porque:
+    es: Los parámetros de tipo van entre `<` y `>`.
+    en: Type parameters go between `<` and `>`.
+pistas:
+- es: Mira la caja discontinua de la esquina.
+  en: Look at the dashed box in the corner.
+explicacion:
+  es: 'En UML, los parámetros de tipo de una clase genérica van en una caja discontinua en la esquina.
+    En Java van entre `<` y `>` detrás del nombre: `class Caja<T>`.'
+  en: 'In UML, a generic class''s type parameters go in a dashed box in the corner. In Java they go between
+    `<` and `>` after the name: `class Box<T>`.'

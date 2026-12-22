@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        HashMap<String,\
+      \ Integer> agenda = new HashMap<>();\n        agenda.put(\"Ana\", 600);\n        System.out.println(agenda.get(\"\
+      Eva\"));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer>\
+      \ phoneBook = new HashMap<>();\n        phoneBook.put(\"Ana\", 600);\n        System.out.println(phoneBook.get(\"\
+      Eva\"));\n    }\n}\n"
+respuestas:
+  es:
+  - 'null'
+  en:
+  - 'null'
+pistas:
+- es: ¿Qué devuelve `get` si la clave no está?
+  en: What does `get` return if the key is not there?
+explicacion:
+  es: '`Eva` no es una clave del mapa, así que `get` devuelve `null`. `getOrDefault` permite dar otro
+    valor en lugar de `null`.'
+  en: '`Eva` is not a key of the map, so `get` returns `null`. `getOrDefault` lets you give another value
+    instead of `null`.'

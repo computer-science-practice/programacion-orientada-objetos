@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-en-una-coleccion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Libro.java\nclass Libro {\n    private String titulo;\n\n    public Libro(String titulo) {\n\
+      \        this.titulo = titulo;\n    }\n\n    public String getTitulo() {\n        return titulo;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        ArrayList<Libro> libros = new ArrayList<>();\n        Libro dune = new Libro(\"Dune\"\
+      );\n        libros.add(dune);\n        System.out.println(libros.contains(dune) + \" \" + libros.contains(new\
+      \ Libro(\"Dune\")));\n    }\n}\n"
+    en: "// Book.java\nclass Book {\n    private String title;\n\n    public Book(String title) {\n  \
+      \      this.title = title;\n    }\n\n    public String getTitle() {\n        return title;\n   \
+      \ }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n    \
+      \    ArrayList<Book> books = new ArrayList<>();\n        Book dune = new Book(\"Dune\");\n     \
+      \   books.add(dune);\n        System.out.println(books.contains(dune) + \" \" + books.contains(new\
+      \ Book(\"Dune\")));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `false false`
+    en: Prints `false false`
+  porque:
+    es: El mismo objeto sí está.
+    en: The same object is there.
+- texto:
+    es: Escribe `true true`
+    en: Prints `true true`
+  porque:
+    es: '`Libro` no compara los títulos.'
+    en: '`Book` does not compare titles.'
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`contains` admite cualquier objeto.'
+    en: '`contains` accepts any object.'
+- texto:
+    es: Escribe `true false`
+    en: Prints `true false`
+  correcta: true
+  porque:
+    es: Sin un `equals` propio, solo es igual el mismo objeto.
+    en: Without its own `equals`, only the same object is equal.
+pistas:
+- es: ¿Cómo decide `contains` si dos libros son iguales?
+  en: How does `contains` decide whether two books are equal?
+explicacion:
+  es: '`contains` usa el `equals` de cada elemento. `Libro` no tiene uno propio, así que dos libros solo
+    son iguales si son el mismo objeto. El tema 9 explica cómo escribirlo.'
+  en: '`contains` uses each element''s `equals`. `Book` has none of its own, so two books are only equal
+    if they are the same object. Topic 9 explains how to write one.'

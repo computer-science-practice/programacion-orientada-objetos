@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- lista-en-una-asociacion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Jugador.java\nclass Jugador {\n    private String nombre;\n\n    public Jugador(String nombre)\
+      \ {\n        this.nombre = nombre;\n    }\n}\n\n// Equipo.java\nclass Equipo {\n    private ArrayList<Jugador>\
+      \ jugadores = new ArrayList<>();\n\n    public void fichar(Jugador j) {\n        jugadores.add(j);\n\
+      \    }\n\n    public int getNumJugadores() {\n        return jugadores.size();\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Equipo e = new Equipo();\n\
+      \        for (int i = 0; i < 7; i++) {\n            e.fichar(new Jugador(\"J\" + i));\n        }\n\
+      \        System.out.println(e.getNumJugadores());\n    }\n}\n"
+    en: "// Player.java\nclass Player {\n    private String name;\n\n    public Player(String name) {\n\
+      \        this.name = name;\n    }\n}\n\n// Team.java\nclass Team {\n    private ArrayList<Player>\
+      \ players = new ArrayList<>();\n\n    public void sign(Player j) {\n        players.add(j);\n  \
+      \  }\n\n    public int getNumPlayers() {\n        return players.size();\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Team t = new Team();\n\
+      \        for (int i = 0; i < 7; i++) {\n            t.sign(new Player(\"J\" + i));\n        }\n\
+      \        System.out.println(t.getNumPlayers());\n    }\n}\n"
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Con una lista no hay máximo ni contador.
+  en: With a list there is no maximum or counter.
+explicacion:
+  es: 'La asociación se guarda en un `ArrayList`, que crece solo: no hace falta máximo ni contador, y
+    `size()` dice cuántos hay.'
+  en: 'The association is stored in an `ArrayList`, which grows on its own: no maximum or counter is needed,
+    and `size()` says how many there are.'

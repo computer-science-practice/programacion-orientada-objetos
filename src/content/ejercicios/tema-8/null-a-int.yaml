@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-envoltorio
+- mapa
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        HashMap<String,\
+      \ Integer> agenda = new HashMap<>();\n        agenda.put(\"Ana\", 600);\n        int telefono =\
+      \ agenda.get(\"Eva\");\n        System.out.println(telefono);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer>\
+      \ phoneBook = new HashMap<>();\n        phoneBook.put(\"Ana\", 600);\n        int phone = phoneBook.get(\"\
+      Eva\");\n        System.out.println(phone);\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  correcta: true
+  porque:
+    es: '`get` da `null`, y `null` no se puede convertir a `int`.'
+    en: '`get` gives `null`, and `null` cannot be converted to `int`.'
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  porque:
+    es: No hay ningún valor por defecto.
+    en: There is no default value.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Java convierte `Integer` en `int` solo.
+    en: Java converts `Integer` to `int` on its own.
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  porque:
+    es: Un `int` no puede valer `null`.
+    en: An `int` cannot be `null`.
+pistas:
+- es: ¿Qué devuelve `get` y a qué se convierte?
+  en: What does `get` return and what is it converted to?
+explicacion:
+  es: '`get("Eva")` devuelve `null`, y al convertir `null` a `int` el programa se detiene. Con `getOrDefault("Eva",
+    0)` no pasaría.'
+  en: '`get("Eva")` returns `null`, and converting `null` to `int` stops the program. With `getOrDefault("Eva",
+    0)` it would not happen.'

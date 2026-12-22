@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-generico
+enunciado:
+  es: ¿Qué es un tipo genérico, como `ArrayList<String>`?
+  en: What is a generic type, such as `ArrayList<String>`?
+opciones:
+- texto:
+    es: Una clase con un parámetro de tipo que se decide al usarla
+    en: A class with a type parameter decided when it is used
+  correcta: true
+  porque:
+    es: La misma clase sirve para textos, números u objetos.
+    en: The same class works for texts, numbers or objects.
+- texto:
+    es: Una lista que solo guarda textos
+    en: A list that only stores texts
+  porque:
+    es: Eso es solo un uso concreto.
+    en: That is only one particular use.
+- texto:
+    es: Una clase que no se puede usar sin heredar de ella
+    en: A class that cannot be used without inheriting from it
+  porque:
+    es: Se usa tal cual.
+    en: It is used as it is.
+- texto:
+    es: Una clase que admite elementos de cualquier tipo mezclados
+    en: A class that accepts elements of any type mixed together
+  porque:
+    es: El compilador solo deja entrar el tipo indicado.
+    en: The compiler only lets in the stated type.
+pistas:
+- es: ¿Qué va entre `<` y `>`?
+  en: What goes between `<` and `>`?
+explicacion:
+  es: Un tipo genérico tiene un parámetro de tipo entre `<` y `>`. `ArrayList<String>` es lista de textos;
+    `ArrayList<Libro>`, de libros. El compilador comprueba que en cada una solo entre lo que toca.
+  en: A generic type has a type parameter between `<` and `>`. `ArrayList<String>` is a list of texts;
+    `ArrayList<Book>`, of books. The compiler checks that only the right things go into each.

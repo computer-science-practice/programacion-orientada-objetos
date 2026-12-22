@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- lista-en-una-asociacion
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Club.java\nclass Club {\n    private ArrayList<String> nombres = new ArrayList<>();\n\n  \
+      \  public void alta(String n) {\n        nombres.add(n);\n    }\n\n    public ArrayList<String>\
+      \ getNombres() {\n        return new ArrayList<>(nombres);\n    }\n}\n\n// Principal.java\npublic\
+      \ class Principal {\n    public static void main(String[] args) {\n        Club c = new Club();\n\
+      \        c.alta(\"Ana\");\n        ArrayList<String> copia = c.getNombres();\n        copia.add(\"\
+      Leo\");\n        System.out.println(c.getNombres().size() + \" \" + copia.size());\n    }\n}\n"
+    en: "// Club.java\nclass Club {\n    private ArrayList<String> names = new ArrayList<>();\n\n    public\
+      \ void join(String n) {\n        names.add(n);\n    }\n\n    public ArrayList<String> getNames()\
+      \ {\n        return new ArrayList<>(names);\n    }\n}\n\n// Main.java\npublic class Main {\n   \
+      \ public static void main(String[] args) {\n        Club c = new Club();\n        c.join(\"Ana\"\
+      );\n        ArrayList<String> copy = c.getNames();\n        copy.add(\"Leo\");\n        System.out.println(c.getNames().size()\
+      \ + \" \" + copy.size());\n    }\n}\n"
+respuestas:
+  es:
+  - 1 2
+  en:
+  - 1 2
+pistas:
+- es: '`new ArrayList<>(nombres)` crea una lista nueva.'
+  en: '`new ArrayList<>(names)` creates a new list.'
+explicacion:
+  es: '`getNombres` devuelve una copia defensiva: quien la recibe puede cambiarla sin tocar la del club.
+    El club sigue con 1; la copia tiene 2.'
+  en: '`getNames` returns a defensive copy: whoever receives it can change it without touching the club''s.
+    The club still has 1; the copy has 2.'

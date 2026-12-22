@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        TreeMap<String,\
+      \ Integer> puntos = new TreeMap<>();\n        puntos.put(\"Sara\", 3);\n        puntos.put(\"Leo\"\
+      , 1);\n        puntos.put(\"Ana\", 2);\n        int total = 0;\n        String primero = null;\n\
+      \        for (String clave : puntos.keySet()) {\n            if (primero == null) {\n          \
+      \      primero = clave;\n            }\n            total += puntos.get(clave);\n        }\n   \
+      \     System.out.println(total + \" \" + primero);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        TreeMap<String, Integer>\
+      \ points = new TreeMap<>();\n        points.put(\"Sara\", 3);\n        points.put(\"Leo\", 1);\n\
+      \        points.put(\"Ana\", 2);\n        int total = 0;\n        String first = null;\n       \
+      \ for (String key : points.keySet()) {\n            if (first == null) {\n                first\
+      \ = key;\n            }\n            total += points.get(key);\n        }\n        System.out.println(total\
+      \ + \" \" + first);\n    }\n}\n"
+respuestas:
+  es:
+  - 6 Ana
+  en:
+  - 6 Ana
+pistas:
+- es: '`keySet()` de un `TreeMap` da las claves en orden.'
+  en: '`keySet()` of a `TreeMap` gives the keys in order.'
+explicacion:
+  es: 'El bucle recorre las claves en orden alfabético y suma sus valores: 2 + 1 + 3 = 6. La primera clave
+    es `Ana`.'
+  en: 'The loop goes through the keys in alphabetical order and adds their values: 2 + 1 + 3 = 6. The
+    first key is `Ana`.'

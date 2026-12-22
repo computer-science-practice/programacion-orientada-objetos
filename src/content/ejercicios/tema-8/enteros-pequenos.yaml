@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-envoltorio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        Integer a = 127;\n\
+      \        Integer b = 127;\n        Integer c = 128;\n        Integer d = 128;\n        System.out.println((a\
+      \ == b) + \" \" + (c == d));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        Integer a = 127;\n\
+      \        Integer b = 127;\n        Integer c = 128;\n        Integer d = 128;\n        System.out.println((a\
+      \ == b) + \" \" + (c == d));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `true false`
+    en: Prints `true false`
+  correcta: true
+  porque:
+    es: Java reutiliza los objetos de -128 a 127.
+    en: Java reuses the objects from -128 to 127.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: Escribe `true true`
+    en: Prints `true true`
+  porque:
+    es: 128 ya no se reutiliza.
+    en: 128 is no longer reused.
+- texto:
+    es: Escribe `false false`
+    en: Prints `false false`
+  porque:
+    es: 127 sí se reutiliza.
+    en: 127 is reused.
+pistas:
+- es: ¿Desde qué número deja Java de reutilizar los objetos?
+  en: From what number does Java stop reusing objects?
+explicacion:
+  es: Java reutiliza los `Integer` de -128 a 127, así que `a` y `b` son el mismo objeto. 128 crea dos
+    objetos distintos. Por eso `==` parece funcionar con números pequeños, y hay que usar `equals`.
+  en: Java reuses `Integer`s from -128 to 127, so `a` and `b` are the same object. 128 creates two different
+    objects. That is why `==` seems to work with small numbers, and `equals` must be used.

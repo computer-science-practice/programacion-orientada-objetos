@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-envoltorio
+enunciado:
+  es: ¿Cuál de estas declaraciones compila?
+  en: Which of these declarations compiles?
+opciones:
+- texto:
+    es: '`ArrayList<int[]> notas = new ArrayList<int>();`'
+    en: '`ArrayList<int[]> marks = new ArrayList<int>();`'
+  porque:
+    es: Los tipos no coinciden y `int` no vale.
+    en: The types do not match and `int` is not allowed.
+- texto:
+    es: '`ArrayList<Integer> notas = new ArrayList<>();`'
+    en: '`ArrayList<Integer> marks = new ArrayList<>();`'
+  correcta: true
+  porque:
+    es: '`Integer` es la clase envoltorio de `int`.'
+    en: '`Integer` is the wrapper class of `int`.'
+- texto:
+    es: '`ArrayList<int> notas = new ArrayList<>();`'
+    en: '`ArrayList<int> marks = new ArrayList<>();`'
+  porque:
+    es: Un tipo genérico no admite primitivos.
+    en: A generic type does not accept primitives.
+- texto:
+    es: '`ArrayList notas<int> = new ArrayList<>();`'
+    en: '`ArrayList marks<int> = new ArrayList<>();`'
+  porque:
+    es: El tipo va pegado a la clase.
+    en: The type goes right after the class.
+pistas:
+- es: Los tipos genéricos solo admiten clases.
+  en: Generic types only accept classes.
+explicacion:
+  es: Un tipo genérico solo admite clases. Para `int` se usa su clase envoltorio, `Integer`.
+  en: A generic type only accepts classes. For `int` its wrapper class, `Integer`, is used.

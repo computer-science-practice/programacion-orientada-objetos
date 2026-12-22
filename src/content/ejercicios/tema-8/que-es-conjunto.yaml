@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conjunto
+enunciado:
+  es: ¿Qué caracteriza a un conjunto, como un `HashSet`?
+  en: What characterises a set, such as a `HashSet`?
+opciones:
+- texto:
+    es: Guarda parejas de clave y valor
+    en: It stores key and value pairs
+  porque:
+    es: Eso es un mapa.
+    en: That is a map.
+- texto:
+    es: Guarda los elementos en el orden en que llegan, con posiciones
+    en: It stores the elements in arrival order, with positions
+  porque:
+    es: Eso es una lista.
+    en: That is a list.
+- texto:
+    es: Solo puede guardar números
+    en: It can only store numbers
+  porque:
+    es: Guarda objetos de cualquier clase.
+    en: It stores objects of any class.
+- texto:
+    es: 'No tiene repetidos ni posiciones: solo importa si un elemento está'
+    en: 'It has no repeats or positions: only whether an element is in it matters'
+  correcta: true
+  porque:
+    es: Por eso `contains` es muy rápido.
+    en: That is why `contains` is very fast.
+pistas:
+- es: ¿Tiene sentido "el tercero" de un conjunto?
+  en: Does "the third one" of a set make sense?
+explicacion:
+  es: Un conjunto guarda elementos sin repetidos y sin posiciones. `add` devuelve `false` si el elemento
+    ya estaba.
+  en: A set stores elements without repeats and without positions. `add` returns `false` if the element
+    was already there.

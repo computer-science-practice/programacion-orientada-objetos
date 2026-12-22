@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-una-coleccion
+- conjunto
+enunciado:
+  es: Un programa tiene que escribir, en orden alfabético y sin repetir, las ciudades de las que son sus
+    clientes. ¿Qué colección usa?
+  en: A program must print, in alphabetical order and without repeats, the cities its customers come from.
+    Which collection does it use?
+opciones:
+- texto:
+    es: '`HashSet<String>`'
+    en: '`HashSet<String>`'
+  porque:
+    es: No tiene un orden que se pueda predecir.
+    en: It has no predictable order.
+- texto:
+    es: '`ArrayList<String>`'
+    en: '`ArrayList<String>`'
+  porque:
+    es: Guardaría repetidos y en orden de llegada.
+    en: It would store repeats and in arrival order.
+- texto:
+    es: '`TreeSet<String>`'
+    en: '`TreeSet<String>`'
+  correcta: true
+  porque:
+    es: Sin repetidos y ordenado.
+    en: No repeats and sorted.
+- texto:
+    es: '`TreeMap<String, String>`'
+    en: '`TreeMap<String, String>`'
+  porque:
+    es: No hay ningún valor asociado.
+    en: There is no associated value.
+pistas:
+- es: Sin repetidos y en orden.
+  en: No repeats and in order.
+explicacion:
+  es: Un conjunto quita los repetidos, y `TreeSet` además ordena sus elementos.
+  en: A set removes repeats, and `TreeSet` also sorts its elements.

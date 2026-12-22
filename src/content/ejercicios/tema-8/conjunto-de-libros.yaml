@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buscar-en-una-coleccion
+- conjunto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Libro.java\nclass Libro {\n    private String titulo;\n\n    public Libro(String titulo) {\n\
+      \        this.titulo = titulo;\n    }\n\n    public String getTitulo() {\n        return titulo;\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        HashSet<Libro> libros = new HashSet<>();\n        libros.add(new Libro(\"Momo\"));\n\
+      \        libros.add(new Libro(\"Momo\"));\n        System.out.println(libros.size());\n    }\n}\n"
+    en: "// Book.java\nclass Book {\n    private String title;\n\n    public Book(String title) {\n  \
+      \      this.title = title;\n    }\n\n    public String getTitle() {\n        return title;\n   \
+      \ }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n    \
+      \    HashSet<Book> books = new HashSet<>();\n        books.add(new Book(\"Momo\"));\n        books.add(new\
+      \ Book(\"Momo\"));\n        System.out.println(books.size());\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Añadir dos objetos es correcto.
+    en: Adding two objects is valid.
+- texto:
+    es: Escribe `2`
+    en: Prints `2`
+  correcta: true
+  porque:
+    es: Sin un `equals` propio, son dos libros distintos.
+    en: Without its own `equals`, they are two different books.
+- texto:
+    es: Escribe `1`
+    en: Prints `1`
+  porque:
+    es: El conjunto no sabe que tienen el mismo título.
+    en: The set does not know they have the same title.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: Un conjunto admite objetos de cualquier clase.
+    en: A set accepts objects of any class.
+pistas:
+- es: ¿Cómo decide el conjunto si un libro ya está?
+  en: How does the set decide whether a book is already there?
+explicacion:
+  es: Las colecciones deciden si dos elementos son iguales con su `equals`. `Libro` no tiene uno propio,
+    así que dos libros con el mismo título son distintos y el conjunto guarda los dos. El tema 9 lo arregla.
+  en: Collections decide whether two elements are equal with their `equals`. `Book` has none of its own,
+    so two books with the same title are different and the set stores both. Topic 9 fixes this.

@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- clase-envoltorio
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(1);\n        v.add(5);\n        v.add(9);\n        v.remove(1);\n\
+      \        System.out.println(v);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(1);\n        v.add(5);\n        v.add(9);\n        v.remove(1);\n\
+      \        System.out.println(v);\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: '`remove` admite una posición.'
+    en: '`remove` accepts a position.'
+- texto:
+    es: Escribe `[1, 5]`
+    en: Prints `[1, 5]`
+  porque:
+    es: No quita la última.
+    en: It does not remove the last one.
+- texto:
+    es: Escribe `[1, 9]`
+    en: Prints `[1, 9]`
+  correcta: true
+  porque:
+    es: '`remove(1)` quita la posición 1.'
+    en: '`remove(1)` removes position 1.'
+- texto:
+    es: Escribe `[5, 9]`
+    en: Prints `[5, 9]`
+  porque:
+    es: Así sería si quitara el número 1.
+    en: That would be the case if it removed the number 1.
+pistas:
+- es: ¿`remove(1)` quita el número 1 o la posición 1?
+  en: Does `remove(1)` remove the number 1 or position 1?
+explicacion:
+  es: 'En una lista de `Integer`, `remove(1)` quita el de la posición 1, el 5, y deja `[1, 9]`. Para quitar
+    un valor hay que pasar un objeto: `remove(Integer.valueOf(1))`.'
+  en: 'In a list of `Integer`, `remove(1)` removes the one at position 1, the 5, leaving `[1, 9]`. To
+    remove a value you pass an object: `remove(Integer.valueOf(1))`.'

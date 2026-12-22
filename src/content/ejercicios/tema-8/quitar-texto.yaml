@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ compra = new ArrayList<>();\n        compra.add(\"pan\");\n        compra.add(\"sal\");\n    \
+      \    compra.add(\"leche\");\n        compra.remove(\"sal\");\n        System.out.println(compra\
+      \ + \" \" + compra.size());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ shopping = new ArrayList<>();\n        shopping.add(\"bread\");\n        shopping.add(\"salt\"\
+      );\n        shopping.add(\"milk\");\n        shopping.remove(\"salt\");\n        System.out.println(shopping\
+      \ + \" \" + shopping.size());\n    }\n}\n"
+respuestas:
+  es:
+  - '[pan, leche] 2'
+  en:
+  - '[bread, milk] 2'
+pistas:
+- es: '`remove(x)` quita el primero igual a `x`.'
+  en: '`remove(x)` removes the first one equal to `x`.'
+explicacion:
+  es: '`remove("sal")` quita ese elemento y mueve los de detrás por su cuenta: quedan 2. No hace falta
+    mover nada a mano, como con los vectores.'
+  en: '`remove("salt")` removes that element and moves the ones behind on its own: 2 remain. There is
+    no need to move anything by hand, as with arrays.'

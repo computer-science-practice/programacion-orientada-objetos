@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué hace cada método de un `Iterator`?
+  en: What does each method of an `Iterator` do?
+opciones:
+- texto:
+    es: '`hasNext()` dice si quedan, `next()` da el siguiente y `remove()` quita el último dado'
+    en: '`hasNext()` says if any remain, `next()` gives the next one and `remove()` removes the last given'
+  correcta: true
+  porque:
+    es: Así se recorre y se quita sin errores.
+    en: That way you go through and remove without errors.
+- texto:
+    es: '`remove()` quita el primer elemento de la colección'
+    en: '`remove()` removes the first element of the collection'
+  porque:
+    es: Quita el último que dio `next()`.
+    en: It removes the last one `next()` gave.
+- texto:
+    es: '`hasNext()` da el siguiente, `next()` lo quita y `remove()` vacía la lista'
+    en: '`hasNext()` gives the next one, `next()` removes it and `remove()` empties the list'
+  porque:
+    es: Los nombres dicen otra cosa.
+    en: The names say something else.
+- texto:
+    es: '`next()` dice si quedan y `hasNext()` da el siguiente'
+    en: '`next()` says if any remain and `hasNext()` gives the next one'
+  porque:
+    es: Están al revés.
+    en: They are the wrong way round.
+pistas:
+- es: Recorre, da y quita.
+  en: Go through, give and remove.
+explicacion:
+  es: 'Un iterador recorre una colección: `hasNext()` dice si quedan elementos, `next()` da el siguiente
+    y `remove()` quita el último que dio `next()`.'
+  en: 'An iterator goes through a collection: `hasNext()` says if elements remain, `next()` gives the
+    next one and `remove()` removes the last one `next()` gave.'

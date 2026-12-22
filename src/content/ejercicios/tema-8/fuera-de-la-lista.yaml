@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- lista
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ compra = new ArrayList<>();\n        compra.add(\"pan\");\n        compra.add(\"sal\");\n    \
+      \    System.out.println(compra.get(compra.size()));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ shopping = new ArrayList<>();\n        shopping.add(\"bread\");\n        shopping.add(\"salt\"\
+      );\n        System.out.println(shopping.get(shopping.size()));\n    }\n}\n"
+opciones:
+- texto:
+    es: Escribe `sal`
+    en: Prints `salt`
+  porque:
+    es: '`sal` está en la posición 1.'
+    en: '`salt` is at position 1.'
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  correcta: true
+  porque:
+    es: La última posición es `size() - 1`.
+    en: The last position is `size() - 1`.
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no conoce el tamaño.
+    en: The compiler does not know the size.
+- texto:
+    es: Escribe `null`
+    en: Prints `null`
+  porque:
+    es: La lista no tiene posición 2.
+    en: The list has no position 2.
+pistas:
+- es: Con 2 elementos, ¿cuál es la última posición?
+  en: With 2 elements, what is the last position?
+explicacion:
+  es: Como en los vectores, las posiciones van de 0 a `size() - 1`. Pedir la posición 2 detiene el programa
+    con un error.
+  en: As with arrays, positions go from 0 to `size() - 1`. Asking for position 2 stops the program with
+    an error.

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clase-generica
+- tipo-generico
+enunciado:
+  es: ¿Qué línea no compila?
+  en: Which line does not compile?
+figura:
+  java:
+    es: "// Caja.java\nclass Caja<T> {\n    private T cosa;\n\n    public void guardar(T cosa) {\n   \
+      \     this.cosa = cosa;\n    }\n\n    public T sacar() {\n        return cosa;\n    }\n}\n\n// Principal.java\n\
+      public class Principal {\n    public static void main(String[] args) {\n        Caja<String> c =\
+      \ new Caja<>();\n        c.guardar(\"llaves\");\n        String s = c.sacar();\n        c.guardar(7);\n\
+      \    }\n}\n"
+    en: "// Box.java\nclass Box<T> {\n    private T thing;\n\n    public void put(T thing) {\n       \
+      \ this.thing = thing;\n    }\n\n    public T take() {\n        return thing;\n    }\n}\n\n// Main.java\n\
+      public class Main {\n    public static void main(String[] args) {\n        Box<String> b = new Box<>();\n\
+      \        b.put(\"keys\");\n        String s = b.take();\n        b.put(7);\n    }\n}\n"
+opciones:
+- texto:
+    es: La línea `String s = c.sacar();`
+    en: The line `String s = b.take();`
+  porque:
+    es: '`sacar()` devuelve un `String`.'
+    en: '`take()` returns a `String`.'
+- texto:
+    es: La línea `private T cosa;`
+    en: The line `private T thing;`
+  porque:
+    es: Un atributo puede ser de tipo `T`.
+    en: An attribute can be of type `T`.
+- texto:
+    es: La línea `class Caja<T> {`
+    en: The line `class Box<T> {`
+  porque:
+    es: Es una clase genérica correcta.
+    en: It is a valid generic class.
+- texto:
+    es: La línea `c.guardar(7);`
+    en: The line `b.put(7);`
+  correcta: true
+  porque:
+    es: En una `Caja<String>`, `T` es `String`.
+    en: In a `Box<String>`, `T` is `String`.
+pistas:
+- es: ¿Qué es `T` en una `Caja<String>`?
+  en: What is `T` in a `Box<String>`?
+explicacion:
+  es: En cada uso, `T` se sustituye por un tipo concreto. En una `Caja<String>`, `guardar` solo admite
+    textos, y el compilador rechaza el 7.
+  en: In each use, `T` is replaced by a concrete type. In a `Box<String>`, `put` only accepts texts, and
+    the compiler rejects the 7.

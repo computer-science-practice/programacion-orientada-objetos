@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clase-envoltorio
+enunciado:
+  es: ¿Cuál es la clase envoltorio de `double`?
+  en: What is the wrapper class of `double`?
+opciones:
+- texto:
+    es: '`Float`'
+    en: '`Float`'
+  porque:
+    es: Es la de `float`.
+    en: It is the one for `float`.
+- texto:
+    es: '`Double`'
+    en: '`Double`'
+  correcta: true
+  porque:
+    es: El nombre del primitivo, con mayúscula.
+    en: The primitive's name, capitalised.
+- texto:
+    es: '`Decimal`'
+    en: '`Decimal`'
+  porque:
+    es: No es un envoltorio de Java.
+    en: It is not a Java wrapper.
+- texto:
+    es: '`Number`'
+    en: '`Number`'
+  porque:
+    es: No es la de ningún primitivo concreto.
+    en: It is not that of any particular primitive.
+pistas:
+- es: Es el nombre del primitivo con mayúscula.
+  en: It is the primitive's name with a capital letter.
+explicacion:
+  es: 'La clase envoltorio de `double` es `Double`. Las de `int` y `char` son las que cambian de nombre:
+    `Integer` y `Character`.'
+  en: 'The wrapper class of `double` is `Double`. Those of `int` and `char` are the ones whose names change:
+    `Integer` and `Character`.'

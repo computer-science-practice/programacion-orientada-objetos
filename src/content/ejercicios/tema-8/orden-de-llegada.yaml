@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        LinkedHashMap<String,\
+      \ Integer> edades = new LinkedHashMap<>();\n        edades.put(\"Sara\", 19);\n        edades.put(\"\
+      Ana\", 20);\n        edades.put(\"Leo\", 31);\n        System.out.println(edades.keySet());\n  \
+      \  }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        LinkedHashMap<String,\
+      \ Integer> ages = new LinkedHashMap<>();\n        ages.put(\"Sara\", 19);\n        ages.put(\"Ana\"\
+      , 20);\n        ages.put(\"Leo\", 31);\n        System.out.println(ages.keySet());\n    }\n}\n"
+respuestas:
+  es:
+  - '[Sara, Ana, Leo]'
+  en:
+  - '[Sara, Ana, Leo]'
+pistas:
+- es: Un `LinkedHashMap` deja las parejas en el orden en que llegaron.
+  en: A `LinkedHashMap` keeps the pairs in the order they arrived.
+explicacion:
+  es: '`keySet()` da las claves, y un `LinkedHashMap` las deja en el orden en que se añadieron: Sara,
+    Ana y Leo.'
+  en: '`keySet()` gives the keys, and a `LinkedHashMap` keeps them in the order they were added: Sara,
+    Ana and Leo.'

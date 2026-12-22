@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ compra = new ArrayList<>();\n        compra.add(\"pan\");\n        compra.add(\"sal\");\n    \
+      \    compra.add(\"leche\");\n        compra.add(\"arroz\");\n        Iterator<String> it = compra.iterator();\n\
+      \        while (it.hasNext()) {\n            String t = it.next();\n            if (t.equals(\"\
+      pan\") || t.equals(\"leche\")) {\n                it.remove();\n            }\n        }\n     \
+      \   System.out.println(compra);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ shopping = new ArrayList<>();\n        shopping.add(\"bread\");\n        shopping.add(\"salt\"\
+      );\n        shopping.add(\"milk\");\n        shopping.add(\"rice\");\n        Iterator<String> it\
+      \ = shopping.iterator();\n        while (it.hasNext()) {\n            String t = it.next();\n  \
+      \          if (t.equals(\"bread\") || t.equals(\"milk\")) {\n                it.remove();\n    \
+      \        }\n        }\n        System.out.println(shopping);\n    }\n}\n"
+respuestas:
+  es:
+  - '[sal, arroz]'
+  en:
+  - '[salt, rice]'
+pistas:
+- es: '`it.remove()` quita el último que dio `next()`.'
+  en: '`it.remove()` removes the last one `next()` gave.'
+explicacion:
+  es: 'El iterador recorre la lista y quita, sin error, `pan` y `leche` (`bread` y `milk`): quedan `[sal,
+    arroz]`.'
+  en: 'The iterator goes through the list and removes, without error, `bread` and `milk`: `[salt, rice]`
+    remain.'

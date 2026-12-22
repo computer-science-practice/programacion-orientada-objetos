@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- iterador
+enunciado:
+  es: ¿Qué pasa al ejecutar este programa?
+  en: What happens when this program runs?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ compra = new ArrayList<>();\n        compra.add(\"pan\");\n        compra.add(\"sal\");\n    \
+      \    compra.add(\"leche\");\n        compra.add(\"arroz\");\n        for (String t : compra) {\n\
+      \            if (t.equals(\"pan\")) {\n                compra.remove(t);\n            }\n      \
+      \  }\n        System.out.println(compra);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ shopping = new ArrayList<>();\n        shopping.add(\"bread\");\n        shopping.add(\"salt\"\
+      );\n        shopping.add(\"milk\");\n        shopping.add(\"rice\");\n        for (String t : shopping)\
+      \ {\n            if (t.equals(\"bread\")) {\n                shopping.remove(t);\n            }\n\
+      \        }\n        System.out.println(shopping);\n    }\n}\n"
+opciones:
+- texto:
+    es: No compila
+    en: It does not compile
+  porque:
+    es: El compilador no lo detecta.
+    en: The compiler does not detect it.
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  correcta: true
+  porque:
+    es: La lista cambia mientras se recorre.
+    en: The list changes while being gone through.
+- texto:
+    es: Escribe `[pan, sal, leche, arroz]`
+    en: Prints `[bread, salt, milk, rice]`
+  porque:
+    es: El `remove` sí se hace.
+    en: The `remove` does happen.
+- texto:
+    es: Escribe `[sal, leche, arroz]`
+    en: Prints `[salt, milk, rice]`
+  porque:
+    es: El recorrido no sobrevive al cambio.
+    en: The loop does not survive the change.
+pistas:
+- es: ¿Se puede quitar de una lista mientras un `for` para cada elemento la recorre?
+  en: Can you remove from a list while a for-each loop goes through it?
+explicacion:
+  es: Quitar elementos mientras se recorre con un `for` para cada elemento cambia la lista debajo del
+    recorrido, y el programa se detiene con un error. Hay que usar un iterador o recorrer con índices
+    desde el final.
+  en: Removing elements while going through with a for-each loop changes the list under the loop, and
+    the program stops with an error. You have to use an iterator or loop with indices from the end.

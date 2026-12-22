@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ compra = new ArrayList<>();\n        compra.add(\"pan\");\n        compra.add(\"sal\");\n    \
+      \    compra.add(\"leche\");\n        System.out.println(compra.get(1));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ shopping = new ArrayList<>();\n        shopping.add(\"bread\");\n        shopping.add(\"salt\"\
+      );\n        shopping.add(\"milk\");\n        System.out.println(shopping.get(1));\n    }\n}\n"
+respuestas:
+  es:
+  - sal
+  en:
+  - salt
+pistas:
+- es: Las posiciones empiezan en 0.
+  en: Positions start at 0.
+explicacion:
+  es: '`get(1)` devuelve el elemento de la posición 1, el segundo: `sal` (`salt`).'
+  en: '`get(1)` returns the element at position 1, the second one: `salt`.'

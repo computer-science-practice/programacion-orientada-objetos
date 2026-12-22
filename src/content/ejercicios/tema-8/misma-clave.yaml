@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        HashMap<String,\
+      \ Integer> agenda = new HashMap<>();\n        agenda.put(\"Ana\", 600);\n        agenda.put(\"Ana\"\
+      , 622);\n        System.out.println(agenda.size() + \" \" + agenda.get(\"Ana\"));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer>\
+      \ phoneBook = new HashMap<>();\n        phoneBook.put(\"Ana\", 600);\n        phoneBook.put(\"Ana\"\
+      , 622);\n        System.out.println(phoneBook.size() + \" \" + phoneBook.get(\"Ana\"));\n    }\n\
+      }\n"
+opciones:
+- texto:
+    es: Escribe `2 622`
+    en: Prints `2 622`
+  porque:
+    es: No hay dos parejas con la misma clave.
+    en: There are not two pairs with the same key.
+- texto:
+    es: Escribe `2 600`
+    en: Prints `2 600`
+  porque:
+    es: Una clave aparece una sola vez.
+    en: A key appears only once.
+- texto:
+    es: Escribe `1 622`
+    en: Prints `1 622`
+  correcta: true
+  porque:
+    es: La segunda vez cambia el valor de la clave.
+    en: The second time changes the key's value.
+- texto:
+    es: Escribe `1 600`
+    en: Prints `1 600`
+  porque:
+    es: '`put` cambia el valor si la clave ya estaba.'
+    en: '`put` changes the value if the key was already there.'
+pistas:
+- es: ¿Puede una clave estar dos veces?
+  en: Can a key be there twice?
+explicacion:
+  es: 'Cada clave aparece una sola vez: si ya estaba, `put` cambia su valor. Queda una pareja, con 622.'
+  en: 'Each key appears only once: if it was already there, `put` changes its value. One pair remains,
+    with 622.'

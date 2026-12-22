@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clase-generica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "\n\npublic class Principal {\n    static <T> T ultimo(ArrayList<T> lista) {\n        return lista.get(lista.size()\
+      \ - 1);\n    }\n\n    public static void main(String[] args) {\n        ArrayList<Integer> nums\
+      \ = new ArrayList<>();\n        nums.add(3);\n        nums.add(9);\n        ArrayList<String> letras\
+      \ = new ArrayList<>();\n        letras.add(\"a\");\n        letras.add(\"c\");\n        System.out.println(ultimo(nums)\
+      \ + \" \" + ultimo(letras));\n    }\n}\n"
+    en: "\n\npublic class Main {\n    static <T> T last(ArrayList<T> list) {\n        return list.get(list.size()\
+      \ - 1);\n    }\n\n    public static void main(String[] args) {\n        ArrayList<Integer> nums\
+      \ = new ArrayList<>();\n        nums.add(3);\n        nums.add(9);\n        ArrayList<String> letters\
+      \ = new ArrayList<>();\n        letters.add(\"a\");\n        letters.add(\"c\");\n        System.out.println(last(nums)\
+      \ + \" \" + last(letters));\n    }\n}\n"
+respuestas:
+  es:
+  - 9 c
+  en:
+  - 9 c
+pistas:
+- es: El mismo método sirve para listas de cualquier tipo.
+  en: The same method works for lists of any type.
+explicacion:
+  es: '`ultimo` es un método genérico: `T` es `Integer` en la primera llamada y `String` en la segunda.
+    Devuelve el último de cada lista.'
+  en: '`last` is a generic method: `T` is `Integer` in the first call and `String` in the second. It returns
+    the last of each list.'

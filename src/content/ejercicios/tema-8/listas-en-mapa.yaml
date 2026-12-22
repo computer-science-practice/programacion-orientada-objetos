@@ -1,0 +1,37 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mapa
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "\n\npublic class Principal {\n    static void anadir(HashMap<String, ArrayList<String>> porEtiqueta,\
+      \ String etiqueta, String titulo) {\n        if (!porEtiqueta.containsKey(etiqueta)) {\n       \
+      \     porEtiqueta.put(etiqueta, new ArrayList<>());\n        }\n        porEtiqueta.get(etiqueta).add(titulo);\n\
+      \    }\n\n    public static void main(String[] args) {\n        HashMap<String, ArrayList<String>>\
+      \ porEtiqueta = new HashMap<>();\n        anadir(porEtiqueta, \"casa\", \"Regar\");\n        anadir(porEtiqueta,\
+      \ \"trabajo\", \"Informe\");\n        anadir(porEtiqueta, \"casa\", \"Barrer\");\n        System.out.println(porEtiqueta.get(\"\
+      casa\").size() + \" \" + porEtiqueta.get(\"trabajo\").size());\n    }\n}\n"
+    en: "\n\npublic class Main {\n    static void add(HashMap<String, ArrayList<String>> byTag, String\
+      \ tag, String title) {\n        if (!byTag.containsKey(tag)) {\n            byTag.put(tag, new ArrayList<>());\n\
+      \        }\n        byTag.get(tag).add(title);\n    }\n\n    public static void main(String[] args)\
+      \ {\n        HashMap<String, ArrayList<String>> byTag = new HashMap<>();\n        add(byTag, \"\
+      home\", \"Water\");\n        add(byTag, \"work\", \"Report\");\n        add(byTag, \"home\", \"\
+      Sweep\");\n        System.out.println(byTag.get(\"home\").size() + \" \" + byTag.get(\"work\").size());\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - 2 1
+  en:
+  - 2 1
+pistas:
+- es: La primera vez que sale una etiqueta, se le crea su lista.
+  en: The first time a tag appears, its list is created.
+explicacion:
+  es: Cada etiqueta tiene su lista de títulos. Si la etiqueta no estaba, se crea una lista vacía; después
+    se añade el título. `casa` tiene 2 y `trabajo` 1.
+  en: Each tag has its list of titles. If the tag was not there, an empty list is created; then the title
+    is added. `home` has 2 and `work` 1.

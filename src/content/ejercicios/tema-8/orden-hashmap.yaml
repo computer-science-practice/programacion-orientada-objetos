@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- mapa
+enunciado:
+  es: Un programa recorre un `HashMap` con `keySet()` y espera que las claves salgan en el orden en que
+    se añadieron. ¿Qué le pasa?
+  en: A program goes through a `HashMap` with `keySet()` and expects the keys to come out in the order
+    they were added. What happens?
+opciones:
+- texto:
+    es: Que salen siempre en orden alfabético
+    en: They always come out in alphabetical order
+  porque:
+    es: Eso lo hace `TreeMap`.
+    en: '`TreeMap` does that.'
+- texto:
+    es: 'Que puede que no salgan así: un `HashMap` no tiene orden'
+    en: 'They may not come out that way: a `HashMap` has no order'
+  correcta: true
+  porque:
+    es: Para eso está `LinkedHashMap`.
+    en: That is what `LinkedHashMap` is for.
+- texto:
+    es: 'Que no compila: un mapa no se puede recorrer'
+    en: 'It does not compile: a map cannot be gone through'
+  porque:
+    es: Se recorre con `keySet()` o `values()`.
+    en: It is gone through with `keySet()` or `values()`.
+- texto:
+    es: Que salen siempre en el orden en que se añadieron
+    en: They always come out in the order they were added
+  porque:
+    es: No se puede contar con eso.
+    en: You cannot rely on that.
+pistas:
+- es: ¿Qué mapa respeta el orden de llegada?
+  en: Which map keeps arrival order?
+explicacion:
+  es: Un `HashMap` no guarda las parejas en ningún orden que se pueda predecir. Si importa el orden en
+    que llegaron, se usa `LinkedHashMap`; si importa el de las claves, `TreeMap`.
+  en: A `HashMap` stores the pairs in no predictable order. If arrival order matters, `LinkedHashMap`
+    is used; if key order matters, `TreeMap`.

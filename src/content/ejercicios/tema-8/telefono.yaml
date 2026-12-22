@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        HashMap<String,\
+      \ Integer> agenda = new HashMap<>();\n        agenda.put(\"Ana\", 600);\n        agenda.put(\"Leo\"\
+      , 611);\n        System.out.println(agenda.get(\"Leo\"));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer>\
+      \ phoneBook = new HashMap<>();\n        phoneBook.put(\"Ana\", 600);\n        phoneBook.put(\"Leo\"\
+      , 611);\n        System.out.println(phoneBook.get(\"Leo\"));\n    }\n}\n"
+respuestas:
+  es:
+  - '611'
+  en:
+  - '611'
+pistas:
+- es: '`get(clave)` da el valor de esa clave.'
+  en: '`get(key)` gives that key''s value.'
+explicacion:
+  es: El mapa guarda la pareja `Leo` y 611, y `get("Leo")` la encuentra sin recorrer nada.
+  en: The map stores the pair `Leo` and 611, and `get("Leo")` finds it without going through anything.

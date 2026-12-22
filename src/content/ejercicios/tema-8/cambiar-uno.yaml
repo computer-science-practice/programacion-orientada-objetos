@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ compra = new ArrayList<>();\n        compra.add(\"pan\");\n        compra.add(\"sal\");\n    \
+      \    compra.set(0, \"arroz\");\n        System.out.println(compra);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<String>\
+      \ shopping = new ArrayList<>();\n        shopping.add(\"bread\");\n        shopping.add(\"salt\"\
+      );\n        shopping.set(0, \"rice\");\n        System.out.println(shopping);\n    }\n}\n"
+respuestas:
+  es:
+  - '[arroz, sal]'
+  en:
+  - '[rice, salt]'
+pistas:
+- es: '`set(i, x)` cambia el de la posición `i`.'
+  en: '`set(i, x)` changes the one at position `i`.'
+explicacion:
+  es: '`set(0, "arroz")` sustituye el elemento de la posición 0: la lista queda `[arroz, sal]` (`[rice,
+    salt]`). No añade nada.'
+  en: '`set(0, "rice")` replaces the element at position 0: the list becomes `[rice, salt]`. It adds nothing.'

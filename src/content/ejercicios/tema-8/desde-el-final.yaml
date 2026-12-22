@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- iterador
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(2);\n        v.add(4);\n        v.add(3);\n        v.add(6);\n\
+      \        v.add(5);\n        for (int i = v.size() - 1; i >= 0; i--) {\n            if (v.get(i)\
+      \ % 2 == 0) {\n                v.remove(i);\n            }\n        }\n        System.out.println(v);\n\
+      \    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(2);\n        v.add(4);\n        v.add(3);\n        v.add(6);\n\
+      \        v.add(5);\n        for (int i = v.size() - 1; i >= 0; i--) {\n            if (v.get(i)\
+      \ % 2 == 0) {\n                v.remove(i);\n            }\n        }\n        System.out.println(v);\n\
+      \    }\n}\n"
+respuestas:
+  es:
+  - '[3, 5]'
+  en:
+  - '[3, 5]'
+pistas:
+- es: Al ir hacia atrás, quitar uno no mueve los que faltan por mirar.
+  en: Going backwards, removing one does not move those still to be checked.
+explicacion:
+  es: 'El bucle recorre desde el final y quita los pares por su posición. Como solo se mueven los de detrás,
+    que ya se han mirado, no se salta ninguno: quedan `[3, 5]`.'
+  en: 'The loop goes from the end and removes the even ones by position. As only the ones behind move,
+    which have already been checked, none is skipped: `[3, 5]` remain.'

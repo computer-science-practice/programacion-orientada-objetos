@@ -1,0 +1,37 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- clase-generica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Par.java\nclass Par<A, B> {\n    private final A primero;\n    private final B segundo;\n\n\
+      \    public Par(A primero, B segundo) {\n        this.primero = primero;\n        this.segundo =\
+      \ segundo;\n    }\n\n    public A getPrimero() {\n        return primero;\n    }\n\n    public B\
+      \ getSegundo() {\n        return segundo;\n    }\n\n    public String toString() {\n        return\
+      \ \"(\" + primero + \", \" + segundo + \")\";\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Par<String, Integer> p = new Par<>(\"\
+      Regar\", 10);\n        int minutos = p.getSegundo();\n        System.out.println(p + \" \" + minutos\
+      \ * 2);\n    }\n}\n"
+    en: "// Pair.java\nclass Pair<A, B> {\n    private final A first;\n    private final B second;\n\n\
+      \    public Pair(A first, B second) {\n        this.first = first;\n        this.second = second;\n\
+      \    }\n\n    public A getFirst() {\n        return first;\n    }\n\n    public B getSecond() {\n\
+      \        return second;\n    }\n\n    public String toString() {\n        return \"(\" + first +\
+      \ \", \" + second + \")\";\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Pair<String, Integer> p = new Pair<>(\"Water\", 10);\n        int\
+      \ minutes = p.getSecond();\n        System.out.println(p + \" \" + minutes * 2);\n    }\n}\n"
+respuestas:
+  es:
+  - (Regar, 10) 20
+  en:
+  - (Water, 10) 20
+pistas:
+- es: '`getSegundo()` de un `Par<String, Integer>` es un `Integer`.'
+  en: '`getSecond()` of a `Pair<String, Integer>` is an `Integer`.'
+explicacion:
+  es: El par guarda un texto y un número. `toString` los escribe entre paréntesis, y `getSegundo()` da
+    el 10, que Java convierte a `int`.
+  en: The pair stores a text and a number. `toString` prints them between brackets, and `getSecond()`
+    gives the 10, which Java converts to `int`.

@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clase-envoltorio
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(10);\n        v.add(20);\n        v.add(30);\n        v.remove(Integer.valueOf(10));\n\
+      \        v.remove(1);\n        System.out.println(v);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(10);\n        v.add(20);\n        v.add(30);\n        v.remove(Integer.valueOf(10));\n\
+      \        v.remove(1);\n        System.out.println(v);\n    }\n}\n"
+respuestas:
+  es:
+  - '[20]'
+  en:
+  - '[20]'
+pistas:
+- es: El primer `remove` quita un valor; el segundo, una posición.
+  en: The first `remove` removes a value; the second, a position.
+explicacion:
+  es: '`remove(Integer.valueOf(10))` quita el 10 y deja `[20, 30]`. `remove(1)` quita la posición 1, el
+    30: queda `[20]`.'
+  en: '`remove(Integer.valueOf(10))` removes the 10, leaving `[20, 30]`. `remove(1)` removes position
+    1, the 30: `[20]` remains.'

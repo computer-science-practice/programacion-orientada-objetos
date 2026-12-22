@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        TreeMap<String,\
+      \ Integer> edades = new TreeMap<>();\n        edades.put(\"Sara\", 19);\n        edades.put(\"Ana\"\
+      , 20);\n        edades.put(\"Leo\", 31);\n        System.out.println(edades);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        TreeMap<String, Integer>\
+      \ ages = new TreeMap<>();\n        ages.put(\"Sara\", 19);\n        ages.put(\"Ana\", 20);\n   \
+      \     ages.put(\"Leo\", 31);\n        System.out.println(ages);\n    }\n}\n"
+respuestas:
+  es:
+  - '{Ana=20, Leo=31, Sara=19}'
+  en:
+  - '{Ana=20, Leo=31, Sara=19}'
+pistas:
+- es: ¿En qué orden guarda un `TreeMap` las parejas?
+  en: In what order does a `TreeMap` store the pairs?
+explicacion:
+  es: Un `TreeMap` ordena las parejas por la clave, así que se escriben en orden alfabético. Un `HashMap`
+    no tiene ningún orden que se pueda predecir.
+  en: A `TreeMap` sorts the pairs by key, so they are printed in alphabetical order. A `HashMap` has no
+    predictable order.

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- conjunto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        TreeSet<Integer>\
+      \ s = new TreeSet<>();\n        s.add(5);\n        s.add(1);\n        s.add(3);\n        s.add(1);\n\
+      \        System.out.println(s + \" \" + s.size());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        TreeSet<Integer> s\
+      \ = new TreeSet<>();\n        s.add(5);\n        s.add(1);\n        s.add(3);\n        s.add(1);\n\
+      \        System.out.println(s + \" \" + s.size());\n    }\n}\n"
+respuestas:
+  es:
+  - '[1, 3, 5] 3'
+  en:
+  - '[1, 3, 5] 3'
+pistas:
+- es: Sin repetidos, y ordenado.
+  en: No repeats, and sorted.
+explicacion:
+  es: 'Un `TreeSet` no guarda repetidos (el segundo 1 no entra) y ordena sus elementos: `[1, 3, 5]`, con
+    3 elementos.'
+  en: 'A `TreeSet` does not store repeats (the second 1 does not go in) and sorts its elements: `[1, 3,
+    5]`, with 3 elements.'

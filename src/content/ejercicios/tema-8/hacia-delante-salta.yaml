@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iterador
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(4);\n        v.add(4);\n        v.add(5);\n        for (int\
+      \ i = 0; i < v.size(); i++) {\n            if (v.get(i) % 2 == 0) {\n                v.remove(i);\n\
+      \            }\n        }\n        System.out.println(v);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ v = new ArrayList<>();\n        v.add(4);\n        v.add(4);\n        v.add(5);\n        for (int\
+      \ i = 0; i < v.size(); i++) {\n            if (v.get(i) % 2 == 0) {\n                v.remove(i);\n\
+      \            }\n        }\n        System.out.println(v);\n    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: 'Con índices no hay error: el tamaño se mira cada vez.'
+    en: 'With indices there is no error: the size is checked each time.'
+- texto:
+    es: Escribe `[5]`
+    en: Prints `[5]`
+  porque:
+    es: Así sería recorriendo desde el final.
+    en: That would be the case going from the end.
+- texto:
+    es: Escribe `[4, 4, 5]`
+    en: Prints `[4, 4, 5]`
+  porque:
+    es: El primer 4 sí se quita.
+    en: The first 4 is removed.
+- texto:
+    es: Escribe `[4, 5]`
+    en: Prints `[4, 5]`
+  correcta: true
+  porque:
+    es: El segundo 4 pasa a la posición 0, que ya se ha mirado.
+    en: The second 4 moves to position 0, already checked.
+pistas:
+- es: Tras quitar el de la posición 0, ¿qué hay en la 0 y qué mira el bucle?
+  en: After removing the one at position 0, what is at 0 and what does the loop check?
+explicacion:
+  es: Al quitar el primer 4, el segundo pasa a la posición 0, pero `i` ya vale 1 y mira el 5. El segundo
+    4 se salta. Por eso se recorre desde el final, o con un iterador.
+  en: When the first 4 is removed, the second moves to position 0, but `i` is already 1 and checks the
+    5. The second 4 is skipped. That is why you loop from the end, or with an iterator.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-una-coleccion
+enunciado:
+  es: ¿Cuándo sigue siendo mejor un vector que un `ArrayList`?
+  en: When is an array still better than an `ArrayList`?
+opciones:
+- texto:
+    es: 'Nunca: el vector ya no se usa en Java'
+    en: 'Never: arrays are no longer used in Java'
+  porque:
+    es: Siguen teniendo su sitio.
+    en: They still have their place.
+- texto:
+    es: Cuando hay que añadir y quitar elementos a menudo
+    en: When elements must be added and removed often
+  porque:
+    es: Eso lo hace mejor una lista.
+    en: A list does that better.
+- texto:
+    es: Cuando no se sabe cuántos elementos habrá
+    en: When it is not known how many elements there will be
+  porque:
+    es: La lista crece sola.
+    en: The list grows on its own.
+- texto:
+    es: Con un tamaño fijo que se sabe, o para guardar muchos números
+    en: With a known fixed size, or to store many numbers
+  correcta: true
+  porque:
+    es: Un `int[]` gasta mucha menos memoria.
+    en: An `int[]` uses much less memory.
+pistas:
+- es: Piensa en los siete días de la semana.
+  en: Think of the seven days of the week.
+explicacion:
+  es: Los vectores siguen siendo útiles cuando el tamaño se sabe y no cambia, y para muchos números, porque
+    un `int[]` gasta mucha menos memoria que un `ArrayList<Integer>`.
+  en: Arrays are still useful when the size is known and does not change, and for many numbers, because
+    an `int[]` uses much less memory than an `ArrayList<Integer>`.

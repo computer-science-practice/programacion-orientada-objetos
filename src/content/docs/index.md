@@ -47,7 +47,7 @@ orden.
 
 6. [Asociaciones](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. [Agregación, composición y clases asociativas](temario/tema-7/) · [resumen](resumen/tema-7/) · [ejercicios](ejercicios/tema-7/) · [examen](ejercicios/tema-7/examen/)
-8. [Colecciones y genéricos](temario/tema-8/) · [resumen](resumen/tema-8/)
+8. [Colecciones y genéricos](temario/tema-8/) · [resumen](resumen/tema-8/) · [ejercicios](ejercicios/tema-8/) · [examen](ejercicios/tema-8/examen/)
 
 ### Herencia
 

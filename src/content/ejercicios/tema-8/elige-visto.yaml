@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-una-coleccion
+- conjunto
+enunciado:
+  es: Un programa tiene que recordar qué palabras ha visto ya, sin repetidos, para saber enseguida si
+    una es nueva. ¿Qué colección usa?
+  en: A program must remember which words it has already seen, without repeats, to tell straight away
+    whether one is new. Which collection does it use?
+opciones:
+- texto:
+    es: '`HashSet<String>`'
+    en: '`HashSet<String>`'
+  correcta: true
+  porque:
+    es: Sin repetidos y con un `contains` rápido.
+    en: No repeats and a fast `contains`.
+- texto:
+    es: '`ArrayList<String>`'
+    en: '`ArrayList<String>`'
+  porque:
+    es: Admite repetidos y buscar es lento en una lista larga.
+    en: It allows repeats and searching is slow in a long list.
+- texto:
+    es: '`String[]`'
+    en: '`String[]`'
+  porque:
+    es: No se sabe cuántas palabras habrá.
+    en: It is not known how many words there will be.
+- texto:
+    es: '`HashMap<String, String>`'
+    en: '`HashMap<String, String>`'
+  porque:
+    es: No hay ningún valor que asociar.
+    en: There is no value to associate.
+pistas:
+- es: Solo importa si una palabra está o no.
+  en: Only whether a word is there matters.
+explicacion:
+  es: 'Para saber si algo está, sin repetidos, se usa un conjunto: `HashSet`, o `TreeSet` si hace falta
+    ordenado.'
+  en: 'To know whether something is there, without repeats, a set is used: `HashSet`, or `TreeSet` if
+    it must be sorted.'

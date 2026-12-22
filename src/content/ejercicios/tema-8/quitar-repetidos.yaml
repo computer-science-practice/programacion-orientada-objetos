@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- conjunto
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String[] compra\
+      \ = {\"sal\", \"pan\", \"sal\", \"leche\", \"pan\"};\n        LinkedHashSet<String> vistas = new\
+      \ LinkedHashSet<>();\n        for (String t : compra) {\n            vistas.add(t);\n        }\n\
+      \        System.out.println(vistas);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String[] shopping\
+      \ = {\"salt\", \"bread\", \"salt\", \"milk\", \"bread\"};\n        LinkedHashSet<String> seen =\
+      \ new LinkedHashSet<>();\n        for (String t : shopping) {\n            seen.add(t);\n      \
+      \  }\n        System.out.println(seen);\n    }\n}\n"
+respuestas:
+  es:
+  - '[sal, pan, leche]'
+  en:
+  - '[salt, bread, milk]'
+pistas:
+- es: Un `LinkedHashSet` respeta el orden de llegada.
+  en: A `LinkedHashSet` keeps arrival order.
+explicacion:
+  es: 'El conjunto no guarda los repetidos, y `LinkedHashSet` deja los elementos en el orden en que llegaron:
+    `[sal, pan, leche]`.'
+  en: 'The set does not store the repeats, and `LinkedHashSet` keeps the elements in the order they arrived:
+    `[salt, bread, milk]`.'

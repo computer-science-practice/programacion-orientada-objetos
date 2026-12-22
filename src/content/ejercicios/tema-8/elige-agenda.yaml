@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-una-coleccion
+- mapa
+enunciado:
+  es: Un programa guarda el teléfono de cada persona y lo busca por su nombre. ¿Qué colección usa?
+  en: A program stores each person's phone and looks it up by name. Which collection does it use?
+opciones:
+- texto:
+    es: '`HashSet<String>`'
+    en: '`HashSet<String>`'
+  porque:
+    es: No guarda ningún valor asociado.
+    en: It stores no associated value.
+- texto:
+    es: '`HashMap<String, String>`'
+    en: '`HashMap<String, String>`'
+  correcta: true
+  porque:
+    es: La clave es el nombre y el valor, el teléfono.
+    en: The key is the name and the value, the phone.
+- texto:
+    es: '`ArrayList<String>`'
+    en: '`ArrayList<String>`'
+  porque:
+    es: Habría que recorrerla para buscar.
+    en: It would have to be gone through to search.
+- texto:
+    es: '`ArrayList<Integer>`'
+    en: '`ArrayList<Integer>`'
+  porque:
+    es: Perdería los nombres.
+    en: It would lose the names.
+pistas:
+- es: Buscar un valor a partir de una clave.
+  en: Looking up a value from a key.
+explicacion:
+  es: 'Para buscar un valor a partir de una clave se usa un mapa: `HashMap`, o `TreeMap` si hace falta
+    ordenado por la clave.'
+  en: 'To look up a value from a key a map is used: `HashMap`, or `TreeMap` if it must be sorted by key.'

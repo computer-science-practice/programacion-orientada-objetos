@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lista-en-una-asociacion
+- copia-defensiva
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Club.java\nclass Club {\n    private ArrayList<String> nombres = new ArrayList<>();\n\n  \
+      \  public void alta(String n) {\n        nombres.add(n);\n    }\n\n    public ArrayList<String>\
+      \ getNombres() {\n        return nombres;\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Club c = new Club();\n        c.alta(\"\
+      Ana\");\n        c.alta(\"Leo\");\n        ArrayList<String> lista = c.getNombres();\n        lista.clear();\n\
+      \        System.out.println(c.getNombres().size());\n    }\n}\n"
+    en: "// Club.java\nclass Club {\n    private ArrayList<String> names = new ArrayList<>();\n\n    public\
+      \ void join(String n) {\n        names.add(n);\n    }\n\n    public ArrayList<String> getNames()\
+      \ {\n        return names;\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Club c = new Club();\n        c.join(\"Ana\");\n        c.join(\"\
+      Leo\");\n        ArrayList<String> list = c.getNames();\n        list.clear();\n        System.out.println(c.getNames().size());\n\
+      \    }\n}\n"
+opciones:
+- texto:
+    es: Se detiene con un error
+    en: It stops with an error
+  porque:
+    es: Vaciar una lista es correcto.
+    en: Emptying a list is valid.
+- texto:
+    es: Escribe `2`
+    en: Prints `2`
+  porque:
+    es: Haría falta devolver una copia.
+    en: A copy would need to be returned.
+- texto:
+    es: No compila, porque `nombres` es `private`
+    en: It does not compile, because `names` is `private`
+  porque:
+    es: La lista sale por un método público.
+    en: The list leaves through a public method.
+- texto:
+    es: Escribe `0`
+    en: Prints `0`
+  correcta: true
+  porque:
+    es: '`getNombres` entrega la lista del club.'
+    en: '`getNames` hands out the club''s list.'
+pistas:
+- es: ¿Devuelve `getNombres` una copia?
+  en: Does `getNames` return a copy?
+explicacion:
+  es: '`getNombres` devuelve la propia lista del club, y `clear()` la vacía desde fuera. Por eso se devuelve
+    una copia: `new ArrayList<>(nombres)`.'
+  en: '`getNames` returns the club''s own list, and `clear()` empties it from outside. That is why a copy
+    is returned: `new ArrayList<>(names)`.'

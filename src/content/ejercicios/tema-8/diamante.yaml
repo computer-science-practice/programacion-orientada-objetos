@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipo-generico
+enunciado:
+  es: En `ArrayList<String> lista = new ArrayList<>();`, ¿por qué el `<>` de la derecha está vacío?
+  en: In `ArrayList<String> list = new ArrayList<>();`, why is the `<>` on the right empty?
+opciones:
+- texto:
+    es: 'Es un error: no compila'
+    en: 'It is an error: it does not compile'
+  porque:
+    es: Compila.
+    en: It compiles.
+- texto:
+    es: Porque el tipo sale de la declaración
+    en: Because the type comes from the declaration
+  correcta: true
+  porque:
+    es: Es el "diamante".
+    en: It is the "diamond".
+- texto:
+    es: Porque la lista empieza vacía
+    en: Because the list starts empty
+  porque:
+    es: Los `<>` hablan del tipo, no del contenido.
+    en: The `<>` is about the type, not the contents.
+- texto:
+    es: Porque la lista admite cualquier tipo
+    en: Because the list accepts any type
+  porque:
+    es: Solo admite `String`.
+    en: It only accepts `String`.
+pistas:
+- es: Mira la parte izquierda.
+  en: Look at the left-hand side.
+explicacion:
+  es: Al crear el objeto, el tipo se puede dejar vacío porque el compilador lo saca de la declaración.
+    A esos `<>` vacíos se les llama "diamante".
+  en: When creating the object, the type can be left empty because the compiler takes it from the declaration.
+    Those empty `<>` are called the "diamond".

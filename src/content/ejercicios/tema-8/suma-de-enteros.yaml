@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- clase-envoltorio
+- lista
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ minutos = new ArrayList<>();\n        minutos.add(20);\n        minutos.add(15);\n        minutos.add(25);\n\
+      \        int total = 0;\n        for (int m : minutos) {\n            total += m;\n        }\n \
+      \       System.out.println(total);\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer>\
+      \ minutes = new ArrayList<>();\n        minutes.add(20);\n        minutes.add(15);\n        minutes.add(25);\n\
+      \        int total = 0;\n        for (int m : minutes) {\n            total += m;\n        }\n \
+      \       System.out.println(total);\n    }\n}\n"
+respuestas:
+  es:
+  - '60'
+  en:
+  - '60'
+pistas:
+- es: Java convierte de `Integer` a `int` solo.
+  en: Java converts from `Integer` to `int` on its own.
+explicacion:
+  es: Los números se guardan como `Integer`, pero Java los convierte a `int` al recorrerlos. 20 + 15 +
+    25 = 60.
+  en: The numbers are stored as `Integer`, but Java converts them to `int` when going through them. 20
+    + 15 + 25 = 60.

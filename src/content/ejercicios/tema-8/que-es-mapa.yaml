@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué guarda un mapa, como un `HashMap`?
+  en: What does a map, such as a `HashMap`, store?
+opciones:
+- texto:
+    es: Una lista de elementos ordenados por posición
+    en: A list of elements ordered by position
+  porque:
+    es: Eso es una lista.
+    en: That is a list.
+- texto:
+    es: Las coordenadas de un plano
+    en: The coordinates of a map
+  porque:
+    es: No tiene que ver con mapas geográficos.
+    en: It has nothing to do with geographic maps.
+- texto:
+    es: Elementos sin repetidos y sin valores asociados
+    en: Elements without repeats and without associated values
+  porque:
+    es: Eso es un conjunto.
+    en: That is a set.
+- texto:
+    es: Parejas de clave y valor, con cada clave una sola vez
+    en: Key and value pairs, with each key only once
+  correcta: true
+  porque:
+    es: Encuentra el valor de una clave sin recorrer nada.
+    en: It finds a key's value without going through anything.
+pistas:
+- es: 'Piensa en una agenda: nombre y teléfono.'
+  en: 'Think of an address book: name and phone.'
+explicacion:
+  es: Un mapa guarda parejas de clave y valor, y encuentra el valor de una clave enseguida. Cada clave
+    aparece una sola vez.
+  en: A map stores key and value pairs, and finds a key's value straight away. Each key appears only once.

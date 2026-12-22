@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iterador
+- bucle-for-each
+enunciado:
+  es: ¿Verdadero o falso? El `for` para cada elemento usa un iterador por dentro.
+  en: True or false? The for-each loop uses an iterator internally.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Cómo sabe el `for` cuál es el siguiente?
+  en: How does the `for` know which is next?
+explicacion:
+  es: 'El `for` para cada elemento recorre la colección con un iterador que no se ve. Por eso no deja
+    quitar elementos: el `remove` del iterador no está a mano.'
+  en: 'The for-each loop goes through the collection with an iterator you cannot see. That is why it does
+    not let you remove elements: the iterator''s `remove` is not at hand.'

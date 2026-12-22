@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- clase-generica
+- tipo-generico
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Par.java\nclass Par<A, B> {\n    private final A primero;\n    private final B segundo;\n\n\
+      \    public Par(A primero, B segundo) {\n        this.primero = primero;\n        this.segundo =\
+      \ segundo;\n    }\n\n    public A getPrimero() {\n        return primero;\n    }\n\n    public B\
+      \ getSegundo() {\n        return segundo;\n    }\n\n    public String toString() {\n        return\
+      \ \"(\" + primero + \", \" + segundo + \")\";\n    }\n}\n\n// Principal.java\npublic class Principal\
+      \ {\n    public static void main(String[] args) {\n        Par<String, Par<Integer, Integer>> casilla\
+      \ = new Par<>(\"Sol\", new Par<>(3, 4));\n        int suma = casilla.getSegundo().getPrimero() +\
+      \ casilla.getSegundo().getSegundo();\n        System.out.println(casilla + \" \" + suma);\n    }\n\
+      }\n"
+    en: "// Pair.java\nclass Pair<A, B> {\n    private final A first;\n    private final B second;\n\n\
+      \    public Pair(A first, B second) {\n        this.first = first;\n        this.second = second;\n\
+      \    }\n\n    public A getFirst() {\n        return first;\n    }\n\n    public B getSecond() {\n\
+      \        return second;\n    }\n\n    public String toString() {\n        return \"(\" + first +\
+      \ \", \" + second + \")\";\n    }\n}\n\n// Main.java\npublic class Main {\n    public static void\
+      \ main(String[] args) {\n        Pair<String, Pair<Integer, Integer>> square = new Pair<>(\"Sun\"\
+      , new Pair<>(3, 4));\n        int sum = square.getSecond().getFirst() + square.getSecond().getSecond();\n\
+      \        System.out.println(square + \" \" + sum);\n    }\n}\n"
+respuestas:
+  es:
+  - (Sol, (3, 4)) 7
+  en:
+  - (Sun, (3, 4)) 7
+pistas:
+- es: El segundo valor es otro par.
+  en: The second value is another pair.
+explicacion:
+  es: 'Un parámetro de tipo puede ser otro tipo genérico: el segundo valor es un `Par<Integer, Integer>`.
+    Su `toString` se usa dentro del de fuera, y sus dos números suman 7.'
+  en: 'A type parameter can be another generic type: the second value is a `Pair<Integer, Integer>`. Its
+    `toString` is used inside the outer one, and its two numbers add up to 7.'

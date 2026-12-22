@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- conjunto
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        HashSet<String>\
+      \ vistas = new HashSet<>();\n        boolean a = vistas.add(\"casa\");\n        boolean b = vistas.add(\"\
+      casa\");\n        System.out.println(a + \" \" + b + \" \" + vistas.size());\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        HashSet<String> seen\
+      \ = new HashSet<>();\n        boolean a = seen.add(\"home\");\n        boolean b = seen.add(\"home\"\
+      );\n        System.out.println(a + \" \" + b + \" \" + seen.size());\n    }\n}\n"
+respuestas:
+  es:
+  - true false 1
+  en:
+  - true false 1
+pistas:
+- es: ¿Qué pasa al añadir algo que ya está?
+  en: What happens when adding something already there?
+explicacion:
+  es: 'La primera vez `add` lo añade y devuelve `true`. La segunda ya estaba: devuelve `false` y no lo
+    repite. Hay 1 elemento.'
+  en: 'The first time `add` adds it and returns `true`. The second time it was already there: it returns
+    `false` and does not repeat it. There is 1 element.'

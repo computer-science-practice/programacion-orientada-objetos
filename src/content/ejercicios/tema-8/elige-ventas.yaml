@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-una-coleccion
+- mapa
+enunciado:
+  es: Un programa tiene que contar cuántas veces se ha vendido cada producto, a partir de su nombre. ¿Qué
+    colección usa?
+  en: A program must count how many times each product has been sold, from its name. Which collection
+    does it use?
+opciones:
+- texto:
+    es: '`int[]` con una posición por producto'
+    en: '`int[]` with a position per product'
+  porque:
+    es: Habría que traducir cada nombre a una posición.
+    en: Each name would have to be turned into a position.
+- texto:
+    es: '`HashMap<String, Integer>`'
+    en: '`HashMap<String, Integer>`'
+  correcta: true
+  porque:
+    es: Nombre como clave, cuenta como valor.
+    en: Name as key, count as value.
+- texto:
+    es: '`ArrayList<String>` con un nombre por venta'
+    en: '`ArrayList<String>` with a name per sale'
+  porque:
+    es: Funciona, pero contar exige recorrerla entera.
+    en: It works, but counting needs going through all of it.
+- texto:
+    es: '`HashSet<String>`'
+    en: '`HashSet<String>`'
+  porque:
+    es: Sabría qué productos se han vendido, pero no cuántas veces.
+    en: It would know which products were sold, but not how many times.
+pistas:
+- es: Un valor por cada clave.
+  en: One value per key.
+explicacion:
+  es: 'Contar por nombre es buscar un valor a partir de una clave: un mapa con el nombre como clave y
+    la cuenta como valor, como el `getOrDefault` del temario.'
+  en: 'Counting by name is looking up a value from a key: a map with the name as key and the count as
+    value, as with the `getOrDefault` of the topic.'

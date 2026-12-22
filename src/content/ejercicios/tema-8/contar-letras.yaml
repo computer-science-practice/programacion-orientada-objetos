@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mapa
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "public class Principal {\n    public static void main(String[] args) {\n        String[] letras\
+      \ = {\"a\", \"b\", \"a\", \"c\", \"a\", \"c\"};\n        HashMap<String, Integer> cuenta = new HashMap<>();\n\
+      \        for (String l : letras) {\n            cuenta.put(l, cuenta.getOrDefault(l, 0) + 1);\n\
+      \        }\n        System.out.println(cuenta.get(\"a\") + \" \" + cuenta.get(\"b\") + \" \" + cuenta.get(\"\
+      c\"));\n    }\n}\n"
+    en: "public class Main {\n    public static void main(String[] args) {\n        String[] letters =\
+      \ {\"a\", \"b\", \"a\", \"c\", \"a\", \"c\"};\n        HashMap<String, Integer> count = new HashMap<>();\n\
+      \        for (String l : letters) {\n            count.put(l, count.getOrDefault(l, 0) + 1);\n \
+      \       }\n        System.out.println(count.get(\"a\") + \" \" + count.get(\"b\") + \" \" + count.get(\"\
+      c\"));\n    }\n}\n"
+respuestas:
+  es:
+  - 3 1 2
+  en:
+  - 3 1 2
+pistas:
+- es: La primera vez que sale una letra, `getOrDefault` da 0.
+  en: The first time a letter appears, `getOrDefault` gives 0.
+explicacion:
+  es: Para cada letra se guarda lo que había (0 si no estaba) más 1. `a` sale 3 veces, `b` una y `c` dos.
+  en: For each letter, what was there (0 if it was not) plus 1 is stored. `a` appears 3 times, `b` once
+    and `c` twice.

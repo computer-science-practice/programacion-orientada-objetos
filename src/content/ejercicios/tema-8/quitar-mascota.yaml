@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- lista-en-una-asociacion
+- buscar-en-una-coleccion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program print?
+figura:
+  java:
+    es: "// Libro.java\nclass Libro {\n    private String titulo;\n\n    public Libro(String titulo) {\n\
+      \        this.titulo = titulo;\n    }\n\n    public String getTitulo() {\n        return titulo;\n\
+      \    }\n}\n\n// Estante.java\nclass Estante {\n    private ArrayList<Libro> libros = new ArrayList<>();\n\
+      \n    public void poner(Libro l) {\n        libros.add(l);\n    }\n\n    public boolean quitar(Libro\
+      \ l) {\n        return libros.remove(l);\n    }\n\n    public int cuantos() {\n        return libros.size();\n\
+      \    }\n}\n\n// Principal.java\npublic class Principal {\n    public static void main(String[] args)\
+      \ {\n        Estante e = new Estante();\n        Libro momo = new Libro(\"Momo\");\n        e.poner(momo);\n\
+      \        e.poner(new Libro(\"Dune\"));\n        e.quitar(momo);\n        System.out.println(e.cuantos()\
+      \ + \" \" + e.quitar(new Libro(\"Dune\")));\n    }\n}\n"
+    en: "// Book.java\nclass Book {\n    private String title;\n\n    public Book(String title) {\n  \
+      \      this.title = title;\n    }\n\n    public String getTitle() {\n        return title;\n   \
+      \ }\n}\n\n// Shelf.java\nclass Shelf {\n    private ArrayList<Book> books = new ArrayList<>();\n\
+      \n    public void put(Book l) {\n        books.add(l);\n    }\n\n    public boolean remove(Book\
+      \ l) {\n        return books.remove(l);\n    }\n\n    public int count() {\n        return books.size();\n\
+      \    }\n}\n\n// Main.java\npublic class Main {\n    public static void main(String[] args) {\n \
+      \       Shelf s = new Shelf();\n        Book momo = new Book(\"Momo\");\n        s.put(momo);\n\
+      \        s.put(new Book(\"Dune\"));\n        s.remove(momo);\n        System.out.println(s.count()\
+      \ + \" \" + s.remove(new Book(\"Dune\")));\n    }\n}\n"
+respuestas:
+  es:
+  - 1 false
+  en:
+  - 1 false
+pistas:
+- es: '`remove(x)` busca con `equals`, que aquí compara objetos.'
+  en: '`remove(x)` searches with `equals`, which here compares objects.'
+explicacion:
+  es: 'Quitar `momo` funciona porque es el mismo objeto: queda 1. Quitar un libro nuevo con el título
+    `Dune` no encuentra ninguno igual y devuelve `false`.'
+  en: 'Removing `momo` works because it is the same object: 1 remains. Removing a new book titled `Dune`
+    finds no equal one and returns `false`.'
