@@ -1,0 +1,15 @@
+/* Estilos propios de Diseño y Programación Orientada a Objetos. */
+
+/* Paleta: el verde esmeralda de su logo (tono 140). Más claro en modo oscuro y más oscuro en modo
+   claro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(142, 55%, 13%);
+	--sl-color-accent: hsl(140, 70%, 40%);
+	--sl-color-accent-high: hsl(139, 75%, 78%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(139, 65%, 90%);
+	--sl-color-accent: hsl(142, 80%, 24%);
+	--sl-color-accent-high: hsl(143, 80%, 16%);
+}
