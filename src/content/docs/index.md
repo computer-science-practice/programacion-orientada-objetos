@@ -1,0 +1,63 @@
+---
+title: Diseño y Programación Orientada a Objetos
+description: Material de refuerzo para programar con objetos (clases, encapsulación, asociaciones, herencia, polimorfismo, interfaces, excepciones y pruebas) en Java y con diagramas UML, para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Un programa grande no se entiende como una lista de funciones. Esta asignatura enseña a pensarlo como
+un conjunto de objetos que guardan sus datos, saben hacer cosas y colaboran entre sí: cómo se reparten
+las responsabilidades, cómo se relacionan las clases y cómo se aprovecha lo común sin repetir código.
+Cada idea se ve en Java y, al lado, en un diagrama de clases UML.
+
+Se da por sabida la programación de [Fundamentos de la Programación](https://computer-science-practice.github.io/fundamentos-programacion/)
+y [Fundamentos de la Programación II](https://computer-science-practice.github.io/fundamentos-programacion-2/):
+variables, bucles, funciones, vectores, punteros y listas. El segundo tema hace de puente de C a Java.
+La notación UML que ya explica [Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/)
+se enlaza allí, y aquí se cuenta lo que es propio de los objetos.
+
+Los programas se escriben en Java 21. La web no ejecuta Java: los ejercicios son de leer y razonar sobre
+código, y para programar de verdad hace falta Java en tu ordenador (en Recursos se explica cómo).
+
+Según la universidad, esta materia tiene otros nombres, como "Programación Orientada a Objetos",
+"Programación II" o "Metodología de la Programación". El contenido también puede variar: compáralo con
+la guía docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, técnica o método. Los términos enlazados del texto abren una
+  ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
+Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
+orden.
+
+## Los temas
+
+### Objetos y clases
+
+1. Por qué objetos
+2. De C a Java
+3. Clases y objetos
+4. Encapsulación
+5. Lo que pertenece a la clase
+
+### Relaciones entre objetos
+
+6. Asociaciones
+7. Agregación, composición y clases asociativas
+8. Colecciones y genéricos
+
+### Herencia
+
+9. Herencia
+10. Polimorfismo
+11. Clases abstractas e interfaces
+
+### Programas sólidos
+
+12. Excepciones
+13. Pruebas unitarias
+14. Lambdas y streams
+15. Diseñar una aplicación

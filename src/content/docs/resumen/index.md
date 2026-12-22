@@ -1,0 +1,36 @@
+---
+title: Resumen
+description: Resúmenes de Diseño y Programación Orientada a Objetos para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## Objetos y clases
+
+1. Por qué objetos
+2. De C a Java
+3. Clases y objetos
+4. Encapsulación
+5. Lo que pertenece a la clase
+
+## Relaciones entre objetos
+
+6. Asociaciones
+7. Agregación, composición y clases asociativas
+8. Colecciones y genéricos
+
+## Herencia
+
+9. Herencia
+10. Polimorfismo
+11. Clases abstractas e interfaces
+
+## Programas sólidos
+
+12. Excepciones
+13. Pruebas unitarias
+14. Lambdas y streams
+15. Diseñar una aplicación

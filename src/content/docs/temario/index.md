@@ -1,0 +1,36 @@
+---
+title: Temario
+description: Temario de Diseño y Programación Orientada a Objetos, tema a tema.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Explicación completa de cada tema de la asignatura. Los temas se publican uno a uno.
+
+## Objetos y clases
+
+1. Por qué objetos
+2. De C a Java
+3. Clases y objetos
+4. Encapsulación
+5. Lo que pertenece a la clase
+
+## Relaciones entre objetos
+
+6. Asociaciones
+7. Agregación, composición y clases asociativas
+8. Colecciones y genéricos
+
+## Herencia
+
+9. Herencia
+10. Polimorfismo
+11. Clases abstractas e interfaces
+
+## Programas sólidos
+
+12. Excepciones
+13. Pruebas unitarias
+14. Lambdas y streams
+15. Diseñar una aplicación

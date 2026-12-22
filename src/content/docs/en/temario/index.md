@@ -1,0 +1,36 @@
+---
+title: Lessons
+description: Object-Oriented Design and Programming lessons, topic by topic.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A full explanation of each topic in the subject. Topics are published one at a time.
+
+## Objects and classes
+
+1. Why objects
+2. From C to Java
+3. Classes and objects
+4. Encapsulation
+5. What belongs to the class
+
+## Relationships between objects
+
+6. Associations
+7. Aggregation, composition and association classes
+8. Collections and generics
+
+## Inheritance
+
+9. Inheritance
+10. Polymorphism
+11. Abstract classes and interfaces
+
+## Robust programs
+
+12. Exceptions
+13. Unit testing
+14. Lambdas and streams
+15. Designing an application
