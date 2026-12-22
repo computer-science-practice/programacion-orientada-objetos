@@ -1,0 +1,10 @@
+nombre: { es: "Prueba unitaria", en: "Unit test" }
+tipo: definicion
+definicion:
+  es: "Un método que usa una pieza pequeña del programa, normalmente una clase, y comprueba por sí mismo que el resultado es el esperado. Se ejecutan todas juntas y dicen cuáles fallan, así que avisan de lo que un cambio rompe."
+  en: "A method that uses a small piece of the program, usually a class, and checks by itself that the result is the expected one. They all run together and say which ones fail, so they warn of what a change breaks."
+ejemplo:
+  es: "Una prueba que crea un monedero de 1000 céntimos, paga 450 y comprueba que el saldo es 550."
+  en: "A test that creates a wallet of 1000 cents, pays 450 and checks that the balance is 550."
+alias: { es: ["test", "prueba de regresión"], en: ["test", "regression test"] }
+relacionados: [junit, asercion, elegir-casos-de-prueba, { id: fundamentos-programacion/caso-de-prueba, nombre: { es: "Caso de prueba", en: "Test case" } }]

@@ -1,0 +1,10 @@
+nombre: { es: "Desarrollo guiado por pruebas", en: "Test-driven development" }
+tipo: metodo
+definicion:
+  es: "Escribir primero una prueba que falla, después el código más sencillo que la hace pasar, y ordenar el código con las pruebas como red; y repetir. Obliga a decidir cómo se usa un método antes de cómo se hace."
+  en: "Write first a failing test, then the simplest code that makes it pass, and tidy up the code with the tests as a safety net; and repeat. It forces you to decide how a method is used before how it is done."
+ejemplo:
+  es: "Antes de escribir recargar, una prueba que recarga 200 y comprueba el saldo; falla hasta que el método existe y funciona."
+  en: "Before writing topUp, a test that tops up 200 and checks the balance; it fails until the method exists and works."
+alias: { es: ["TDD"], en: ["TDD"] }
+relacionados: [prueba-unitaria]

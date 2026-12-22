@@ -1,0 +1,10 @@
+nombre: { es: "JUnit", en: "JUnit" }
+tipo: definicion
+definicion:
+  es: "La biblioteca de pruebas más usada en Java. Las pruebas de una clase van en otra terminada en Test, como métodos sin parámetros marcados con @Test. JUnit crea un objeto de la clase de pruebas para cada una y las ejecuta, sin main."
+  en: "The most used testing library in Java. The tests of a class go in another one ending in Test, as methods without parameters marked @Test. JUnit creates an object of the test class for each one and runs them, without main."
+ejemplo:
+  es: "class MonederoTest con @Test void pagarRestaDelSaldo() { … assertEquals(550, m.getSaldo()); }"
+  en: "class WalletTest with @Test void payTakesFromTheBalance() { … assertEquals(550, w.getBalance()); }"
+alias: { es: ["@Test"], en: ["@Test"] }
+relacionados: [prueba-unitaria, asercion, preparar-actuar-comprobar]

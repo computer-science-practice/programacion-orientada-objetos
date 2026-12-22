@@ -31,6 +31,6 @@ Versión condensada de cada tema, pensada para repasar.
 ## Programas sólidos
 
 12. [Excepciones](tema-12/)
-13. Pruebas unitarias
+13. [Pruebas unitarias](tema-13/)
 14. Lambdas y streams
 15. Diseñar una aplicación

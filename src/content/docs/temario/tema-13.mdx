@@ -1,0 +1,312 @@
+---
+title: 'Tema 13. Pruebas unitarias'
+description: 'Comprobar cada clase con pruebas automáticas: pruebas unitarias con JUnit, aserciones, preparar, actuar y comprobar, probar excepciones, qué casos elegir, escribir la prueba antes que el código y cómo escribir código fácil de probar.'
+sidebar:
+  label: '13. Pruebas unitarias'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Hasta ahora, para saber si una clase funcionaba, se escribía un `main` que la usaba, se ejecutaba y se
+miraba la salida. Funciona una vez, pero no escala: cada vez que se cambia algo hay que repetir todas
+las comprobaciones a mano, y mirar la salida con atención. Este tema enseña a escribir esas
+comprobaciones como código, para que el ordenador las repita en un segundo tantas veces como haga
+falta.
+
+## Pruebas unitarias
+
+<Explica concepto="prueba-unitaria">
+
+Una **prueba unitaria** es un método que usa una pieza pequeña del programa, normalmente una clase, y
+comprueba por sí mismo que el resultado es el esperado. Es un
+[[fundamentos-programacion/caso-de-prueba|caso de prueba]] escrito en Java: unos datos, lo que se hace
+con ellos y el resultado que tiene que salir, calculado antes sin el programa.
+
+Lo que cambia es que nadie tiene que mirar la salida. Las pruebas de todas las clases se ejecutan
+juntas y dicen solo cuáles fallan. Eso tiene una consecuencia muy práctica: cuando se cambia una clase,
+basta con volver a ejecutarlas para saber si se ha roto algo que antes funcionaba. Si el tema 4 hubiera
+tenido pruebas de `Hora`, sus dos atributos se habrían cambiado por uno solo sin miedo: las mismas
+pruebas, que solo usan la interfaz pública, tendrían que seguir pasando.
+
+</Explica>
+
+## Una prueba con JUnit
+
+<Explica concepto="junit">
+
+**JUnit** es la biblioteca de pruebas más usada en Java. Las pruebas de una clase se escriben en otra,
+que por costumbre se llama como ella terminada en `Test`. Cada prueba es un método sin parámetros
+marcado con `@Test`:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class MonederoTest {
+    @Test
+    void pagarRestaDelSaldo() {
+        Monedero m = new Monedero(1000);
+        m.pagar(450);
+        assertEquals(550, m.getSaldo());
+    }
+}
+```
+
+`Monedero` es el del tema 4. `assertEquals(550, m.getSaldo())` comprueba que el saldo es 550: si lo es,
+no pasa nada; si no, la prueba falla. El `import static` permite escribir `assertEquals` sin poner
+delante el nombre de su clase, `Assertions`.
+
+No hace falta `main`: JUnit busca los métodos con `@Test`, crea un objeto de la clase de pruebas para
+cada uno y los ejecuta. Los entornos de programación lo hacen con un botón junto a la clase, y marcan
+en verde las pruebas que pasan y en rojo las que fallan. Para una prueba que falla, JUnit dice qué
+esperaba y qué ha salido. Si `pagar` tuviera un error y no restara nada, se vería así:
+
+```text
+pagarRestaDelSaldo() ✘ expected: <550> but was: <1000>
+```
+
+JUnit no viene con Java: hay que añadirlo al proyecto. Los entornos de programación suelen ofrecerse a
+hacerlo al crear la primera prueba, y desde la terminal basta con descargar un único archivo, el lanzador de
+JUnit (`junit-platform-console-standalone`), y usarlo para compilar y ejecutar:
+
+```sh
+javac -cp junit-platform-console-standalone.jar *.java
+java -jar junit-platform-console-standalone.jar execute -cp . --select-class MonederoTest
+```
+
+</Explica>
+
+## Aserciones
+
+<Explica concepto="asercion">
+
+`assertEquals` es una **aserción**: una comprobación que hace fallar la prueba si no se cumple. Las más
+usadas son:
+
+| Aserción | Comprueba que |
+|---|---|
+| `assertEquals(esperado, real)` | Los dos son iguales: con `==` para tipos primitivos y con `equals` para objetos. |
+| `assertTrue(condicion)` y `assertFalse(condicion)` | La condición es cierta, o falsa. |
+| `assertNull(x)` y `assertNotNull(x)` | `x` es `null`, o no lo es. |
+| `assertSame(a, b)` | `a` y `b` apuntan al mismo objeto. |
+| `fail("mensaje")` | Nunca se llega a esa línea: si se llega, la prueba falla. |
+
+Dos detalles con los que es fácil equivocarse:
+
+- En `assertEquals`, el valor esperado va **primero**. Si se cambian de sitio, la prueba funciona igual,
+  pero cuando falla, el mensaje dice al revés qué se esperaba y qué ha salido.
+- Con números con decimales, las cuentas no son exactas, y se compara con un margen:
+  `assertEquals(0.3, 0.1 + 0.2, 0.0001)`. Sin el margen, esa prueba fallaría.
+
+Todas las aserciones admiten un último parámetro con un mensaje, que se escribe si fallan:
+`assertEquals(550, m.getSaldo(), "saldo tras pagar")`.
+
+</Explica>
+
+## Preparar, actuar, comprobar
+
+<Explica concepto="preparar-actuar-comprobar">
+
+Una prueba bien escrita tiene tres partes, en este orden: **preparar** los objetos, **actuar**
+llamando al método que se prueba y **comprobar** el resultado con aserciones. Y prueba una sola cosa, que
+dice su nombre: cuando falla, el nombre ya explica qué se ha roto.
+
+Cuando todas las pruebas de una clase empiezan preparando lo mismo, esa parte puede ir a un método
+marcado con `@BeforeEach`, que JUnit ejecuta antes de cada prueba:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class MonederoTest {
+    private Monedero monedero;
+
+    @BeforeEach
+    void preparar() {
+        monedero = new Monedero(1000);
+    }
+
+    @Test
+    void pagarRestaDelSaldo() {
+        assertTrue(monedero.pagar(450));
+        assertEquals(550, monedero.getSaldo());
+    }
+
+    @Test
+    void noSePagaMasQueElSaldo() {
+        assertFalse(monedero.pagar(1001));
+        assertEquals(1000, monedero.getSaldo());
+    }
+
+    @Test
+    void sePuedePagarElSaldoExacto() {
+        assertTrue(monedero.pagar(1000));
+        assertEquals(0, monedero.getSaldo());
+    }
+
+    @Test
+    void recargarUnaCantidadNegativaNoCambiaNada() {
+        monedero.recargar(-200);
+        assertEquals(1000, monedero.getSaldo());
+    }
+}
+```
+
+Cada prueba empieza con un monedero nuevo de 1000 céntimos, aunque la anterior haya pagado. Las pruebas
+tienen que ser **independientes**: JUnit no promete ejecutarlas en el orden en que están escritas, y una
+prueba que depende de lo que dejó otra falla o pasa según el orden.
+
+</Explica>
+
+## Probar las excepciones
+
+<Explica concepto="probar-excepciones">
+
+Que un método lance una excepción cuando debe también es algo que probar. La `Mascota` del tema 12 lanza
+una `IllegalArgumentException` si no tiene dueño. Con lo que ya se conoce, se puede probar con un `try`:
+
+```java
+@Test
+void unaMascotaNecesitaDueno() {
+    try {
+        new Mascota("Max", null);
+        fail("Debía lanzar IllegalArgumentException");
+    } catch (IllegalArgumentException e) {
+        // es lo esperado
+    }
+}
+```
+
+Si el constructor lanza la excepción, se salta el `fail` y la prueba pasa. Si no la lanza, se llega al
+`fail` y la prueba falla. Como es tan habitual, JUnit tiene una aserción que lo hace en una línea:
+
+```java
+@Test
+void unaMascotaNecesitaDueno() {
+    assertThrows(IllegalArgumentException.class, () -> new Mascota("Max", null));
+}
+```
+
+`() -> new Mascota("Max", null)` es el código que tiene que lanzar la excepción, escrito para que
+`assertThrows` lo ejecute cuando quiera. Es una expresión lambda, que el tema 14 explica con calma; de
+momento basta con copiar la forma.
+
+</Explica>
+
+## Qué casos probar
+
+<Explica concepto="elegir-casos-de-prueba">
+
+Las pruebas no pueden probarlo todo, así que hay que elegir. Unas pautas:
+
+- **Un caso normal** de cada cosa que hace la clase.
+- **Los [[fundamentos-programacion/valor-limite|valores límite]]**, donde un `<` en lugar de un `<=`
+  cambia el resultado: pagar el saldo exacto, sumar minutos que llegan justo a la hora en punto.
+- **Los casos especiales**: cero, una lista vacía, `null`, cruzar la medianoche.
+- **Lo que tiene que fallar**: datos no válidos y las excepciones que deben lanzar.
+
+Para `sumarMinutos` de `Hora`, por ejemplo:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class HoraTest {
+    @Test
+    void sumarSinCambiarDeHora() {
+        Hora h = new Hora(10, 0);
+        h.sumarMinutos(30);
+        assertEquals(10, h.getHoras());
+        assertEquals(30, h.getMinutos());
+    }
+
+    @Test
+    void sumarHastaLaHoraEnPunto() {
+        Hora h = new Hora(10, 45);
+        h.sumarMinutos(15);
+        assertEquals(11, h.getHoras());
+        assertEquals(0, h.getMinutos());
+    }
+
+    @Test
+    void sumarPasadaLaMedianoche() {
+        Hora h = new Hora(23, 50);
+        h.sumarMinutos(20);
+        assertEquals(0, h.getHoras());
+        assertEquals(10, h.getMinutos());
+    }
+
+    @Test
+    void sumarMinutosNegativosNoCambiaNada() {
+        Hora h = new Hora(8, 15);
+        h.sumarMinutos(-30);
+        assertEquals(8, h.getHoras());
+        assertEquals(15, h.getMinutos());
+    }
+}
+```
+
+Estas pruebas pasan con las dos versiones de `Hora` del tema 4, porque solo usan su interfaz pública.
+Una prueba que dependiera de cómo se guardan los datos, en cambio, se rompería con cada cambio de
+representación.
+
+Que todas las pruebas pasen no demuestra que no haya errores: solo que no los hay en los casos probados.
+Por eso importa elegirlos bien.
+
+</Explica>
+
+## Escribir la prueba antes
+
+<Explica concepto="desarrollo-guiado-por-pruebas">
+
+Una forma de trabajar muy extendida le da la vuelta al orden: primero se escribe la prueba y después el
+código. Es el **desarrollo guiado por pruebas**, y avanza en pasos cortos:
+
+1. Escribir una prueba de lo siguiente que tiene que hacer la clase. Falla, porque aún no lo hace (o ni
+   siquiera compila).
+2. Escribir el código más sencillo que la haga pasar.
+3. Ordenar el código, con la seguridad de que las pruebas avisan si algo se rompe. Y vuelta al paso 1.
+
+Escribir antes la prueba obliga a decidir cómo se usa el método (su nombre, sus parámetros, qué
+devuelve) antes de pensar en cómo se hace, que es el orden correcto de las decisiones. Y al terminar,
+todo el código tiene pruebas.
+
+</Explica>
+
+## Código fácil de probar
+
+<Explica concepto="codigo-facil-de-probar">
+
+Hay código que cuesta mucho probar. Un método que escribe su resultado con `System.out.println` no deja
+nada que comparar con `assertEquals`. Uno que lee del teclado necesita a alguien que escriba. Uno que
+hace diez cosas necesita pruebas enormes.
+
+Por eso el código fácil de probar se parece mucho al código bien diseñado:
+
+- Los métodos **devuelven** el resultado en lugar de escribirlo, como el `ficha()` del tema 10, y quien
+  lo necesite lo escribe. Así `ficha()` se prueba con un `assertEquals`.
+- La **lógica** (calcular, decidir, guardar) va en clases que no leen ni escriben nada, y la entrada y la
+  salida, en otras aparte. El tema 15 lleva esta idea a una aplicación entera.
+- Cada clase y cada método hacen **una sola cosa**.
+
+Si una clase es difícil de probar, suele ser una señal de que hace demasiado.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una prueba que compruebe que pagar 0 céntimos devuelve `false` y no cambia el saldo.
+2. ¿Qué pasa si, en una prueba, se escribe `assertEquals(m.getSaldo(), 550)` y el saldo es 1000? ¿Falla
+   la prueba? ¿Qué dice el mensaje?
+3. Escribe las pruebas de `Encuesta` del tema 4: que votar suma un voto a su opción, y que cambiar el
+   vector que devuelve `getVotos` no cambia la encuesta.
+4. Escribe una prueba que compruebe que no se puede crear una sexta mascota para el mismo dueño.
+5. Un método `void mostrarInventario()` recorre la lista de herramientas y escribe la ficha de cada
+   una. ¿Cómo lo cambiarías para poder probarlo con `assertEquals`?

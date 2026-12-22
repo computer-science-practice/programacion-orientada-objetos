@@ -1,0 +1,314 @@
+---
+title: 'Topic 13. Unit testing'
+description: 'Checking each class with automatic tests: unit tests with JUnit, assertions, arrange, act and assert, testing exceptions, which cases to choose, writing the test before the code and how to write code that is easy to test.'
+sidebar:
+  label: '13. Unit testing'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Until now, to find out whether a class worked, you wrote a `main` that used it, ran it and looked at the
+output. That works once, but it does not scale: every time something changes, all the checks have to be
+repeated by hand, looking carefully at the output. This topic teaches how to write those checks as code,
+so that the computer repeats them in a second as many times as needed.
+
+## Unit tests
+
+<Explica concepto="prueba-unitaria">
+
+A **unit test** is a method that uses a small piece of the program, usually a class, and checks by
+itself that the result is the expected one. It is a [[fundamentos-programacion/caso-de-prueba|test case]]
+written in Java: some data, what is done with them and the result that must come out, worked out
+beforehand without the program.
+
+What changes is that nobody has to look at the output. The tests of all the classes run together and
+only say which ones fail. That has a very practical consequence: when a class changes, it is enough to
+run them again to know whether something that used to work has broken. If topic 4 had had tests for
+`Time`, its two attributes could have been replaced by one without fear: the same tests, which only use
+the public interface, would have to keep passing.
+
+</Explica>
+
+## A test with JUnit
+
+<Explica concepto="junit">
+
+**JUnit** is the most used testing library in Java. The tests of a class are written in another one,
+which by convention has the same name ending in `Test`. Each test is a method without parameters marked
+with `@Test`:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class WalletTest {
+    @Test
+    void payTakesFromTheBalance() {
+        Wallet w = new Wallet(1000);
+        w.pay(450);
+        assertEquals(550, w.getBalance());
+    }
+}
+```
+
+`Wallet` is the one from topic 4. `assertEquals(550, w.getBalance())` checks that the balance is 550: if
+it is, nothing happens; if not, the test fails. The `import static` lets you write `assertEquals` without
+its class name, `Assertions`, in front.
+
+No `main` is needed: JUnit looks for the methods with `@Test`, creates an object of the test class for
+each one and runs them. Development environments do it with a button next to the class, and mark in
+green the tests that pass and in red those that fail. For a failing test, JUnit says what it expected and
+what came out. If `pay` had a bug and took nothing off, it would look like this:
+
+```text
+payTakesFromTheBalance() ✘ expected: <550> but was: <1000>
+```
+
+JUnit does not come with Java: it has to be added to the project. Development environments usually
+offer to do it when creating the first test, and from the terminal it is enough to download a single
+file, the JUnit launcher (`junit-platform-console-standalone`), and use it to compile and run:
+
+```sh
+javac -cp junit-platform-console-standalone.jar *.java
+java -jar junit-platform-console-standalone.jar execute -cp . --select-class WalletTest
+```
+
+</Explica>
+
+## Assertions
+
+<Explica concepto="asercion">
+
+`assertEquals` is an **assertion**: a check that makes the test fail if it does not hold. The most used
+are:
+
+| Assertion | Checks that |
+|---|---|
+| `assertEquals(expected, actual)` | Both are equal: with `==` for primitive types and with `equals` for objects. |
+| `assertTrue(condition)` and `assertFalse(condition)` | The condition is true, or false. |
+| `assertNull(x)` and `assertNotNull(x)` | `x` is `null`, or it is not. |
+| `assertSame(a, b)` | `a` and `b` point to the same object. |
+| `fail("message")` | That line is never reached: if it is, the test fails. |
+
+Two details that are easy to get wrong:
+
+- In `assertEquals`, the expected value goes **first**. If they are swapped, the test works the same, but
+  when it fails, the message says the other way round what was expected and what came out.
+- With decimal numbers, the arithmetic is not exact, and they are compared with a margin:
+  `assertEquals(0.3, 0.1 + 0.2, 0.0001)`. Without the margin, that test would fail.
+
+All assertions accept a last parameter with a message, which is printed if they fail:
+`assertEquals(550, w.getBalance(), "balance after paying")`.
+
+</Explica>
+
+## Arrange, act, assert
+
+<Explica concepto="preparar-actuar-comprobar">
+
+A well-written test has three parts, in this order: **arrange** the objects, **act** by calling the
+method being tested and **assert** the result with assertions. And it tests a single thing, which its
+name says: when it fails, the name already explains what has broken.
+
+When all the tests of a class start by preparing the same thing, that part can go in a method marked
+with `@BeforeEach`, which JUnit runs before each test:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class WalletTest {
+    private Wallet wallet;
+
+    @BeforeEach
+    void setUp() {
+        wallet = new Wallet(1000);
+    }
+
+    @Test
+    void payTakesFromTheBalance() {
+        assertTrue(wallet.pay(450));
+        assertEquals(550, wallet.getBalance());
+    }
+
+    @Test
+    void cannotPayMoreThanTheBalance() {
+        assertFalse(wallet.pay(1001));
+        assertEquals(1000, wallet.getBalance());
+    }
+
+    @Test
+    void canPayTheExactBalance() {
+        assertTrue(wallet.pay(1000));
+        assertEquals(0, wallet.getBalance());
+    }
+
+    @Test
+    void toppingUpANegativeAmountChangesNothing() {
+        wallet.topUp(-200);
+        assertEquals(1000, wallet.getBalance());
+    }
+}
+```
+
+Each test starts with a new wallet of 1000 cents, even if the previous one has paid. Tests have to be
+**independent**: JUnit does not promise to run them in the order they are written, and a test that
+depends on what another left behind fails or passes depending on the order.
+
+</Explica>
+
+## Testing exceptions
+
+<Explica concepto="probar-excepciones">
+
+That a method throws an exception when it should is also something to test. The `Pet` of topic 12 throws
+an `IllegalArgumentException` if it has no owner. With what we already know, it can be tested with a
+`try`:
+
+```java
+@Test
+void aPetNeedsAnOwner() {
+    try {
+        new Pet("Max", null);
+        fail("Should have thrown IllegalArgumentException");
+    } catch (IllegalArgumentException e) {
+        // this is what we expect
+    }
+}
+```
+
+If the constructor throws the exception, the `fail` is skipped and the test passes. If it does not throw
+it, the `fail` is reached and the test fails. Since this is so common, JUnit has an assertion that does it
+in one line:
+
+```java
+@Test
+void aPetNeedsAnOwner() {
+    assertThrows(IllegalArgumentException.class, () -> new Pet("Max", null));
+}
+```
+
+`() -> new Pet("Max", null)` is the code that has to throw the exception, written so that `assertThrows`
+runs it when it wants. It is a lambda expression, which topic 14 explains carefully; for now it is
+enough to copy the form.
+
+</Explica>
+
+## Which cases to test
+
+<Explica concepto="elegir-casos-de-prueba">
+
+Tests cannot test everything, so you have to choose. Some guidelines:
+
+- **A normal case** of each thing the class does.
+- **The [[fundamentos-programacion/valor-limite|boundary values]]**, where a `<` instead of a `<=`
+  changes the result: paying the exact balance, adding minutes that reach exactly the hour.
+- **Special cases**: zero, an empty list, `null`, going past midnight.
+- **What has to fail**: invalid data and the exceptions they must throw.
+
+For `addMinutes` of `Time`, for example:
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class TimeTest {
+    @Test
+    void addWithoutChangingTheHour() {
+        Time t = new Time(10, 0);
+        t.addMinutes(30);
+        assertEquals(10, t.getHours());
+        assertEquals(30, t.getMinutes());
+    }
+
+    @Test
+    void addUpToTheHour() {
+        Time t = new Time(10, 45);
+        t.addMinutes(15);
+        assertEquals(11, t.getHours());
+        assertEquals(0, t.getMinutes());
+    }
+
+    @Test
+    void addPastMidnight() {
+        Time t = new Time(23, 50);
+        t.addMinutes(20);
+        assertEquals(0, t.getHours());
+        assertEquals(10, t.getMinutes());
+    }
+
+    @Test
+    void addingNegativeMinutesChangesNothing() {
+        Time t = new Time(8, 15);
+        t.addMinutes(-30);
+        assertEquals(8, t.getHours());
+        assertEquals(15, t.getMinutes());
+    }
+}
+```
+
+These tests pass with both versions of `Time` from topic 4, because they only use its public interface.
+A test that depended on how the data is stored, on the other hand, would break with every change of
+representation.
+
+All tests passing does not prove that there are no bugs: only that there are none in the cases tested.
+That is why choosing them well matters.
+
+</Explica>
+
+## Writing the test first
+
+<Explica concepto="desarrollo-guiado-por-pruebas">
+
+A very widespread way of working turns the order round: first the test is written and then the code.
+This is **test-driven development**, and it moves forward in short steps:
+
+1. Write a test of the next thing the class has to do. It fails, because it does not do it yet (or it
+   does not even compile).
+2. Write the simplest code that makes it pass.
+3. Tidy up the code, safe in the knowledge that the tests will warn if something breaks. And back to
+   step 1.
+
+Writing the test first forces you to decide how the method is used (its name, its parameters, what it
+returns) before thinking about how it is done, which is the right order of decisions. And at the end,
+all the code has tests.
+
+</Explica>
+
+## Code that is easy to test
+
+<Explica concepto="codigo-facil-de-probar">
+
+Some code is very hard to test. A method that prints its result with `System.out.println` leaves nothing
+to compare with `assertEquals`. One that reads from the keyboard needs someone to type. One that does
+ten things needs huge tests.
+
+That is why code that is easy to test looks a lot like well-designed code:
+
+- Methods **return** the result instead of printing it, like the `card()` of topic 10, and whoever needs
+  it prints it. That way `card()` is tested with an `assertEquals`.
+- The **logic** (calculating, deciding, storing) goes in classes that neither read nor print anything,
+  and input and output go in separate ones. Topic 15 takes this idea to a whole application.
+- Each class and each method does **a single thing**.
+
+If a class is hard to test, it is usually a sign that it does too much.
+
+</Explica>
+
+## Practice
+
+1. Write a test that checks that paying 0 cents returns `false` and does not change the balance.
+2. What happens if a test says `assertEquals(w.getBalance(), 550)` and the balance is 1000? Does the test
+   fail? What does the message say?
+3. Write the tests of `Poll` from topic 4: that voting adds a vote to its option, and that changing the
+   array returned by `getVotes` does not change the poll.
+4. Write a test that checks that a sixth pet cannot be created for the same owner.
+5. A method `void showInventory()` goes through the list of tools and prints the card of each one. How
+   would you change it so that it can be tested with `assertEquals`?

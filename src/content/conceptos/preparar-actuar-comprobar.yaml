@@ -1,0 +1,13 @@
+nombre: { es: "Preparar, actuar, comprobar", en: "Arrange, act, assert" }
+tipo: metodo
+definicion:
+  es: "Una prueba prepara los objetos, llama al método que se prueba y comprueba el resultado, y prueba una sola cosa, que dice su nombre. Lo que preparan todas va en un método @BeforeEach. Las pruebas son independientes: ninguna depende de otra ni de su orden."
+  en: "A test arranges the objects, calls the method being tested and asserts the result, and tests a single thing, which its name says. What they all prepare goes in a @BeforeEach method. Tests are independent: none depends on another or on their order."
+ejemplo:
+  es: "@BeforeEach void preparar() { monedero = new Monedero(1000); } da a cada prueba un monedero nuevo."
+  en: "@BeforeEach void setUp() { wallet = new Wallet(1000); } gives each test a new wallet."
+alias: { es: ["@BeforeEach", "AAA"], en: ["@BeforeEach", "AAA"] }
+relacionados: [junit, prueba-unitaria]
+errores:
+  - es: "Escribir una prueba que cuenta con lo que dejó otra: pasa o falla según el orden."
+    en: "Writing a test that counts on what another left behind: it passes or fails depending on the order."

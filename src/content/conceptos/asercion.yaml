@@ -1,0 +1,13 @@
+nombre: { es: "Aserción", en: "Assertion" }
+tipo: definicion
+definicion:
+  es: "Una comprobación que hace fallar la prueba si no se cumple: assertEquals(esperado, real), assertTrue, assertFalse, assertNull, assertNotNull, assertSame y fail. Con decimales, assertEquals lleva un margen."
+  en: "A check that makes the test fail if it does not hold: assertEquals(expected, actual), assertTrue, assertFalse, assertNull, assertNotNull, assertSame and fail. With decimals, assertEquals takes a margin."
+ejemplo:
+  es: "assertEquals(0.3, 0.1 + 0.2, 0.0001) pasa; sin el margen, fallaría."
+  en: "assertEquals(0.3, 0.1 + 0.2, 0.0001) passes; without the margin, it would fail."
+alias: { es: ["assertEquals", "assertTrue", "fail"], en: ["assertEquals", "assertTrue", "fail"] }
+relacionados: [junit, probar-excepciones]
+errores:
+  - es: "Poner primero el valor real en assertEquals: el mensaje de fallo dice al revés qué se esperaba."
+    en: "Putting the actual value first in assertEquals: the failure message says the other way round what was expected."

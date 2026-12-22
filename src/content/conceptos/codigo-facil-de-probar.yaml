@@ -1,0 +1,9 @@
+nombre: { es: "Código fácil de probar", en: "Code that is easy to test" }
+tipo: regla
+definicion:
+  es: "Los métodos devuelven su resultado en lugar de escribirlo, la lógica va en clases que no leen ni escriben, y cada método hace una sola cosa. Una clase difícil de probar suele hacer demasiado."
+  en: "Methods return their result instead of printing it, logic goes in classes that neither read nor print, and each method does a single thing. A class that is hard to test usually does too much."
+ejemplo:
+  es: "ficha() devuelve un String y se prueba con assertEquals; un método que lo escribiera con println no se podría comparar."
+  en: "card() returns a String and is tested with assertEquals; a method that printed it with println could not be compared."
+relacionados: [prueba-unitaria, encapsulacion]

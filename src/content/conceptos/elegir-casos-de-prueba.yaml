@@ -1,0 +1,12 @@
+nombre: { es: "Elegir los casos de prueba", en: "Choosing test cases" }
+tipo: metodo
+definicion:
+  es: "Un caso normal de cada cosa que hace la clase, los valores límite, los casos especiales (cero, vacío, null) y lo que tiene que fallar. Que todas pasen no demuestra que no haya errores, solo que no los hay en esos casos."
+  en: "A normal case of each thing the class does, the boundary values, the special cases (zero, empty, null) and what has to fail. All passing does not prove there are no bugs, only that there are none in those cases."
+ejemplo:
+  es: "Para sumarMinutos: sin cambiar de hora, hasta la hora en punto, pasada la medianoche y con minutos negativos."
+  en: "For addMinutes: without changing the hour, up to the hour, past midnight and with negative minutes."
+relacionados: [prueba-unitaria, { id: fundamentos-programacion/valor-limite, nombre: { es: "Valor límite", en: "Boundary value" } }]
+errores:
+  - es: "Probar los detalles de cómo se guardan los datos: la prueba se rompe al cambiar la representación."
+    en: "Testing the details of how the data is stored: the test breaks when the representation changes."

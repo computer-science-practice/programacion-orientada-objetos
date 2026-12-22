@@ -1,0 +1,10 @@
+nombre: { es: "Probar excepciones", en: "Testing exceptions" }
+tipo: metodo
+definicion:
+  es: "Para probar que un método lanza una excepción: un try con fail después de la llamada y la excepción en el catch, o en una línea, assertThrows(Clase.class, () -> llamada)."
+  en: "To test that a method throws an exception: a try with fail after the call and the exception in the catch, or in one line, assertThrows(Class.class, () -> call)."
+ejemplo:
+  es: "assertThrows(IllegalArgumentException.class, () -> new Mascota(\"Max\", null));"
+  en: "assertThrows(IllegalArgumentException.class, () -> new Pet(\"Max\", null));"
+alias: { es: ["assertThrows"], en: ["assertThrows"] }
+relacionados: [asercion, try-catch, lanzar-excepcion]
