@@ -1,0 +1,13 @@
+nombre: { es: "Clase genérica", en: "Generic class" }
+tipo: definicion
+definicion:
+  es: "Una clase propia con parámetros de tipo, class Par<A, B>, que en cada uso se sustituyen por tipos concretos. En UML, los parámetros van en una caja discontinua en la esquina."
+  en: "A class of your own with type parameters, class Pair<A, B>, which are replaced by concrete types in each use. In UML, the parameters go in a dashed box in the corner."
+ejemplo:
+  es: "Par<String, Integer> p = new Par<>(\"Regar\", 10); p.getPrimero() es un String."
+  en: "Pair<String, Integer> p = new Pair<>(\"Water\", 10); p.getFirst() is a String."
+alias: { es: ["método genérico", "clase parametrizada"], en: ["generic method", "parameterised class"] }
+relacionados: [tipo-generico]
+errores:
+  - es: "Usar dentro de la clase métodos de A o B que no sean toString o equals: no se sabe qué tipo serán."
+    en: "Using methods of A or B inside the class other than toString or equals: their type is not known."

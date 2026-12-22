@@ -20,7 +20,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 6. [Asociaciones](tema-6/)
 7. [Agregación, composición y clases asociativas](tema-7/)
-8. Colecciones y genéricos
+8. [Colecciones y genéricos](tema-8/)
 
 ## Herencia
 

@@ -1,0 +1,13 @@
+nombre: { es: "Lista (ArrayList)", en: "List (ArrayList)" }
+tipo: definicion
+definicion:
+  es: "Una colección con orden, posiciones y repetidos que crece sola. Métodos: add, get, set, remove, size, contains, indexOf. Se recorre con for-each y se escribe bien con println."
+  en: "A collection with order, positions and duplicates that grows on its own. Methods: add, get, set, remove, size, contains, indexOf. It is traversed with for-each and prints properly with println."
+ejemplo:
+  es: "ArrayList<String> tareas = new ArrayList<>(); tareas.add(\"Regar\"); tareas.get(0) da \"Regar\"."
+  en: "ArrayList<String> tasks = new ArrayList<>(); tasks.add(\"Water\"); tasks.get(0) gives \"Water\"."
+alias: { es: ["ArrayList", "colección"], en: ["ArrayList", "collection"] }
+relacionados: [tipo-generico, elegir-una-coleccion, iterador, vector-en-java, { id: fundamentos-programacion/lista-o-vector, nombre: { es: "Lista o vector", en: "List or array" } }]
+errores:
+  - es: "Pedir una posición que no existe: el programa se detiene con un error, como en los vectores."
+    en: "Asking for a position that does not exist: the program stops with an error, as with arrays."

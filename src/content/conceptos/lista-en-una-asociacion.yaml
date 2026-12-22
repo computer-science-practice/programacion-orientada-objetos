@@ -1,0 +1,14 @@
+nombre: { es: "Lista en una asociación", en: "List in an association" }
+tipo: regla
+definicion:
+  es: "Una asociación con multiplicidad * se programa con una lista, sin máximo ni contador. Se devuelve una copia de la lista, y en el diagrama la lista no se dibuja."
+  en: "An association with multiplicity * is programmed with a list, with no maximum or counter. A copy of the list is returned, and the list is not drawn in the diagram."
+ejemplo:
+  es: "private ArrayList<Mascota> mascotas; y getMascotas() devuelve new ArrayList<>(mascotas)."
+  en: "private ArrayList<Pet> pets; and getPets() returns new ArrayList<>(pets)."
+relacionados: [multiplicidad-en-java, lista, copia-defensiva]
+errores:
+  - es: "Devolver la lista del atributo: quien la recibe puede añadir o quitar sin pasar por la clase."
+    en: "Returning the attribute's list: whoever receives it can add or remove without going through the class."
+  - es: "Dibujar ArrayList como una clase en el diagrama."
+    en: "Drawing ArrayList as a class in the diagram."

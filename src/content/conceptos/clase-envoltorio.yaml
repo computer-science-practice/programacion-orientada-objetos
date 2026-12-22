@@ -1,0 +1,15 @@
+nombre: { es: "Clase envoltorio", en: "Wrapper class" }
+tipo: definicion
+definicion:
+  es: "La clase que guarda un valor primitivo dentro de un objeto: Integer, Double, Boolean, Character… Hace falta en los genéricos, que solo admiten clases, y Java convierte de una a otro solo."
+  en: "The class that stores a primitive value inside an object: Integer, Double, Boolean, Character… It is needed in generics, which only accept classes, and Java converts between them on its own."
+ejemplo:
+  es: "ArrayList<Integer> minutos; minutos.add(30) guarda un Integer, y for (int m : minutos) lo vuelve a pasar a int."
+  en: "ArrayList<Integer> minutes; minutes.add(30) stores an Integer, and for (int m : minutes) turns it back into an int."
+alias: { es: ["Integer", "Double", "autoboxing"], en: ["Integer", "Double", "autoboxing"] }
+relacionados: [tipo-generico, tipo-primitivo, "null"]
+errores:
+  - es: "En una lista de Integer, remove(1) quita la posición 1, no el número 1: para el número, remove(Integer.valueOf(1))."
+    en: "In a list of Integer, remove(1) removes position 1, not the number 1: for the number, remove(Integer.valueOf(1))."
+  - es: "Comparar dos Integer con ==: compara referencias, y con valores grandes falla. Se usa equals."
+    en: "Comparing two Integer objects with ==: it compares references, and with large values it fails. Use equals."

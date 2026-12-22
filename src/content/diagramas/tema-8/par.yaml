@@ -1,0 +1,8 @@
+# Una clase genérica con dos parámetros de tipo.
+entidades:
+  par:
+    nombre: Par|Pair
+    en: [0, 0]
+    parametros: 'A, B'
+    atributos: ['- primero: A|- first: A', '- segundo: B|- second: B']
+    operaciones: ['+ Par(primero: A, segundo: B)|+ Pair(first: A, second: B)', '+ getPrimero(): A|+ getFirst(): A', '+ getSegundo(): B|+ getSecond(): B']

@@ -1,0 +1,15 @@
+nombre: { es: "Iterador", en: "Iterator" }
+tipo: definicion
+definicion:
+  es: "Un objeto que recorre una colección: hasNext() dice si quedan elementos, next() da el siguiente y remove() quita el último que dio. Es la forma segura de borrar mientras se recorre."
+  en: "An object that traverses a collection: hasNext() says whether elements remain, next() gives the next one and remove() removes the last one it gave. It is the safe way to delete while traversing."
+ejemplo:
+  es: "Iterator<Tarea> it = lista.iterator(); while (it.hasNext()) { if (it.next().isHecha()) it.remove(); }"
+  en: "Iterator<Task> it = list.iterator(); while (it.hasNext()) { if (it.next().isDone()) it.remove(); }"
+alias: { es: ["Iterator", "ConcurrentModificationException"], en: ["Iterator", "ConcurrentModificationException"] }
+relacionados: [lista, bucle-for-each]
+errores:
+  - es: "Quitar elementos de la lista dentro de un for-each: casi siempre el programa se detiene con ConcurrentModificationException, y si no, se salta elementos."
+    en: "Removing elements from the list inside a for-each: the program almost always stops with ConcurrentModificationException, and if not, it skips elements."
+  - es: "Recorrer con índices hacia delante y quitar: se salta el elemento que pasa a ocupar el hueco."
+    en: "Going forwards with indexes and removing: it skips the element that moves into the gap."

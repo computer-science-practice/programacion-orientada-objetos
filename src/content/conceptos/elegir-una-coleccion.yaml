@@ -1,0 +1,9 @@
+nombre: { es: "Elegir una colección", en: "Choosing a collection" }
+tipo: metodo
+definicion:
+  es: "Secuencia con orden, posiciones y repetidos: ArrayList. Saber si algo está, sin repetidos: HashSet. Buscar por una clave: HashMap. Con orden: TreeSet o TreeMap. Tamaño fijo o muchos números: un vector."
+  en: "A sequence with order, positions and duplicates: ArrayList. Knowing whether something is there, without duplicates: HashSet. Looking up by a key: HashMap. Sorted: TreeSet or TreeMap. Fixed size or many numbers: an array."
+ejemplo:
+  es: "Las tareas del día, ArrayList; las etiquetas usadas, HashSet; las tareas de cada etiqueta, HashMap."
+  en: "Today's tasks, ArrayList; the tags used, HashSet; the tasks of each tag, HashMap."
+relacionados: [lista, conjunto, mapa, vector-en-java, { id: fundamentos-programacion-2/elegir-la-estructura, nombre: { es: "Elegir la estructura", en: "Choosing the structure" } }]

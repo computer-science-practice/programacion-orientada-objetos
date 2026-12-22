@@ -1,0 +1,482 @@
+---
+title: 'Topic 8. Collections and generics'
+description: "Java's collections instead of arrays with a counter: lists, maps and sets; generic types, the wrapper classes of the primitives, traversing and removing with an iterator, and generic classes of your own."
+sidebar:
+  label: '8. Collections and generics'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+In topics 6 and 7, each association with multiplicity `*` needed an array, a counter and a maximum: five
+pets per owner, twenty lines per invoice. Also, removing an element meant moving all the ones after
+it, as with the [[fundamentos-programacion/desplazar-elementos|tables]] in C. Java comes with ready-made
+structures that solve this: **collections**. This topic explains the three most used ones with a to-do
+list example.
+
+## Lists
+
+<Explica concepto="lista">
+
+An `ArrayList` is a list of objects that grows on its own: it has no maximum, and when an element is
+removed it moves the ones after it by itself. It is in the `java.util` package, so it is imported:
+
+```java
+import java.util.ArrayList;
+
+public class Tasks {
+    public static void main(String[] args) {
+        ArrayList<String> tasks = new ArrayList<>();
+        tasks.add("Buy bread");
+        tasks.add("Call the plumber");
+        tasks.add("Water the plants");
+        tasks.add(1, "Take out the rubbish");
+        System.out.println(tasks);
+        System.out.println(tasks.size() + " tasks; the first is " + tasks.get(0));
+        tasks.remove("Buy bread");
+        tasks.set(0, "Take out the rubbish and the glass");
+        System.out.println(tasks.contains("Water the plants") + " " + tasks.indexOf("Water the plants"));
+        for (String t : tasks) {
+            System.out.println("- " + t);
+        }
+    }
+}
+```
+
+```text
+[Buy bread, Take out the rubbish, Call the plumber, Water the plants]
+4 tasks; the first is Buy bread
+true 2
+- Take out the rubbish and the glass
+- Call the plumber
+- Water the plants
+```
+
+The most used methods:
+
+| Method | Does |
+|---|---|
+| `add(x)` | Adds `x` at the end |
+| `add(i, x)` | Puts it at position `i` and moves the ones after it |
+| `get(i)` | Returns the one at position `i`, from 0 |
+| `set(i, x)` | Changes the one at position `i` |
+| `remove(i)` or `remove(x)` | Removes the one at position `i`, or the first equal to `x` |
+| `size()` | How many there are |
+| `isEmpty()` | Whether there are none |
+| `contains(x)` and `indexOf(x)` | Whether `x` is there, and at which position (`-1` if not) |
+| `clear()` | Removes them all |
+
+Unlike an array, a list prints properly with `println`, and it is traversed with the same
+[[bucle-for-each|for-each loop]]. As with arrays, asking for a position that does not exist stops the
+program with an error.
+
+</Explica>
+
+## Generic types
+
+<Explica concepto="tipo-generico">
+
+`ArrayList<String>` reads "list of strings". `ArrayList` is a **generic type**: a class with a type
+parameter, between `<` and `>`, decided when it is used. The same class works for lists of texts, of
+tasks or of pets, and the compiler checks that only the right things go into each:
+
+```java
+tasks.add(42);   // does not compile
+```
+
+That is why `tasks.get(0)` returns a `String` and can be stored straight into a `String` variable. When
+creating the object, the type can be left empty, `new ArrayList<>()`, because the compiler takes it from
+the declaration. Those empty `<>` are sometimes called the "diamond".
+
+</Explica>
+
+<Explica concepto="clase-envoltorio">
+
+A generic type only accepts classes, not [[tipo-primitivo|primitive types]]: `ArrayList<int>` does not
+compile. For each primitive there is a **wrapper class** that stores its value inside an object:
+`Integer` for `int`, `Double` for `double`, `Boolean`, `Character`, `Long`… Java converts from one to the
+other on its own, so they are used almost without noticing:
+
+```java
+import java.util.ArrayList;
+
+public class Minutes {
+    public static void main(String[] args) {
+        ArrayList<Integer> minutes = new ArrayList<>();
+        minutes.add(30);
+        minutes.add(15);
+        minutes.add(45);
+        int total = 0;
+        for (int m : minutes) {
+            total = total + m;
+        }
+        System.out.println(total);
+        minutes.remove(1);
+        System.out.println(minutes);
+        minutes.remove(Integer.valueOf(30));
+        System.out.println(minutes);
+    }
+}
+```
+
+```text
+90
+[30, 45]
+[45]
+```
+
+There are two traps:
+
+- **`remove` with a number.** In a list of `Integer`, `remove(1)` removes the one at position 1, not the
+  number 1. To remove a value you have to pass it an object: `remove(Integer.valueOf(30))`.
+- **`==` between wrappers.** Two `Integer` values are objects, and `==` compares references. With small
+  numbers it seems to work, because Java reuses the objects from -128 to 127, but with 1000 it no longer
+  does. They are compared with `equals`, or by turning them into `int` first.
+
+Also, an `Integer` can be `null`, and turning `null` into an `int` stops the program with a
+`NullPointerException`.
+
+</Explica>
+
+## Searching and removing
+
+<Explica concepto="buscar-en-una-coleccion">
+
+`contains`, `indexOf` and `remove(x)` look for an element equal to `x`, and to decide whether they are
+equal they use each element's `equals` method. With texts and wrappers it works as expected. With
+objects of a class of your own, for now, it does not:
+
+```java
+public class Task {
+    private String title;
+    private int minutes;
+    private boolean done;
+
+    public Task(String title, int minutes) {
+        this.title = title;
+        this.minutes = minutes;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public boolean isDone() {
+        return done;
+    }
+
+    public void finish() {
+        done = true;
+    }
+
+    public String toString() {
+        return title + (done ? " (done)" : "");
+    }
+}
+```
+
+```java
+import java.util.ArrayList;
+
+public class Search {
+    public static void main(String[] args) {
+        ArrayList<Task> list = new ArrayList<>();
+        Task water = new Task("Water", 10);
+        list.add(water);
+        System.out.println(list.contains(water));
+        System.out.println(list.contains(new Task("Water", 10)));
+    }
+}
+```
+
+```text
+true
+false
+```
+
+`Task` has no `equals` of its own, and without it two tasks are only equal if they are the same object:
+the usual [[identidad-de-un-objeto|identity]]. Topic 9 explains where that `equals` comes from and how to
+write one that compares the data.
+
+</Explica>
+
+<Explica concepto="iterador">
+
+Removing elements from a list while going through it with a for-each loop does not work: the list
+changes underneath the traversal. Almost always the program stops with an error,
+`ConcurrentModificationException`, and in some cases, such as removing the second to last, the loop
+ends early and skips elements without warning.
+
+```java
+for (Task t : list) {
+    if (t.isDone()) {
+        list.remove(t);   // wrong: changes the list while traversing it
+    }
+}
+```
+
+There are two correct ways. The first, going through with indexes from the end, so that removing one
+does not skip the next:
+
+```java
+for (int i = list.size() - 1; i >= 0; i--) {
+    if (list.get(i).isDone()) {
+        list.remove(i);
+    }
+}
+```
+
+The second, an **iterator**: an object that goes through the collection and knows how to remove the
+last element it gave. The collection's `iterator()` method provides it, and its type is `Iterator`, from
+`java.util`:
+
+```java
+Iterator<Task> it = list.iterator();
+while (it.hasNext()) {
+    Task t = it.next();
+    if (t.isDone()) {
+        it.remove();
+    }
+}
+```
+
+`hasNext()` says whether elements remain, `next()` gives the next one and `remove()` removes the last
+one `next()` gave. The for-each loop uses an iterator inside, without letting it show.
+
+</Explica>
+
+## Maps
+
+<Explica concepto="mapa">
+
+A **map** stores key-value pairs, and finds a key's value straight away, without traversing anything. It
+is like a lookup table: the number of tasks of each tag, the phone number of each name. The most used is
+`HashMap<K, V>`, with the type of the keys and that of the values:
+
+```java
+import java.util.HashMap;
+import java.util.TreeMap;
+
+public class Tags {
+    public static void main(String[] args) {
+        String[] tags = {"home", "work", "home", "shopping", "home"};
+        HashMap<String, Integer> count = new HashMap<>();
+        for (String t : tags) {
+            count.put(t, count.getOrDefault(t, 0) + 1);
+        }
+        System.out.println(count.get("home"));
+        System.out.println(count.get("leisure"));
+        System.out.println(count.containsKey("work") + " " + count.size());
+        TreeMap<String, Integer> sorted = new TreeMap<>(count);
+        for (String key : sorted.keySet()) {
+            System.out.println(key + ": " + sorted.get(key));
+        }
+    }
+}
+```
+
+```text
+3
+null
+true 3
+home: 3
+shopping: 1
+work: 1
+```
+
+- `put(key, value)` stores the pair; if the key was already there, it changes its value. Each key appears
+  only once.
+- `get(key)` gives the value, or `null` if the key is not there. `getOrDefault(key, other)` gives `other`
+  instead of `null`.
+- `containsKey`, `remove(key)`, `size`, and `keySet()` and `values()` to go through the keys or the
+  values.
+
+A `HashMap` does not keep the pairs in any predictable order. If order matters, there are two others:
+`TreeMap`, which sorts them by key, and `LinkedHashMap`, which keeps them in the order they were added.
+
+</Explica>
+
+## Sets
+
+<Explica concepto="conjunto">
+
+A **set** stores elements with no duplicates and no positions: all that matters is whether an element is
+there or not. `add` returns `false` if the element was already there, and `contains` is much faster than
+in a long list:
+
+```java
+import java.util.HashSet;
+
+public class Seen {
+    public static void main(String[] args) {
+        HashSet<String> seen = new HashSet<>();
+        System.out.println(seen.add("home"));
+        System.out.println(seen.add("work"));
+        System.out.println(seen.add("home"));
+        System.out.println(seen.size() + " " + seen.contains("leisure"));
+    }
+}
+```
+
+```text
+true
+true
+false
+2 false
+```
+
+As with maps, a `HashSet` has no order, `TreeSet` sorts its elements and `LinkedHashSet` keeps the order
+in which they arrived.
+
+</Explica>
+
+## Which collection to use
+
+<Explica concepto="elegir-una-coleccion">
+
+| I need… | Collection |
+|---|---|
+| A sequence, with order, positions and duplicates | `ArrayList` |
+| To know whether something is there, without duplicates | `HashSet` (or `TreeSet`, sorted) |
+| To find a value from a key | `HashMap` (or `TreeMap`, sorted by key) |
+
+Arrays still have their place: when the size is known and does not change, like the seven days of the
+week, and to store lots of numbers, because an `int[]` uses much less memory than an
+`ArrayList<Integer>`.
+
+In many programs you will see the variable declared with another type, `List<String> tasks = new ArrayList<>();`
+or `Map<String, Integer> count = new HashMap<>();`. It works the same, and topic 11 explains what `List` and
+`Map` are and why it is done that way.
+
+</Explica>
+
+## Associations with lists
+
+<Explica concepto="lista-en-una-asociacion">
+
+With lists, topic 6's association between owner and pets loses its maximum and its counter:
+
+```java
+import java.util.ArrayList;
+
+public class Owner {
+    private String name;
+    private ArrayList<Pet> pets = new ArrayList<>();
+
+    public Owner(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    void addPet(Pet p) {
+        pets.add(p);
+    }
+
+    public ArrayList<Pet> getPets() {
+        return new ArrayList<>(pets);
+    }
+}
+```
+
+```java
+public class Pet {
+    private String name;
+    private Owner owner;
+
+    public Pet(String name, Owner owner) {
+        this.name = name;
+        this.owner = owner;
+        owner.addPet(this);
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+```
+
+`getPets` returns a [[copia-defensiva|copy]] of the list: whoever receives it can go through it, and even
+change it, without touching the owner's. `new ArrayList<>(other)` creates a new list with the same
+elements.
+
+The class diagram does not change: it is still an association with multiplicity `*`. The list is the way
+of programming it, and it is not drawn as one more class.
+
+</Explica>
+
+## Generic classes of your own
+
+<Explica concepto="clase-generica">
+
+A class of your own can also have type parameters. This one stores two values of any type:
+
+```java
+public class Pair<A, B> {
+    private final A first;
+    private final B second;
+
+    public Pair(A first, B second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    public A getFirst() {
+        return first;
+    }
+
+    public B getSecond() {
+        return second;
+    }
+
+    public String toString() {
+        return "(" + first + ", " + second + ")";
+    }
+}
+```
+
+```java
+public class Pairs {
+    public static void main(String[] args) {
+        Pair<String, Integer> p = new Pair<>("Water", 10);
+        String title = p.getFirst();
+        int minutes = p.getSecond();
+        System.out.println(p + " " + title.length() + " " + (minutes * 2));
+    }
+}
+```
+
+```text
+(Water, 10) 5 20
+```
+
+Inside the class, `A` and `B` are any types: they can be stored and returned, but nothing is known about
+their methods beyond those every object has, such as `toString` and `equals` (topic 9). In each use they are replaced by concrete types, and the
+compiler checks that `getFirst()` of a `Pair<String, Integer>` is a `String`.
+
+A method can be generic too. The type parameter goes before the return type:
+
+```java
+static <T> T last(ArrayList<T> list) {
+    return list.get(list.size() - 1);
+}
+```
+
+In UML, a generic class has its parameters in a dashed box in the corner:
+
+<Diagrama nombre="tema-8/par" />
+
+</Explica>
+
+## Practice
+
+1. What does this fragment write? `ArrayList<Integer> v = new ArrayList<>(); v.add(5); v.add(1); v.add(1, 9); v.remove(1); System.out.println(v);`
+2. Write a method that receives an `ArrayList<String>` and returns another without duplicates, in the
+   same order. Which collection helps you?
+3. With a `HashMap<String, ArrayList<String>>`, store for each tag the titles of its tasks. Write how a
+   task is added with a tag that was not there yet.
+4. Convert topic 7's `Invoice` to lists. Which copy method do you need now?
+5. Does `ArrayList<double> marks = new ArrayList<>();` compile? How is it fixed?

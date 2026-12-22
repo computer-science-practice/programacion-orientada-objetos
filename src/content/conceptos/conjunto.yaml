@@ -1,0 +1,10 @@
+nombre: { es: "Conjunto", en: "Set" }
+tipo: definicion
+definicion:
+  es: "Una colección sin repetidos ni posiciones: solo importa si un elemento está. add devuelve false si ya estaba. HashSet no tiene orden; TreeSet ordena."
+  en: "A collection with no duplicates or positions: all that matters is whether an element is in it. add returns false if it was already there. HashSet has no order; TreeSet sorts."
+ejemplo:
+  es: "vistas.add(\"casa\") da true la primera vez y false la segunda."
+  en: "seen.add(\"home\") gives true the first time and false the second."
+alias: { es: ["HashSet", "TreeSet"], en: ["HashSet", "TreeSet"] }
+relacionados: [mapa, elegir-una-coleccion]

@@ -1,0 +1,15 @@
+nombre: { es: "Mapa", en: "Map" }
+tipo: definicion
+definicion:
+  es: "Una colección de parejas clave y valor, sin claves repetidas, que encuentra el valor de una clave sin recorrer nada. HashMap no tiene orden; TreeMap ordena por la clave y LinkedHashMap respeta el orden de llegada."
+  en: "A collection of key-value pairs, with no repeated keys, that finds a key's value without traversing anything. HashMap has no order; TreeMap orders by key and LinkedHashMap keeps the order of arrival."
+ejemplo:
+  es: "cuenta.put(e, cuenta.getOrDefault(e, 0) + 1) cuenta cuántas veces sale cada etiqueta; cuenta.get(\"ocio\") da null si no está."
+  en: "count.put(t, count.getOrDefault(t, 0) + 1) counts how many times each tag appears; count.get(\"leisure\") gives null if it is not there."
+alias: { es: ["HashMap", "TreeMap", "diccionario"], en: ["HashMap", "TreeMap", "dictionary"] }
+relacionados: [conjunto, elegir-una-coleccion, clase-envoltorio]
+errores:
+  - es: "Esperar que un HashMap salga en el orden en que se añadió o en orden alfabético."
+    en: "Expecting a HashMap to come out in the order things were added or in alphabetical order."
+  - es: "Guardar en un int el get de una clave que no está: es null y el programa se detiene con un error."
+    en: "Storing in an int the get of a key that is not there: it is null and the program stops with an error."

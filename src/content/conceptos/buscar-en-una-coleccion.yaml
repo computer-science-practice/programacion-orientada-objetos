@@ -1,0 +1,9 @@
+nombre: { es: "Buscar en una colección", en: "Searching a collection" }
+tipo: regla
+definicion:
+  es: "contains, indexOf y remove(x) buscan un elemento igual usando su equals. Con textos y envoltorios compara los valores; con una clase sin equals propio, solo encuentra el mismo objeto."
+  en: "contains, indexOf and remove(x) look for an equal element using its equals. With texts and wrappers it compares values; with a class without its own equals, it only finds the same object."
+ejemplo:
+  es: "lista.contains(new Tarea(\"Regar\", 10)) es false aunque haya una tarea igual, si Tarea no tiene equals."
+  en: "list.contains(new Task(\"Water\", 10)) is false even if there is an identical task, if Task has no equals."
+relacionados: [lista, identidad-de-un-objeto, comparar-textos]

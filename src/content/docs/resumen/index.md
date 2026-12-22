@@ -20,7 +20,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 6. [Asociaciones](tema-6/)
 7. [Agregación, composición y clases asociativas](tema-7/)
-8. Colecciones y genéricos
+8. [Colecciones y genéricos](tema-8/)
 
 ## Herencia
 

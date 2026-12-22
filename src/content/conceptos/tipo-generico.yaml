@@ -1,0 +1,10 @@
+nombre: { es: "Tipo genérico", en: "Generic type" }
+tipo: definicion
+definicion:
+  es: "Una clase con parámetros de tipo entre < y >, que se deciden al usarla. El compilador comprueba que solo entre lo que toca y sabe el tipo de lo que sale."
+  en: "A class with type parameters between < and >, decided when it is used. The compiler checks that only the right things go in and knows the type of what comes out."
+ejemplo:
+  es: "En un ArrayList<String>, add(42) no compila y get(0) es un String. new ArrayList<>() deja que el compilador ponga el tipo."
+  en: "In an ArrayList<String>, add(42) does not compile and get(0) is a String. new ArrayList<>() lets the compiler fill in the type."
+alias: { es: ["genéricos", "diamante"], en: ["generics", "diamond"] }
+relacionados: [lista, clase-generica, clase-envoltorio]
