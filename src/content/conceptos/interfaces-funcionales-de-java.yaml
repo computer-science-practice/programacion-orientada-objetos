@@ -1,0 +1,10 @@
+nombre: { es: "Las interfaces funcionales de Java", en: "The functional interfaces of Java" }
+tipo: definicion
+definicion:
+  es: "Las de java.util.function: Predicate<T> (test, devuelve boolean), Function<T, R> (apply, devuelve un R), Consumer<T> (accept, no devuelve nada) y Supplier<T> (get, no recibe nada). Las colecciones tienen forEach y removeIf, que reciben lambdas."
+  en: "Those in java.util.function: Predicate<T> (test, returns boolean), Function<T, R> (apply, returns an R), Consumer<T> (accept, returns nothing) and Supplier<T> (get, receives nothing). Collections have forEach and removeIf, which receive lambdas."
+ejemplo:
+  es: "Un método filtrar(List<Herramienta> lista, Predicate<Herramienta> condicion) que sirve para cualquier condición; tareas.removeIf(Tarea::isHecha)."
+  en: "A method filter(List<Tool> list, Predicate<Tool> condition) that works for any condition; tasks.removeIf(Task::isDone)."
+alias: { es: ["Predicate", "Function", "Consumer", "Supplier", "forEach", "removeIf"], en: ["Predicate", "Function", "Consumer", "Supplier", "forEach", "removeIf"] }
+relacionados: [interfaz-funcional, lambda, stream]

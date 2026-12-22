@@ -1,0 +1,337 @@
+---
+title: 'Tema 14. Lambdas y streams'
+description: 'Pasar comportamiento como un dato: interfaces funcionales, expresiones lambda, referencias a métodos, las interfaces funcionales de Java, variables capturadas, streams con sus operaciones, Optional y cuándo preferir un bucle.'
+sidebar:
+  label: '14. Lambdas y streams'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el tema 11, para ordenar los libros por autor hubo que escribir una clase entera, `PorAutor`, solo
+para pasarle a `sort` un método de una línea. Y en el tema 13, `assertThrows` recibía un trozo de código
+escrito de una forma extraña, `() -> new Mascota("Max", null)`. Las dos cosas responden a la misma
+necesidad: pasar a un método **qué hacer**, no un dato. Este tema explica cómo se escribe eso en Java, y
+cómo se usa para recorrer colecciones sin escribir bucles.
+
+## Interfaces funcionales
+
+<Explica concepto="interfaz-funcional">
+
+`Comparator<Libro>` es una interfaz con un solo método abstracto, `compare`. Tiene más métodos, pero
+son `default` o `static`: para implementarla basta con escribir uno. Una interfaz así se llama
+**interfaz funcional**, porque un objeto suyo representa, en el fondo, una función.
+
+`Comparable`, `Comparator` y el `Executable` que recibe `assertThrows` son interfaces funcionales. Y para
+ellas, Java tiene una forma corta de crear el objeto sin escribir ninguna clase: la expresión lambda.
+Una interfaz se puede marcar con `@FunctionalInterface` para que el compilador compruebe que solo tiene
+un método abstracto, pero no es obligatorio.
+
+</Explica>
+
+## Expresiones lambda
+
+<Explica concepto="lambda">
+
+Una **expresión lambda** es un método sin nombre escrito en el sitio donde se usa: los parámetros, una
+flecha `->` y lo que hace.
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Catalogo {
+    public static void main(String[] args) {
+        List<Libro> libros = new ArrayList<>();
+        libros.add(new Libro("Las islas del norte", "Ana Prieto"));
+        libros.add(new Libro("Agua quieta", "Teresa Gil"));
+        libros.add(new Libro("Cartas al río", "Marta Soler"));
+        libros.sort((a, b) -> a.getAutor().compareTo(b.getAutor()));
+        System.out.println(libros);
+    }
+}
+```
+
+```text
+[Las islas del norte (Ana Prieto), Cartas al río (Marta Soler), Agua quieta (Teresa Gil)]
+```
+
+`sort` espera un `Comparator<Libro>`, así que Java sabe que `(a, b) -> …` es su método `compare`, que
+`a` y `b` son libros y que lo que hay tras la flecha es el `int` que devuelve. Es lo mismo que hacía
+`PorAutor`, sin la clase.
+
+La forma cambia un poco según el caso:
+
+- Sin parámetros, paréntesis vacíos: `() -> new Mascota("Max", null)`.
+- Con un solo parámetro, los paréntesis se pueden quitar: `l -> l.isDisponible()`.
+- Los tipos de los parámetros se pueden escribir, aunque casi nunca hace falta:
+  `(Libro a, Libro b) -> …`.
+- Si hace falta más de una línea, se usan llaves, y entonces hay que escribir `return` si devuelve
+  algo:
+
+```java
+libros.sort((a, b) -> {
+    int porAutor = a.getAutor().compareTo(b.getAutor());
+    if (porAutor != 0) {
+        return porAutor;
+    }
+    return a.getTitulo().compareTo(b.getTitulo());
+});
+```
+
+Una lambda es un objeto de la interfaz funcional que se espera en ese sitio, y se puede guardar en una
+variable de ese tipo: `Comparator<Libro> porAutor = (a, b) -> a.getAutor().compareTo(b.getAutor());`.
+
+</Explica>
+
+## Referencias a métodos
+
+<Explica concepto="referencia-a-metodo">
+
+Cuando una lambda solo llama a un método que ya existe, se puede escribir aún más corta, con `::`, como
+una **referencia a un método**:
+
+| Lambda | Referencia | Qué significa |
+|---|---|---|
+| `l -> l.getAutor()` | `Libro::getAutor` | Un método del objeto que llega como parámetro. |
+| `x -> System.out.println(x)` | `System.out::println` | Un método de un objeto concreto. |
+| `t -> Integer.parseInt(t)` | `Integer::parseInt` | Un método `static`. |
+
+Se usan mucho con los métodos `static` y `default` de `Comparator`, que construyen comparadores:
+
+```java
+libros.sort(Comparator.comparing(Libro::getAutor));
+libros.sort(Comparator.comparing(Libro::getAutor).thenComparing(Libro::getTitulo));
+libros.sort(Comparator.comparing(Libro::getTitulo).reversed());
+libros.forEach(System.out::println);
+```
+
+`Comparator.comparing` recibe la forma de sacar de cada libro el valor por el que ordenar, y devuelve el
+comparador que compara esos valores. `thenComparing` añade un segundo criterio para los empates, y
+`reversed` da la vuelta al orden. Es lo que el tema 11 prometía: cada comparador, en una línea.
+
+</Explica>
+
+## Las interfaces funcionales de Java
+
+<Explica concepto="interfaces-funcionales-de-java">
+
+Para no tener que inventar una interfaz cada vez, `java.util.function` trae las más comunes:
+
+| Interfaz | Método | Recibe y devuelve | Ejemplo |
+|---|---|---|---|
+| `Predicate<T>` | `test` | Un `T`, y devuelve `boolean` | `h -> h.isDisponible()` |
+| `Function<T, R>` | `apply` | Un `T`, y devuelve un `R` | `h -> h.getNombre()` |
+| `Consumer<T>` | `accept` | Un `T`, y no devuelve nada | `h -> System.out.println(h)` |
+| `Supplier<T>` | `get` | Nada, y devuelve un `T` | `() -> new ArrayList<>()` |
+
+Con ellas, un método propio puede recibir comportamiento. Este filtra una lista con la condición que le
+pasen:
+
+```java
+static List<Herramienta> filtrar(List<Herramienta> lista, Predicate<Herramienta> condicion) {
+    List<Herramienta> resultado = new ArrayList<>();
+    for (Herramienta h : lista) {
+        if (condicion.test(h)) {
+            resultado.add(h);
+        }
+    }
+    return resultado;
+}
+```
+
+`filtrar(herramientas, h -> h.fianza() > 10)` da las herramientas de fianza alta, y
+`filtrar(herramientas, Herramienta::isDisponible)`, las que se pueden prestar: el mismo método sirve para
+cualquier condición.
+
+Las colecciones también tienen métodos que reciben lambdas. `forEach` hace algo con cada elemento, y
+`removeIf` quita los que cumplen una condición, sin el problema del tema 8 de quitar mientras se
+recorre:
+
+```java
+tareas.forEach(t -> System.out.println(t.getTitulo()));
+tareas.removeIf(Tarea::isHecha);
+cuenta.forEach((palabra, veces) -> System.out.println(palabra + ": " + veces));
+```
+
+El último es el `forEach` de un mapa, que recibe cada clave con su valor.
+
+</Explica>
+
+## Variables capturadas
+
+<Explica concepto="captura-de-variables">
+
+Una lambda puede usar las variables locales del método donde está escrita, pero solo si no cambian
+nunca: tienen que ser `final` o, sin decirlo, no volver a recibir un valor después de la primera vez.
+
+```java
+int minimo = 10;
+List<Herramienta> caras = filtrar(herramientas, h -> h.fianza() > minimo);
+```
+
+Eso compila, porque `minimo` no cambia. En cambio:
+
+```java
+int minimo = 10;
+minimo = 20;
+List<Herramienta> caras = filtrar(herramientas, h -> h.fianza() > minimo);   // no compila
+```
+
+La razón es que la lambda puede ejecutarse más tarde, cuando el método ya ha terminado, y Java le da una
+copia del valor, no la variable. Si el valor pudiera cambiar, la copia y la variable dejarían de estar de
+acuerdo. Los atributos del objeto no tienen esa limitación.
+
+</Explica>
+
+## Streams
+
+<Explica concepto="stream">
+
+Un **stream** es una secuencia de elementos por la que se pasan operaciones una tras otra, como en una
+cadena de montaje. Se pide a una colección con `stream()`:
+
+```java
+import java.util.List;
+
+public class Inventario {
+    public static void main(String[] args) {
+        List<Herramienta> herramientas = List.of(
+                new HerramientaElectrica("Taladro", 750),
+                new HerramientaManual("Martillo"),
+                new HerramientaElectrica("Lijadora", 300),
+                new HerramientaManual("Sierra de mano"));
+        herramientas.get(0).prestar();
+        herramientas.get(3).prestar();
+
+        List<String> libres = herramientas.stream()
+                .filter(h -> h.isDisponible())
+                .map(h -> h.getNombre())
+                .sorted()
+                .toList();
+        System.out.println(libres);
+    }
+}
+```
+
+```text
+[Lijadora, Martillo]
+```
+
+Se lee de arriba abajo: de las herramientas, quedarse con las disponibles, cambiar cada una por su
+nombre, ordenar los nombres y juntarlos en una lista. Con referencias a métodos queda
+`.filter(Herramienta::isDisponible).map(Herramienta::getNombre)`.
+
+Algunas cosas que conviene saber:
+
+- Un stream **no cambia la colección**: `herramientas` sigue teniendo las cuatro. El resultado es nuevo.
+- `toList()` (desde Java 16) da una lista que no se puede cambiar. Si hace falta cambiarla, se copia:
+  `new ArrayList<>(…)`.
+- Un stream **se usa una sola vez**. Para recorrer otra vez la colección, se pide otro con `stream()`;
+  reutilizar el mismo lanza `IllegalStateException`.
+
+</Explica>
+
+<Explica concepto="operaciones-de-un-stream">
+
+Las operaciones son de dos clases:
+
+- Las **intermedias** devuelven otro stream, y se pueden encadenar: `filter` (quedarse con los que
+  cumplen un `Predicate`), `map` (cambiar cada uno con una `Function`), `sorted` (ordenar, por el orden
+  natural o con un `Comparator`), `distinct` (quitar repetidos) y `limit(n)` (quedarse con los `n`
+  primeros).
+- Las **finales** cierran la cadena y dan el resultado: `toList`, `count`, `forEach`, `anyMatch` y
+  `allMatch` (si alguno, o todos, cumplen una condición), `min` y `max` con un `Comparator`, y
+  `findFirst`.
+
+Las intermedias no hacen nada hasta que llega una final: el stream es **perezoso**, y solo recorre los
+elementos cuando se le pide el resultado.
+
+Para números hay streams especiales, que se obtienen con `mapToInt` y tienen `sum`, `average`, `min` y
+`max`:
+
+```java
+import java.util.List;
+
+public class Resumen {
+    public static void main(String[] args) {
+        List<Herramienta> herramientas = List.of(
+                new HerramientaElectrica("Taladro", 750),
+                new HerramientaManual("Martillo"),
+                new HerramientaElectrica("Lijadora", 300),
+                new HerramientaManual("Sierra de mano"));
+        herramientas.get(0).prestar();
+        herramientas.get(3).prestar();
+
+        System.out.println(herramientas.stream().filter(h -> !h.isDisponible()).count());
+        System.out.println(herramientas.stream().mapToInt(Herramienta::fianza).sum());
+        System.out.println(herramientas.stream().allMatch(Herramienta::isDisponible));
+    }
+}
+```
+
+```text
+2
+50
+false
+```
+
+</Explica>
+
+## Optional
+
+<Explica concepto="optional">
+
+Algunas operaciones pueden no tener resultado: `findFirst` en un stream vacío, o `max` sin elementos. En
+lugar de devolver `null`, devuelven un **`Optional`**: una caja que tiene un valor o está vacía, y que
+obliga a quien la recibe a pensar en los dos casos.
+
+```java
+static Optional<Herramienta> buscar(List<Herramienta> lista, String nombre) {
+    return lista.stream()
+            .filter(h -> h.getNombre().equals(nombre))
+            .findFirst();
+}
+```
+
+```java
+String recibo = buscar(herramientas, "Martillo").map(Herramienta::recibo).orElse("No está");
+```
+
+Si encuentra el martillo, `map` cambia la herramienta por su recibo; si no, `orElse` da el valor por
+defecto. Los métodos más usados son `isPresent` e `isEmpty` (si tiene valor o no), `orElse(otro)`,
+`map`, `ifPresent(consumer)` y `get`, que da el valor y lanza `NoSuchElementException` si no lo hay; por
+eso conviene usar los otros.
+
+Es una tercera respuesta a la pregunta del tema 12 sobre qué devolver cuando no se encuentra algo: ni
+una excepción ni `null`, sino un `Optional` vacío. Se usa para lo que devuelven los métodos, no para
+atributos ni parámetros.
+
+</Explica>
+
+## Stream o bucle
+
+<Explica concepto="streams-o-bucles">
+
+Todo lo que hace un stream se puede hacer con un bucle, y al revés casi todo. Unas pautas para elegir:
+
+- Un stream va bien para **calcular algo a partir de una colección**: filtrar, transformar, contar,
+  sumar, buscar. Se lee como una descripción de lo que se quiere.
+- Un bucle va mejor cuando hay que **cambiar cosas** mientras se recorre, usar la posición de cada
+  elemento o salir a mitad por razones complicadas.
+- Dentro de las lambdas de un stream no se cambia la colección que se recorre ni otras variables: el
+  resultado tiene que salir de las operaciones.
+- Si una lambda pasa de una o dos líneas, es mejor un método con nombre y una referencia a él.
+
+</Explica>
+
+## Para practicar
+
+1. Ordena una lista de `Tarea` del tema 8 con `Comparator.comparing`: primero las pendientes y después
+   las hechas, y dentro de cada grupo, por título.
+2. Escribe con `Predicate` un método `contar(List<Herramienta> lista, Predicate<Herramienta> condicion)`
+   que diga cuántas la cumplen. Después, haz lo mismo con un stream en una sola línea.
+3. ¿Qué escribe `List.of("b", "a", "c", "a").stream().distinct().sorted().toList()`?
+4. Con un stream, consigue los títulos de los libros de una lista escritos por Marta Soler, ordenados.
+5. ¿Por qué no compila `int total = 0; herramientas.forEach(h -> total += h.fianza());`? ¿Cómo lo
+   escribirías con un stream?

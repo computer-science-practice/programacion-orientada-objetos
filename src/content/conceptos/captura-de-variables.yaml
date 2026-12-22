@@ -1,0 +1,13 @@
+nombre: { es: "Variables capturadas", en: "Captured variables" }
+tipo: regla
+definicion:
+  es: "Una lambda puede usar variables locales del método donde está, pero solo si no cambian nunca (final o en la práctica final), porque recibe una copia del valor. Los atributos sí se pueden usar y cambiar."
+  en: "A lambda can use local variables of the method it is in, but only if they never change (final or effectively final), because it receives a copy of the value. Attributes can be used and changed."
+ejemplo:
+  es: "int minimo = 10; minimo = 20; y después h -> h.fianza() > minimo no compila."
+  en: "int minimum = 10; minimum = 20; and then t -> t.deposit() > minimum does not compile."
+alias: { es: ["effectively final"], en: ["effectively final"] }
+relacionados: [lambda]
+errores:
+  - es: "Acumular un total en una variable local desde un forEach: no compila; se usa un stream con sum."
+    en: "Adding up a total in a local variable from a forEach: it does not compile; a stream with sum is used."

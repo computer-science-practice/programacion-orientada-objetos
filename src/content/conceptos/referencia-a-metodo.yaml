@@ -1,0 +1,10 @@
+nombre: { es: "Referencia a un método", en: "Method reference" }
+tipo: definicion
+definicion:
+  es: "Una lambda que solo llama a un método existente, escrita con ::. Clase::metodo usa el método del objeto que llega como parámetro (o uno static); objeto::metodo, el de ese objeto."
+  en: "A lambda that only calls an existing method, written with ::. Class::method uses the method of the object that comes in as a parameter (or a static one); object::method, that object's."
+ejemplo:
+  es: "libros.sort(Comparator.comparing(Libro::getAutor).thenComparing(Libro::getTitulo)); y libros.forEach(System.out::println);"
+  en: "books.sort(Comparator.comparing(Book::getAuthor).thenComparing(Book::getTitle)); and books.forEach(System.out::println);"
+alias: { es: ["::", "Comparator.comparing", "thenComparing", "reversed"], en: ["::", "Comparator.comparing", "thenComparing", "reversed"] }
+relacionados: [lambda, comparator]

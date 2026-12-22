@@ -1,0 +1,13 @@
+nombre: { es: "Stream", en: "Stream" }
+tipo: definicion
+definicion:
+  es: "Una secuencia de elementos, pedida a una colección con stream(), por la que se pasan operaciones encadenadas. No cambia la colección, y se usa una sola vez. toList() da una lista que no se puede cambiar."
+  en: "A sequence of elements, asked from a collection with stream(), through which chained operations are passed. It does not change the collection, and is used only once. toList() gives a list that cannot be changed."
+ejemplo:
+  es: "herramientas.stream().filter(Herramienta::isDisponible).map(Herramienta::getNombre).sorted().toList()"
+  en: "tools.stream().filter(Tool::isAvailable).map(Tool::getName).sorted().toList()"
+alias: { es: ["filter", "map", "toList"], en: ["filter", "map", "toList"] }
+relacionados: [operaciones-de-un-stream, lambda, streams-o-bucles]
+errores:
+  - es: "Usar dos veces el mismo stream: lanza IllegalStateException."
+    en: "Using the same stream twice: it throws IllegalStateException."

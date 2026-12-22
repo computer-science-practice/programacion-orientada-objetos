@@ -1,0 +1,10 @@
+nombre: { es: "Operaciones de un stream", en: "Stream operations" }
+tipo: definicion
+definicion:
+  es: "Intermedias, que devuelven otro stream (filter, map, sorted, distinct, limit), y finales, que dan el resultado (toList, count, forEach, anyMatch, allMatch, min, max, findFirst). Las intermedias no hacen nada hasta la final. mapToInt da un stream de números con sum y average."
+  en: "Intermediate ones, which return another stream (filter, map, sorted, distinct, limit), and terminal ones, which give the result (toList, count, forEach, anyMatch, allMatch, min, max, findFirst). Intermediate ones do nothing until the terminal one. mapToInt gives a stream of numbers with sum and average."
+ejemplo:
+  es: "herramientas.stream().mapToInt(Herramienta::fianza).sum() suma las fianzas."
+  en: "tools.stream().mapToInt(Tool::deposit).sum() adds up the deposits."
+alias: { es: ["perezoso", "mapToInt", "anyMatch", "allMatch", "count"], en: ["lazy", "mapToInt", "anyMatch", "allMatch", "count"] }
+relacionados: [stream, optional]

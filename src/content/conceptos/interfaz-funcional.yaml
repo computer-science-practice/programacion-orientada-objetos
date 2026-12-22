@@ -1,0 +1,10 @@
+nombre: { es: "Interfaz funcional", en: "Functional interface" }
+tipo: definicion
+definicion:
+  es: "Una interfaz con un solo método abstracto (puede tener otros default o static). Un objeto suyo representa una función, y se puede crear con una expresión lambda. @FunctionalInterface hace que el compilador lo compruebe."
+  en: "An interface with a single abstract method (it may have other default or static ones). An object of it represents a function, and can be created with a lambda expression. @FunctionalInterface makes the compiler check it."
+ejemplo:
+  es: "Comparator<T>, con su método compare, y Comparable<T>, con compareTo."
+  en: "Comparator<T>, with its compare method, and Comparable<T>, with compareTo."
+alias: { es: ["@FunctionalInterface"], en: ["@FunctionalInterface"] }
+relacionados: [lambda, interfaz, interfaces-funcionales-de-java]

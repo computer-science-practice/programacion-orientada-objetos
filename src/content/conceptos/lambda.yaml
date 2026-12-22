@@ -1,0 +1,13 @@
+nombre: { es: "Expresión lambda", en: "Lambda expression" }
+tipo: definicion
+definicion:
+  es: "Un método sin nombre escrito donde se usa: parámetros, flecha y lo que hace. Es un objeto de la interfaz funcional que se espera en ese sitio. Con un parámetro, sin paréntesis; con varias líneas, entre llaves y con return."
+  en: "A method without a name written where it is used: parameters, arrow and what it does. It is an object of the functional interface expected in that place. With one parameter, no brackets; with several lines, in braces and with return."
+ejemplo:
+  es: "libros.sort((a, b) -> a.getAutor().compareTo(b.getAutor())); ordena por autor sin escribir ninguna clase."
+  en: "books.sort((a, b) -> a.getAuthor().compareTo(b.getAuthor())); sorts by author without writing any class."
+alias: { es: ["lambda", "->"], en: ["lambda", "->"] }
+relacionados: [interfaz-funcional, referencia-a-metodo, captura-de-variables]
+errores:
+  - es: "Usar llaves y olvidar el return en una lambda que devuelve algo: no compila."
+    en: "Using braces and forgetting the return in a lambda that returns something: it does not compile."

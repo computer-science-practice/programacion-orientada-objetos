@@ -1,0 +1,13 @@
+nombre: { es: "Optional", en: "Optional" }
+tipo: definicion
+definicion:
+  es: "Una caja que tiene un valor o está vacía, que devuelven las operaciones que pueden no tener resultado en lugar de null. Se usa con orElse, map, ifPresent, isPresent e isEmpty; get lanza NoSuchElementException si está vacía."
+  en: "A box that holds a value or is empty, returned by operations that may have no result instead of null. It is used with orElse, map, ifPresent, isPresent and isEmpty; get throws NoSuchElementException if it is empty."
+ejemplo:
+  es: "buscar(herramientas, \"Martillo\").map(Herramienta::recibo).orElse(\"No está\")"
+  en: "find(tools, \"Hammer\").map(Tool::receipt).orElse(\"Not here\")"
+alias: { es: ["orElse", "findFirst"], en: ["orElse", "findFirst"] }
+relacionados: [operaciones-de-un-stream, "null", cuando-usar-excepciones]
+errores:
+  - es: "Llamar a get sin comprobar si hay valor."
+    en: "Calling get without checking whether there is a value."

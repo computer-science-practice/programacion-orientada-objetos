@@ -1,0 +1,9 @@
+nombre: { es: "Stream o bucle", en: "Stream or loop" }
+tipo: metodo
+definicion:
+  es: "Un stream para calcular algo a partir de una colección (filtrar, transformar, contar, buscar); un bucle para cambiar cosas mientras se recorre, usar posiciones o salir a mitad. Las lambdas de un stream no cambian nada de fuera, y si son largas, mejor un método con nombre."
+  en: "A stream to work something out from a collection (filter, transform, count, search); a loop to change things while going through, use positions or leave halfway. A stream's lambdas change nothing outside, and if they are long, a method with a name is better."
+ejemplo:
+  es: "Contar las herramientas prestadas, con un stream; prestar todas las disponibles hasta que no quede fianza, con un bucle."
+  en: "Counting the lent tools, with a stream; lending all available ones until there is no deposit left, with a loop."
+relacionados: [stream, lambda]
