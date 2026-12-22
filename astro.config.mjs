@@ -10,6 +10,8 @@ export default defineSubject({
 		{ label: { es: 'Programas sólidos', en: 'Robust programs' }, topics: [12, 13, 14, 15] },
 	],
 	name: { es: 'Diseño y Programación Orientada a Objetos', en: 'Object-Oriented Design and Programming' },
+	// Figuras de los ejercicios: programas de Java coloreados y diagramas UML.
+	figures: './src/figuras.js',
 	starlight: { customCss: ['./src/styles/programacion-orientada-objetos.css', '@computer-science-practice/toolkit/styles/uml.css'] },
 	description: {
 		es: 'Programar con objetos que colaboran: clases, encapsulación, asociaciones, herencia, polimorfismo, interfaces, excepciones y pruebas, en Java y con diagramas UML.',
