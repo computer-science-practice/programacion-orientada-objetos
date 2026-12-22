@@ -1,0 +1,13 @@
+nombre: { es: "Crear un objeto", en: "Creating an object" }
+tipo: definicion
+definicion:
+  es: "new Clase(…) crea un objeto nuevo, ejecuta el constructor y devuelve una referencia, que se guarda en una variable del tipo de la clase."
+  en: "new Class(…) creates a new object, runs the constructor and returns a reference, which is stored in a variable of the class's type."
+ejemplo:
+  es: "Cancion c = new Cancion(\"Mar de fondo\", \"Lucía Vega\", 215);"
+  en: "Song s = new Song(\"Undertow\", \"Lucía Vega\", 215);"
+alias: { es: ["new", "instanciar"], en: ["new", "instantiate"] }
+relacionados: [instancia, constructor, referencia, atributo]
+errores:
+  - es: "Declarar la variable y creer que ya hay un objeto: Cancion c; no crea ninguna canción."
+    en: "Declaring the variable and believing there is already an object: Song s; does not create any song."

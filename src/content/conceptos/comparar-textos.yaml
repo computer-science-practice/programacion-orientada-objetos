@@ -1,0 +1,15 @@
+nombre: { es: "Comparar textos", en: "Comparing strings" }
+tipo: regla
+definicion:
+  es: "a.equals(b) dice si dos textos tienen los mismos caracteres; a == b solo dice si son el mismo objeto. a.compareTo(b) da negativo, 0 o positivo según el orden de los códigos de los caracteres."
+  en: "a.equals(b) says whether two texts have the same characters; a == b only says whether they are the same object. a.compareTo(b) gives a negative number, 0 or a positive one according to the order of the character codes."
+ejemplo:
+  es: "Con a = \"hola\" y b = \"HOLA\".toLowerCase(), a.equals(b) es true y a == b es false."
+  en: "With a = \"hello\" and b = \"HELLO\".toLowerCase(), a.equals(b) is true and a == b is false."
+alias: { es: ["equals", "compareTo", "equalsIgnoreCase"], en: ["equals", "compareTo", "equalsIgnoreCase"] }
+relacionados: [string, identidad-de-un-objeto, string-inmutable, { id: fundamentos-programacion/comparar-textos, nombre: { es: "Comparar textos en C", en: "Comparing strings in C" } }]
+errores:
+  - es: "Esperar orden alfabético con mayúsculas o tildes: \"Zoe\".compareTo(\"ana\") es negativo."
+    en: "Expecting alphabetical order with capitals or accents: \"Zoe\".compareTo(\"ana\") is negative."
+  - es: "Fiarse de == porque funciona con textos escritos entre comillas: falla con los que se construyen mientras el programa funciona."
+    en: "Trusting == because it works with texts written in quotes: it fails with those built while the program runs."

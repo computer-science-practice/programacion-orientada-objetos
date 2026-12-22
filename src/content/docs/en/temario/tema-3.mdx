@@ -1,0 +1,336 @@
+---
+title: 'Topic 3. Classes and objects'
+description: 'How a class is written in Java: attributes, methods and constructors; how objects are created with new, how they are sent messages and what happens when objects are copied, compared and passed around.'
+sidebar:
+  label: '3. Classes and objects'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+Topic 1 covered what a class is and topic 2 what a Java program looks like. Now the two come together.
+The example is a music player: each song has a title, an artist and a length, and counts how many
+times it has been played.
+
+## Writing a class
+
+<Explica concepto="atributo">
+
+A Java class is written in its own file, named after the class. Inside go its **attributes**, the
+variables each object has, and its methods:
+
+```java
+public class Song {
+    String title;
+    String artist;
+    int seconds;
+    int plays;
+
+    void play() {
+        plays++;
+    }
+
+    double minutes() {
+        return seconds / 60.0;
+    }
+}
+```
+
+Attributes are declared like any variable, but outside the methods. Each object of the class has its
+own: if there are a hundred songs, there are a hundred titles. And they last as long as the object,
+whereas a local variable of a method disappears when the method ends.
+
+For now classes have `public` in front and attributes and methods have nothing. What each option
+means, and why another one is better, is explained in topic 4.
+
+</Explica>
+
+<Explica concepto="metodo-de-instancia">
+
+The methods of a class, written without `static`, are the behaviour of its objects. They are called
+**instance methods** because they work on a particular object: inside `play`, `plays` is the attribute
+of the song that was asked. That is why it is not received as a parameter.
+
+Asking a song to do it is **sending it a message**, the idea from topic 1, and it is written with a
+dot: the variable, a dot and the method.
+
+</Explica>
+
+## Creating objects and sending them messages
+
+<Explica concepto="crear-un-objeto">
+
+A class is not an object: you have to create one with `new`, like arrays. `new Song()` makes room for
+a new object and returns a reference to it, which is stored in a variable of type `Song`:
+
+```java
+public class Player {
+    public static void main(String[] args) {
+        Song s = new Song();
+        s.title = "Undertow";
+        s.artist = "Lucía Vega";
+        s.seconds = 215;
+        s.play();
+        s.play();
+        System.out.println(s.title + ": " + s.plays + " plays");
+        System.out.println(s.minutes());
+    }
+}
+```
+
+```text
+Undertow: 2 plays
+3.5833333333333335
+```
+
+`s.title` is the `title` attribute of the object `s` points to, and `s.play()` sends it the message.
+The two classes, `Song.java` and `Player.java`, go in the same folder and are compiled together with
+`javac *.java`; the one with `main` is run, with `java Player`.
+
+Unlike local variables, the attributes of a new object already have a value: `0` for numbers, `false`
+for `boolean` and `null` for references. Before the three assignments, `s.title` was `null` and
+`s.seconds` was `0`.
+
+</Explica>
+
+## Constructors
+
+Giving each attribute a value from outside is long-winded and it is easy to forget one. It is better
+for the object to be born with its data.
+
+<Explica concepto="constructor">
+
+A **constructor** is a special method that runs when the object is created with `new`. It has the
+class's name and no return type, not even `void`:
+
+```java
+public class Song {
+    String title;
+    String artist;
+    int seconds;
+    int plays;
+
+    Song(String title, String artist, int seconds) {
+        this.title = title;
+        this.artist = artist;
+        this.seconds = seconds;
+    }
+
+    Song(String title, int seconds) {
+        this(title, "Unknown", seconds);
+    }
+
+    void play() {
+        plays++;
+    }
+
+    double minutes() {
+        return seconds / 60.0;
+    }
+
+    public String toString() {
+        return title + " (" + artist + ")";
+    }
+}
+```
+
+Now a song is created with its data: `new Song("Undertow", "Lucía Vega", 215)`. Constructors can be
+[[sobrecarga|overloaded]] like any method: the second one is for when the artist is not known. To
+avoid repeating code, it calls the first one with `this(…)`, which in Java 21, the version used in
+this course, has to be the first thing in the constructor. `plays` does not appear in any constructor and starts at `0`.
+
+</Explica>
+
+<Explica concepto="constructor-por-defecto">
+
+If a class has no constructor at all, Java gives it one with no parameters that does nothing: it is
+the **default constructor**, the one that allowed writing `new Song()` before. As soon as any
+constructor is written, that one disappears:
+
+```java
+Song s = new Song();   // does not compile
+```
+
+If you also want to create songs without data, you have to write the constructor with no parameters
+yourself.
+
+</Explica>
+
+<Explica concepto="this">
+
+Inside a method or a constructor, **`this`** is a reference to the object doing the work. In `Song`'s
+constructor, the parameter has the same name as the attribute and hides it: plain `title` is the
+parameter, and `this.title` is the attribute. Without `this`, `title = title;` would copy the parameter
+into itself and the attribute would stay `null`.
+
+When nothing hides it, the attribute can be written without `this`, like `plays++` in `play`.
+
+</Explica>
+
+The last method, `toString`, returns the object turned into text. It is written with `public` in front
+and called like any other: `s.toString()`. Also, when an object is written with `println` or joined to
+a text with `+`, Java uses its `toString` without being asked. Why is explained in topic 9.
+
+## From UML to Java
+
+<Explica concepto="de-uml-a-java">
+
+The class diagram from topic 1 is completed with the types. Each attribute has `: type` after it, and
+each operation its parameters and the type it returns:
+
+<Diagrama nombre="tema-3/cancion" />
+
+Turning it into Java is direct:
+
+- The box is a class, in a file `Song.java`.
+- Each attribute, `title: String`, is an attribute of the class: `String title;`.
+- Each operation, `minutes(): double`, is a method: `double minutes() { … }`. Without a return type, it
+  is `void`.
+- The operation named after the class is a constructor.
+
+The diagram says what each class has and does, but not how: the body of the methods is written by the
+programmer. It also works the other way: from a Java class you can draw its box.
+
+</Explica>
+
+## Objects and references
+
+Everything topic 2 said about arrays holds for objects: a variable of type `Song` does not store the
+song, but a [[referencia|reference]] to it.
+
+```java
+public class TwoVariables {
+    public static void main(String[] args) {
+        Song a = new Song("Undertow", "Lucía Vega", 215);
+        Song b = a;
+        Song c = new Song("Undertow", "Lucía Vega", 215);
+        b.play();
+        System.out.println(a.plays);
+        System.out.println(c.plays);
+        System.out.println(a == b);
+        System.out.println(a == c);
+    }
+}
+```
+
+```text
+1
+0
+true
+false
+```
+
+<Objetos nombre="tema-3/dos-canciones" pie="Before main ends: a and b point to the same song; c, to an identical one." />
+
+`a` and `b` are [[alias|aliases]]: the song played through `b` is `a`'s. `c` is another song with the
+same data, and that is why `a == c` is `false`. It is the [[identidad-de-un-objeto|identity]] of topic
+1, now in code: `==` between two references asks whether they point to the same object, not whether
+the objects look alike.
+
+Passing an object to a method works as with an array: the parameter receives a copy of the reference,
+and whatever the method asks of the object shows outside.
+
+```java
+public class Listen {
+    static void repeat(Song s, int times) {
+        for (int i = 0; i < times; i++) {
+            s.play();
+        }
+    }
+
+    public static void main(String[] args) {
+        Song favourite = new Song("Undertow", "Lucía Vega", 215);
+        repeat(favourite, 3);
+        System.out.println(favourite + ": " + favourite.plays);
+    }
+}
+```
+
+```text
+Undertow (Lucía Vega): 3
+```
+
+A variable of type `Song` can also be [[null|`null`]]. Sending it a message then, such as `s.play()`,
+stops the program with a `NullPointerException`.
+
+## String is a class
+
+The texts from topic 2 are objects too, of the class `String`, and that is why `length()` and
+`charAt(i)` were written with a dot: they are messages sent to the text.
+
+<Explica concepto="comparar-textos">
+
+Like any object variable, one of type `String` stores a reference, and `==` compares references. To
+find out whether two texts have the same characters you use the `equals` method:
+
+```java
+public class Compare {
+    public static void main(String[] args) {
+        String a = "hello";
+        String b = "HELLO".toLowerCase();
+        System.out.println(a.equals(b));
+        System.out.println(a == b);
+    }
+}
+```
+
+```text
+true
+false
+```
+
+`b` is a new text created by `toLowerCase`, with the same characters as `a`: they are equal for
+`equals` and different for `==`. Sometimes `==` seems to work, because Java stores each text written in
+quotes in the program only once, and two variables with the same text in quotes point to the same
+object. Do not rely on it: with texts built while the program runs, it fails.
+
+`equalsIgnoreCase` compares without telling upper and lower case apart, and `a.compareTo(b)` says
+which comes first: a negative number if `a` comes first, `0` if they are equal and positive if it comes
+after. It orders by the code of each character, which matches alphabetical order if everything is lower
+case and without accents; with capitals, `"Zoe"` comes before `"ana"`.
+
+</Explica>
+
+<Explica concepto="string-inmutable">
+
+A `String` never changes. The methods that seem to change it, such as `toUpperCase`, `trim` (removes
+the spaces at the ends), `replace` or `substring` (a piece, from one position up to another without
+including it), return a new text and leave the original as it was:
+
+```java
+public class Upper {
+    public static void main(String[] args) {
+        String artist = "Lucía Vega";
+        artist.toUpperCase();
+        System.out.println(artist);
+        artist = artist.toUpperCase();
+        System.out.println(artist);
+        System.out.println(artist.substring(0, 5));
+    }
+}
+```
+
+```text
+Lucía Vega
+LUCÍA VEGA
+LUCÍA
+```
+
+The first call creates the upper-case text and nobody stores it. To keep it you have to assign it, as
+in the second. Texts not changing is what allows them to be shared safely: if two songs point to the
+same title, neither can spoil it for the other.
+
+</Explica>
+
+## Practice
+
+1. Write a class `Flask` with its capacity in litres and the litres it holds, a constructor that
+   creates it empty with a given capacity and the methods `fill(double litres)`, which does not go
+   over the capacity, and `empty()`.
+2. What does this fragment write? `Song x = new Song("A", 100); Song y = x; y = new Song("B", 200); y.play(); System.out.println(x.plays);`
+3. A class has the constructor `Point(int x, int y) { x = x; y = y; }`. What values do the attributes
+   of `new Point(3, 4)` have? How is it fixed?
+4. Draw the UML box of the class `Flask` from exercise 1, with the types.
+5. What are the values of `"ab".equals("a" + "b")` and `"Ana".compareTo("Bea") < 0`?

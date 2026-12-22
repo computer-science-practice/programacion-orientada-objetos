@@ -1,0 +1,13 @@
+nombre: { es: "Atributo", en: "Attribute" }
+tipo: definicion
+definicion:
+  es: "Una variable que tiene cada objeto de una clase. Se declara en la clase, fuera de los métodos, y dura lo que dura el objeto."
+  en: "A variable that each object of a class has. It is declared in the class, outside the methods, and lasts as long as the object."
+ejemplo:
+  es: "String titulo; e int reproducciones; en la clase Cancion: cada canción tiene su título y su número de reproducciones."
+  en: "String title; and int plays; in the class Song: each song has its own title and number of plays."
+alias: { es: ["campo", "variable de instancia"], en: ["field", "instance variable"] }
+relacionados: [clase, crear-un-objeto, metodo-de-instancia, { id: diseno-bases-datos/atributo, nombre: { es: "Atributo", en: "Attribute" } }]
+errores:
+  - es: "Pensar que un atributo empieza sin valor, como una variable local: empieza a 0, false o null."
+    en: "Thinking an attribute starts without a value, like a local variable: it starts at 0, false or null."

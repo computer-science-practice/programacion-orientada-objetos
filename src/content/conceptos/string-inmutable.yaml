@@ -1,0 +1,13 @@
+nombre: { es: "Los textos no cambian", en: "Strings do not change" }
+tipo: regla
+definicion:
+  es: "Un String no cambia nunca: toUpperCase, trim, replace o substring devuelven un texto nuevo y dejan el original igual."
+  en: "A String never changes: toUpperCase, trim, replace or substring return a new text and leave the original as it was."
+ejemplo:
+  es: "artista.toUpperCase(); no cambia artista; artista = artista.toUpperCase(); sí."
+  en: "artist.toUpperCase(); does not change artist; artist = artist.toUpperCase(); does."
+alias: { es: ["inmutable", "substring"], en: ["immutable", "substring"] }
+relacionados: [string, comparar-textos]
+errores:
+  - es: "Llamar a toUpperCase o trim sin guardar lo que devuelven y esperar que el texto haya cambiado."
+    en: "Calling toUpperCase or trim without storing what they return and expecting the text to have changed."

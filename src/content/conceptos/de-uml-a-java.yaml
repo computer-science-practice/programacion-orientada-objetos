@@ -1,0 +1,12 @@
+nombre: { es: "De UML a Java", en: "From UML to Java" }
+tipo: metodo
+definicion:
+  es: "Cada caja del diagrama de clases es una clase de Java; cada atributo, nombre: tipo, es un atributo; cada operación, nombre(parámetros): tipo, es un método, y la que se llama como la clase, un constructor."
+  en: "Each box of the class diagram is a Java class; each attribute, name: type, is an attribute; each operation, name(parameters): type, is a method, and the one named after the class, a constructor."
+ejemplo:
+  es: "minutos(): double pasa a double minutos() { … }; reproducir(), sin tipo, a void reproducir() { … }."
+  en: "minutes(): double becomes double minutes() { … }; play(), with no type, becomes void play() { … }."
+relacionados: [clase, atributo, metodo-de-instancia, constructor]
+errores:
+  - es: "Esperar que el diagrama diga cómo se hace cada operación: dice qué hay, no el cuerpo de los métodos."
+    en: "Expecting the diagram to say how each operation is done: it says what there is, not the body of the methods."

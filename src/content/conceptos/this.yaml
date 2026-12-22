@@ -1,0 +1,12 @@
+nombre: { es: "this", en: "this" }
+tipo: definicion
+definicion:
+  es: "Dentro de un método o un constructor, la referencia al objeto que está trabajando. this.titulo es su atributo aunque haya un parámetro que se llame igual."
+  en: "Inside a method or constructor, the reference to the object doing the work. this.title is its attribute even if there is a parameter with the same name."
+ejemplo:
+  es: "this.titulo = titulo; copia el parámetro titulo en el atributo titulo."
+  en: "this.title = title; copies the parameter title into the attribute title."
+relacionados: [constructor, metodo-de-instancia, atributo]
+errores:
+  - es: "Escribir titulo = titulo; en el constructor: copia el parámetro en sí mismo y el atributo se queda a null."
+    en: "Writing title = title; in the constructor: it copies the parameter into itself and the attribute stays null."

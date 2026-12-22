@@ -1,0 +1,12 @@
+# La clase Cancion con los tipos de sus atributos y operaciones.
+entidades:
+  cancion:
+    nombre: Cancion|Song
+    en: [0, 0]
+    atributos: ['titulo: String|title: String', 'artista: String|artist: String', 'segundos: int|seconds: int', 'reproducciones: int|plays: int']
+    operaciones:
+      - 'Cancion(titulo: String, artista: String, segundos: int)|Song(title: String, artist: String, seconds: int)'
+      - 'Cancion(titulo: String, segundos: int)|Song(title: String, seconds: int)'
+      - 'reproducir()|play()'
+      - 'minutos(): double|minutes(): double'
+      - 'toString(): String'

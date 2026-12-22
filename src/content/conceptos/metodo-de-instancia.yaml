@@ -1,0 +1,13 @@
+nombre: { es: "Método de instancia", en: "Instance method" }
+tipo: definicion
+definicion:
+  es: "Un método escrito sin static, que trabaja sobre el objeto al que se le pide: usa sus atributos sin recibirlos como parámetro. Se llama con un punto, objeto.metodo()."
+  en: "A method written without static, which works on the object it is asked of: it uses that object's attributes without receiving them as parameters. It is called with a dot, object.method()."
+ejemplo:
+  es: "c.reproducir() suma uno a las reproducciones de la canción c, y no a las de otra."
+  en: "c.play() adds one to the plays of song c, and not of any other."
+alias: { es: ["enviar un mensaje", "llamar a un método"], en: ["send a message", "call a method"] }
+relacionados: [mensaje, atributo, this, metodo]
+errores:
+  - es: "Pasarle al método los atributos de su propio objeto: ya los tiene."
+    en: "Passing the method the attributes of its own object: it already has them."

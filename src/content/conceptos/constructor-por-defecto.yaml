@@ -1,0 +1,12 @@
+nombre: { es: "Constructor por defecto", en: "Default constructor" }
+tipo: regla
+definicion:
+  es: "Si una clase no tiene ningún constructor, Java le pone uno sin parámetros que no hace nada. En cuanto se escribe uno, ese desaparece."
+  en: "If a class has no constructor at all, Java gives it one with no parameters that does nothing. As soon as one is written, that one disappears."
+ejemplo:
+  es: "Con el constructor Cancion(String, String, int), new Cancion() no compila."
+  en: "With the constructor Song(String, String, int), new Song() does not compile."
+relacionados: [constructor]
+errores:
+  - es: "Seguir usando new Cancion() después de añadir un constructor con parámetros."
+    en: "Still using new Song() after adding a constructor with parameters."

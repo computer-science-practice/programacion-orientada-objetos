@@ -1,0 +1,12 @@
+# a y b, alias de la misma canción; c, otra con los mismos datos. Los textos entre comillas se guardan una vez.
+pila:
+  - metodo: main
+    variables:
+      a: { ref: c1 }
+      b: { ref: c1 }
+      c: { ref: c2 }
+objetos:
+  c1: { clase: Cancion|Song, campos: { titulo|title: { ref: s1 }, artista|artist: { ref: s2 }, segundos|seconds: 215, reproducciones|plays: 1 } }
+  c2: { clase: Cancion|Song, campos: { titulo|title: { ref: s1 }, artista|artist: { ref: s2 }, segundos|seconds: 215, reproducciones|plays: 0 } }
+  s1: { clase: String, valor: '"Mar de fondo"|"Undertow"' }
+  s2: { clase: String, valor: '"Lucía Vega"' }

@@ -1,0 +1,14 @@
+nombre: { es: "Constructor", en: "Constructor" }
+tipo: definicion
+definicion:
+  es: "Un método especial que se ejecuta al crear el objeto con new, para darle sus valores iniciales. Se llama como la clase y no tiene tipo de retorno."
+  en: "A special method that runs when the object is created with new, to give it its initial values. It has the class's name and no return type."
+ejemplo:
+  es: "Cancion(String titulo, String artista, int segundos) { this.titulo = titulo; … }"
+  en: "Song(String title, String artist, int seconds) { this.title = title; … }"
+relacionados: [constructor-por-defecto, crear-un-objeto, this, sobrecarga]
+errores:
+  - es: "Ponerle void delante: deja de ser un constructor y pasa a ser un método que se llama como la clase."
+    en: "Putting void in front of it: it stops being a constructor and becomes a method that has the class's name."
+  - es: "Llamar a otro constructor con this(…) en una línea que no es la primera: en Java 21 no compila."
+    en: "Calling another constructor with this(…) on a line that is not the first: in Java 21 it does not compile."

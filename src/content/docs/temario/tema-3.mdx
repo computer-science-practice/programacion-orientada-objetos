@@ -1,0 +1,337 @@
+---
+title: 'Tema 3. Clases y objetos'
+description: 'Cómo se escribe una clase en Java: atributos, métodos y constructores; cómo se crean objetos con new, cómo se les envían mensajes y qué pasa al copiar, comparar y pasar objetos.'
+sidebar:
+  label: '3. Clases y objetos'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+import Objetos from '@computer-science-practice/toolkit/components/Objetos.astro';
+
+En el tema 1 se vio qué es una clase y en el tema 2, cómo es un programa de Java. Ahora se juntan las
+dos cosas. El ejemplo es un reproductor de música: cada canción tiene título, artista y duración, y
+cuenta cuántas veces se ha escuchado.
+
+## Escribir una clase
+
+<Explica concepto="atributo">
+
+Una clase de Java se escribe en su propio archivo, con el nombre de la clase. Dentro van sus
+**atributos**, las variables que tiene cada objeto, y sus métodos:
+
+```java
+public class Cancion {
+    String titulo;
+    String artista;
+    int segundos;
+    int reproducciones;
+
+    void reproducir() {
+        reproducciones++;
+    }
+
+    double minutos() {
+        return segundos / 60.0;
+    }
+}
+```
+
+Los atributos se declaran como cualquier variable, pero fuera de los métodos. Cada objeto de la clase
+tiene los suyos: si hay cien canciones, hay cien títulos. Y duran lo que dura el objeto, mientras que
+una variable local de un método desaparece al acabar el método.
+
+Por ahora las clases llevan `public` delante y los atributos y métodos no llevan nada. Qué significa
+cada opción, y por qué conviene otra, se explica en el tema 4.
+
+</Explica>
+
+<Explica concepto="metodo-de-instancia">
+
+Los métodos de una clase, escritos sin `static`, son el comportamiento de sus objetos. Se llaman
+**métodos de instancia** porque trabajan sobre un objeto concreto: dentro de `reproducir`,
+`reproducciones` es el atributo de la canción a la que se le ha pedido. Por eso no lo recibe como
+parámetro.
+
+Pedírselo a una canción es **enviarle un mensaje**, la idea del tema 1, y se escribe con un punto: la
+variable, un punto y el método.
+
+</Explica>
+
+## Crear objetos y enviarles mensajes
+
+<Explica concepto="crear-un-objeto">
+
+Una clase no es un objeto: hay que crearlo con `new`, como los vectores. `new Cancion()` reserva sitio
+para un objeto nuevo y devuelve una referencia a él, que se guarda en una variable de tipo `Cancion`:
+
+```java
+public class Reproductor {
+    public static void main(String[] args) {
+        Cancion c = new Cancion();
+        c.titulo = "Mar de fondo";
+        c.artista = "Lucía Vega";
+        c.segundos = 215;
+        c.reproducir();
+        c.reproducir();
+        System.out.println(c.titulo + ": " + c.reproducciones + " reproducciones");
+        System.out.println(c.minutos());
+    }
+}
+```
+
+```text
+Mar de fondo: 2 reproducciones
+3.5833333333333335
+```
+
+`c.titulo` es el atributo `titulo` del objeto al que apunta `c`, y `c.reproducir()` le envía el
+mensaje. Las dos clases, `Cancion.java` y `Reproductor.java`, van en la misma carpeta y se compilan
+juntas con `javac *.java`; se ejecuta la que tiene `main`, con `java Reproductor`.
+
+A diferencia de las variables locales, los atributos de un objeto nuevo ya tienen valor: `0` los
+números, `false` los `boolean` y `null` las referencias. Antes de las tres asignaciones, `c.titulo`
+valía `null` y `c.segundos`, `0`.
+
+</Explica>
+
+## Constructores
+
+Dar valor a cada atributo desde fuera es largo y es fácil olvidarse de alguno. Es mejor que el objeto
+nazca ya con sus datos.
+
+<Explica concepto="constructor">
+
+Un **constructor** es un método especial que se ejecuta al crear el objeto con `new`. Se llama como la
+clase y no tiene tipo de retorno, ni siquiera `void`:
+
+```java
+public class Cancion {
+    String titulo;
+    String artista;
+    int segundos;
+    int reproducciones;
+
+    Cancion(String titulo, String artista, int segundos) {
+        this.titulo = titulo;
+        this.artista = artista;
+        this.segundos = segundos;
+    }
+
+    Cancion(String titulo, int segundos) {
+        this(titulo, "Desconocido", segundos);
+    }
+
+    void reproducir() {
+        reproducciones++;
+    }
+
+    double minutos() {
+        return segundos / 60.0;
+    }
+
+    public String toString() {
+        return titulo + " (" + artista + ")";
+    }
+}
+```
+
+Ahora una canción se crea con sus datos: `new Cancion("Mar de fondo", "Lucía Vega", 215)`. Los
+constructores se pueden [[sobrecarga|sobrecargar]] como cualquier método: el segundo sirve cuando no
+se sabe el artista. Para no repetir código, llama al primero con `this(…)`, que en Java 21, la
+versión de esta asignatura, tiene que ser lo primero del constructor. `reproducciones` no aparece en ningún constructor y empieza a `0`.
+
+</Explica>
+
+<Explica concepto="constructor-por-defecto">
+
+Si una clase no tiene ningún constructor, Java le pone uno sin parámetros que no hace nada: es el
+**constructor por defecto**, el que permitía escribir `new Cancion()` antes. En cuanto se escribe un
+constructor cualquiera, ese desaparece:
+
+```java
+Cancion c = new Cancion();   // no compila
+```
+
+Si también se quiere crear canciones sin datos, hay que escribir el constructor sin parámetros a mano.
+
+</Explica>
+
+<Explica concepto="this">
+
+Dentro de un método o de un constructor, **`this`** es una referencia al objeto que está trabajando.
+En el constructor de `Cancion`, el parámetro se llama igual que el atributo y lo tapa: `titulo` a
+secas es el parámetro, y `this.titulo` es el atributo. Sin `this`, `titulo = titulo;` copiaría el
+parámetro en sí mismo y el atributo se quedaría a `null`.
+
+Cuando no hay nada que lo tape, se puede escribir el atributo sin `this`, como `reproducciones++` en
+`reproducir`.
+
+</Explica>
+
+El último método, `toString`, devuelve el objeto convertido en texto. Se escribe con `public` delante
+y se llama como cualquier otro: `c.toString()`. Además, cuando un objeto se escribe con `println` o se
+une a un texto con `+`, Java usa su `toString` sin que se lo pidan. El porqué se explica en el tema 9.
+
+## De UML a Java
+
+<Explica concepto="de-uml-a-java">
+
+El diagrama de clases del tema 1 se completa con los tipos. Cada atributo lleva `: tipo` detrás, y cada
+operación, sus parámetros y el tipo que devuelve:
+
+<Diagrama nombre="tema-3/cancion" />
+
+Pasarlo a Java es directo:
+
+- La caja es una clase, en un archivo `Cancion.java`.
+- Cada atributo, `titulo: String`, es un atributo de la clase: `String titulo;`.
+- Cada operación, `minutos(): double`, es un método: `double minutos() { … }`. Sin tipo de retorno, es
+  `void`.
+- La operación que se llama como la clase es un constructor.
+
+El diagrama dice qué tiene y qué hace cada clase, pero no cómo: el cuerpo de los métodos lo escribe
+quien programa. Al revés también funciona: de una clase de Java se puede dibujar su caja.
+
+</Explica>
+
+## Objetos y referencias
+
+Todo lo que el tema 2 contaba de los vectores vale para los objetos: una variable de tipo `Cancion` no
+guarda la canción, sino una [[referencia|referencia]] a ella.
+
+```java
+public class DosVariables {
+    public static void main(String[] args) {
+        Cancion a = new Cancion("Mar de fondo", "Lucía Vega", 215);
+        Cancion b = a;
+        Cancion c = new Cancion("Mar de fondo", "Lucía Vega", 215);
+        b.reproducir();
+        System.out.println(a.reproducciones);
+        System.out.println(c.reproducciones);
+        System.out.println(a == b);
+        System.out.println(a == c);
+    }
+}
+```
+
+```text
+1
+0
+true
+false
+```
+
+<Objetos nombre="tema-3/dos-canciones" pie="Antes de terminar main: a y b apuntan a la misma canción; c, a otra igual." />
+
+`a` y `b` son [[alias|alias]]: la canción que se reproduce por `b` es la de `a`. `c` es otra canción
+con los mismos datos, y por eso `a == c` es `false`. Es la
+[[identidad-de-un-objeto|identidad]] del tema 1, ahora en código: `==` entre dos referencias pregunta
+si apuntan al mismo objeto, no si los objetos se parecen.
+
+Al pasar un objeto a un método pasa lo mismo que con un vector: el parámetro recibe una copia de la
+referencia, y lo que el método le pida al objeto se nota fuera.
+
+```java
+public class Escuchar {
+    static void repetir(Cancion c, int veces) {
+        for (int i = 0; i < veces; i++) {
+            c.reproducir();
+        }
+    }
+
+    public static void main(String[] args) {
+        Cancion favorita = new Cancion("Mar de fondo", "Lucía Vega", 215);
+        repetir(favorita, 3);
+        System.out.println(favorita + ": " + favorita.reproducciones);
+    }
+}
+```
+
+```text
+Mar de fondo (Lucía Vega): 3
+```
+
+Una variable de tipo `Cancion` también puede valer [[null|`null`]]. Enviarle un mensaje entonces,
+como `c.reproducir()`, detiene el programa con un `NullPointerException`.
+
+## String es una clase
+
+Los textos del tema 2 también son objetos, de la clase `String`, y por eso `length()` y `charAt(i)` se
+escribían con un punto: son mensajes que se le envían al texto.
+
+<Explica concepto="comparar-textos">
+
+Como cualquier variable de objeto, una de tipo `String` guarda una referencia, y `==` compara
+referencias. Para saber si dos textos tienen los mismos caracteres se usa el método `equals`:
+
+```java
+public class Comparar {
+    public static void main(String[] args) {
+        String a = "hola";
+        String b = "HOLA".toLowerCase();
+        System.out.println(a.equals(b));
+        System.out.println(a == b);
+    }
+}
+```
+
+```text
+true
+false
+```
+
+`b` es un texto nuevo creado por `toLowerCase`, con los mismos caracteres que `a`: son iguales para
+`equals` y distintos para `==`. A veces `==` parece funcionar, porque Java guarda una sola vez cada
+texto escrito entre comillas en el programa, y dos variables con el mismo texto entre comillas apuntan
+al mismo objeto. No hay que fiarse: con textos que se construyen mientras el programa funciona, falla.
+
+`equalsIgnoreCase` compara sin distinguir mayúsculas y minúsculas, y `a.compareTo(b)` dice cuál va
+antes: un número negativo si `a` va antes, `0` si son iguales y positivo si va después. Ordena por el
+código de cada carácter, que coincide con el orden alfabético si todo va en minúsculas y sin tildes; con
+mayúsculas, `"Zoe"` va antes que `"ana"`.
+
+</Explica>
+
+<Explica concepto="string-inmutable">
+
+Un `String` no cambia nunca. Los métodos que parecen cambiarlo, como `toUpperCase`, `trim` (quita los
+espacios de los extremos), `replace` o `substring` (un trozo, desde una posición hasta otra sin
+incluirla), devuelven un texto nuevo y dejan el original como estaba:
+
+```java
+public class Mayusculas {
+    public static void main(String[] args) {
+        String artista = "Lucía Vega";
+        artista.toUpperCase();
+        System.out.println(artista);
+        artista = artista.toUpperCase();
+        System.out.println(artista);
+        System.out.println(artista.substring(0, 5));
+    }
+}
+```
+
+```text
+Lucía Vega
+LUCÍA VEGA
+LUCÍA
+```
+
+La primera llamada crea el texto en mayúsculas y nadie lo guarda. Para quedarse con él hay que
+asignarlo, como en la segunda. Que los textos no cambien es lo que permite compartirlos sin miedo: si
+dos canciones apuntan al mismo título, ninguna puede estropeárselo a la otra.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe una clase `Termo` con su capacidad en litros y los litros que tiene, un constructor que lo
+   cree vacío con una capacidad dada y los métodos `llenar(double litros)`, que no pase de la
+   capacidad, y `vaciar()`.
+2. ¿Qué escribe este fragmento? `Cancion x = new Cancion("A", 100); Cancion y = x; y = new Cancion("B", 200); y.reproducir(); System.out.println(x.reproducciones);`
+3. Una clase tiene el constructor `Punto(int x, int y) { x = x; y = y; }`. ¿Qué valores tienen los
+   atributos de `new Punto(3, 4)`? ¿Cómo se arregla?
+4. Dibuja la caja UML de la clase `Termo` del ejercicio 1, con los tipos.
+5. ¿Cuánto valen `"ab".equals("a" + "b")` y `"Ana".compareTo("Bea") < 0`?
